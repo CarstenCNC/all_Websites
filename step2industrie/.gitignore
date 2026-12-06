@@ -1,0 +1,4 @@
+.preview/
+.file-preview/
+dist/
+.step2-build-*/

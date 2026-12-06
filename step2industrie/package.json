@@ -1,0 +1,12 @@
+{
+  "name": "step2industrie-website",
+  "private": true,
+  "scripts": {
+    "test": "node --test tools/test-site.mjs",
+    "serve": "node tools/serve.js",
+    "build": "node tools/build.mjs",
+    "validate:production": "node tools/build.mjs --production --check",
+    "package:production": "node tools/build.mjs --production"
+  },
+  "engines": { "node": ">=22" }
+}

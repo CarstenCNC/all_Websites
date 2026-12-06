@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cp, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { companies } from '../src/companies.mjs';
+import { languages, route, routeFile, routes, validateConfig } from '../src/site.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = file => readFile(file, 'utf8');
+const config = JSON.parse(await read(path.join(root, 'site.config.json')));
+const routePairs = Object.keys(routes).flatMap(key => languages.map(lang => ({ key, lang })));
+
+test('required routes and safety-sensitive portfolio fields', () => {
+  const slugs = ['', 'unternehmensgruppe', 'strategie', 'vision', 'werte', 'unternehmensentwicklung',
+    'management', 'unternehmen', 'unternehmen/step2part', 'unternehmen/step2automation',
+    'unternehmen/step2calc', 'unternehmen/step2elox', 'unternehmen/werk-core', 'kompetenzen',
+    'industrielle-fertigung', 'automatisierung', 'softwareentwicklung', 'kuenstliche-intelligenz',
+    'industrielle-digitalisierung', 'oberflaechenveredelung', 'partnerschaften', 'beteiligungen',
+    'innovation', 'technologieentwicklung', 'news', 'karriere', 'kontakt', 'impressum', 'datenschutz'];
+  assert.deepEqual(Object.values(routes).map(page => page.de.slug).sort(), slugs.sort());
+  for (const brand of companies) {
+    assert.equal(brand.relationship, null);
+    if (brand.website) assert.equal(new URL(brand.website).protocol, 'https:');
+  }
+});
+
+test('preview and production build and check all generated pages', async () => {
+  const tmp = await mkdtemp(path.join(os.tmpdir(), 'step2-industries-test-'));
+  try {
+    await Promise.all(['assets', 'public', 'src', 'tools'].map(dir =>
+      cp(path.join(root, dir), path.join(tmp, dir), { recursive: true })
+    ));
+    const configFile = path.join(tmp, 'site.config.json');
+    const incomplete = { ...config, siteUrl: '', contactEmail: '', legalApproved: false };
+    await writeFile(configFile, JSON.stringify(incomplete));
+    const run = (...args) => spawnSync(process.execPath, ['tools/build.mjs', ...args], { cwd: tmp, encoding: 'utf8' });
+    const rejected = run('--production', '--check');
+    assert.equal(rejected.status, 1);
+    assert.match(rejected.stderr, /Approval missing: legalApproved/);
+    const preview = run();
+    assert.equal(preview.status, 0, preview.stderr);
+    const previewDir = path.join(tmp, '.preview');
+    assert.match(await read(path.join(previewDir, 'robots.txt')), /Disallow: \//);
+    assert.doesNotMatch(await read(path.join(previewDir, 'sitemap.xml')), /<loc>/);
+    const origin = 'https://release-fixture.step2part.de';
+    const approved = {
+      ...incomplete, siteUrl: origin, legalEntity: 'Test fixture', representative: 'Testing',
+      contactEmail: 'fixture@step2part.de', address: 'Test address', contactConfirmed: true, projectIntake: true,
+      brandApproved: true, legalApproved: true, privacyApproved: true, structureApproved: true,
+      portfolioApproved: true, mediaApproved: true, editorialApproved: true,
+      imprintText: 'Freigabeattrappe <script>\n\nZweiter Absatz', imprintTextEn: 'English legal test content',
+      privacyText: 'Testdatenschutz', privacyTextEn: 'English privacy test content'
+    };
+    await writeFile(configFile, JSON.stringify(approved));
+    const release = run('--production');
+    assert.equal(release.status, 0, release.stderr);
+    const dist = path.join(tmp, 'dist');
+    const sitemap = await read(path.join(dist, 'sitemap.xml'));
+    assert.equal([...sitemap.matchAll(/<loc>/g)].length, routePairs.length);
+    assert.match(await read(path.join(dist, 'robots.txt')), /User-agent: OAI-SearchBot\nAllow: \//);
+    assert.match(await read(path.join(dist, '_headers')), /Strict-Transport-Security/);
+    assert.match(await read(path.join(dist, '.htaccess')), /form-action 'none'/);
+    await assert.rejects(stat(path.join(dist, 'site.config.json')), { code: 'ENOENT' });
+    await assert.rejects(stat(path.join(dist, 'src')), { code: 'ENOENT' });
+    const titles = new Set();
+    for (const { key, lang } of routePairs) {
+      const location = route(key, lang);
+      const file = routeFile(location);
+      const [before, after] = await Promise.all([read(path.join(previewDir, file)), read(path.join(dist, file))]);
+      assert.match(before, /noindex, nofollow/);
+      assert.doesNotMatch(before, /rel="canonical"/);
+      assert.doesNotMatch(after, /noindex/);
+      assert.ok(after.includes(`<html lang="${lang}">`));
+      assert.ok(after.includes(`rel="canonical" href="${origin + location}"`));
+      assert.ok(sitemap.includes(`<loc>${origin + location}</loc>`));
+      for (const locale of languages) {
+        assert.ok(after.includes(`hreflang="${locale}" href="${origin + route(key, locale)}"`));
+      }
+      assert.equal([...after.matchAll(/<h1>/g)].length, 1);
+      const title = after.match(/<title>(.+)<\/title>/)?.[1];
+      assert.ok(title);
+      assert.ok(!titles.has(lang + title), 'Duplicate title in ' + location);
+      titles.add(lang + title);
+      const data = JSON.parse(after.match(/<script type="application\/ld\+json">(.+)<\/script>/)[1]);
+      assert.ok(data['@graph'].some(item => item['@type'] === 'Organization'));
+      assert.equal(data['@graph'].some(item => item['@type'] === 'BreadcrumbList'), Boolean(key));
+      assert.doesNotMatch(JSON.stringify(data), /parentOrganization|subOrganization|sameAs/);
+      const links = [...after.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(match => match[1]);
+      await Promise.all(links.map(async link => {
+        const [url, anchor] = link.split('#');
+        const target = path.join(dist, url.endsWith('/') ? routeFile(url) : url);
+        if (anchor) assert.ok((await read(target)).includes(`id="${anchor}"`));
+        else await stat(target);
+      }));
+    }
+    const contact = await read(path.join(dist, routeFile(route('kontakt', 'de'))));
+    assert.match(contact, /id="project-request"/);
+    const imprint = await read(path.join(dist, routeFile(route('impressum', 'de'))));
+    assert.match(imprint, /&lt;script&gt;/);
+    assert.match(await read(path.join(dist, routeFile(route('impressum', 'en')))), /English legal test content/);
+    const repeat = run('--production');
+    assert.equal(repeat.status, 0, repeat.stderr);
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test('configuration rejects invalid canonical origins and mailto parameters', () => {
+  for (const siteUrl of ['https://example.com', 'https://test.invalid/', 'http://step2part.de/',
+    'https://step2part.de/subpath', 'https://name@step2part.de/', 'https://127.0.0.1:8000/']) {
+    assert.throws(() => validateConfig({ ...config, siteUrl }, false), /HTTPS origin/);
+  }
+  assert.throws(() => validateConfig({ ...config, contactEmail: 'qa?subject=wrong@step2part.de' }, false), /contactEmail/);
+});

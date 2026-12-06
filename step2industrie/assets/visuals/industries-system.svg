@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">STEP2 Industries value chain visual</title>
+  <desc id="desc">A schematic map connecting STEP2 Part, STEP2 Elox, STEP2 Calc and Automation as one industrial value chain.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101315"/>
+      <stop offset=".64" stop-color="#20272b"/>
+      <stop offset="1" stop-color="#30383d"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="460" fill="url(#bg)"/>
+  <path d="M0 338h720M0 278h720M0 218h720M0 158h720M0 98h720M120 0v460M240 0v460M360 0v460M480 0v460M600 0v460" stroke="#ffffff" stroke-opacity=".05"/>
+  <rect x="44" y="42" width="632" height="376" rx="10" fill="#101315" fill-opacity=".48" stroke="#ffffff" stroke-opacity=".16"/>
+  <text x="64" y="80" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">STEP2 INDUSTRIES</text>
+  <text x="64" y="108" fill="#d4dcdf" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Fertigung. Oberfl&#228;che. Software. Automation.</text>
+
+<path d="M340 193h44M199 248v32M519 248v32M340 335h44" stroke="#96dd55" stroke-width="3" fill="none"/>
+<g font-family="Inter, Arial, sans-serif"><rect x="64" y="138" width="272" height="110" rx="4" fill="#f6f8f8"/><path d="M64 138h272" stroke="#315e1c" stroke-width="5"/><text x="84" y="166" fill="#315e1c" font-size="12" letter-spacing="1.6">MAKE</text><text x="84" y="196" fill="#171a1c" font-size="24" font-weight="800">STEP2 Part</text><text x="84" y="222" fill="#444b50" font-size="14">CNC-Fertigung</text></g>
+<g font-family="Inter, Arial, sans-serif"><rect x="384" y="138" width="272" height="110" rx="4" fill="#f6f8f8"/><path d="M384 138h272" stroke="#315e1c" stroke-width="5"/><text x="404" y="166" fill="#315e1c" font-size="12" letter-spacing="1.6">FINISH</text><text x="404" y="196" fill="#171a1c" font-size="24" font-weight="800">step2elox</text><text x="404" y="222" fill="#444b50" font-size="14">Eloxieren und Oberfl&#228;chen</text></g>
+<g font-family="Inter, Arial, sans-serif"><rect x="64" y="280" width="272" height="110" rx="4" fill="#f6f8f8"/><path d="M64 280h272" stroke="#203fa3" stroke-width="5"/><text x="84" y="308" fill="#203fa3" font-size="12" letter-spacing="1.6">CALCULATE</text><text x="84" y="338" fill="#171a1c" font-size="24" font-weight="800">STEP2 Calc</text><text x="84" y="364" fill="#444b50" font-size="14">CNC-Kalkulationssoftware</text></g>
+<g font-family="Inter, Arial, sans-serif"><rect x="384" y="280" width="272" height="110" rx="4" fill="#f6f8f8"/><path d="M384 280h272" stroke="#8a3f0c" stroke-width="5"/><text x="404" y="308" fill="#8a3f0c" font-size="12" letter-spacing="1.6">AUTOMATE</text><text x="404" y="338" fill="#171a1c" font-size="24" font-weight="800">Automation</text><text x="404" y="364" fill="#444b50" font-size="14">Robotik und Automatisierung</text></g>
+</svg>
