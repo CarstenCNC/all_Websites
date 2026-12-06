@@ -1,0 +1,18 @@
+{
+  "name": "step2automation-website",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build-site.js",
+    "test": "node tools/check-site.js && node tools/test-release.js && node --test services/inquiry/server.test.js",
+    "test:browser": "node tools/test-browser.js",
+    "check:deployment": "node tools/check-deployment.js",
+    "serve": "node tools/serve.js",
+    "package:staging": "node tools/build-site.js",
+    "validate:production": "node tools/build-site.js --production --check",
+    "package:production": "node tools/build-site.js --production",
+    "serve:intake": "node services/inquiry/server.js"
+  }
+}

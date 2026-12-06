@@ -1,0 +1,209 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { aliases, createRoutes } = require('./build-site');
+const config = require('../site.config.json');
+
+const { QA_MODULES, CHROME_PATH } = process.env;
+if (!QA_MODULES || !CHROME_PATH) throw new Error('Set QA_MODULES to the directory containing puppeteer-core and axe-core, and CHROME_PATH to Chrome.');
+const puppeteer = require(path.join(QA_MODULES, 'puppeteer-core'));
+const axePath = require.resolve(path.join(QA_MODULES, 'axe-core/axe.min.js'));
+const base = 'http://127.0.0.1:' + Number(process.env.PORT || 4176);
+const output = path.resolve(process.env.QA_OUTPUT || '../STEP2_WEBSITE_QA');
+const { routes } = createRoutes();
+
+async function evaluateRoute(page, to) {
+  const response = await page.goto(base + to, { waitUntil: 'load' });
+  assert.equal(response.status(), 200, to);
+  assert.match(response.headers()['x-robots-tag'], /noindex/);
+}
+
+async function accessibility(page, label) {
+  await page.evaluate(await fs.readFile(axePath, 'utf8'));
+  const result = await page.evaluate(async () => {
+    const { violations } = await axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+    return violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) }));
+  });
+  assert.deepEqual(result, [], label);
+  return label;
+}
+
+async function testUploadInquiry(page) {
+  await page.waitForFunction(() => !document.querySelector('#project-request button').disabled);
+  assert.equal(await page.$eval('#project-request', form => form.checkValidity()), false);
+  await page.type('[name="email"]', 'invalid');
+  assert.equal(await page.$eval('[name="email"]', field => field.validity.typeMismatch), true);
+  await page.evaluate(() => {
+    const fields = document.querySelector('#project-request').elements;
+    fields.projectType.selectedIndex = 1;
+    fields.name.value = 'Synthetic QA';
+    fields.company.value = 'Test Fixture';
+    fields.email.value = 'test@fixture.invalid';
+    fields.machines.value = 'Test CNC';
+    fields.description.value = 'Synthetic browser test';
+    fields.privacy.checked = true;
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['not a PDF'], 'invalid.svg', { type: 'image/svg+xml' }));
+    fields.attachments.files = transfer.files;
+    fields.attachments.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  assert.equal(await page.$eval('[name="attachments"]', field => field.validity.customError), true);
+  await page.evaluate(() => {
+    const attachments = document.querySelector('[name="attachments"]');
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['not a PDF'], 'invalid.pdf', { type: 'application/pdf' }));
+    attachments.files = transfer.files;
+    attachments.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const invalidPost = page.waitForResponse(response => response.url().endsWith('/api/project-request') && response.request().method() === 'POST');
+  await page.click('#project-request button');
+  assert.equal((await invalidPost).status(), 415);
+  await page.waitForSelector('#request-field-error');
+  assert.equal(await page.$eval('[name="attachments"]', field => field === document.activeElement), true);
+  await page.evaluate(() => {
+    const attachments = document.querySelector('[name="attachments"]');
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['%PDF-1.4\n%%EOF\n'], 'fixture.pdf', { type: 'application/pdf' }));
+    attachments.files = transfer.files;
+    attachments.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  assert.equal(await page.$eval('#project-request', form => form.checkValidity()), true);
+  const post = page.waitForResponse(response => response.url().endsWith('/api/project-request') && response.request().method() === 'POST');
+  await page.click('#project-request button');
+  const response = await post;
+  assert.equal(response.status(), 201);
+  const result = await response.json();
+  assert.equal(result.preview, true);
+  await page.waitForFunction(reference => document.querySelector('#request-status').textContent.includes(reference), {}, result.reference);
+  assert.equal(await page.$eval('#project-request [name="name"]', field => field.value), '');
+  return ['required and invalid email', 'file filters and inline server error', 'multipart PDF accepted by staging', 'reset and reference'];
+}
+
+async function testInquiry(page, lang) {
+  await evaluateRoute(page, routes[lang].get('inquiry'));
+  let checks = [];
+  if (config.projectIntake) {
+    checks = await testUploadInquiry(page);
+  } else {
+    assert.equal(await page.$('#project-request'), null);
+    if (config.contactConfirmed && config.contactEmail) {
+      const expected = 'mailto:' + config.contactEmail;
+      assert.equal(await page.$eval('main a[href^="mailto:"]', link => link.getAttribute('href')), expected);
+      await evaluateRoute(page, routes[lang].get('contact'));
+      assert.equal(await page.$eval('main a[href^="mailto:"]', link => link.getAttribute('href')), expected);
+      await evaluateRoute(page, routes[lang].get('inquiry'));
+      checks.push('confirmed email link on contact and project pages');
+    }
+    assert.equal((await fetch(base + '/api/project-request')).status, 404);
+    checks.push('upload form and API disabled');
+  }
+  await page.evaluate(() => {
+    const form = document.querySelector('#economy-form');
+    for (const [field, value] of Object.entries({ investment: 10000, days: 200, shifts: 1, labourHours: 2, labourCost: 25, runningCost: 5000 })) {
+      form.elements[field].value = value;
+    }
+  });
+  await page.click('#economy-form button');
+  const estimate = await page.$eval('#economy-form output', element => element.value);
+  assert.match(estimate, /5[.,]000/);
+  assert.match(estimate, /: 2 (Jahre|years)/);
+  await page.evaluate(() => { document.querySelector('#economy-form [name="runningCost"]').value = 10000; });
+  await page.click('#economy-form button');
+  assert.match(await page.$eval('#economy-form output', element => element.value), /Keine Amortisation|does not pay back/);
+  return [lang, ...checks, 'positive and zero annual effect'];
+}
+
+async function run() {
+  await fs.mkdir(output, { recursive: true });
+  const browser = await puppeteer.launch({ executablePath: CHROME_PATH, headless: true });
+  const evidence = { browser: await browser.version(), routes: 0, mobileRoutes: 0, redirects: 0, accessibility: [], inquiries: [], issues: [] };
+  try {
+    const page = await browser.newPage();
+    page.on('pageerror', error => evidence.issues.push(error.message));
+    page.on('console', message => {
+      if (message.type() !== 'error') return;
+      const expectedRejection = message.location().url === base + '/api/project-request' && /\b415\b/.test(message.text());
+      if (!expectedRejection) evidence.issues.push(message.text());
+    });
+    await page.setViewport({ width: 1440, height: 1000 });
+    for (const [lang, links] of Object.entries(routes)) {
+      for (const to of links.values()) {
+        await evaluateRoute(page, to);
+        const structure = await page.evaluate(() => ({
+          lang: document.documentElement.lang,
+          headings: document.querySelectorAll('h1').length,
+          brokenImages: [...document.images].filter(image => image.complete && !image.naturalWidth).length
+        }));
+        assert.deepEqual(structure, { lang, headings: 1, brokenImages: 0 }, to);
+        evidence.routes += 1;
+      }
+    }
+    for (const [source, id] of Object.entries(aliases)) {
+      await evaluateRoute(page, source);
+      assert.equal(new URL(page.url()).pathname, routes[source.startsWith('/en/') ? 'en' : 'de'].get(id));
+      evidence.redirects += 1;
+    }
+    await evaluateRoute(page, '/');
+    await page.screenshot({ path: path.join(output, 'automation-home-desktop.png'), fullPage: true });
+    evidence.accessibility.push(await accessibility(page, 'DE desktop home'));
+    await evaluateRoute(page, routes.de.get('cnc'));
+    await page.screenshot({ path: path.join(output, 'automation-cnc-desktop.png'), fullPage: true });
+    evidence.accessibility.push(await accessibility(page, 'DE desktop CNC'));
+
+    await page.setViewport({ width: 320, height: 844, isMobile: true, hasTouch: true });
+    for (const links of Object.values(routes)) {
+      for (const to of links.values()) {
+        await evaluateRoute(page, to);
+        const overflow = await page.evaluate(() => {
+          const viewport = document.documentElement.clientWidth;
+          if (document.documentElement.scrollWidth <= viewport) return [];
+          const nodes = [...document.querySelectorAll('body *')].filter(node => {
+            const box = node.getBoundingClientRect();
+            return box.right > viewport + 1 || (node.clientWidth && box.left + node.scrollWidth > viewport + 1);
+          }).map(node => node.tagName + '.' + node.className).slice(0, 10);
+          return [`${document.documentElement.scrollWidth}px on a ${viewport}px viewport`, ...nodes];
+        });
+        assert.deepEqual(overflow, [], to);
+        evidence.mobileRoutes += 1;
+      }
+    }
+
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await evaluateRoute(page, '/');
+    await page.screenshot({ path: path.join(output, 'automation-home-mobile.png'), fullPage: true });
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.hash), '#main-content');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'main-content');
+    await page.click('.mobile-nav summary');
+    assert.equal(await page.$eval('.mobile-nav', details => details.open), true);
+    await page.screenshot({ path: path.join(output, 'automation-menu-mobile.png') });
+    await Promise.all([page.waitForNavigation(), page.click('.mobile-nav [hreflang="en"]')]);
+    assert.equal(new URL(page.url()).pathname, '/en/');
+    evidence.accessibility.push(await accessibility(page, 'EN mobile home'));
+
+    for (const [lang, width] of [['de', 390], ['en', 320]]) {
+      await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
+      evidence.inquiries.push(await testInquiry(page, lang));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'Mobile inquiry overflow');
+      await page.screenshot({ path: path.join(output, `automation-inquiry-${lang}-mobile.png`), fullPage: true });
+      evidence.accessibility.push(await accessibility(page, `${lang} mobile inquiry`));
+    }
+    await page.setJavaScriptEnabled(false);
+    await evaluateRoute(page, '/');
+    assert.equal(await page.$eval('.hero h1', heading => heading.textContent.trim()), 'Industrielle Automatisierung, Robotik und Sondermaschinenbau');
+    await page.click('.mobile-nav summary');
+    assert.equal(await page.$eval('.mobile-nav', details => details.open), true);
+    assert.deepEqual(evidence.issues, []);
+    evidence.noScriptNavigation = true;
+    await fs.writeFile(path.join(output, 'automation-browser.json'), JSON.stringify(evidence, null, 2));
+    console.log(JSON.stringify(evidence, null, 2));
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

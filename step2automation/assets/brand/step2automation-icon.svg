@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>STEP2 Automation icon</title>
+  <rect width="64" height="64" rx="6" fill="#101315"/>
+  <path d="M12 44h40M12 20h40M20 12v40M44 12v40" stroke="#2b3438" stroke-width="2"/>
+  <rect x="14" y="14" width="36" height="36" rx="3" fill="#211916" stroke="#d46d21" stroke-width="2"/>
+  <circle cx="24" cy="40" r="5" fill="#96dd55"/>
+  <path d="M24 40l11-15 10 5-10 9" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M43 31l6 3" stroke="#d46d21" stroke-width="4" stroke-linecap="square"/>
+</svg>

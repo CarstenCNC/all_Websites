@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">Automation robot cell visual</title>
+  <desc id="desc">A schematic industrial robot cell with CNC machine, robot arm, vision camera and data links.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101315"/>
+      <stop offset=".58" stop-color="#20272b"/>
+      <stop offset="1" stop-color="#3b2418"/>
+    </linearGradient>
+    <linearGradient id="machine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8dee1" stop-opacity=".48"/>
+      <stop offset=".62" stop-color="#667178" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#151a1d" stop-opacity=".72"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="460" fill="url(#bg)"/>
+  <path d="M0 336h720M0 276h720M0 216h720M0 156h720M0 96h720M120 0v460M240 0v460M360 0v460M480 0v460M600 0v460" stroke="#ffffff" stroke-opacity=".045"/>
+  <rect x="36" y="34" width="648" height="392" rx="10" fill="#0f1417" fill-opacity=".62" stroke="#cbd4d9" stroke-opacity=".2"/>
+  <text x="62" y="72" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">ROBOT CELL / CNC AUTOMATION</text>
+
+  <g transform="translate(390 142)">
+    <rect x="0" y="80" width="210" height="126" rx="3" fill="url(#machine)" stroke="#dfe6ea" stroke-opacity=".42"/>
+    <rect x="24" y="104" width="118" height="68" fill="#0f1417" stroke="#96dd55" stroke-opacity=".65"/>
+    <path d="M24 188h162" stroke="#d46d21" stroke-width="5"/>
+    <text x="26" y="62" fill="#d4dcdf" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">CNC MACHINE</text>
+  </g>
+
+  <g transform="translate(110 122)" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="130" cy="218" r="27" fill="#252d31" stroke="#96dd55" stroke-width="4"/>
+    <path d="M130 192v-76" stroke="#d46d21" stroke-width="18"/>
+    <circle cx="130" cy="112" r="22" fill="#252d31" stroke="#d46d21" stroke-width="4"/>
+    <path d="M144 98l72-44" stroke="#d46d21" stroke-width="18"/>
+    <circle cx="222" cy="50" r="20" fill="#252d31" stroke="#d46d21" stroke-width="4"/>
+    <path d="M239 58l70 48" stroke="#d46d21" stroke-width="14"/>
+    <path d="M311 107l34 2" stroke="#96dd55" stroke-width="7"/>
+    <path d="M88 244h92" stroke="#d8dee1" stroke-width="12"/>
+    <text x="56" y="292" fill="#d4dcdf" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">INDUSTRIAL ROBOT</text>
+  </g>
+
+  <g fill="none" stroke-width="3" stroke-linecap="square">
+    <path d="M268 174 C342 112 420 112 506 214" stroke="#96dd55" stroke-dasharray="10 8"/>
+    <path d="M454 122 C398 168 374 238 405 304" stroke="#d46d21" stroke-dasharray="9 7"/>
+  </g>
+  <g transform="translate(480 94)">
+    <rect width="68" height="32" rx="3" fill="#12171b" stroke="#96dd55" stroke-opacity=".8"/>
+    <circle cx="52" cy="16" r="8" fill="none" stroke="#96dd55" stroke-width="3"/>
+    <text x="-6" y="-12" fill="#aeb8bd" font-family="IBM Plex Mono, Consolas, monospace" font-size="11">VISION</text>
+  </g>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#aeb8bd">
+    <text x="80" y="382">GRIPPER / PART FLOW</text>
+    <text x="300" y="382">PLC / SAFETY</text>
+    <text x="492" y="382">CNC / SOFTWARE DATA</text>
+  </g>
+</svg>

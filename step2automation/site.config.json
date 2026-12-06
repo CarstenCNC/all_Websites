@@ -1,0 +1,23 @@
+{
+  "companyName": "step2automation",
+  "brandApproved": false,
+  "siteUrl": "https://step2automation.de",
+  "contactEmail": "carsten@step2part.de",
+  "contactPhone": "",
+  "contactConfirmed": true,
+  "legalEntity": "step2part GmbH",
+  "address": "Gewerbestraße 9, 26316 Varel",
+  "representative": "Melanie Maiolo",
+  "register": "Amtsgericht Oldenburg (Oldenburg), HRB 221163",
+  "vatId": "DE369833166",
+  "legalApproved": false,
+  "privacyApproved": false,
+  "imprintText": "",
+  "imprintTextEn": "",
+  "privacyText": "",
+  "privacyTextEn": "",
+  "industriesUrl": "",
+  "logoUrl": "",
+  "projectIntake": false,
+  "intakeApproved": false
+}

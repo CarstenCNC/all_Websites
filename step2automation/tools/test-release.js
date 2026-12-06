@@ -1,0 +1,92 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { createRoutes, render } = require('./build-site');
+const config = require('../site.config.json');
+
+assert.throws(() => render({
+  ...config, siteUrl: '', logoUrl: '', brandApproved: false
+}, true), /Approval missing: brandApproved/);
+const released = {
+  ...config,
+  companyName: 'Isolated release fixture',
+  brandApproved: true,
+  siteUrl: 'https://fixture.step2part.de',
+  contactEmail: 'fixture@step2part.de',
+  contactConfirmed: true,
+  legalEntity: 'Isolated release fixture',
+  address: 'Isolated release fixture',
+  representative: 'Isolated release fixture',
+  legalApproved: true,
+  privacyApproved: true,
+  imprintText: 'Deutsche Impressumsdaten des Testfalls',
+  imprintTextEn: 'English legal notice test fixture',
+  privacyText: 'Deutscher Datenschutzhinweis des Testfalls',
+  privacyTextEn: 'English privacy notice test fixture',
+  logoUrl: '/assets/brand/step2automation-icon.svg',
+  projectIntake: true,
+  intakeApproved: true
+};
+assert.throws(() => render({ ...released, siteUrl: 'https://example.com' }, true), /HTTPS origin/);
+assert.throws(() => render({ ...released, contactEmail: 'qa?subject=wrong@step2part.de' }, true), /invalid/);
+assert.throws(() => render({ ...released, privacyTextEn: '' }, true), /privacyTextEn/);
+assert.throws(() => render({ ...released, privacyTextEn: 'Contact [[operator]]' }, true), /Unresolved legal draft marker: privacyTextEn/);
+assert.throws(() => render({ ...released, intakeApproved: false }, true), /intakeApproved/);
+
+const { byId, routes } = createRoutes();
+const origin = released.siteUrl;
+const files = render(released, true);
+const sitemap = files.get('sitemap.xml');
+let indexed = 0;
+for (const [lang, links] of Object.entries(routes)) {
+  for (const [id, route] of links) {
+    const page = files.get(route.slice(1) + 'index.html');
+    assert.ok(page.includes(`rel="canonical" href="${origin + route}"`));
+    assert.ok(page.includes(`hreflang="de" href="${origin + routes.de.get(id)}"`));
+    assert.ok(page.includes(`hreflang="en" href="${origin + routes.en.get(id)}"`));
+    assert.ok(page.includes(`hreflang="x-default" href="${origin + routes.de.get(id)}"`));
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+    assert.equal(graph.some(item => item['@type'] === 'BreadcrumbList'), id !== 'home');
+    const noindex = !!byId.get(id).noindex;
+    assert.equal(page.includes('name="robots"'), noindex);
+    assert.equal(sitemap.includes(`<loc>${origin + route}</loc>`), !noindex);
+    if (!noindex) indexed += 1;
+  }
+}
+assert.equal(sitemap.match(/<loc>/g).length, indexed);
+assert.match(files.get('robots.txt'), /User-agent: OAI-SearchBot[\s\S]*Disallow: \/api\//);
+assert.match(files.get('robots.txt'), /User-agent: GPTBot[\s\S]*Disallow: \/\n/);
+assert.match(files.get('_headers'), /Strict-Transport-Security/);
+assert.match(files.get('_redirects'), /\/impressum\.html \/impressum\/ 301/);
+assert.ok(files.get('.htaccess').includes('RedirectMatch 301 "^/impressum\\.html$" "/impressum/"'));
+assert.match(files.get('en/404.html'), /<h1>Page not found<\/h1>/);
+assert.doesNotMatch(sitemap, /404\.html/);
+assert.doesNotMatch(files.get('_headers'), /'unsafe-inline'|'unsafe-eval'/);
+assert.match(files.get('en/privacy/index.html'), /English privacy notice test fixture/);
+assert.match(files.get('kontakt/index.html'), /mailto:fixture@step2part.de/);
+assert.match(files.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
+const emailRelease = render({ ...released, projectIntake: false, intakeApproved: false }, true);
+assert.doesNotMatch(emailRelease.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
+assert.match(emailRelease.get('projektanfrage/index.html'), /mailto:fixture@step2part.de/);
+assert.match(emailRelease.get('en/project-inquiry/index.html'), /mailto:fixture@step2part.de/);
+assert.doesNotMatch(render(released, false).get('index.html'), /rel="canonical"/);
+
+const project = path.resolve(__dirname, '..');
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'step2automation-release-'));
+try {
+  for (const entry of ['tools', 'templates', 'data', 'assets', 'css', 'js', 'LICENSE']) fs.cpSync(path.join(project, entry), path.join(fixture, entry), { recursive: true });
+  fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify(released));
+  const result = spawnSync(process.execPath, ['tools/build-site.js', '--production'], { cwd: fixture, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const output = path.join(fixture, 'dist');
+  assert.ok(fs.existsSync(path.join(output, 'en', 'index.html')));
+  assert.ok(fs.existsSync(path.join(output, '.htaccess')));
+  for (const name of ['site.config.json', 'services', 'data', 'tools', 'templates', 'DEPLOYMENT.md']) {
+    assert.ok(!fs.existsSync(path.join(output, name)), name);
+  }
+  console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
+} finally {
+  if (path.basename(fixture).startsWith('step2automation-release-')) fs.rmSync(fixture, { recursive: true, force: true });
+}
