@@ -1,10 +1,13 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { posix } from 'node:path';
 import { routes } from '../src/site.mjs';
 import { href, t } from '../src/util.mjs';
 
 const source = new URL('../dist/', import.meta.url);
-const output = new URL('.file-preview/', source);
+const output = new URL('../.file-preview/', import.meta.url);
+
+await mkdir(output, { recursive: true });
+await cp(new URL('assets/', source), new URL('assets/', output), { recursive: true });
 
 function renderPreview(markup, target, lang, route) {
   const currentDir = new URL('.', target).pathname;
@@ -18,10 +21,12 @@ function renderPreview(markup, target, lang, route) {
   return markup
     .replace(script, markup.includes('data-widget="contact"') ? '' : '<script defer src="/assets/interactions.js"></script>')
     .replace(/(\s(?:href|src)=")\/(?!\/)([^"]*)"/g, (_original, attribute, value) => {
-      const [path, suffix] = value.match(/^[^?#]*|[?#].*$/g) ?? ['', ''];
-      const asset = path && !path.endsWith('/');
-      const file = asset ? new URL(path, source) : new URL(path + 'index.html', output);
-      return attribute + posix.relative(currentDir, file.pathname) + (suffix ?? '') + '"';
+      const [path] = value.split(/[?#]/, 1);
+      const suffix = value.slice(path.length);
+      const file = !path || path.endsWith('/')
+        ? new URL(path + 'index.html', output)
+        : new URL(path, path.startsWith('assets/') ? output : source);
+      return attribute + posix.relative(currentDir, file.pathname) + suffix + '"';
     })
     .replace('</body>', `<p class="frame" style="padding-block: 1rem">${previewNote} <a href="http://127.0.0.1:4173${route}">${serverView}</a></p></body>`);
 }

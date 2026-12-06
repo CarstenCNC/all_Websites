@@ -1,10 +1,16 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { posix } from 'node:path';
 
 const source = new URL('../dist/werk-ai-player/browser/', import.meta.url);
-const output = new URL('../dist/.file-preview/', import.meta.url);
+const output = new URL('../.file-preview/', import.meta.url);
 const manifest = new URL('../prerendered-routes.json', source);
 const { routes } = JSON.parse(await readFile(manifest, 'utf8'));
+const styles = (await readdir(source)).filter(file => file.endsWith('.css'));
+
+await mkdir(output, { recursive: true });
+for (const path of ['assets/', 'media/', ...styles]) {
+  await cp(new URL(path, source), new URL(path, output), { recursive: true });
+}
 
 function renderPreview(markup, target, route) {
   const english = route.startsWith('/en');
@@ -38,15 +44,16 @@ function renderPreview(markup, target, route) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/(\s(?:href|src)=")([^"]+)"/g, (original, attribute, value) => {
       if (value.startsWith('/') && !value.startsWith('//')) {
-        const [path, suffix] = value.match(/^[^?#]*|[?#].*$/g);
+        const [path] = value.split(/[?#]/, 1);
+        const suffix = value.slice(path.length);
         const localPath = path.slice(1);
         const file = path.endsWith('/')
           ? new URL(localPath + 'index.html', output)
-          : new URL(localPath, source);
-        return attribute + relative(file) + (suffix ?? '') + '"';
+          : new URL(localPath, path.startsWith('/assets/') ? output : source);
+        return attribute + relative(file) + suffix + '"';
       }
-      if (/^styles-[\w-]+\.css$/.test(value)) {
-        return attribute + relative(new URL(value, source)) + '"';
+      if (styles.includes(value)) {
+        return attribute + relative(new URL(value, output)) + '"';
       }
       return original;
     })

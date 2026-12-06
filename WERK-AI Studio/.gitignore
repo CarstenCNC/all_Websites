@@ -1,4 +1,5 @@
 /dist/
+/.file-preview/
 /node_modules/
 /.qa/
 .env
