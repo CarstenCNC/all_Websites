@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "cnc-kosten",
+    "related": "zerspanung.html",
+    "de": ["Was kostet ein CNC-gefertigtes Bauteil?", "Entscheidend sind Materialeinsatz, Rüst- und Programmieraufwand, Bearbeitungszeit, Prüfung und Nacharbeit.", "Ein Preis pro Stück hängt von der Losgröße ab: Programmierung und Einrichten verteilen sich auf das Los, während Material und Maschinenlaufzeit je Stück anfallen. Ein Wiederholauftrag kann günstiger werden, wenn Programm, Werkzeuge und Aufspannkonzept wiederverwendbar bleiben.", "Geben Sie gewünschte Stückzahl und erwartete Abrufe getrennt an. Markieren Sie kritische Flächen, Passungen und geforderte Prüfprotokolle. Dann lassen sich Varianten mit derselben technischen Grundlage vergleichen."],
+    "en": ["How much does a CNC-machined part cost?", "Cost depends on material usage, setup and programming, machining time, inspection and secondary operations.", "Unit price depends on batch size. Programming and setup are spread across the batch, while material and machine time recur for each part. Repeat orders may cost less if the program, tools and workholding can be reused.", "Provide the order quantity and expected call-offs separately. Identify critical faces, fits and required inspection reports so quotation options can be compared on the same technical basis."]
+  },
+  {
+    "slug": "5-achs-fraesen",
+    "related": "cnc-fraesen.html",
+    "de": ["Wann lohnt sich 5-Achs-Fräsen?", "Fünf Achsen können sich rechnen, wenn mehrere Bearbeitungsseiten in einer Aufspannung zugänglich werden.", "Beim angestellten Fräsen positionieren die Rundachsen das Bauteil oder Werkzeug vor dem Schnitt. Bei simultaner Bearbeitung können sich Rund- und Linearachsen während des Schnitts bewegen. Wenn die Geometrie feste Werkzeugrichtungen erlaubt, kann bereits die angestellte Bearbeitung Umspannungen vermeiden.", "Vergleichen Sie die Zahl der Aufspannungen, die Erreichbarkeit mit kurzen Werkzeugen und die Lagebezüge zwischen Bearbeitungsseiten. Bei gut zugänglichen Teilen mit einer Hauptbearbeitungsrichtung ist eine 3-Achs-Route oft naheliegend."],
+    "en": ["When is 5-axis milling economical?", "Five axes can pay off when several sides become accessible in a single setup.", "In positional milling, rotary axes orient the part or tool before cutting. In simultaneous machining, rotary and linear axes can move during the cut. Where geometry permits fixed tool directions, positional machining alone can reduce the number of setups.", "Compare the number of setups, access with short tools and positional relationships between machined faces. For an accessible part with one main machining direction, a 3-axis route is often appropriate."]
+  },
+  {
+    "slug": "step-dateien",
+    "related": "step2calc/",
+    "de": ["Wie fließt eine STEP-Datei in die Kalkulation ein?", "Ein STEP-Modell liefert die Geometrie. Zeichnung und Spezifikation ergänzen Toleranzen, Werkstoff und Anforderungen an die Oberfläche.", "Bei der Geometrieanalyse können Flächen, Bohrungen oder Taschen als Bearbeitungsmerkmale ausgewertet werden. Dieselbe geometrische Form kann je nach Zugang, Aufspannung oder Toleranz unterschiedliche Bearbeitungswege erfordern.", "Übermitteln Sie Modell und Zeichnung mit übereinstimmendem Änderungsstand. Kennzeichnen Sie bei Baugruppen die zu fertigenden Einzelteile und geben Sie die Menge je Position an."],
+    "en": ["How does a STEP file support cost estimation?", "A STEP model supplies geometry. Drawings and specifications add tolerances, material and surface requirements.", "Geometry analysis can identify faces, holes or pockets as machining features. The same geometry may require different operations depending on access, workholding and tolerances.", "Provide the model and drawing at the same revision. For assemblies, identify the individual parts to be machined and supply the quantity for each line item."]
+  },
+  {
+    "slug": "toleranzen",
+    "related": "qualitaet.html",
+    "de": ["Wie beeinflussen Toleranzen die Fertigungskosten?", "Enge Toleranzen erhöhen den Aufwand, wenn sie zusätzliche Bearbeitung, stabilere Aufspannung oder mehr Messungen erfordern.", "Für die Fertigung zählt der Bezug: Eine Positionstoleranz zwischen zwei Bohrungen stellt andere Anforderungen als eine Durchmessertoleranz. Muss eine Lage über mehrere Aufspannungen gehalten werden, verlängert sich die Bezugskette.", "Leiten Sie enge Toleranzen aus der Funktion ab. Geben Sie Bezugsflächen und Anforderungen an die Prüfung so an, dass Fertiger und Prüfer dieselbe Definition verwenden."],
+    "en": ["How do tolerances affect machining cost?", "Tight tolerances add cost when they require additional operations, more stable workholding or extra inspection.", "The datum matters. A positional tolerance between two holes creates different requirements from a diameter tolerance. Maintaining position across multiple setups increases the number of datum transfers.", "Derive tight tolerances from function. Define datums and inspection requirements so manufacturing and inspection follow the same definition."]
+  },
+  {
+    "slug": "werkstoffauswahl",
+    "related": "materialien.html",
+    "de": ["Wie wählt man Aluminium für ein CNC-Bauteil aus?", "Die Auswahl hängt von Festigkeit, Korrosionsumgebung, Maßstabilität und der gewünschten Oberfläche ab.", "Legierung und Lieferzustand wirken sich auf Festigkeit und Zerspanung aus. Bei dünnwandigen Bauteilen kann der Materialabtrag vorhandene Spannungen freisetzen. Für Sichtteile mit Eloxal sind zudem Legierung, Charge und Vorbehandlung für das Erscheinungsbild relevant.", "Benennen Sie Legierung und Lieferzustand in der Anfrage. Wenn die Legierung noch offen ist, teilen Sie die Funktions- und Oberflächenanforderungen mit und lassen Sie eine passende Alternative prüfen."],
+    "en": ["How do you select aluminium for a CNC part?", "Selection depends on strength, corrosive environment, dimensional stability and the required finish.", "Alloy and temper affect strength and machining behaviour. Removing material from thin-walled parts can release residual stresses. For cosmetic anodised surfaces, alloy, batch and pretreatment also affect appearance.", "Specify alloy and temper in the request. If the alloy is open, state the functional and surface requirements and ask for an assessment of suitable alternatives."]
+  },
+  {
+    "slug": "fertigungsgerechte-konstruktion",
+    "related": "cnc-fraesen.html",
+    "de": ["Wie konstruiert man ein CNC-Frästeil fertigungsgerecht?", "Werkzeugzugang, Innenradien und Aufspannflächen bestimmen, wie einfach sich die Zeichnung fertigen lässt.", "Tiefe, schmale Taschen erfordern schlanke Werkzeuge und können Schwingungen begünstigen. Größere Innenradien ermöglichen bei geeigneter Geometrie steifere Werkzeuge. Für scharfe Innenecken kann eine konstruktive Freistellung sinnvoll sein, sofern die Funktion sie zulässt.", "Planen Sie erreichbare Referenzflächen und prüfen Sie, ob Werkzeug und Halter die tiefste Stelle kollisionsfrei erreichen. Besprechen Sie kritische Taschen oder Hinterschnitte vor Freigabe der Zeichnung."],
+    "en": ["How do you design a CNC-milled part for manufacture?", "Tool access, internal radii and clamping surfaces determine how easily the drawing can be manufactured.", "Deep, narrow pockets require slender tools and can increase vibration. Larger internal radii can accommodate stiffer tools when the geometry permits. Relief features may help where sharp internal corners are needed and the function allows them.", "Provide accessible reference surfaces and check whether the tool and holder can reach the deepest point without collision. Review critical pockets or undercuts before releasing the drawing."]
+  },
+  {
+    "slug": "robotik",
+    "related": "roboterzellen.html",
+    "de": ["Wann lohnt sich Roboterbeschickung beim CNC-Fertigen?", "Automatisierung eignet sich besonders für wiederkehrende Handhabung mit definierten Greiflagen und stabilen Abläufen.", "Der Roboter übernimmt das Be- und Entladen. Für einen zuverlässigen Ablauf müssen Teilezuführung, Greifer, Spannmittel, Schnittstellensignale und die Reaktion auf Störungen zusammen ausgelegt werden.", "Vergleichen Sie die eingesparte Bedienzeit mit dem Aufwand für Umrüstung und Programmierung. Bei Teilefamilien kann eine gemeinsame Greif- und Spannstrategie den Wechsel zwischen Varianten vereinfachen."],
+    "en": ["When is robotic CNC machine tending worthwhile?", "Automation suits repetitive handling with defined gripping positions and stable processes.", "The robot loads and unloads parts. Reliable operation depends on designing part presentation, the gripper, workholding, interface signals and fault recovery together.", "Compare operator time saved with changeover and programming effort. For families of parts, a common gripping and workholding strategy can simplify changeovers."]
+  },
+  {
+    "slug": "eloxieren",
+    "related": "weitere-verfahren.html",
+    "de": ["Was ist beim Eloxieren von CNC-Bauteilen zu beachten?", "Die Zeichnung sollte Prüf- und Sichtflächen, Passungen, Maskierung und zugelassene Kontaktstellen festlegen.", "Beim Eloxieren entsteht eine Oxidschicht auf Aluminium. Sie verändert die Maßlage an der Oberfläche, weshalb Passflächen und Gewinde bereits vor dem Fräsen oder Drehen gemeinsam mit der Oberflächenanforderung ausgelegt werden sollten.", "Stimmen Sie Farbton, Glanz, Vorbehandlung und Einsatzumgebung ab. Bei kritischer Optik eignet sich ein Referenzmuster aus passendem Werkstoff und vergleichbarer Vorbehandlung."],
+    "en": ["What should you specify when anodising CNC parts?", "The drawing should identify inspection and cosmetic surfaces, fits, masking and permitted contact areas.", "Anodising creates an oxide layer on aluminium. It changes the surface dimension, so fits and threads should be designed with the finish requirement in mind before milling or turning.", "Agree on colour, gloss, pretreatment and operating environment. For critical appearance, use a reference sample with the same material and a comparable pretreatment."]
+  },
+  {
+    "slug": "angebotsdaten",
+    "related": "kontakt.html",
+    "de": ["Welche Daten braucht ein CNC-Lohnfertiger für ein Angebot?", "Je Bauteil gehören Modell oder Zeichnung, Revision, Werkstoff, Stückzahl und Lieferbedarf in die Anfrage.", "Modell und Zeichnung ergänzen sich. Wenn sie unterschiedliche Stände haben, muss vor der Kalkulation feststehen, welche Geometrie gilt. Anforderungen an Oberflächen, Verpackung und Prüfunterlagen beeinflussen den kalkulierten Lieferumfang.", "Nutzen Sie eine Positionsliste für mehrere Bauteile. Geben Sie je Position die Teilenummer, die Revision und die Stückzahl an. Klären Sie bei vertraulichen Unterlagen vorab den vorgesehenen Übertragungsweg."],
+    "en": ["What information does a CNC supplier need for a quote?", "For each part, provide the model or drawing, revision, material, quantity and delivery requirement.", "Models and drawings complement each other. When revisions differ, agree on the governing geometry before costing. Surface, packaging and inspection documentation requirements affect the scope of supply.", "Use a line-item list for multiple parts. State part number, revision and quantity for each item. For confidential documents, agree on the transfer method in advance."]
+  },
+  {
+    "slug": "digitale-angebotskalkulation",
+    "related": "step2calc/",
+    "de": ["Was leistet eine digitale Angebotskalkulation?", "Eine digitale Kalkulation kann Eingaben wiederverwenden, Änderungen nachvollziehbar machen und vergleichbare Positionen systematisch bewerten.", "Geometrie und Material sind nur ein Teil der Kalkulation. Rüststrategie, Maschinenbelegung, Prüfaufwand und Fremdleistungen können Entscheidungen erfordern, die außerhalb des 3D-Modells liegen.", "Vergleichen Sie Angebote anhand derselben Zeichnungsrevision und desselben Lieferumfangs. Fragen Sie bei Änderungen nach den Annahmen, die der Kalkulation zugrunde liegen."],
+    "en": ["What does digital cost estimation contribute?", "A digital estimate can reuse inputs, track revisions and evaluate comparable line items consistently.", "Geometry and material are only part of costing. Setup strategy, available capacity, inspection effort and subcontract operations can require decisions outside the 3D model.", "Compare quotes against the same drawing revision and scope of supply. For changes, ask which assumptions the estimate uses."]
+  },
+  {
+    "slug": "einzelteile-kleinserien",
+    "related": "prototypen-serie.html",
+    "de": ["Einzelteil oder Kleinserie: Welche Strategie passt?", "Für Einzelteile zählt eine flexible Einrichtung. Bei wiederholten Losen kann ein reproduzierbares Spann- und Prüfkonzept mehr Nutzen bringen.", "Ein Prototyp beantwortet konstruktive Fragen. Kleinserien benötigen zusätzlich eine stabile Wiederholbarkeit, etwa bei der Referenzierung, Werkzeugstandzeit und Dokumentation von Änderungen.", "Teilen Sie mit, welche Merkmale bei der Erstmusterprüfung entscheidend sind und ob Folgeabrufe geplant sind. So lassen sich Prototypenroute und späterer Wiederholprozess früh aufeinander abstimmen."],
+    "en": ["One-off part or low-volume batch: Which approach fits?", "One-off parts benefit from flexible setup. For repeat batches, reproducible workholding and inspection can add more value.", "A prototype answers design questions. Low-volume manufacturing also needs repeatability in datum location, tool life and revision control.", "Identify the features that matter for first-off inspection and whether further call-offs are planned. This helps align the prototype route with the later repeat process."]
+  },
+  {
+    "slug": "konstruktive-kostenoptimierung",
+    "related": "cnc-fraesen.html",
+    "de": ["Wie lassen sich CNC-Kosten konstruktiv reduzieren?", "Standardisierte Merkmale und weniger unnötige Werkzeugwechsel, Aufspannungen und Prüfungen können den Aufwand senken.", "Gleiche Bohrungsdurchmesser oder vergleichbare Taschenradien ermöglichen gemeinsame Werkzeuge. Bezugsflächen aus einer Aufspannung können Lageketten verkürzen. Eine reduzierte Zahl enger Toleranzen spart Prüfaufwand, wenn die Funktion sie erlaubt.", "Bewerten Sie Änderungen zuerst an den Montage- und Funktionsflächen. Stimmen Sie Alternativen mit dem Fertiger ab und dokumentieren Sie die freigegebene Änderung in Modell und Zeichnung."],
+    "en": ["How can part design reduce CNC machining costs?", "Standard features and fewer unnecessary tool changes, setups and inspections can reduce effort.", "Common bore diameters or compatible pocket radii can use the same tools. Datum faces machined in one setup can shorten positional tolerance chains. Fewer tight tolerances reduce inspection effort where function allows.", "Assess changes against assembly and functional surfaces first. Review alternatives with the supplier and apply approved changes to both model and drawing."]
+  }
+]

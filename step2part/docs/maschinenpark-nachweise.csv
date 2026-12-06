@@ -1,0 +1,20 @@
+id;modell;bestand_status;genaue_variante;betriebsstatus;achsen_anzahl;bearbeitungsart;steuerung;nutzbar_x_mm;nutzbar_y_mm;nutzbar_z_mm;nutzbar_durchmesser_mm;nutzbar_drehlaenge_mm;werkstueck_max_kg;spannkonzept_oder_einschraenkung;quellenref_mit_version;geprueft_am;freigabe_web;foto_ref;foto_webfreigabe
+cnc-dmu-75-monoblock-01;DMU 75 MonoBlock;bestätigt;;;;;;;;;;;;;;;;;
+cnc-dmu-70-v-01;DMU 70 V;bestätigt;;;;;;;;;;;;;;;;;
+cnc-hermle-c800u-01;Hermle C800U;bestätigt;;;;;;;;;;;;;;;;;
+cnc-hermle-c800u-02;Hermle C800U;bestätigt;;;;;;;;;;;;;;;;;
+cnc-hermle-c800v-01;Hermle C800V;bestätigt;;;;;;;;;;;;;;;;;
+cnc-hermle-c800v-02;Hermle C800V;bestätigt;;;;;;;;;;;;;;;;;
+cnc-hermle-c1200v-01;Hermle C1200V;bestätigt;;;;;;;;;;;;;;;;;
+cnc-sigma-zenit-6-01;Sigma Zenit 6;bestätigt;;;;;;;;;;;;;;;;;
+cnc-fadal-vmc-15-xt-01;Fadal VMC 15 XT;bestätigt;;;;;;;;;;;;;;;;;
+cnc-spinner-pd-400-loader-01;Spinner PD-400;bestätigt;;;;;;;;;;;;;;;;;
+robot-kuka-kr210-ultra-01;KUKA KR210 Ultra;bestätigt;;;;;;;;;;;;;;;;;
+robot-kuka-kr210-ultra-02;KUKA KR210 Ultra;bestätigt;;;;;;;;;;;;;;;;;
+robot-kuka-kr210-ultra-03;KUKA KR210 Ultra;bestätigt;;;;;;;;;;;;;;;;;
+robot-kuka-kr210-ultra-04;KUKA KR210 Ultra;bestätigt;;;;;;;;;;;;;;;;;
+robot-kuka-kr210-ultra-05;KUKA KR210 Ultra;bestätigt;;;;;;;;;;;;;;;;;
+cnc-dmu-75-monoblock-02;DMU 75 MonoBlock;offen;;;;;;;;;;;;;;;;;
+cnc-dmf-220-linear-01;DMF 220 linear;offen;;;;;;;;;;;;;;;;;
+cnc-ctx-450-01;CTX 450;offen;;;;;;;;;;;;;;;;;
+cnc-cmx-1100-v-01;CMX 1100 V;offen;;;;;;;;;;;;;;;;;

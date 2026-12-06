@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "inventoryAsOf": "2026-09-09",
+  "inventorySource": {
+    "id": "client-confirmation",
+    "type": "client-confirmation",
+    "reference": "Verbindliche Auftraggeberangabe vom 09.09.2026",
+    "status": "confirmed"
+  },
+  "referenceSources": [
+    {
+      "id": "dmg-mori-dmu75-monoblock-2nd",
+      "url": "https://de.dmgmori.com/produkte/maschinen/fraesen/5-achs-fraesen/monoblock/dmu-75-monoblock-2nd",
+      "scope": "Aktuelle zweite Modellgeneration; nicht der konkreten Bestandsmaschine zugeordnet",
+      "status": "reference-only-not-publishable-for-inventory"
+    },
+    {
+      "id": "hermle-c800-history",
+      "url": "https://www.hermle.de/fileadmin/website/5_NEWS-UND-MEDIA/5_2_Mediathek/Kundenzeitschriften/insights_april_2013_de.pdf",
+      "scope": "Historische Herstellerreferenz zu C 800 U/C 800 V; keine Ausstattung der Bestandsmaschinen belegt",
+      "status": "reference-only-not-publishable-for-inventory"
+    },
+    {
+      "id": "hermle-c1200v-reference",
+      "url": "https://www.hermle.de/de/branchen-loesungen/anwenderberichte/detail/ein-praxisgerechtes-dienstleitungs-konzept-als-erfolgsfaktor/",
+      "scope": "Hersteller-Anwenderbericht zur Modellfamilie C 1200 V; keine konkrete Bestandsausführung belegt",
+      "status": "reference-only-not-publishable-for-inventory"
+    },
+    {
+      "id": "kuka-kr210-r3100-ultra-c",
+      "url": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/0000189068_en.pdf",
+      "scope": "Offizielles Datenblatt einer konkreten KR-210-ultra-Variante; Variante C nicht den fünf Bestandsrobotern zugeordnet",
+      "status": "reference-only-not-publishable-for-inventory"
+    },
+    {
+      "id": "masterprompt-provisional",
+      "scope": "Vorläufige Ergänzungen aus Abschnitt 08 des Masterprompts",
+      "status": "unverified"
+    }
+  ],
+  "machines": [
+    {
+      "id": "cnc-dmu-75-monoblock-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 1,
+      "publicName": "DMU 75 MonoBlock",
+      "model": "DMU 75 MonoBlock",
+      "category": "manufacturing",
+      "description": {
+        "de": "Diese DMU 75 MonoBlock ist als eigene Fertigungsmaschine in unserem Bestand erfasst. Ob sie zu Ihrem Bauteil passt, prüfen wir anhand von Geometrie, Werkstoff, Stückzahl und Qualitätsanforderungen.",
+        "en": "This DMU 75 MonoBlock is recorded as an individual production machine in our inventory. We assess its suitability from the part geometry, material, quantity and quality requirements."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "DMG MORI",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-dmu-70-v-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 2,
+      "publicName": "DMU 70 V",
+      "model": "DMU 70 V",
+      "category": "manufacturing",
+      "description": {
+        "de": "Die DMU 70 V wird als eigenständiger Bestandteil unserer CNC-Fertigung geführt. Die konkrete Bearbeitungsstrategie und Eignung stimmen wir immer auf die Anfrage und die tatsächliche Maschinenausstattung ab.",
+        "en": "The DMU 70 V is listed as a separate part of our CNC production inventory. The machining strategy and suitability are always matched to the request and the machine's actual configuration."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "DMG",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-hermle-c800u-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 3,
+      "publicName": "Hermle C800U – Maschine 1",
+      "model": "Hermle C800U",
+      "category": "manufacturing",
+      "description": {
+        "de": "Eine von zwei separat erfassten Hermle C800U. Für die Belegung dieser Maschine bewerten wir Bauteil, Aufspannung und Bearbeitungsumfang projektbezogen.",
+        "en": "One of two Hermle C800U machines recorded separately. Machine allocation is assessed for each project from the part, workholding and required machining scope."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "HERMLE",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-hermle-c800u-02",
+      "sourceRefs": ["client-confirmation"],
+      "position": 4,
+      "publicName": "Hermle C800U – Maschine 2",
+      "model": "Hermle C800U",
+      "category": "manufacturing",
+      "description": {
+        "de": "Die zweite Hermle C800U ist ein eigener Bestandseintrag und keine Dublette. Welche der beiden Maschinen eingesetzt wird, ergibt sich aus der technischen Prüfung Ihrer Bauteilanfrage.",
+        "en": "The second Hermle C800U is a separate inventory item, not a duplicate record. The technical review of your part request determines which machine may be assigned."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "HERMLE",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-hermle-c800v-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 5,
+      "publicName": "Hermle C800V – Maschine 1",
+      "model": "Hermle C800V",
+      "category": "manufacturing",
+      "description": {
+        "de": "Eine von zwei einzeln dokumentierten Hermle C800V. Wir ordnen Fertigungsaufgaben erst nach Prüfung von Zeichnung, Abmessungen und erforderlichen Bearbeitungsschritten zu.",
+        "en": "One of two Hermle C800V machines documented individually. Production work is assigned only after reviewing the drawing, dimensions and required machining steps."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "HERMLE",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-hermle-c800v-02",
+      "sourceRefs": ["client-confirmation"],
+      "position": 6,
+      "publicName": "Hermle C800V – Maschine 2",
+      "model": "Hermle C800V",
+      "category": "manufacturing",
+      "description": {
+        "de": "Auch diese zweite Hermle C800V ist als reale, separate Bestandsmaschine aufgeführt. Ihre Eignung wird nicht pauschal, sondern für das konkrete Bauteil bewertet.",
+        "en": "This second Hermle C800V is also listed as a real, separate inventory machine. Its suitability is assessed for the specific part rather than assumed in general."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "HERMLE",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-hermle-c1200v-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 7,
+      "publicName": "Hermle C1200V",
+      "model": "Hermle C1200V",
+      "category": "manufacturing",
+      "description": {
+        "de": "Die Hermle C1200V ergänzt unseren angegebenen Bestand als eigenständige CNC-Fertigungsmaschine. Verbindliche Aussagen zum Bearbeitungsraum treffen wir nach Prüfung der konkreten Ausführung.",
+        "en": "The Hermle C1200V complements the declared inventory as an individual CNC production machine. Binding statements about its working envelope require verification of the actual configuration."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "HERMLE",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-sigma-zenit-6-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 8,
+      "publicName": "Sigma Zenit 6",
+      "model": "Sigma Zenit 6",
+      "category": "manufacturing",
+      "description": {
+        "de": "Die Sigma Zenit 6 ist einzeln im Maschinenbestand aufgeführt. Für belastbare Aussagen zu Einsatzbereich und Ausstattung gleichen wir die jeweilige Anfrage mit den Maschinendaten vor Ort ab.",
+        "en": "The Sigma Zenit 6 is listed individually in the machine inventory. For reliable statements about application and equipment, each request is checked against the machine data on site."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "Sigma",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-fadal-vmc-15-xt-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 9,
+      "publicName": "Fadal VMC 15 XT",
+      "model": "Fadal VMC 15 XT",
+      "category": "manufacturing",
+      "description": {
+        "de": "Die Fadal VMC 15 XT gehört als eigener Eintrag zu unserer CNC-Fertigung. Bauteilabmessungen, Bearbeitung und Qualitätsmerkmale werden vor einer Zusage technisch abgeglichen.",
+        "en": "The Fadal VMC 15 XT forms a separate entry in our CNC production inventory. Part dimensions, machining and quality characteristics are checked technically before confirmation."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["cnc-fraesen", "lohnfertigung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "Fadal",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["milling"]
+    },
+    {
+      "id": "cnc-spinner-pd-400-loader-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 10,
+      "publicName": "Spinner PD-400 mit Beladeroboter",
+      "model": "Spinner PD-400",
+      "category": "manufacturing",
+      "description": {
+        "de": "Dieser Bestandseintrag umfasst die Spinner PD-400 mit Beladeroboter. Der konkrete Robotertyp und eine Zuordnung zu einem der fünf KUKA KR210 Ultra sind nicht bestätigt.",
+        "en": "This inventory entry comprises the Spinner PD-400 with a loading robot. The robot type and any assignment to one of the five KUKA KR210 Ultra units have not been confirmed."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [
+        {
+          "key": "loading",
+          "label": {
+            "de": "Bestätigte Begleitausstattung",
+            "en": "Confirmed accompanying equipment"
+          },
+          "value": {
+            "de": "mit Beladeroboter",
+            "en": "with loading robot"
+          },
+          "source": "client-confirmation",
+          "status": "confirmed"
+        }
+      ],
+      "services": ["cnc-drehen", "maschinenbeschickung", "automatisierung"],
+      "inquiryType": "manufacturing",
+      "manufacturer": "Spinner",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["turning"]
+    },
+    {
+      "id": "robot-kuka-kr210-ultra-01",
+      "sourceRefs": ["client-confirmation"],
+      "position": 11,
+      "publicName": "KUKA KR210 Ultra – Roboter 1",
+      "model": "KUKA KR210 Ultra",
+      "category": "robotics",
+      "description": {
+        "de": "Der erste von fünf einzeln erfassten KUKA KR210 Ultra. Einsatzstatus, Steuerung, Greifer und konkrete Einbindung werden erst nach dokumentierter Prüfung veröffentlicht.",
+        "en": "The first of five KUKA KR210 Ultra robots recorded individually. Operating status, controller, gripper and integration details will only be published after documented verification."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["maschinenbeschickung", "automatisierung"],
+      "inquiryType": "automation",
+      "manufacturer": "KUKA",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["industrial-robotics"]
+    },
+    {
+      "id": "robot-kuka-kr210-ultra-02",
+      "sourceRefs": ["client-confirmation"],
+      "position": 12,
+      "publicName": "KUKA KR210 Ultra – Roboter 2",
+      "model": "KUKA KR210 Ultra",
+      "category": "robotics",
+      "description": {
+        "de": "Der zweite KUKA KR210 Ultra ist ein separater Bestandseintrag. Seine laufende Nummer dient nur der Unterscheidung auf dieser Website und ist keine Inventarnummer.",
+        "en": "The second KUKA KR210 Ultra is a separate inventory entry. Its sequence number only distinguishes it on this website and is not an asset number."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["maschinenbeschickung", "automatisierung"],
+      "inquiryType": "automation",
+      "manufacturer": "KUKA",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["industrial-robotics"]
+    },
+    {
+      "id": "robot-kuka-kr210-ultra-03",
+      "sourceRefs": ["client-confirmation"],
+      "position": 13,
+      "publicName": "KUKA KR210 Ultra – Roboter 3",
+      "model": "KUKA KR210 Ultra",
+      "category": "robotics",
+      "description": {
+        "de": "Der dritte von fünf separat sichtbaren KUKA KR210 Ultra. Aus dem Modellnamen leiten wir öffentlich keine Reichweite, Nutzlast oder zulässige Bauteilmasse ab.",
+        "en": "The third of five separately visible KUKA KR210 Ultra units. We do not derive reach, payload or permissible part mass publicly from the model name alone."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["maschinenbeschickung", "automatisierung"],
+      "inquiryType": "automation",
+      "manufacturer": "KUKA",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["industrial-robotics"]
+    },
+    {
+      "id": "robot-kuka-kr210-ultra-04",
+      "sourceRefs": ["client-confirmation"],
+      "position": 14,
+      "publicName": "KUKA KR210 Ultra – Roboter 4",
+      "model": "KUKA KR210 Ultra",
+      "category": "robotics",
+      "description": {
+        "de": "Der vierte KUKA KR210 Ultra wird als eigenständiger Roboter im Bestand geführt. Ob und wie er eingesetzt oder integriert wird, klären wir passend zur Automatisierungsaufgabe.",
+        "en": "The fourth KUKA KR210 Ultra is recorded as an individual robot in the inventory. Whether and how it is used or integrated is assessed for the automation task."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["maschinenbeschickung", "automatisierung"],
+      "inquiryType": "automation",
+      "manufacturer": "KUKA",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["industrial-robotics"]
+    },
+    {
+      "id": "robot-kuka-kr210-ultra-05",
+      "sourceRefs": ["client-confirmation"],
+      "position": 15,
+      "publicName": "KUKA KR210 Ultra – Roboter 5",
+      "model": "KUKA KR210 Ultra",
+      "category": "robotics",
+      "description": {
+        "de": "Auch der fünfte KUKA KR210 Ultra ist einzeln dokumentiert. Eine Darstellung als laufende Kundenanlage erfolgt erst, wenn Einbindung und Betriebsstatus belegt sind.",
+        "en": "The fifth KUKA KR210 Ultra is likewise documented individually. It will only be presented as an operating customer installation once integration and operating status are evidenced."
+      },
+      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "verifiedTechnicalData": [],
+      "services": ["maschinenbeschickung", "automatisierung"],
+      "inquiryType": "automation",
+      "manufacturer": "KUKA",
+      "quantity": 1,
+      "inventoryStatus": "existing",
+      "publicationApproved": true,
+      "reviewedOn": "2026-09-09",
+      "configuration": null,
+      "processes": ["industrial-robotics"]
+    }
+  ],
+  "pendingMachines": [
+    {
+      "id": "cnc-dmu-75-monoblock-02",
+      "manufacturer": "DMG MORI",
+      "model": "DMU 75 MonoBlock",
+      "quantity": 1,
+      "category": "manufacturing",
+      "inventoryStatus": "unverified",
+      "publicationApproved": false,
+      "sourceRefs": ["masterprompt-provisional"],
+      "reviewedOn": null,
+      "configuration": null,
+      "processes": []
+    },
+    {
+      "id": "cnc-dmf-220-linear-01",
+      "manufacturer": "DMG MORI",
+      "model": "DMF 220 linear",
+      "quantity": 1,
+      "category": "manufacturing",
+      "inventoryStatus": "unverified",
+      "publicationApproved": false,
+      "sourceRefs": ["masterprompt-provisional"],
+      "reviewedOn": null,
+      "configuration": null,
+      "processes": []
+    },
+    {
+      "id": "cnc-ctx-450-01",
+      "manufacturer": "DMG MORI",
+      "model": "CTX 450",
+      "quantity": 1,
+      "category": "manufacturing",
+      "inventoryStatus": "unverified",
+      "publicationApproved": false,
+      "sourceRefs": ["masterprompt-provisional"],
+      "reviewedOn": null,
+      "configuration": null,
+      "processes": []
+    },
+    {
+      "id": "cnc-cmx-1100-v-01",
+      "manufacturer": "DMG MORI",
+      "model": "CMX 1100 V",
+      "quantity": 1,
+      "category": "manufacturing",
+      "inventoryStatus": "unverified",
+      "publicationApproved": false,
+      "sourceRefs": ["masterprompt-provisional"],
+      "reviewedOn": null,
+      "configuration": null,
+      "processes": []
+    }
+  ]
+}

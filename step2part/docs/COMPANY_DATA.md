@@ -1,0 +1,45 @@
+# Unternehmensdaten und Veröffentlichungsfreigaben
+
+Stand 6. Dezember 2026.
+
+## Identität und Kontakt
+
+`site.config.json` enthält die Unternehmensstammdaten des Website-Projekts und das Freigabesignal für Produktion. Der vorhandene Datenstand trägt den Prüfvermerk 8. Oktober 2026.
+
+| Datenpunkt | Abgleich | Veröffentlichungsstatus |
+| --- | --- | --- |
+| Name und Rechtsform | step2part GmbH | Live-Impressum und Repository stimmen überein. |
+| Ort | 26316 Varel, Deutschland | Live-Impressum und Repository stimmen überein. |
+| Straße | Gewerbestraße 9, 26316 Varel. Vom Auftraggeber am 6. Dezember 2026 bestätigt. | In den lokalen DE/EN-Seiten und im Organisationsschema übernommen. |
+| Telefon | Hauptnummer 04451 973 18 10, vom Auftraggeber am 6. Dezember 2026 bestätigt. Ältere öffentliche Einträge führen 04451 91845-200. | In den lokalen DE/EN-Seiten und im Organisationsschema übernommen. |
+| E-Mail | office@step2part.de | Live-Impressum und Repository stimmen überein. |
+| Geschäftsführung | Melanie Maiolo | Live-Impressum und Repository stimmen überein. |
+| Register | AG Oldenburg, HRB 221163 | Live-Impressum und Repository stimmen überein. |
+| USt-IdNr. | DE369833166 | Live-Impressum und Repository stimmen überein. |
+| Domain | https://step2part.de | Öffentliche Website und kanonische Projektbasis. Weiterleitung von www bei der Produktion prüfen. |
+
+[Live-Startseite](https://step2part.de/) · [Live-Impressum](https://step2part.de/impressum/) · [Projektkonfiguration](../site.config.json)
+
+Die Vorschau speist Kontakt, Standort, Impressum, Datenschutzentwurf, Footer und strukturierte Daten aus der Projektkonfiguration. Techpilot nennt im aktuellen Profil dieselbe Anschrift und liefert einen Kartenpunkt. Vor Auszeichnung eines Betriebseingangs als Koordinate bleibt der genaue Punkt zu prüfen. [Techpilot-Profil](https://www.techpilot.com/en/profiles/step2part-gmbh)
+
+## Marken, Produkte und Profile
+
+| Bezeichnung | Belegter Kontext | Veröffentlichung |
+| --- | --- | --- |
+| step2part GmbH | Offizieller Unternehmensname aus dem Impressum. | Einheitlicher Absender für Unternehmensseiten und Anfragen. |
+| step2calc | Im Projekt als eigene Kalkulationssoftware beschrieben. | Produktname verwenden. Leistungsumfang, Schnittstelle und Produktivstatus vor konkreten Aussagen bestätigen. |
+| step2elox | Eigene öffentlich erreichbare Domain und Partnerhinweis der Live-Seite. | Domainlink belegt. Rechtsform, Eigentumsverhältnis und aktueller Leistungsumfang intern klären. |
+| step2automation, step2industries | Namen der im Projekt vorgesehenen Unternehmensstruktur. | Gesellschaftsstatus, Betreiber, Domains und Veröffentlichungsfreigabe intern erfassen. |
+| step2offer | Historischer Name im Repository. | Aktuelle Produktbeziehung und Schnittstelle vor einer Integration prüfen. |
+| Externe Unternehmensprofile | Das aktuelle Techpilot-Profil enthält Name, richtige Anschrift und die offizielle Domain. Die Live-Website verlinkt das Instagram-Profil. | Beide Profile sind auf der Standortseite und in `sameAs` eingetragen. Google, LinkedIn und WLW bleiben zur Verifizierung offen. |
+
+[Live-Startseite und Partnerhinweise](https://step2part.de/) · [step2elox](https://step2elox.de/)
+
+## Pflege und Nachweise
+
+- Maschinenbestand und Quellenstatus werden separat in `data/machines.json` gepflegt. [Maschinendaten](MACHINE_DATA.md)
+- Für Werkstoff-, Branchen- und Leistungsangaben prüft die technische Redaktion jede konkrete Aussage. Belege für Toleranzen, Liefermengen, branchenspezifische Zulassungen und Zertifikate gehören in den internen Datenbestand.
+- Partnerlogos aus der alten Website belegen die Darstellung auf dieser Website. Medienrechte, aktuelle Partnerbeziehung, Kundenzuordnung und Nennung einzelner Projekte sind je Verwendung freizugeben.
+- `assets/brand/` enthält das vorhandene Logo und Favicon. Originale Produktionsbilder brauchen erfasste Nutzungsrechte, Motivzuordnung und Alt-Texte in beiden Sprachen. Die generische Grafik `assets/hero-machining.png` besitzt im Repository keinen Beleg als Betriebsaufnahme.
+- `companyDataApproved`, `legalApproved`, `privacyApproved` und `hostingApproved` stehen in `site.config.json` auf `false`. Für die Produktion prüft das Projekt diese Werte im Release-Skript.
+- Die statische Pflege über Git bewahrt den Änderungsnachweis. Für Wissensartikel ist ein lokaler Editor verfügbar. Ein zentrales CMS mit Rollen, Freigaben, Medienrechten und Vorschau bleibt offen.

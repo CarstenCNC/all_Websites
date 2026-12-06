@@ -1,0 +1,28 @@
+{
+  "siteUrl": "https://step2part.de",
+  "stagingHost": "staging.step2part.de",
+  "companyName": "step2part GmbH",
+  "contactEmail": "office@step2part.de",
+  "contactPhone": "+49 4451 973 18 10",
+  "phoneVerifiedOn": "2026-12-06",
+  "street": "Gewerbestraße 9",
+  "postalCode": "26316",
+  "city": "Varel",
+  "addressVerifiedOn": "2026-12-06",
+  "addressSource": "Auftraggeberbestätigung im Relaunch-Projekt",
+  "profiles": [
+    { "name": "Techpilot", "url": "https://www.techpilot.com/en/profiles/step2part-gmbh", "verifiedOn": "2026-12-06" },
+    { "name": "Instagram", "url": "https://www.instagram.com/step2part/", "verifiedOn": "2026-12-06" }
+  ],
+  "managingDirector": "Melanie Maiolo",
+  "registerCourt": "AG Oldenburg",
+  "registerNumber": "HRB 221163",
+  "vatId": "DE369833166",
+  "source": "https://step2part.de/impressum/",
+  "verifiedOn": "2026-10-08",
+  "companyDataApproved": false,
+  "legalApproved": false,
+  "privacyApproved": false,
+  "hostingApproved": false,
+  "inquiryEnabled": false
+}

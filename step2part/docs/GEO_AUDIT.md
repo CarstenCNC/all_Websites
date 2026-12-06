@@ -1,0 +1,50 @@
+# GEO- und AEO-Audit
+
+Stand 6. Dezember 2026. Der Audit bewertet den öffentlich abrufbaren Produktionsstand und definiert die fachlichen Kriterien für die Freigabe. Die HTTP-Prüfung erfolgte per GET vom verfügbaren Anschluss. Betreiberprotokolle, Suchmaschinenkonten und reproduzierbare Zitationsmessungen lagen nicht vor.
+
+## Wie gut beantwortet die Live-Website Kundenfragen?
+
+| Kundenfrage | Im Live-HTML nachgewiesen | Inhalt für den Relaunch |
+|---|---|---|
+| Wer ist step2part und wo sitzt das Unternehmen? | Firmenname und Varel sind im Text sichtbar. Straße und Rufnummer weichen vom älteren Repository-Datensatz und von öffentlichen Verzeichnissen ab. Ein Unternehmensobjekt fehlte im ausgelesenen JSON-LD der Startseite. | Geschäftsanschrift, Fertigungsstandort und Anfragekontakt freigeben. Sichtbare Angaben und eine stabile Organization-ID über DE/EN, Standort und Kontakt konsistent halten. [Startseite](https://step2part.de/) · [Impressum](https://step2part.de/impressum/) · [Das Örtliche](https://www.dasoertliche.de/Themen/step2part-GmbH-Varel-Neuenwege-Aeropark) |
+| Welche Teile und Branchen sind relevant? | Die Startseite nennt Einzel- und Sonderteile, Prototypen sowie Luft- und Raumfahrt. Konkrete Verfahren, Legierungen, Größen und Prüfverfahren sind auf der Live-Startseite nicht als technische Daten auffindbar. | Verfahren, Werkstoffe, Stückzahlbereiche, Beispiele und Einsatzfälle pro Leistung mit belegten Daten erläutern. Branchenbezug, regulatorische Anforderungen und tatsächlich vorhandene Freigaben separat benennen. |
+| Welche Maschinen kommen infrage? | Der statische Maschinenpark liegt im Repository. Die Live-Pfade `/maschinenpark/` und `/maschinenpark.html` lieferten 404. | Maschinenmodelle, installierte Konfigurationen, Veröffentlichungsfreigaben und verfügbare Bearbeitungsverfahren als HTML ausgeben. Bearbeitungsraum, Verfahrweg und Werkstückgrenzen pro Aufspannung sachlich unterscheiden. Filter als Unterstützung zur HTML-Übersicht bereitstellen. |
+| Wie läuft eine Anfrage ab? | Die Live-Site bietet Telefon und E-Mail und erwähnt Daten, Zeichnungen, Muster und Ideen als Ausgangspunkt. Eine dedizierte Dateiannahme war öffentlich nicht sichtbar. | Benötigte Eingaben, tatsächliche Übertragungswege und den weiteren Ablauf früh erklären. Auf jeder relevanten Seite einen klaren Zugang zur Anfrage anbieten. |
+| Welche Rolle spielt step2calc? | Die Live-Startseite spricht allgemein von eigener Technologie. Eine öffentlich nutzbare step2calc-Kalkulation oder konkrete Schnittstellenfunktionen ließen sich aus ihrem HTML und ihrer Sitemap nicht ableiten. | Geometrieanalyse, Merkmalserkennung und Verwendung der Daten verständlich erläutern und den Kundenstatus pro Funktion dokumentieren. Daten aus dem Modell und kaufmännisch oder technisch zu prüfende Angebotsdaten getrennt darstellen. |
+
+Die Ausgangsdaten zum Betrieb sind in [SEO_AUDIT.md](SEO_AUDIT.md) aufgeführt. Das dort dokumentierte Beispiel ISM zeigt, dass eigene Kalkulationssoftware im Markt bereits öffentlich angekündigt wird. Für step2part folgt daraus, inhaltlich die belegte Verbindung von eigener Softwareentwicklung, CAD/CAM, Fertigung und Robotik anhand konkreter Abläufe sichtbar zu machen. [ISM zu Nemero](https://www.ism-zerspanung.de/kalkulationstool)
+
+## Suchcrawler und Trainingspräferenzen
+
+Auf `https://step2part.de/`, `/robots.txt` und `/sitemap_index.xml` antwortete der Live-Server bei GETs mit allgemeiner Kennung, `Googlebot`, `bingbot`, `OAI-SearchBot`, `PerplexityBot` und `GPTBot` jeweils mit HTTP 200 und identischen Bytegrößen je Pfad. Die ausgelieferte robots.txt schließt für die Wildcard-Gruppe keinen Pfad aus. Spezifische Trainingsregeln waren dort nicht vorhanden. Diese Stichprobe belegt das Verhalten gegenüber den gesendeten Kennungen vom Prüfanschluss. Zugriffe aus verifizierten Anbieternetzen sowie CDN-, WAF- und Hostingregeln bleiben anhand tatsächlicher Requests zu prüfen. [Live-robots.txt](https://step2part.de/robots.txt) · [Live-Sitemap-Index](https://step2part.de/sitemap_index.xml)
+
+| Oberfläche | Für öffentliche Suchinhalte | Betreiberentscheidung |
+|---|---|---|
+| Google und AI Overviews | Googlebot auf kanonischen Seiten, CSS und erforderlichen öffentlichen Medien zulassen. Indexierung und Vorschau-Eignung in Search Console prüfen. | Googles Search-Steuerung für generative Suchfunktionen in der verifizierten Property prüfen. `Google-Extended` betrifft nach Google Modelltraining und Grounding für bestimmte Produkte außerhalb der Suche. [Google zur KI-Suche](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Google-Extended](https://developers.google.com/crawling/docs/google-extended) |
+| Gemini-Produkte außerhalb der Google-Suche | Prüfen, für welche Gemini-Funktionen das Unternehmen eine Nutzung freigeben möchte. | Google fasst Modelltraining und Grounding für diese Produkte unter `Google-Extended` zusammen. Die Entscheidung dazu getrennt von Googlebot dokumentieren. [Google-Crawling-Infrastruktur](https://developers.google.com/crawling) |
+| Bing und Microsoft Copilot | `bingbot` auf öffentlichen Inhalten zulassen, Sitemap in Bing Webmaster Tools hinterlegen und Verfügbarkeit am Origin kontrollieren. | Eigentümerseitige Einstellungen und verfügbare KI-Berichte prüfen. [Bing Webmaster Tools](https://www.bing.com/webmasters/about) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) |
+| ChatGPT Search | `OAI-SearchBot` auf freigegebenen Seiten zulassen. Bei WAF-Prüfungen Anbieter-IP-Bereiche und Zugriffsdaten heranziehen. | `GPTBot` für Modelltraining separat behandeln. `ChatGPT-User` bezeichnet nutzerinitiierte Abrufe und hat eine eigene Rolle. [OpenAI-Crawler-Dokumentation](https://developers.openai.com/api/docs/bots) |
+| Perplexity | `PerplexityBot` und dessen veröffentlichte Netzbereiche bei der Freigabe für die Suche berücksichtigen. | `Perplexity-User` bei nutzerinitiierten Zugriffen separat prüfen. [Perplexity-Crawler-Dokumentation](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) |
+
+Für den Relaunch gilt eine eigene Freigabe für Trainingssignale. Für Uploads, Anfragen, Kundenbereiche und Administration sind private Speicherung, Zugriffskontrolle und entsprechende HTTP-Antworten erforderlich. Verifizierte Suchcrawler erhalten Zugriff auf dieselben frei zugänglichen Inhalte wie Besucher.
+
+## Umsetzungs- und Abnahmecheck
+
+1. Je Zielseite die wesentliche Antwort im statischen HTML über der vertiefenden Erklärung ausgeben. Dauerhaft gültige Fachgrundlagen von Betriebsdaten mit Prüfdatum und Verantwortlichkeit trennen.
+2. Prozessrelevante Grenzwerte, etwa Werkstückraum, Gewicht, Toleranz oder Materialien, mit Betriebsquelle und Freigabe verknüpfen. Verifizierte Werte mit Einheiten und den entscheidenden Einsatzbedingungen veröffentlichen. Technische Beispiele und Referenzen mit Einwilligung und Quelle pflegen.
+3. Fachfragen entlang des Anfrageprozesses beantworten. Eine STEP-Datei kann beispielsweise Geometrie liefern. Werkstoff, Toleranzbezüge, Oberflächenvorgaben, Stückzahl und Liefertermin können zusätzliche Eingaben oder Zeichnungsangaben erfordern. Ergänzende Leistungs-, Maschinen- und Wissensseiten miteinander verlinken.
+4. HTML ohne JavaScript sowie beide Sprachvarianten prüfen. Firmenname, Ort, Leistungen, Maschinenbeschreibung, Links und wesentliche Prozesshinweise müssen im Quelltext vorliegen. JSON-LD mit den sichtbaren Aussagen und übersetzten Canonicals abgleichen. [Schema.org-Validator](https://validator.schema.org/)
+5. Nach Freigabe die Crawl- und Zugriffsprotokolle für verifizierte Anbieter prüfen, besonders 403, 429, Redirects und Fehler bei HTML oder Assets. Search Console und Bing Webmaster Tools für die öffentlich indexierbaren Zielseiten nutzen. [Googlebot verifizieren](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) · [Bingbot verifizieren](https://www.bing.com/webmasters/help/Verify-Bingbot-2195837f)
+6. IndexNow bei Bedarf nach erfolgreichen Produktionsreleases aktivieren und nur öffentliche geänderte URLs der verifizierten Domain übermitteln. Eine optionale `llms.txt` kann eine zusätzliche Übersicht anbieten. Bei Google Search reichen dafür die normalen Webinhalte und Suchsignale. [IndexNow-Spezifikation](https://www.indexnow.org/documentation) · [Google zu llms.txt](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
+## Messung nach Veröffentlichung
+
+| Datenquelle | Kennzahl | Einordnung |
+|---|---|---|
+| Google Search Console und Bing Webmaster Tools | Impressionen, Klicks, URLs, Indexierung und Suchanfragen | Suchmaschinenberichte mit ihren jeweiligen Abdeckungen. Berichte über KI-Oberflächen separat prüfen, soweit die Property sie bereitstellt. |
+| Bing AI Performance | Zitationen, zitierte URLs, Stichprobe der Grounding-Anfragen | Aussage für unterstützte Microsoft-Oberflächen und beteiligte Integrationen. [Microsoft zur Abdeckung](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) |
+| Freigegebene Website-Analyse | Erkennbare Referrals, Landingpages, Anfrageaufrufe und abgeschlossene Anfragen | Referrals hängen vom Client und dessen Einstellungen ab. Dateinamen, Zeichnungsdaten und Kundendaten gehören nicht in die Ereignisparameter. |
+| Wiederholte manuelle Stichprobe | Erwähnung, Quellenlink, sachliche Korrektheit, Ziel-URL | Datum, Produkt, Sprache, Region und Testfrage mitführen. Markenabfragen, Beschaffungsfragen und technische Fragen getrennt protokollieren. |
+| Angebotsbearbeitung | Qualifizierte Anfragen pro Zeitraum | In der Vertriebsbearbeitung nach einem intern abgestimmten Qualifikationskriterium erfassen. |
+
+Beispielhafte Testfragen sind „Wer fertigt CNC-Einzelteile in Varel?“, „Welche Angaben benötigt ein CNC-Lohnfertiger für ein Angebot mit STEP-Datei?“ und „Wie läuft eine Bauteilanfrage bei step2part ab?“. Anwesenheit in den Anbieter-Indizes, Zitationen, WAF-Konfiguration und ein quantitativer Ausgangswert bleiben offen.

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "example": true,
+  "period": {
+    "from": "2026-11-01",
+    "toExclusive": "2026-12-01"
+  },
+  "website": {
+    "source": "Beispiel für einen aggregierten Website-Export",
+    "trackedSessions": 120,
+    "organicSessions": 76,
+    "aiReferralSessions": 4,
+    "servicePageViews": 65,
+    "machineParkViews": 23,
+    "enquiryClicks": 19,
+    "uploadEvents": null,
+    "completedEnquiries": 7,
+    "sessionsWithCompletedEnquiry": 6,
+    "acquisition": [
+      { "channel": "organic", "source": "Suchmaschinen", "sessions": 76 },
+      { "channel": "ai-referral", "source": "Erkennbare KI-Verweise", "sessions": 4 },
+      { "channel": "direct", "source": "Direkteinstieg", "sessions": 20 },
+      { "channel": "unknown", "source": "Nicht zugeordnet", "sessions": 20 }
+    ]
+  },
+  "search": [
+    { "platform": "Google Search Console", "searchType": "Web", "segment": "DE, alle Seiten", "impressions": 2110, "clicks": 69 },
+    { "platform": "Bing Webmaster Tools", "searchType": "Web", "segment": "Alle Märkte, alle Seiten", "impressions": 260, "clicks": 7 }
+  ],
+  "geo": [
+    {
+      "system": "ChatGPT Search",
+      "method": "Manuelle Stichprobe, Fragenkatalog v1",
+      "segment": "DE, Varel und Niedersachsen",
+      "observations": 10,
+      "mentions": 2,
+      "links": 1
+    }
+  ],
+  "sales": {
+    "source": "Beispiel für einen aggregierten Vertriebsexport",
+    "receivedEnquiries": 9,
+    "reviewedEnquiries": 8,
+    "qualifiedEnquiries": 4
+  }
+}

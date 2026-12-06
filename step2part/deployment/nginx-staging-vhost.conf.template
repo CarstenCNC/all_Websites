@@ -1,0 +1,16 @@
+# Install as a separate server within nginx's http context.
+# Replace the placeholder host and absolute paths. Keep the access file outside the webroot.
+server {
+  listen 443 ssl;
+  server_name STAGING_HOST.invalid;
+  ssl_certificate "/ABSOLUTE/PATH/TO/STAGING/fullchain.pem";
+  ssl_certificate_key "/ABSOLUTE/PATH/TO/STAGING/privkey.pem";
+  root "/ABSOLUTE/PATH/TO/STAGING_RELEASE/webroot";
+
+  auth_basic "step2part Staging";
+  auth_basic_user_file "/ABSOLUTE/PATH/TO/STAGING_ACCESS/staging.htpasswd";
+  satisfy all;
+  absolute_redirect off;
+  autoindex off;
+  include "/ABSOLUTE/PATH/TO/STAGING_RELEASE/nginx/site.conf";
+}

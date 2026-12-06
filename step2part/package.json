@@ -1,0 +1,19 @@
+{
+  "name": "step2part-website",
+  "version": "0.2.1",
+  "private": true,
+  "scripts": {
+    "build": "node tools/generate-machine-content.js",
+    "build:all-pages": "node tools/generate-pages.js",
+    "build:machines": "node tools/generate-machine-content.js",
+    "test": "node tools/test-machine-park.js && node tools/test-release.js && node --test tools/test-http.js tools/test-staging.js services/inquiry/server.test.js && node tools/test-growth-dashboard.js",
+    "serve": "node tools/serve.js",
+    "validate:production": "node tools/release.js",
+    "package:preview": "node tools/release.js --preview --package",
+    "package:staging": "node tools/prepare-staging.js",
+    "test:browser": "node tools/test-growth-browser.js",
+    "test:contact": "node tools/test-browser.js",
+    "test:security": "node tools/test-security.js",
+    "package:production": "node tools/release.js --package"
+  }
+}

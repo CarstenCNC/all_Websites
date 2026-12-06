@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>step2part – Fachartikel bearbeiten</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="section">
+  <div class="container">
+    <h1>Fachartikel bearbeiten</h1>
+    <p>Öffnen Sie <code>data/knowledge.json</code> aus Ihrem Projekt. Laden Sie die bearbeitete Datei anschließend herunter und prüfen Sie die Änderungen in Git.</p>
+    <div class="field"><label for="knowledge-file">Fachartikeldatei</label><input id="knowledge-file" type="file" accept=".json,application/json"></div>
+    <p id="editor-status" role="status"></p>
+    <div id="editor" hidden>
+      <div class="field"><label for="knowledge-record">Artikel auswählen</label><select id="knowledge-record"></select></div>
+      <div class="actions"><button id="knowledge-add" class="btn btn-secondary" type="button">Artikel hinzufügen</button></div>
+      <form id="article-form" class="form-card">
+        <div class="form-row">
+          <div class="field"><label for="slug">URL-Pfad unter /wissen/</label><input id="slug" name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></div>
+          <div class="field"><label for="related">Verknüpfte Leistungsseite</label><input id="related" name="related" required placeholder="cnc-fraesen.html"></div>
+        </div>
+        <div class="form-row">
+          <fieldset id="de-fields"><legend>Deutsch</legend></fieldset>
+          <fieldset id="en-fields"><legend>Englisch</legend></fieldset>
+        </div>
+        <div class="actions"><button type="submit" class="btn">Änderung übernehmen</button></div>
+      </form>
+      <button id="knowledge-export" class="btn btn-secondary" type="button">knowledge.json herunterladen</button>
+    </div>
+  </div>
+</main>
+<script defer src="knowledge-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "leistungen": {
+    "type": "CollectionPage",
+    "de": ["CNC-Fertigung im Überblick", "Fräsen, Drehen und Fertigung von Einzelteilen bis zur Kleinserie. Geometrie, Werkstoff und Stückzahl bestimmen die passende Bearbeitungsroute.", "Welche Leistung passt zu meinem Bauteil?", "Für prismatische Bauteile prüfen wir die Zugänglichkeit der Fräsflächen und die benötigten Aufspannungen. Bei rotationssymmetrischen Geometrien ist CNC-Drehen der Ausgangspunkt. Für funktionskritische Maße benötigen wir eine Zeichnung mit Toleranzen und Bezugsangaben."],
+    "en": ["CNC machining services", "Milling, turning and manufacturing from one-off parts to low-volume batches. Geometry, material and quantity guide the choice of process.", "Which process suits my part?", "For prismatic parts, we review access to the milled surfaces and the required setups. CNC turning is the starting point for rotationally symmetric parts. For critical dimensions, provide a drawing with tolerances and datums."],
+    "links": [
+      ["zerspanung.html", "CNC-Zerspanung und Lohnfertigung", "CNC contract machining"],
+      ["cnc-fraesen.html", "3- und 5-Achs-Fräsen", "3- and 5-axis milling"],
+      ["cnc-drehen.html", "CNC-Drehen", "CNC turning"],
+      ["prototypen-serie.html", "Prototypen, Einzelteile und Kleinserien", "Prototypes, one-offs and low-volume batches"],
+      ["materialien.html", "Werkstoffe", "Materials"],
+      ["weitere-verfahren.html", "Oberflächen und weitere Verfahren", "Finishes and secondary processes"]
+    ]
+  },
+  "technologien": {
+    "type": "CollectionPage",
+    "de": ["Technologien für digitale CNC-Fertigung", "step2part verbindet CNC-Zerspanung, CAD/CAM, Robotertechnik und eigene Softwareentwicklung.", "Vom Modell zur Arbeitsplanung", "Das CAD-Modell dient als Geometriegrundlage. In der Fertigungsvorbereitung werden Werkzeugwege, Aufspannungen und Prüfmerkmale daraus abgeleitet und mit der Zeichnung abgeglichen. Bei wiederholbaren Handhabungsaufgaben kommt Roboterbeschickung als projektspezifische Option infrage."],
+    "en": ["Technologies for digital CNC machining", "step2part combines CNC machining, CAD/CAM, robotics and in-house software development.", "From model to process planning", "The CAD model provides the geometry. Process planners use it to develop toolpaths, setups and inspection features, then check them against the drawing. Robotic machine tending is an option for repeatable handling tasks where the project supports it."],
+    "links": [
+      ["maschinenpark/", "Maschinenpark und Roboterbestand", "Machine and robot inventory"],
+      ["roboterzellen.html", "Roboterautomatisierung", "Robotic machine tending"],
+      ["prozess.html", "CAD/CAM und Fertigungsplanung", "CAD/CAM and process planning"],
+      ["step2calc/", "step2calc und STEP-Kalkulation", "step2calc and STEP cost estimation"]
+    ]
+  },
+  "branchen": {
+    "type": "CollectionPage",
+    "de": ["CNC-Fertigung für industrielle Anwendungen", "Anfragen aus Luftfahrt, Maschinenbau, Anlagenbau und Automatisierung bewerten wir anhand der technischen und dokumentarischen Projektanforderungen.", "Anforderungen je Anwendung", "In der Luftfahrt sind Zeichnungsstand, Rückverfolgbarkeit und Prüfanforderungen früh zu klären. Im Maschinen- und Anlagenbau sind Montagebezüge und Schnittstellen häufig entscheidend. In der Automatisierung bestimmen Greifflächen und Lagewiederholung, ob ein Teil zum Handhabungskonzept passt."],
+    "en": ["CNC machining for industrial applications", "We assess enquiries from aerospace, machine building, plant engineering and automation against the technical and documentation requirements of each project.", "Requirements by application", "For aerospace projects, establish drawing revision, traceability and inspection requirements early. In machinery and plant engineering, assembly datums and interfaces are often decisive. In automation, gripping surfaces and positional repeatability determine compatibility with the handling concept."],
+    "links": [
+      ["luftfahrt.html", "Luftfahrt", "Aerospace"],
+      ["zerspanung.html", "Maschinen- und Anlagenbau", "Machine building and plant engineering"],
+      ["automatisierung.html", "Automatisierungstechnik", "Automation engineering"],
+      ["qualitaet.html", "Prüfplanung und Dokumentation", "Inspection planning and documentation"]
+    ]
+  },
+  "step2calc": {
+    "type": "WebPage",
+    "de": ["step2calc für die digitale Bauteilkalkulation", "step2calc ist die von step2part entwickelte Softwaretechnologie zur Unterstützung der Kalkulation von CNC-Bauteilen anhand von STEP-Modellen.", "Wie werden STEP-Modelle ausgewertet?", "Die Geometrieanalyse kann kalkulationsrelevante Formen wie Bohrungen, Taschen und Flächen als Merkmale erfassen. Zusammen mit Werkstoff, Stückzahl und Anforderungen an Toleranzen, Prüfung und Oberfläche entsteht eine Grundlage zur Abschätzung des Fertigungsaufwands. Für ein Angebot prüfen wir die Fertigungsanforderungen im Projekt. Die Website führt Sie zur Bauteilanfrage."],
+    "en": ["step2calc for digital CNC cost estimation", "step2calc is software developed by step2part to support CNC part cost estimation from STEP models.", "How are STEP models evaluated?", "Geometry analysis can identify cost-relevant features such as holes, pockets and faces. Combined with material, quantity, tolerances, inspection and finish requirements, these features can inform a manufacturing effort estimate. We review manufacturing requirements for each quote. Start with a part enquiry on this website."],
+    "links": [
+      ["kontakt.html#anfrageformular", "Bauteildaten für ein Angebot übermitteln", "Prepare part data for a quote"],
+      ["technologien/", "Digitale CNC-Fertigung im Überblick", "Overview of digital CNC manufacturing"]
+    ]
+  },
+  "wissen": {
+    "type": "CollectionPage",
+    "de": ["CNC-Fachwissen für Konstruktion und Einkauf", "Bereiten Sie eine belastbare CNC-Anfrage vor, indem Sie Modell, Zeichnung und kaufmännischen Bedarf auf denselben Stand bringen.", "Was gehört in die Bauteilanfrage?", "Geben Sie je Position Teilenummer und Revision, Werkstoff, Stückzahl und Lieferbedarf an. Ergänzen Sie das STEP-Modell um eine Zeichnung für Passungen, Toleranzen, Oberflächen und Prüfanforderungen. Eine getrennte Angabe von Erstlos und geplanten Folgeabrufen erleichtert die Wahl von Aufspannung und Prüfkonzept."],
+    "en": ["CNC guidance for design and procurement", "Prepare a useful CNC enquiry by aligning the model, drawing and purchase requirements.", "What should a part enquiry include?", "For each line item, state part number and revision, material, quantity and delivery requirement. Supplement the STEP model with a drawing for fits, tolerances, finishes and inspection requirements. Stating the first order and planned repeat quantities separately helps the supplier choose workholding and inspection methods."],
+    "links": [
+      ["cnc-fraesen.html", "Fräsverfahren und Maschinenbezug", "Milling processes and equipment"],
+      ["materialien.html", "Werkstoffe für CNC-Teile", "Materials for CNC parts"],
+      ["step2calc/", "STEP-Dateien und Kalkulation", "STEP files and cost estimation"],
+      ["qualitaet.html", "Prüfanforderungen", "Inspection requirements"]
+    ]
+  }
+}

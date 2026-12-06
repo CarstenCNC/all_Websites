@@ -1,0 +1,13 @@
+.machine-filter-fields{display:flex; flex:1 1 100%; flex-wrap:wrap; align-items:start; gap:16px}
+.machine-filter-fields>.field{flex:1 1 188px; max-width:280px; margin:0; color:var(--text); font-weight:600}
+.machine-filter-fields .field select,.machine-filter-fields .field input{margin-top:5px}
+.machine-size-filter{flex:1 1 100%; margin:0; border:0; padding:0}
+.machine-size-filter legend{padding:0; color:var(--text); font-weight:600}
+.machine-size-filter>div{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:420px}
+.machine-size-filter .field{margin:0}
+.machine-filter-feedback{display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px}
+.machine-filter-feedback button{min-height:44px}
+.machine-group[hidden]+.machine-group{margin-top:0}
+.machine-card__body .machine-card__status{margin-bottom:8px; font-size:.8rem}
+.machine-facts div+div{margin-top:8px}
+.machine-empty{padding:1rem; border:1px solid var(--line); background:var(--bg-2)}
