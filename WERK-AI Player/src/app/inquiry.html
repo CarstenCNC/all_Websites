@@ -1,0 +1,46 @@
+<section class="page-hero">
+  <div class="shell">
+    <nav class="crumbs" [attr.aria-label]="t('Brotkrumennavigation', 'Breadcrumb')">
+      <a [href]="url()">{{ name('home') }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ name(key) }}</span>
+    </nav>
+    <div class="page-hero-layout">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>{{ t('Welche Aufgabe soll deine Fach-KI übernehmen? Halte Ziel, Einsatzbereich und bevorzugten Betriebsmodus in einem Entwurf fest.',
+          'What should your specialized AI do? Outline its purpose, use case, and preferred deployment mode in a draft.') }}</p>
+      </div>
+      <span class="page-icon"><werk-icon name="chat" /></span>
+    </div>
+  </div>
+</section>
+<div class="shell interior-body inquiry-layout">
+  <!-- A dialog method has no network submission when JavaScript is unavailable. -->
+  <form method="dialog" class="inquiry-form" #form (submit)="prepare($event, form)" aria-describedby="inquiry-note">
+    <h2>{{ t('Anfrageentwurf', 'Inquiry draft') }}</h2>
+    <div class="form-pair">
+      <label>{{ t('Dein Name', 'Your name') }}<input required name="name" data-testid="inquiry-name" autocomplete="name" maxlength="100"></label>
+      <label>{{ t('E-Mail-Adresse', 'Email address') }}<input required name="email" data-testid="inquiry-email" autocomplete="email" type="email" maxlength="254"></label>
+    </div>
+    <label>{{ t('Dein Vorhaben', 'Your project') }}
+      <textarea required name="message" data-testid="inquiry-message" rows="6" maxlength="1200"></textarea>
+    </label>
+    <p class="muted" id="inquiry-note">{{ t('Alle Felder sind Pflichtfelder. Beschreibe das Vorhaben ohne vertrauliche Informationen.',
+      'All fields are required. Describe your project without including confidential information.') }}</p>
+    <button class="button primary" type="submit" data-testid="inquiry-submit">
+      <werk-icon [name]="site.contactEmail ? 'external' : 'download'" />
+      {{ site.contactEmail ? t('Im E-Mail-Programm öffnen', 'Open in email app') : t('Entwurf herunterladen', 'Download draft') }}
+    </button>
+    <p class="form-status" role="status">{{ status() }}</p>
+  </form>
+  <aside class="notice"><werk-icon name="info" />
+    <div>
+      <strong>{{ t('So funktioniert die Anfrage', 'How inquiries work') }}</strong>
+      <p>{{ site.contactEmail
+        ? t('Dein Browser öffnet einen Entwurf im E-Mail-Programm. Den Versand startest du dort selbst.',
+          'Your browser opens a draft in your email app. Send it from there when ready.')
+        : t('Eine bestätigte Kontaktadresse steht noch aus. Dein Entwurf bleibt als Textdatei auf deinem Gerät.',
+          'A confirmed contact address is pending. Your draft stays on your device as a text file.') }}</p>
+      <a class="text-link" [href]="url('privacyPolicy')">{{ name('privacyPolicy') }}<werk-icon name="arrow" /></a>
+    </div>
+  </aside>
+</div>

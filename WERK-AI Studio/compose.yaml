@@ -1,0 +1,26 @@
+services:
+  studio:
+    image: werk-ai-studio:${STUDIO_IMAGE_TAG:-local}
+    build:
+      context: .
+      args:
+        SITE_ORIGIN: ${SITE_ORIGIN:-}
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+    environment:
+      SITE_ORIGIN: ${SITE_ORIGIN:-}
+      CONTACT_DATA_DIR: ${CONTACT_DATA_DIR:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    ports:
+      - "127.0.0.1:${STUDIO_BIND_PORT:-4173}:4173"
+    volumes:
+      - contact-data:/var/lib/werk-ai
+    read_only: true
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  contact-data:

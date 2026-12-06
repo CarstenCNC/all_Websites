@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+.git
+.idea
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+coverage
+npm-debug.log*

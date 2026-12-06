@@ -1,0 +1,9 @@
+/dist/
+/node_modules/
+/.qa/
+.env
+.env.*
+!.env.example
+/contact-data/
+/var/
+/downloads/private/

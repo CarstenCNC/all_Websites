@@ -1,0 +1,13 @@
+{$STUDIO_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:{$STUDIO_PORT:4173} {
+		header_up X-Real-IP {remote_host}
+		health_uri /healthz
+		health_interval 30s
+		health_timeout 3s
+		transport http {
+			keepalive 4s
+		}
+	}
+}

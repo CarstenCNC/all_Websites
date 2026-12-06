@@ -1,0 +1,184 @@
+<section class="hero">
+  <div class="shell hero-layout">
+    <div class="hero-copy">
+      <p class="product-line">Your AI. Your Workplace.</p>
+      <h1>{{ t('Deine eigene KI. Einfach starten.', 'Your AI. Ready to work.') }}</h1>
+      <p class="hero-intro">{{ t('Nutze individuell entwickelte und spezialisierte KI-Modelle direkt auf deinem PC, auf deinem Unternehmensserver oder über eine freigegebene Cloud-Infrastruktur.',
+        'Use custom and specialized AI models directly on your PC, on your company server, or through approved cloud infrastructure.') }}</p>
+      <div class="actions">
+        <a class="button primary" [href]="site.release ? url('download') : url() + '#demo'">
+          {{ site.release ? t('WERK-AI Player herunterladen', 'Download WERK-AI Player') : t('WERK-AI Player entdecken', 'Explore WERK-AI Player') }}
+          <werk-icon [name]="site.release ? 'download' : 'arrow'" />
+        </a>
+        <a class="button quiet" [href]="url() + '#how'">{{ t('So funktioniert es', 'How it works') }}<werk-icon name="chevron" /></a>
+      </div>
+      <p class="hero-platform"><werk-icon name="monitor" />{{ t('Konzipiert für Windows', 'Designed for Windows') }}</p>
+    </div>
+
+    <figure class="demo-frame" id="demo">
+      <figcaption class="demo-caption">
+        <span><span class="dot"></span>{{ t('Interaktive Produktdemo', 'Interactive product demo') }}</span>
+        <span>{{ t('Vorbereitete Antworten', 'Prepared answers') }}</span>
+      </figcaption>
+      <div class="demo-window">
+        <div class="window-top">
+          <span><img src="/assets/mark.svg" width="21" height="21" alt=""> <b>WERK-AI Player</b></span>
+          <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="workspace">
+          <div class="workspace-sidebar">
+            <label for="profile">{{ t('Fachprofil', 'AI profile') }}</label>
+            <select id="profile" data-testid="demo-model" [value]="selected()" (change)="selectModel($event)">
+              @for (model of profiles; track model.name; let index = $index) {
+                <option [value]="index" [selected]="index === selected()">{{ model.name }}</option>
+              }
+            </select>
+            <div class="workspace-tabs" [attr.aria-label]="t('Vorschauansichten', 'Preview views')">
+              <button type="button" [attr.aria-pressed]="panel() === 'chat'" (click)="panel.set('chat')"><werk-icon name="chat" />{{ t('Chat', 'Chat') }}</button>
+              <button type="button" [attr.aria-pressed]="panel() === 'docs'" (click)="panel.set('docs')"><werk-icon name="file" />{{ t('Dokumente', 'Documents') }}</button>
+              <button type="button" [attr.aria-pressed]="panel() === 'settings'" (click)="panel.set('settings')"><werk-icon name="settings" />{{ t('Einstellungen', 'Settings') }}</button>
+            </div>
+            <div class="workspace-mode">
+              <span>{{ t('Betriebsmodus', 'Deployment mode') }}</span>
+              <div class="switch" role="group" [attr.aria-label]="t('Betriebsmodus', 'Deployment mode')">
+                <button type="button" data-testid="demo-mode-local" [attr.aria-pressed]="mode() === 'local'" (click)="mode.set('local')">{{ t('Lokal', 'Local') }}</button>
+                <button type="button" data-testid="demo-mode-cloud" [attr.aria-pressed]="mode() === 'cloud'" (click)="mode.set('cloud')">Cloud</button>
+              </div>
+            </div>
+          </div>
+          <div class="workspace-main">
+            <div class="profile-bar">
+              <span><werk-icon name="layers" /><b>{{ profile().name }}</b></span>
+              <span class="connection" role="status"><i></i>{{ mode() === 'local' ? t('Lokal · Demo', 'Local · Demo') : 'Cloud · Demo' }}</span>
+            </div>
+            @if (panel() === 'chat') {
+              <div class="chat-thread">
+                <div class="bubble user-bubble">{{ copy(profile().question) }}</div>
+                <div class="chat-response" aria-live="polite">
+                  <img src="/assets/mark.svg" width="25" height="25" alt="">
+                  <div class="bubble answer-bubble">
+                    <b>{{ profile().name }}</b>
+                    @if (answered()) {
+                      <p data-testid="demo-answer">{{ copy(profile().answer) }}</p>
+                      <details>
+                        <summary data-testid="demo-source"><werk-icon name="file" />{{ copy(profile().source) }}</summary>
+                        <p>{{ copy(profile().note) }}</p>
+                      </details>
+                    } @else {
+                      <p>{{ t('Wähle die Beispielfrage, um eine vorbereitete Antwort mit Quellenhinweis zu sehen.',
+                        'Select the sample question to view a prepared answer and its source.') }}</p>
+                    }
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="demo-question" data-testid="demo-question" [attr.aria-label]="t('Beispielfrage stellen', 'Ask sample question') + ': ' + copy(profile().question)" (click)="answered.set(true)">
+                <span>{{ t('Beispielfrage stellen', 'Ask sample question') }}</span><werk-icon name="arrow" />
+              </button>
+            } @else if (panel() === 'docs') {
+              <div class="workspace-panel">
+                <h2>{{ t('Beispieldokument', 'Sample document') }}</h2>
+                <p>{{ copy(profile().source) }}</p>
+                <p>{{ copy(profile().note) }}</p>
+              </div>
+            } @else {
+              <div class="workspace-panel">
+                <h2>{{ t('Verbindungseinstellungen', 'Connection settings') }}</h2>
+                <p>{{ mode() === 'local'
+                  ? t('Lokal: Das Modell würde auf einer kompatiblen Modelllaufzeit ausgeführt.', 'Local: The model would run in a compatible model runtime.')
+                  : t('Cloud: Ein freigegebener Dienst würde das Modell ausführen.', 'Cloud: An approved service would run the model.') }}</p>
+                <p>{{ t('In dieser Vorschau wird keine Verbindung aufgebaut.', 'This preview does not open a connection.') }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">{{ t('Die Vorschau verwendet Beispieldaten und führt kein KI-Modell aus.', 'This preview uses sample data and does not run an AI model.') }}</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section steps-section" id="how">
+  <div class="shell">
+    <div class="section-heading split-heading">
+      <h2>{{ t('Installieren. Modell importieren. Loslegen.', 'Install. Import a model. Get to work.') }}</h2>
+      <a class="text-link" [href]="url('gettingStarted')">{{ t('Zur Anleitung', 'View the guide') }}<werk-icon name="arrow" /></a>
+    </div>
+    <ol class="steps-grid">
+      @for (step of steps; track step.icon; let index = $index) {
+        <li><div class="step-top"><span class="icon-tile"><werk-icon [name]="step.icon" /></span><span class="step-index">0{{ index + 1 }}</span></div>
+          <h3>{{ copy(step.title) }}</h3><p>{{ copy(step.text) }}</p></li>
+      }
+    </ol>
+    <p class="muted note">{{ t('Je nach Modell sind passende Hardware, eine kompatible Modelllaufzeit oder ein verfügbarer Modellserver erforderlich.',
+      'Depending on the model, you may need compatible hardware, a supported model runtime, or a reachable model server.') }}</p>
+  </div>
+</section>
+
+<section class="section environment-section">
+  <div class="shell">
+    <div class="section-heading">
+      <h2>{{ t('Wo soll deine KI arbeiten?', 'Where should your AI run?') }}</h2>
+      <p>{{ t('Der vorgesehene Betriebsweg richtet sich nach Modell, Hardware und den Freigaben deines Unternehmens.',
+        'Choose a planned deployment option based on the model, hardware, and your company’s approvals.') }}</p>
+    </div>
+    <div class="environment-grid">
+      @for (option of environments; track option.icon) {
+        <article><span class="icon-tile"><werk-icon [name]="option.icon" /></span>
+          <h3>{{ copy(option.title) }}</h3><p>{{ copy(option.text) }}</p></article>
+      }
+    </div>
+    <a class="text-link" [href]="url('privacy')">{{ t('Wie Daten verarbeitet werden', 'See how data is processed') }}<werk-icon name="arrow" /></a>
+  </div>
+</section>
+
+<section class="section company-section">
+  <div class="shell company-layout">
+    <div>
+      <h2>{{ t('Eine KI, die zu deinem Unternehmen passt.', 'AI that fits your company.') }}</h2>
+      <p>{{ t('Für den eigenen Maschinenpark, technische Handbücher oder Engineering-Prozesse: Mit Studio können Fachmodelle entwickelt und geprüft werden. Player ist für die Bereitstellung im Arbeitsalltag vorgesehen.',
+        'For your machinery, technical manuals or engineering processes: Studio can be used to develop and evaluate specialized models. Player is designed to make them accessible in daily work.') }}</p>
+      <a class="button primary" [href]="url('inquiry')">{{ t('Individuelle KI-Lösung anfragen', 'Request a custom AI solution') }}<werk-icon name="arrow" /></a>
+    </div>
+    <ul class="company-topics">
+      <li><werk-icon name="factory" />{{ t('Maschinenpark und Fertigung', 'Machinery and production') }}</li>
+      <li><werk-icon name="file" />{{ t('Handbücher und Unternehmenswissen', 'Manuals and company knowledge') }}</li>
+      <li><werk-icon name="grid" />{{ t('Produktwelt, Einkauf und Vertrieb', 'Products, purchasing and sales') }}</li>
+      <li><werk-icon name="layers" />{{ t('Engineering und interne Prozesse', 'Engineering and internal workflows') }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section studio-section" id="studio">
+  <div class="shell">
+    <div class="section-heading"><h2>{{ t('Mit Studio entwickeln. Mit Player arbeiten.', 'Build with Studio. Work with Player.') }}</h2></div>
+    <div class="product-grid">
+      <article>
+        <span class="icon-tile"><werk-icon name="terminal" /></span>
+        <h3>WERK-AI Studio</h3>
+        <ul class="ticks">
+          @for (item of t('KI-Modelle entwickeln|Trainingsdaten verwalten|LLMs trainieren|LoRA-Adapter erstellen|Fachwissen aufbereiten|Modelle evaluieren|Kundenmodelle exportieren',
+            'Develop AI models|Manage training data|Train large language models|Create LoRA adapters|Prepare reference knowledge|Evaluate models|Export customer models').split('|'); track item) {
+            <li><werk-icon name="check" />{{ item }}</li>
+          }
+        </ul>
+        @if (site.studioUrl) {
+          <a class="text-link" [href]="site.studioUrl">{{ t('Zur Studio-Website', 'Visit the Studio website') }}<werk-icon name="external" /></a>
+        } @else {
+          <p class="muted">{{ t('Die Adresse der Studio-Website ist noch nicht bestätigt.', 'The address of the Studio website is pending confirmation.') }}</p>
+        }
+      </article>
+      <article>
+        <span class="icon-tile"><werk-icon name="chat" /></span>
+        <h3>WERK-AI Player</h3>
+        <p>{{ t('Vorgesehen für den Arbeitsalltag.', 'Designed for everyday work.') }}</p>
+        <ul class="ticks">
+          @for (item of t('Fertige Modelle importieren|KI-Modelle auswählen|Mit Fach-KIs arbeiten|Unternehmenswissen verwenden|Modelle aktualisieren|Einstellungen verwalten',
+            'Import ready-made models|Choose AI models|Work with specialized assistants|Use company knowledge|Update models|Manage settings').split('|'); track item) {
+            <li><werk-icon name="check" />{{ item }}</li>
+          }
+        </ul>
+        <a class="text-link" [href]="url('features')">{{ t('Vorgesehene Funktionen ansehen', 'Explore planned features') }}<werk-icon name="arrow" /></a>
+      </article>
+    </div>
+  </div>
+</section>

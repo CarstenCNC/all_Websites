@@ -1,0 +1,50 @@
+<a class="skip" [href]="url(page()) + '#main'">{{ t('Zum Inhalt', 'Skip to content') }}</a>
+<header class="site-header" (keydown.escape)="closeMenu($event)">
+  <div class="shell header-layout">
+    <a [href]="url()" class="brand" aria-label="WERK-AI Player">
+      <img src="/assets/brand.svg" alt="" width="196" height="44">
+    </a>
+    <button class="menu-toggle" data-testid="menu-toggle" type="button" aria-controls="primary-nav"
+      [attr.aria-expanded]="open()" (click)="toggleMenu()">
+      <werk-icon [name]="open() ? 'close' : 'menu'" />
+      <span>{{ t('Menü', 'Menu') }}</span>
+    </button>
+    <nav class="site-nav" id="primary-nav" [class.is-open]="open()" [attr.aria-label]="t('Hauptnavigation', 'Main navigation')">
+      @for (route of primary; track route) {
+        <a [href]="url(route)" [attr.aria-current]="page() === route ? 'page' : null">{{ name(route) }}</a>
+      }
+      <a class="nav-action" [href]="actionUrl()" (click)="open.set(false)" [attr.aria-label]="actionLabel()">
+        {{ site.release ? t('Player herunterladen', 'Download Player') : t('Player entdecken', 'Explore Player') }}
+      </a>
+    </nav>
+    <a class="lang-link" data-testid="language-switch" [href]="alternateUrl()"
+      [attr.hreflang]="otherLanguage()" [attr.lang]="otherLanguage()"
+      [attr.aria-label]="otherLanguage() === 'en' ? 'English' : 'Deutsch'">
+      <werk-icon name="globe" />{{ otherLanguage() === 'en' ? 'EN' : 'DE' }}
+    </a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <ng-content />
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <div>
+      <a [href]="url()" class="brand" aria-label="WERK-AI Player">
+        <img src="/assets/brand-dark.svg" alt="" width="196" height="44">
+      </a>
+      <p>{{ t('Deine KI. Einfach nutzen.', 'Your AI. Ready to work.') }}</p>
+    </div>
+    <nav [attr.aria-label]="t('Produktinformationen', 'Product information')">
+      <a [href]="actionUrl()">{{ actionLabel() }}</a>
+      <a [href]="url('packages')">{{ name('packages') }}</a>
+      <a [href]="site.studioUrl || url() + '#studio'">WERK-AI Studio</a>
+      <a [href]="url('inquiry')">{{ t('Produktanfrage', 'Product inquiry') }}</a>
+    </nav>
+    <nav [attr.aria-label]="t('Rechtliche Informationen', 'Legal information')">
+      @for (route of footer; track route) {
+        <a [href]="url(route)">{{ name(route) }}</a>
+      }
+    </nav>
+  </div>
+</footer>
