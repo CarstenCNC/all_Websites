@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Website-Vorschau</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b37;
+      --muted: #46596c;
+      --blue: #185493;
+      --line: #c9d9e7;
+      --paper: #fff;
+      background: #eaf3fa;
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(52rem, calc(100% - 2rem)); margin: clamp(2rem, 8vw, 5rem) auto; }
+    h1 { margin: 0; color: var(--blue); font-size: clamp(2rem, 7vw, 3.75rem); line-height: 1.08; }
+    header p { max-width: 42rem; margin: 1rem 0 2rem; color: var(--muted); }
+    ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-block-start: 4px solid var(--blue);
+      border-radius: 0 0 .65rem .65rem;
+    }
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .25rem 1rem;
+      align-items: baseline;
+      padding: .85rem clamp(1rem, 4vw, 2rem);
+    }
+    li + li { border-block-start: 1px solid var(--line); }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .project { font-size: 1.15rem; font-weight: 650; }
+    section { margin-block-start: 1.75rem; }
+    h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
+    section p { margin: 0; }
+    details { margin-block-start: 1.75rem; }
+    summary { color: var(--blue); cursor: pointer; font-weight: 650; }
+    summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    details p { margin: .65rem 0 0; max-width: 42rem; }
+    @media (max-width: 29rem) {
+      li { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Website-Vorschau</h1>
+      <p>Wähle ein Projekt, um seine lokale Vorschau zu öffnen. Im Projektstatus oder in den Änderungen findest du den dokumentierten Fortschritt.</p>
+    </header>
+    <ul>
+      <li><a class="project" href="step2automation/index.html">step2automation</a><a href="step2automation/PROJECT_STATUS.md" aria-label="Projektstatus für step2automation">Projektstatus</a></li>
+      <li><a class="project" href="step2calc/index.html">step2calc</a><a href="step2calc/CHANGELOG.md" aria-label="Änderungen an step2calc">Änderungen</a></li>
+      <li><a class="project" href="step2industrie/index.html">step2industrie</a><a href="step2industrie/PROJECT_STATUS.md" aria-label="Projektstatus für step2industrie">Projektstatus</a></li>
+      <li><a class="project" href="step2part/index.html">step2part</a><a href="step2part/docs/PROJECT_STATUS.md" aria-label="Projektstatus für step2part">Projektstatus</a></li>
+      <li><a class="project" href="WERK-core/index.html">WERK-core</a><a href="WERK-core/PROJECT_STATUS.md" aria-label="Projektstatus für WERK-core">Projektstatus</a></li>
+      <li><a class="project" href="WERK-AI%20Player/index.html">WERK-AI Player</a><a href="WERK-AI%20Player/CHANGELOG.md" aria-label="Änderungen an WERK-AI Player">Änderungen</a></li>
+      <li><a class="project" href="WERK-AI%20Studio/index.html">WERK-AI Studio</a><a href="WERK-AI%20Studio/CHANGELOG.md" aria-label="Änderungen an WERK-AI Studio">Änderungen</a></li>
+    </ul>
+    <section>
+      <h2>Qualitätssicherung</h2>
+      <p><a href="STEP2_WEBSITE_QA/index.html">Screenshots und Prüfberichte</a></p>
+    </section>
+    <details>
+      <summary>Vorschau nach einer Änderung aktualisieren</summary>
+      <p>Bei step2part drückst du im Browser F5. Wenn du eine Vorlage oder Daten geändert hast, findest du den passenden Build-Befehl in der <a href="step2part/README.md">Projektanleitung</a>.</p>
+      <p>Für step2automation, step2calc, step2industrie und WERK-core führst du im jeweiligen Projektordner <code>npm.cmd run build</code> aus und lädst danach die Seite neu.</p>
+      <p>Für WERK-AI Player und WERK-AI Studio führst du im jeweiligen Projektordner <code>npm.cmd run preview:file</code> aus und lädst danach die Seite neu. Die jeweilige Startseite verlinkt auf den lokalen Webserver für die vollständige interaktive Vorschau.</p>
+    </details>
+  </main>
+</body>
+</html>

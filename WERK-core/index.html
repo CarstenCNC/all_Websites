@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WERK-CORE Website-Vorschau</title>
+  <link rel="icon" href="static/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/assets/site.css">
+  <style>
+    .preview-header { border-top: 6px solid var(--teal); }
+    .preview-header h1 { max-width: 20ch; }
+    .preview-header .lead, .preview-header .buttons { margin-block-start: 1.25rem; }
+    .preview-info { padding-block: 2rem 3rem; }
+    .preview-info p { margin-block: .75rem; }
+    .preview-info ul { padding-inline-start: 1.25rem; }
+    code { padding: .12em .3em; background: var(--tint); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="preview-header page-head">
+      <div class="container">
+        <h1>WERK-CORE Website-Vorschau</h1>
+        <p class="lead">Öffne den zuletzt gebauten Stand der Website direkt im Browser.</p>
+        <div class="buttons">
+          <a class="button" href="dist/dateivorschau/index.html">Deutsche Website öffnen</a>
+          <a class="button button-secondary" href="dist/dateivorschau/en/index.html" hreflang="en">Englische Website öffnen</a>
+        </div>
+      </div>
+    </header>
+    <section class="container preview-info" aria-labelledby="fortschritt">
+      <h2 id="fortschritt">Fortschritt ansehen</h2>
+      <ul>
+        <li><a href="dist/dateivorschau/changelog/index.html">Changelog</a></li>
+        <li><a href="dist/dateivorschau/roadmap/index.html">Roadmap</a></li>
+        <li><a href="PROJECT_STATUS.md">Projektstatus</a></li>
+        <li><a href="OPEN_ITEMS.md">Offene Punkte</a></li>
+      </ul>
+      <p>Für neue Änderungen oder wenn die Vorschau fehlt, im Ordner <code>WERK-core</code> den Befehl <code>npm run build</code> ausführen. Anschließend die Vorschau öffnen oder im Browser neu laden.</p>
+    </section>
+  </main>
+</body>
+</html>

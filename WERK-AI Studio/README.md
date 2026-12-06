@@ -10,6 +10,8 @@ Zweisprachige Produktwebsite für eine industrielle Entwicklungsplattform zur Ve
 
 Erforderlich ist **Node.js 24**. Das Projekt verwendet keine npm-Abhängigkeiten.
 
+Die `index.html` im Projektordner öffnet den letzten lokalen Vorschau-Build per Doppelklick. Mit `npm run preview:file` aktualisierst du ihn. Die Kontaktfunktion setzt den lokalen Server voraus.
+
 ```sh
 npm run dev
 npm test

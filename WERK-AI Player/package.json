@@ -11,6 +11,7 @@
     "dev": "npm run start",
     "build": "ng build && node scripts/seo.mjs",
     "preview": "node scripts/preview.mjs",
+    "preview:file": "npm run build && node scripts/file-preview.mjs",
     "test": "playwright test"
   },
   "dependencies": {

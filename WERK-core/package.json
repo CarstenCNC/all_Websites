@@ -1,0 +1,13 @@
+{
+  "name": "werk-core-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "release": "node scripts/build.mjs --release",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test scripts/site.test.mjs"
+  }
+}

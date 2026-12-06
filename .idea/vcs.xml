@@ -2,5 +2,9 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/step2automation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/step2calc" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/step2industrie" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/step2part" vcs="Git" />
   </component>
 </project>

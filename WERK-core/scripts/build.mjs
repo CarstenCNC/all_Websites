@@ -1,0 +1,122 @@
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { articles } from '../content/articles.mjs';
+import { pages } from '../content/pages.mjs';
+import { createRenderer, escape, path } from './render.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = join(root, 'dist');
+const filePreviewRoot = '/dateivorschau';
+const languages = ['de', 'en'];
+const production = 'https://www.werk-core.de';
+const defaultApp = 'https://www.app.werk-core.de/';
+const allPages = [...pages, ...articles.map((article) => ({
+  ...article,
+  article: true,
+  parent: 'insights',
+  related: article.de.related,
+  de: { ...article.de, slug: `wissen/${article.de.slug}` },
+  en: { ...article.en, slug: `insights/${article.en.slug}` },
+}))];
+
+function httpsUrl(value, setting) {
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    throw new Error(`${setting} requires an HTTPS URL without credentials, query or fragment.`);
+  }
+  return url;
+}
+
+async function loadLegal(release) {
+  let legal;
+  try {
+    legal = JSON.parse(await readFile(join(root, 'release', 'legal.json'), 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT' && !release) return undefined;
+    if (error.code === 'ENOENT') throw new Error('Production release requires approved legal copy in release/legal.json.');
+    throw error;
+  }
+  for (const id of ['imprint', 'privacy']) {
+    for (const code of languages) {
+      const sections = legal[id]?.[code];
+      if (!Array.isArray(sections) || sections.length === 0 || sections.some((section) =>
+        !section || typeof section.title !== 'string' || !section.title.trim() || typeof section.text !== 'string' || !section.text.trim())) {
+        throw new Error(`release/legal.json requires non-empty ${id}.${code} sections with title and text.`);
+      }
+    }
+  }
+  if (release && legal.approved !== true) throw new Error('Production release requires approved=true in release/legal.json.');
+  return legal;
+}
+
+async function build() {
+  const release = process.argv.includes('--release');
+  const site = httpsUrl(process.env.SITE_URL ?? production, 'SITE_URL');
+  if (site.pathname !== '/' || (release && site.origin !== production)) {
+    throw new Error(`SITE_URL must be an origin. Production requires ${production}.`);
+  }
+  const app = process.env.SITE_APP_URL === '' ? undefined : httpsUrl(process.env.SITE_APP_URL ?? defaultApp, 'SITE_APP_URL');
+  if (app?.origin === site.origin || app?.hostname.replace(/^www\./, '') === 'werk-core.de') {
+    throw new Error('SITE_APP_URL must point to a separate application host.');
+  }
+
+  const ids = new Set(allPages.map(({ id }) => id));
+  const routes = new Set();
+  if (ids.size !== allPages.length) throw new Error('Duplicate content ID.');
+  for (const page of allPages) {
+    for (const language of languages) {
+      const info = page[language];
+      if (!info.title || !info.description || (info.slug && !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(info.slug))) {
+        throw new Error(`Invalid content for ${page.id} (${language}).`);
+      }
+      const route = path(page, language);
+      if (routes.has(route)) throw new Error(`Duplicate route ${route}.`);
+      routes.add(route);
+    }
+    if ([...(page.related ?? []), ...(page.parent ? [page.parent] : [])].some((id) => !ids.has(id))) {
+      throw new Error(`Unknown content reference on ${page.id}.`);
+    }
+  }
+
+  const legal = await loadLegal(release);
+  const rendererOptions = { siteUrl: site.origin, appUrl: app?.href, legal, release };
+  const render = createRenderer(allPages, rendererOptions);
+  const renderFilePreview = release ? undefined : createRenderer(allPages, { ...rendererOptions, filePreviewRoot });
+  const files = new Map();
+  for (const page of allPages) {
+    for (const language of languages) {
+      const filename = `${path(page, language)}index.html`;
+      files.set(filename, render(page, language));
+      if (renderFilePreview) files.set(filePreviewRoot + filename, renderFilePreview(page, language));
+    }
+  }
+  const missing = {
+    id: 'missing',
+    de: { slug: '404.html', title: 'Seite nicht gefunden', description: 'Die gesuchte Seite ist unter dieser Adresse nicht verfügbar.' },
+    en: { slug: '404.html', title: 'Page not found', description: 'The page you requested is unavailable at this address.' },
+  };
+  for (const code of languages) files.set(code === 'de' ? '/404.html' : '/en/404.html', render(missing, code));
+
+  const sitemap = allPages.flatMap((page) => languages.map((language) => {
+    const url = (code) => escape(site.origin + path(page, code));
+    return `  <url><loc>${url(language)}</loc>${languages.map((code) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${url(code)}"/>`).join('')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('de')}"/>\n  </url>`;
+  })).join('\n');
+  if (release) files.set('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
+  files.set('/robots.txt', release ? `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+
+  // Only reset the fixed generated child of this project, after content has validated.
+  await rm(output, { recursive: true, force: true });
+  await cp(join(root, 'static'), output, { recursive: true });
+  await Promise.all([...files].map(async ([route, contents]) => {
+    const filename = join(output, route.slice(1));
+    await mkdir(join(filename, '..'), { recursive: true });
+    await writeFile(filename, contents);
+  }));
+  console.log(`${release ? 'Release' : 'Preview'}: ${routes.size} pages in dist/.`);
+}
+
+build().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

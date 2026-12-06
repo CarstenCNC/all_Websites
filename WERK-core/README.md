@@ -1,0 +1,32 @@
+# WERK-CORE Website
+
+Eigenständige deutsch- und englischsprachige Marketing- und Vertriebswebsite für WERK-CORE. Der Build rendert die Seiten als HTML. Die Website benötigt im Betrieb einen statischen Webserver. Anmeldung, Mandanten, Lizenzen und Agenten verbleiben in der WERK-CORE-Anwendung.
+
+## Lokal öffnen
+
+Die [index.html](index.html) im Projektordner öffnet die Startübersicht mit Links zur Website, zur Roadmap und zum Changelog. Die Dateivorschau lässt sich ohne Webserver im Browser öffnen. Nach Änderungen an Inhalten, Gestaltung oder Bildern `npm run build` erneut ausführen und die Vorschau im Browser neu laden.
+
+Node.js ab Version 22 verwenden.
+
+```sh
+npm run build
+npm run preview
+```
+
+Die HTTP-Vorschau läuft auf [127.0.0.1:4184](http://127.0.0.1:4184/). `PORT` setzt bei Bedarf einen anderen Port. Mit `npm test` lassen sich Vorschau und indexierbarer Build getrennt in einem temporären Verzeichnis prüfen.
+
+## Inhalte pflegen
+
+- `content/pages.mjs` enthält Produktseiten, Titel, Beschreibungen, deutsch-englische Routen und freigegebene Kontaktadressen.
+- `content/articles.mjs` enthält die Fachartikel und ihre Quellen.
+- `scripts/render.mjs` enthält die gemeinsame Seitenstruktur und die synthetischen Demo-Abläufe.
+- `static/assets/` enthält das Stylesheet, lokale Schriftdateien und die Produktbilder.
+- `dist/` enthält ausschließlich das für die Website erzeugte Auslieferungspaket.
+
+## Produktion
+
+Die Vorschau ist für eine lokale Prüfung gedacht. Für `npm run release` müssen die zweisprachigen Anbieter- und Datenschutzhinweise in `release/legal.json` hinterlegt und freigegeben sein. Der Release-Build erzeugt die öffentliche Sitemap und erlaubt das Crawling. Der Übergang auf das Produktionshosting erfolgt nach [Deployment](DEPLOYMENT.md).
+
+Die verlinkte Anmeldung lässt sich über `SITE_APP_URL` konfigurieren. Der Standard ist `https://www.app.werk-core.de/`. Eine leere Variable blendet den externen Zugang aus und bietet den technischen Kontakt an.
+
+Produktstatus, Quellen und offene Freigaben stehen in [Product Capabilities](PRODUCT_CAPABILITIES.md) und [Open Items](OPEN_ITEMS.md).

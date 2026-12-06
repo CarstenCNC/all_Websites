@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>STEP2 Website-Prüfungen</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172f46; background: #eaf0f6; }
+    body { margin: 0; border-top: .5rem solid #1f5286; }
+    main { width: min(100% - 2rem, 70rem); margin: 0 auto; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 4.25rem); letter-spacing: -.05em; line-height: 1.06; }
+    h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { margin: 1.5rem 0 .4rem; font-size: 1.08rem; }
+    p { max-width: 58ch; line-height: 1.6; margin-bottom: 0; }
+    a { color: #164b81; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #164b81; outline-offset: 3px; }
+    section { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #c5d5e5; border-radius: .75rem; background: #fff; }
+    figure { margin: 1rem 0 0; }
+    figure a { display: block; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #c5d5e5; border-radius: .35rem; box-sizing: border-box; }
+    figcaption { margin-top: .65rem; }
+    ul { margin-block: .4rem 0; padding-inline-start: 1.3rem; line-height: 1.75; }
+    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>STEP2 Website-Prüfungen</h1>
+    <p>Gespeicherte Browseraufnahmen und Prüfberichte. Über die Website-Vorschauen erreichst du den aktuellen lokalen Stand.</p>
+
+    <section aria-labelledby="automation">
+      <h2 id="automation">step2automation</h2>
+      <p><a href="../step2automation/index.html">Website-Vorschau öffnen</a></p>
+      <figure>
+        <a href="automation-home-desktop.png" aria-label="Desktop-Aufnahme der Startseite in voller Größe öffnen">
+          <img src="automation-home-desktop.png" alt="Gespeicherte Desktop-Ansicht der step2automation-Startseite">
+        </a>
+        <figcaption>Startseite im Desktop-Browser</figcaption>
+      </figure>
+      <div class="details">
+        <div>
+          <h3>Weitere Browseraufnahmen</h3>
+          <ul>
+            <li><a href="automation-home-mobile.png">Startseite, mobil</a></li>
+            <li><a href="automation-menu-mobile.png">Navigation, mobil</a></li>
+            <li><a href="automation-cnc-desktop.png">CNC-Seite, Desktop</a></li>
+            <li><a href="automation-inquiry-de-mobile.png">Deutsche Projektanfrage, mobil</a></li>
+            <li><a href="automation-inquiry-en-mobile.png">Englische Projektanfrage, mobil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Prüfberichte</h3>
+          <ul>
+            <li><a href="automation-browser.json">Browserprüfung</a></li>
+            <li><a href="automation-lighthouse-desktop.json">Lighthouse, Desktop</a></li>
+            <li><a href="automation-lighthouse-mobile.json">Lighthouse, mobil</a></li>
+            <li><a href="automation-release-rehearsal-seo.json">SEO-Prüfung vor Veröffentlichung</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="part">
+      <h2 id="part">step2part</h2>
+      <p><a href="../step2part/index.html">Website-Vorschau öffnen</a></p>
+      <ul>
+        <li><a href="part-contact.json">Prüfung des Kontaktformulars und der Online-Anfrage</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

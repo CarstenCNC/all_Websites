@@ -6,6 +6,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "preview:file": "npm run build && node scripts/file-preview.mjs",
     "dev": "node scripts/dev.mjs",
     "start": "node server.mjs",
     "test": "node --test"

@@ -1,0 +1,29 @@
+# Include this file inside nginx's http context, behind the TLS reverse proxy.
+server {
+    listen 127.0.0.1:8086;
+    server_name www.werk-core.de;
+    root /srv/werk-core-website/current;
+    index index.html;
+    autoindex off;
+    server_tokens off;
+
+    # Emit relative directory redirects, since Caddy terminates HTTPS.
+    absolute_redirect off;
+    error_page 404 /404.html;
+
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Cache-Control no-cache always;
+
+    location = /impressum.html { return 301 /impressum/; }
+    location = /datenschutz.html { return 301 /datenschutz/; }
+    location = /api { return 404; }
+    location ^~ /api/ { return 404; }
+    location = /_headers { return 404; }
+    location ~ (^|/)\. { return 404; }
+
+    location / { try_files $uri $uri/ =404; }
+}

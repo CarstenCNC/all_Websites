@@ -10,6 +10,8 @@ Die deutsch- und englischsprachige Produktwebsite stellt den WERK-AI Player für
 
 Voraussetzungen sind Node.js 24 ab Version 24.15.0 oder Node.js 22 ab Version 22.22.3 sowie das mitgelieferte npm. Alle Befehle laufen im Verzeichnis `WERK-AI Player`.
 
+Die `index.html` im Projektordner öffnet den letzten lokalen Vorschau-Build per Doppelklick. Mit `npm run preview:file` aktualisierst du ihn. Für die interaktive Demo und das Anfrageformular verwende die Entwicklungsansicht.
+
 **Windows mit PowerShell**
 
 ```powershell
