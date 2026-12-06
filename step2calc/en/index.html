@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNC part costing from STEP models | STEP2 Calc</title>
+  <meta name="description" content="From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.">
+  <meta name="theme-color" content="#f5f8f9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STEP2 Calc">
+  <meta property="og:title" content="CNC part costing from STEP models | STEP2 Calc">
+  <meta property="og:description" content="From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.">
+  <meta property="og:locale" content="en_GB">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/step2calc-icon.svg">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="wordmark" href="index.html" aria-label="step2calc · Home"><img src="../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="software/index.html">Software</a><a href="solutions/index.html">Solutions</a><a href="technology/index.html">Technology</a><a href="knowledge/index.html">Knowledge</a><a href="support/index.html">Support</a>
+    </nav>
+    <a class="language" href="../index.html" hreflang="de" lang="de">Deutsch</a>
+  </div></header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="software">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1>Automate CNC part costing directly from the 3D model</h1>
+          <p class="brand-line">From STEP model to digital part costing.</p>
+          <p class="lead">The reviewed step2calc release candidate connects 3D geometry, recognised machining features and shop-specific costing data. Estimators review the proposal before using it in a quote.</p>
+          <div class="actions">
+            <a class="btn" href="software/index.html">Explore step2calc</a>
+            <a class="text-action" href="#prozess">How CNC costing works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="product-figure">
+          <div class="product-image"><img src="../assets/visuals/feature-tree-light.png" width="1440" height="1080" alt="step2calc showing a STEP model with two holes highlighted in orange in the 3D view." fetchpriority="high"></div>
+          <figcaption>Original development interface · synthetic STEP test part</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section problem">
+      <div class="container split-copy">
+        <div><h2>One enquiry. Many estimating decisions.</h2><p>Manual costing means switching between CAD, drawings and spreadsheets. Estimators count holes, assess setups and look up machine rates. Comparable parts can end up with different assumptions.</p></div>
+        <div><h2>Geometry and costing in one workflow.</h2><p>The release candidate shows how a STEP model can become the basis for review. Dimensions, volume and recognised features can be verified against the model. Estimators add drawing requirements, batch size and shop-specific inputs.</p></div>
+      </div>
+    </section>
+    <section class="section workflow" id="prozess">
+      <div class="container">
+        <h2>From 3D model to cost proposal</h2>
+        <ol class="steps"><li><span aria-hidden="true">01</span><h3>Open the STEP model</h3><p>Import a STEP or STP file and inspect the part in the 3D view.</p></li><li><span aria-hidden="true">02</span><h3>Review the features</h3><p>Check supported holes and selected prismatic features against the geometry.</p></li><li><span aria-hidden="true">03</span><h3>Review costing inputs</h3><p>Assess batch size, material and machine rates, and setup requirements.</p></li><li><span aria-hidden="true">04</span><h3>Evaluate the proposal</h3><p>Check cost items against drawings, process planning and shop practices.</p></li></ol>
+      </div>
+    </section>
+    <section class="section" id="features">
+      <div class="container evidence-grid">
+        <div>
+          <h2>Review recognised features on the part</h2><p>On the test part, holes can be matched with entries in the feature list and with the 3D model. In the reviewed development build, pockets, slots and steps are supported for selected geometries.</p>
+          <details class="feature-detail">
+            <summary>Open the original screenshot of the synthetic test part</summary>
+            <figure><img src="../assets/visuals/mixed-holes.png" width="1280" height="720" alt="Original development interface with a list of recognised holes beside the 3D model." loading="lazy">
+            <figcaption>Original development interface · synthetic STEP test part</figcaption></figure>
+          </details>
+        </div>
+        <div class="example">
+          <h3 id="costs-heading">Worked cost breakdown</h3><p id="costs-note">Illustrative hand calculation for a hypothetical batch of ten. All values are assumptions.</p>
+          <table aria-labelledby="costs-heading" aria-describedby="costs-note">
+            <thead><tr><th scope="col">Cost item</th><th scope="col">Cost per part</th></tr></thead>
+            <tbody><tr><th scope="row">Material</th><td>€6.00</td></tr><tr><th scope="row">Machining · 12 min at €75/h</th><td>€15.00</td></tr><tr><th scope="row">Setup · 30 min at €75/h, spread across 10 parts</th><td>€3.75</td></tr></tbody>
+            <tfoot><tr><th scope="row">Subtotal before mark-ups</th><td>€24.75</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="section benefits" id="gruppe">
+      <div class="container split-copy">
+        <h2>How machining businesses can use the workflow</h2>
+        <div><p>Estimators can review geometry and assumptions together. Process planners can clarify workholding, access and drawing requirements early. Comparable enquiries can be assessed using the same inputs.</p><a class="text-action" href="features/index.html">Explore the software</a></div>
+      </div>
+    </section>
+    <section class="section resources">
+      <div class="container split-copy">
+        <div><h2>CNC costing knowledge base</h2><p>From STEP geometry and setup time to machine hourly rates.</p><a class="text-action" href="knowledge/index.html">Read the guides</a></div>
+        <div><h2>Technical documentation</h2><p>Product status, inputs and limitations of the reviewed workflows.</p><a class="text-action" href="documentation/index.html">Read the documentation</a></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><a class="wordmark" href="index.html"><img src="../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+      <p>From STEP model to digital part costing.</p><p>Gewerbestraße 9, 26316 Varel</p></div>
+    <nav aria-label="More about step2calc"><ul class=""><li><a href="company/index.html">About step2calc</a></li><li><a href="contact/index.html">Contact step2calc</a></li><li><a href="legal-notice/index.html">Legal notice</a></li><li><a href="privacy/index.html">Privacy</a></li></ul></nav>
+  </div></footer>
+</body>
+</html>

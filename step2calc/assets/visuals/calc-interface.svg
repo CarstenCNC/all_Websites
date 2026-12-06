@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">STEP2 Calc manufacturing intelligence visual</title>
+  <desc id="desc">A schematic software screen showing a 3D part, detected manufacturing features, machining strategy and quote data.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11161a"/>
+      <stop offset=".58" stop-color="#202934"/>
+      <stop offset="1" stop-color="#16254a"/>
+    </linearGradient>
+    <linearGradient id="part" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7dde1" stop-opacity=".58"/>
+      <stop offset=".56" stop-color="#4c7dff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#12171b" stop-opacity=".78"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="460" fill="url(#bg)"/>
+  <path d="M0 336h720M0 276h720M0 216h720M0 156h720M0 96h720M120 0v460M240 0v460M360 0v460M480 0v460M600 0v460" stroke="#ffffff" stroke-opacity=".045"/>
+  <rect x="34" y="32" width="652" height="396" rx="10" fill="#0f1417" fill-opacity=".72" stroke="#cbd4d9" stroke-opacity=".22"/>
+  <text x="62" y="70" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">MODEL ANALYSIS / S2C-CORE</text>
+  <text x="548" y="70" fill="#c6d0d5" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="2">QUOTE DATA</text>
+
+  <g transform="translate(70 118)">
+    <path d="M54 44 94 12h185l40 33v142l-54 48H74l-42-38V83z" fill="url(#part)" stroke="#dfe6ea" stroke-opacity=".42"/>
+    <path d="M98 85h118l35 31v42H132l-34-31z" fill="none" stroke="#96dd55" stroke-width="3"/>
+    <circle cx="260" cy="92" r="20" fill="none" stroke="#96dd55" stroke-width="3"/>
+    <path d="M123 190h124" stroke="#4c7dff" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M58 45h262M74 235 319 45" stroke="#ffffff" stroke-opacity=".12"/>
+    <text x="54" y="274" fill="#d5dde0" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">STEP MODEL</text>
+  </g>
+
+  <g transform="translate(430 112)" font-family="Inter, Arial, sans-serif">
+    <rect width="214" height="52" rx="3" fill="#141b20" stroke="#4c7dff" stroke-opacity=".54"/>
+    <text x="16" y="23" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1.5">FEATURES</text>
+    <text x="16" y="41" fill="#f4f7f8" font-size="14" font-weight="700">Pockets, bores, contours</text>
+    <rect y="72" width="214" height="52" rx="3" fill="#141b20" stroke="#4c7dff" stroke-opacity=".34"/>
+    <text x="16" y="95" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1.5">STRATEGY</text>
+    <text x="16" y="113" fill="#f4f7f8" font-size="14" font-weight="700">Machine and tool logic</text>
+    <rect y="144" width="214" height="52" rx="3" fill="#141b20" stroke="#4c7dff" stroke-opacity=".34"/>
+    <text x="16" y="167" fill="#96dd55" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1.5">CALCULATION</text>
+    <text x="16" y="185" fill="#f4f7f8" font-size="14" font-weight="700">Time, risk, quote data</text>
+  </g>
+
+  <g transform="translate(64 366)" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" letter-spacing="1.4">
+    <text fill="#9fb1bd">INPUT</text>
+    <path d="M70 -4h120" stroke="#4c7dff" stroke-width="2"/>
+    <text x="206" fill="#9fb1bd">FEATURE ENGINE</text>
+    <path d="M338 -4h120" stroke="#96dd55" stroke-width="2"/>
+    <text x="474" fill="#9fb1bd">ERP / CAM / API</text>
+  </g>
+</svg>

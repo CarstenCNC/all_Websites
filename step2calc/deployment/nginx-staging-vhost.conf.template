@@ -1,0 +1,30 @@
+# Adapt the existing group staging pattern to a dedicated TLS virtual host.
+# Place certificate material and the credential file outside the webroot.
+server {
+  listen 443 ssl;
+  server_name STAGING_HOST.invalid;
+  ssl_certificate /ABSOLUTE/PATH/TO/STAGING/fullchain.pem;
+  ssl_certificate_key /ABSOLUTE/PATH/TO/STAGING/privkey.pem;
+  root /ABSOLUTE/PATH/TO/STAGING_RELEASE/webroot;
+  index index.html;
+  autoindex off;
+  absolute_redirect off;
+
+  auth_basic "step2calc Staging";
+  auth_basic_user_file /ABSOLUTE/PATH/TO/STAGING_ACCESS/staging.htpasswd;
+  satisfy all;
+
+  add_header Cache-Control "private, no-store" always;
+  add_header X-Robots-Tag "noindex, nofollow" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'" always;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy no-referrer always;
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+
+  location ~ (^|/)\. {
+    deny all;
+  }
+}

@@ -1,0 +1,10 @@
+[build]
+  command = "npm run package:staging"
+  publish = "staging-dist/webroot"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[context.production]
+  command = "npm run package:production && npm test"
+  publish = "dist"

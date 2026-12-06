@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie berechnet man einen Maschinenstundensatz? | STEP2 Calc</title>
+  <meta name="description" content="Berechnen Sie den Maschinenstundensatz aus Jahreskosten und verrechenbaren Maschinenstunden. Mit Rechenbeispiel und Rechner.">
+  <meta name="theme-color" content="#f5f8f9">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="STEP2 Calc">
+  <meta property="og:title" content="Wie berechnet man einen Maschinenstundensatz? | STEP2 Calc">
+  <meta property="og:description" content="Berechnen Sie den Maschinenstundensatz aus Jahreskosten und verrechenbaren Maschinenstunden. Mit Rechenbeispiel und Rechner.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/step2calc-icon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/machine-rate.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="wordmark" href="../../index.html" aria-label="step2calc · Startseite"><img src="../../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menü</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../../software/index.html">Software</a><a href="../../loesungen/index.html">Lösungen</a><a href="../../technologie/index.html">Technologie</a><a href="../index.html">Wissen</a><a href="../../hilfe/index.html">Support</a>
+    </nav>
+    <a class="language" href="../../en/knowledge/calculate-machine-hour-rate/index.html" hreflang="en" lang="en">English</a>
+  </div></header>
+  <main id="main-content" tabindex="-1"><div class="page-head"><div class="container"><nav class="crumbs" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Fachwissen zur CNC-Kalkulation</a></li><li><span aria-current="page">Wie berechnet man einen Maschinenstundensatz?</span></li></ol></nav><h1>Wie berechnet man einen Maschinenstundensatz?</h1>
+    <p class="lead">Berechnen Sie den Maschinenstundensatz aus Jahreskosten und verrechenbaren Maschinenstunden. Mit Rechenbeispiel und Rechner.</p></div></div>
+    <div class="container article-layout"><div class="prose">
+    <section class="prose-section"><h2>Bezugsgröße und Kostengrenzen festlegen</h2>
+      <p>Teilen Sie die einer Maschine zugeordneten jährlichen Kosten durch die planbaren verrechenbaren Maschinenstunden pro Jahr. Legen Sie vorher fest, welche Stunden Ihr Betrieb als verrechenbar behandelt. Planen Sie Wartung, Stillstand und Auslastung ein und verwenden Sie dieselbe Zeitbasis in der Auftragskalkulation.</p></section><section class="prose-section"><h2>Jahreskosten zusammenstellen</h2>
+      <p>Je nach Betrieb zählen Abschreibung oder Leasing, Instandhaltung, Raum, Versorgung und Maschinenenergie zum Satz. Dokumentieren Sie, ob Bedienpersonal, Verbrauchsmittel und Werkzeugkosten im Satz enthalten sind oder als eigene Positionen angesetzt werden. Jede Position sollte genau einmal eingehen.</p></section><section class="prose-section"><h2>Unverbindliches Beispiel zur Auslastung</h2>
+      <p>138.000 € zugeordnete Jahreskosten geteilt durch 1.500 verrechenbare Stunden ergeben 92,00 € pro Stunde. Bei gleichen Jahreskosten und 1.300 Stunden ergibt sich gerundet ein Satz von 106,15 € pro Stunde. Die Werte veranschaulichen die Rechnung mit angenommenen Eingaben.</p></section>
+    <section class="machine-rate" aria-labelledby="machine-rate-title" hidden>
+  <h2 id="machine-rate-title">Maschinenstundensatz berechnen</h2>
+  <p id="machine-rate-description">Der Rechner teilt die Jahreskosten durch die verrechenbaren Jahresstunden. Die Vorgabewerte sind unverbindliche Beispiele. Die Rechnung erfolgt im Browser.</p>
+  <form id="machine-rate-form" aria-describedby="machine-rate-description">
+    <div class="machine-rate-fields">
+      <div>
+        <label for="machine-rate-cost">Zugeordnete Jahreskosten in Euro</label>
+        <input id="machine-rate-cost" type="number" inputmode="decimal" min="0" step="0.01" value="138000" required>
+      </div>
+      <div>
+        <label for="machine-rate-hours">Verrechenbare Maschinenstunden pro Jahr</label>
+        <input id="machine-rate-hours" type="number" inputmode="decimal" min="0.01" step="0.01" value="1500" required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Stundensatz berechnen</button>
+    <output id="machine-rate-result" for="machine-rate-cost machine-rate-hours" data-result-label="Maschinenstundensatz" data-error-label="Der Stundensatz liegt außerhalb des darstellbaren Zahlenbereichs." aria-live="polite" aria-atomic="true"></output>
+  </form>
+</section>
+
+
+    <section class="prose-section"><h2>Fachquellen</h2><ul><li><a href="https://www.frankfurt-main.ihk.de/hauptnavigation/gruendung-und-foerderung/existenzgruendung-schritt-fuer-schritt/businessplan/kostenplanung-5248900">IHK Frankfurt am Main · Kostenplanung</a></li></ul></section>
+
+    </div>
+    <aside class="related"><h2>Passende Themen</h2><ul class=""><li><a href="../cnc-bauteile-kalkulieren/index.html">Wie kalkuliert man CNC-Bauteile?</a></li><li><a href="../ruestzeiten-kalkulieren/index.html">Welche Rolle spielen Rüstzeiten in der CNC-Kalkulation?</a></li><li><a href="../fehler-bei-manueller-cnc-kalkulation/index.html">Welche Fehler entstehen bei manueller CNC-Kalkulation?</a></li></ul></aside>
+    </div></main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><a class="wordmark" href="../../index.html"><img src="../../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+      <p>Vom STEP-Modell zur digitalen Bauteilkalkulation.</p><p>Gewerbestraße 9, 26316 Varel</p></div>
+    <nav aria-label="Mehr über step2calc"><ul class=""><li><a href="../../unternehmen/index.html">Über step2calc</a></li><li><a href="../../kontakt/index.html">Kontakt zu step2calc</a></li><li><a href="../../impressum/index.html">Impressum</a></li><li><a href="../../datenschutz/index.html">Datenschutz</a></li></ul></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^impressum\.html$ /impressum/ [R=301,L]
+RewriteRule ^datenschutz\.html$ /datenschutz/ [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self' mailto:"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set Cache-Control "no-cache"
+<FilesMatch "\.(css|js|svg|png|jpg|jpeg|webp|avif|ico|woff2)$">
+Header always set Cache-Control "public, max-age=3600, must-revalidate"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml text/xml text/plain image/svg+xml
+</IfModule>

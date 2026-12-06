@@ -1,0 +1,37 @@
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+
+function createFixture() {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'step2calc-qa-'));
+  for (const file of ['tools', 'content', 'site.config.json', 'assets', 'css', 'js', 'deployment']) {
+    fs.cpSync(path.join(root, file), path.join(temp, file), { recursive: true });
+  }
+  const configPath = path.join(temp, 'site.config.json');
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  const save = () => fs.writeFileSync(configPath, JSON.stringify(config));
+  Object.assign(config, {
+    siteUrl: '', contactEmail: '', contactConfirmed: false, legalApproved: false,
+    privacyApproved: false, productMediaApproved: false, projectIntake: false
+  });
+  save();
+  const approve = () => {
+    Object.assign(config, {
+      siteUrl: 'https://qa-fixture.net', contactEmail: 'contact@qa-fixture.net',
+      companyName: 'step2calc QA fixture', brandApproved: true, contactConfirmed: true,
+      legalEntity: 'QA fixture', address: 'QA fixture', representative: 'QA fixture',
+      imprintText: 'Deutsche Impressums-Testdaten.', privacyText: 'Deutsche Datenschutz-Testdaten.',
+      imprintTextEn: 'English legal test data.', privacyTextEn: 'English privacy test data.',
+      legalApproved: true, privacyApproved: true, productMediaApproved: true, projectIntake: true
+    });
+    save();
+  };
+  const dispose = () => {
+    if (path.basename(temp).startsWith('step2calc-qa-') &&
+        path.dirname(fs.realpathSync(temp)) === fs.realpathSync(os.tmpdir())) fs.rmSync(temp, { recursive: true });
+  };
+  return { temp, config, save, approve, dispose };
+}
+
+module.exports = { createFixture };

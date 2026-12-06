@@ -1,0 +1,15 @@
+{
+  "name": "step2calc-website",
+  "private": true,
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test:browser": "node tools/test-browser-config.js",
+    "test": "node tools/check-site.js && node tools/test-release.js",
+    "serve": "node tools/serve.js",
+    "build": "node tools/build-site.js",
+    "validate:production": "node tools/build-site.js --production --check",
+    "package:staging": "node tools/build-site.js --staging",
+    "package:production": "node tools/build-site.js --production --package",
+    "test:configured-browser": "node tools/test-browser-config.js --configured"
+  }
+}
