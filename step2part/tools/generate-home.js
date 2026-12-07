@@ -10,7 +10,8 @@ const copy = {
     lead: "Die step2part GmbH ist Ihr Fertigungspartner in Varel für 3- und 5-Achs-Fräsen, CNC-Drehen, Präzisionsbauteile und industrielle Sonderteile. Wir verbinden CNC-Lohnfertigung mit CAD/CAM, Robotik und eigener Kalkulationssoftware.",
     ask: "Jetzt Bauteil anfragen",
     machines: "Maschinenpark entdecken",
-    diagram: "Schematische Darstellung einer CNC-Bearbeitung",
+    photoAlt: "Ein rotierender Fräser trägt Metall von der Oberseite eines eingespannten Werkstücks ab. Neben dem Werkzeug fliegen Späne.",
+    photoCredit: "Symbolfoto",
     competence: "Fertigungskompetenzen",
     services: [
       ["cnc-fraesen.html", "CNC-Fräsen", "Für prismatische Bauteile, Taschen, Bohrungen und bearbeitete Funktionsflächen."],
@@ -48,7 +49,8 @@ const copy = {
     lead: "step2part GmbH is a manufacturing partner in Varel, Germany, for 3- and 5-axis milling, CNC turning, precision components and custom industrial parts. We combine contract machining with CAD/CAM, robotics and in-house costing software.",
     ask: "Request a quote",
     machines: "Explore the machine park",
-    diagram: "Schematic illustration of a CNC machining operation",
+    photoAlt: "A rotating milling cutter removes metal from the top of a clamped workpiece, sending chips flying beside the tool.",
+    photoCredit: "Illustrative photograph",
     competence: "Machining capabilities",
     services: [
       ["cnc-fraesen.html", "CNC milling", "For prismatic components, pockets, bores and machined functional surfaces."],
@@ -113,18 +115,12 @@ function render(lang) {
           <a class="btn btn-secondary" href="maschinenpark/">${t.machines}</a>
         </div>
       </div>
-      <figure class="growth-diagram">
-        <div class="hero-cad" aria-hidden="true">
-          <span class="hero-cad__frame"></span>
-          <span class="hero-cad__workpiece">
-            <span class="hero-cad__pocket hero-cad__pocket--one"></span>
-            <span class="hero-cad__pocket hero-cad__pocket--two"></span>
-            <span class="hero-cad__pocket hero-cad__pocket--three"></span>
-          </span>
-          <span class="hero-cad__tool"></span>
-          <span class="hero-cad__path hero-cad__path--primary"></span>
-        </div>
-        <figcaption>${t.diagram}</figcaption>
+      <figure class="growth-hero__photo">
+        <img src="${assets}assets/cnc-milling-960.webp"
+          srcset="${assets}assets/cnc-milling-640.webp 640w, ${assets}assets/cnc-milling-960.webp 960w, ${assets}assets/cnc-milling-1600.webp 1600w"
+          sizes="(max-width: 767px) 92vw, (max-width: 1391px) 41vw, 560px"
+          width="1600" height="1472" fetchpriority="high" alt="${t.photoAlt}">
+        <figcaption>${t.photoCredit} · Daniel Smyth / Pexels</figcaption>
       </figure>
     </div>
   </section>
