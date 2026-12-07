@@ -17,7 +17,7 @@ Stand 6. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zw
 
 ## Linkprüfung
 
-Die Startseiten von step2part, step2elox und WERK-CORE sowie die beiden Impressen von step2part und step2elox antworteten bei direkter TLS-geprüfter HTTP-Abfrage mit Status 200. `werk-core.de` leitet auf `www.werk-core.de` um. Die Kandidaten `step2industries.de`, `step2industrie.de`, `step2automation.de` und `step2robot.de` waren in dieser Umgebung per DNS nicht auflösbar. `step2calc.de` und `www.step2calc.de` lieferten bei der TLS-Prüfung einen abweichenden Zertifikatsnamen. Diese Ergebnisse lassen keine Aussage über Domainbesitz oder den aktuellen Gründungsstand zu.
+Die fünf Firmenlinks in der Unternehmensübersicht, auf der Startseite und in den Profilen verwenden die Adressen aus `src/companies.mjs`. Deutsch führt zur Startseite, Englisch zu `/en/`. Für step2part und step2elox sind die neuen Netlify-Auftritte eingetragen, solange die eigenen Domains auf die früheren Websites zeigen. Beide Sprachfassungen aller fünf Ziele waren am 7. Dezember 2026 über HTTPS erreichbar. [step2part](https://step2part-web.netlify.app/) · [step2automation](https://step2automation.de/) · [step2calc](https://www.step2calc.de/) · [step2elox](https://step2elox-web.netlify.app/) · [WERK-CORE](https://www.werk-core.de/)
 
 ## Lokale Ressourcen und Rechte
 
