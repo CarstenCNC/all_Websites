@@ -27,8 +27,14 @@ async function checkDeployment(base, settings, staging) {
       await check(href, async response => {
         assert.equal(response.status, 200);
         assert.match(response.headers.get('content-type') || '', /text\/html/i);
-        for (const key of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security', 'X-Robots-Tag']) {
+        for (const key of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'X-Robots-Tag']) {
           if (rules[key]) assert.equal(response.headers.get(key), rules[key], key);
+        }
+        if (production) {
+          // The Netlify subdomain also supplies includeSubDomains and preload.
+          const directives = (response.headers.get('strict-transport-security') || '').toLowerCase().split(';');
+          const lifetime = directives.map(value => value.trim()).filter(value => value.startsWith('max-age='));
+          assert.deepEqual(lifetime, [rules['Strict-Transport-Security']], 'Strict-Transport-Security max-age');
         }
         if (!rules['X-Robots-Tag']) assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
         const html = await response.text();
