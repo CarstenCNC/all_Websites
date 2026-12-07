@@ -93,7 +93,7 @@ function home(ctx) {
     </div>
     <figure class="hero-photo">
       <img src="/assets/visuals/cnc-tending-1280.jpg" srcset="/assets/visuals/cnc-tending-640.jpg 640w, /assets/visuals/cnc-tending-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1280px) 44vw, 570px" width="1280" height="960" fetchpriority="high" alt="${t.alt}">
-      <figcaption><span>${t.caption}</span><span><a href="${source}">EGU-Metall</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (${t.licenseChange})</span></figcaption>
+      <figcaption><span>${t.caption}</span><span><a href="${source}" lang="de">EGU-Metall CNC-Fräsen mit Roboterautomatisierung</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (${t.licenseChange})</span></figcaption>
     </figure>
   </div>
   </section>

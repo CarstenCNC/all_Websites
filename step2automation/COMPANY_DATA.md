@@ -6,8 +6,8 @@ Stand 6. Dezember 2026. Diese Datei dokumentiert die Quellenlage für den Websit
 
 | Angabe | Befund | Quelle |
 | --- | --- | --- |
-| Markenname | Der Projektauftrag und das erzeugte Staging verwenden `step2automation`. Die Markenfreigabe steht aus. | [Projektkonfiguration](site.config.json), [Projektbeschreibung](README.md) |
-| Logo und Hausfarben | Das Repository enthält ein Automation-Icon und ein lokales Farb- und Schriftsystem. Die Freigabe eines offiziellen Wort- oder Bildzeichens steht aus. | [Automation-Icon](assets/brand/step2automation-icon.svg), [Stilregeln](css/style.css) |
+| Markenname | Der Auftraggeber hat die bestehende Textwortmarke `step2automation` für die Veröffentlichung freigegeben. | [Projektkonfiguration](site.config.json), [Projektbeschreibung](README.md) |
+| Bildmarke und Hausfarben | Der gewählte Erststart verwendet die Textwortmarke mit dem bestehenden Farb- und Schriftsystem. Ein Bildlogo kann nach eigener Freigabe im Modus `image` hinterlegt werden. | [Designsystem](DESIGN_SYSTEM.md), [Stilregeln](css/style.css) |
 | Standort | Gewerbestraße 9, 26316 Varel, aus der Projektkonfiguration und den Kontaktangaben der Betreiberin. | [Projektkonfiguration](site.config.json), [step2part-Impressum](https://step2part.de/impressum/) |
 | Betreiber und Rechtsform | Die step2part GmbH ist als Betreiberin bestätigt. | [Projektkonfiguration](site.config.json) |
 | Vertretung, Register und steuerliche Angaben | Die Arbeitsfassung übernimmt Geschäftsführerin Melanie Maiolo, Amtsgericht Oldenburg (Oldenburg), HRB 221163, und USt-IdNr. DE369833166 aus den geprüften Betreiberangaben. Einschlägige weitere Pflichtangaben sind Teil der Textfreigabe. | [step2part-Impressum](https://step2part.de/impressum/), [Registerportal](https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml) |

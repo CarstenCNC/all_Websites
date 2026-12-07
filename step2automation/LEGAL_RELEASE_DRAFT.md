@@ -1,6 +1,6 @@
 # Rechtstexte für den Livegang
 
-Interne Arbeitsfassung für den geplanten E-Mail-Erststart unter `step2automation.de`. Die step2part GmbH ist als Betreiberin bestätigt und nimmt Projektanfragen unter `carsten@step2part.de` entgegen. Vor der Veröffentlichung sind die Angaben in `[[…]]` mit der tatsächlichen Verarbeitung beim Betreiber und auf dem Zielhost abzugleichen. Danach sind beide Sprachfassungen freizugeben.
+Die am 7. Dezember 2026 für den statischen Netlify-Auftritt eingesetzten deutschen und englischen Fassungen stehen in der [Projektkonfiguration](site.config.json). Sie nennen die step2part GmbH als Betreiberin, `carsten@step2part.de` für Projektanfragen und `office@step2part.de` für Datenschutzanliegen. Die folgenden Arbeitsnotizen vom 6. Dezember dokumentieren die Entstehung der Texte. Für einen späteren Upload- oder Analysebetrieb sind die tatsächlich hinzukommenden Datenflüsse gesondert zu prüfen.
 
 Geschäftsführung, Handelsregister und USt-IdNr. stammen aus dem bestehenden Impressum der step2part GmbH. Die im Kontaktbereich des Impressums angegebene Gewerbestraße entspricht der Anschrift in der Projektkonfiguration. [step2part-Impressum](https://step2part.de/impressum/) · [Projektkonfiguration](site.config.json)
 

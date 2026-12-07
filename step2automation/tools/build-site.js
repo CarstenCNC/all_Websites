@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { escape, layout, text } = require('../templates/layout');
+const { escape, layout, previewIcon, text } = require('../templates/layout');
 const { home } = require('../templates/home');
 const { inquiry } = require('../templates/inquiry');
 const { generic } = require('../templates/page');
@@ -30,14 +30,21 @@ function confirmedOrigin(value) {
 
 function validateConfig(config, production) {
   const origin = confirmedOrigin(config.siteUrl);
+  const brandMode = config.brandMode ?? 'image';
   const errors = [];
   if (config.siteUrl && !origin) errors.push('siteUrl must be a confirmed HTTPS origin');
+  if (config.domainReady !== undefined && typeof config.domainReady !== 'boolean') errors.push('domainReady must be a boolean');
   if (config.contactEmail && !/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(config.contactEmail)) errors.push('contactEmail is invalid');
   if (config.contactPhone && !/^\+?[0-9 ()/-]{5,35}$/.test(config.contactPhone)) errors.push('contactPhone is invalid');
+  if (!['image', 'wordmark'].includes(brandMode)) errors.push('brandMode must be image or wordmark');
+  if (brandMode === 'wordmark' && config.logoUrl) errors.push('Logo must be empty in wordmark mode');
   if (config.logoUrl && (!/^\/assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:png|svg|webp|jpg)$/i.test(config.logoUrl) ||
     !fs.existsSync(path.join(root, config.logoUrl)))) errors.push('logoUrl must refer to an existing local image asset');
   if (production) {
-    for (const field of ['siteUrl', 'companyName', 'logoUrl', 'contactEmail', 'legalEntity', 'address', 'representative', 'imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn']) {
+    const required = ['siteUrl', 'companyName', 'contactEmail', 'legalEntity', 'address', 'representative', 'imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn'];
+    if (brandMode === 'image') required.push('logoUrl');
+    if (config.logoUrl === previewIcon) errors.push('The preview icon may only be used in previews');
+    for (const field of required) {
       if (typeof config[field] !== 'string' || !config[field].trim()) errors.push('Missing site.config.json: ' + field);
     }
     for (const field of ['imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn']) {
@@ -93,7 +100,7 @@ Sitemap: ${origin}/sitemap.xml
 `
   : 'User-agent: *\nDisallow: /\n';
 
-function headers(production) {
+function headers(production, domainReady = true) {
   const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" +
     (production ? '; upgrade-insecure-requests' : '');
   return {
@@ -102,7 +109,8 @@ function headers(production) {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
     'Cache-Control': 'no-cache',
-    ...(production ? { 'Strict-Transport-Security': 'max-age=31536000' } : { 'X-Robots-Tag': 'noindex, nofollow' })
+    ...(production ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}),
+    ...(!production || !domainReady ? { 'X-Robots-Tag': 'noindex, nofollow' } : {})
   };
 }
 
@@ -110,8 +118,8 @@ function aliasRoutes(routes) {
   return Object.entries(aliases).map(([source, id]) => [source, routes[source.startsWith('/en/') ? 'en' : 'de'].get(id)]);
 }
 
-function deploymentFiles(production, redirects, netlify) {
-  const values = Object.entries(headers(production));
+function deploymentFiles(production, domainReady, redirects, netlify) {
+  const values = Object.entries(headers(production, domainReady));
   const cache = 'public, max-age=3600, must-revalidate';
   const apacheRedirects = redirects.map(([source, target]) =>
     `RedirectMatch 301 "^${source.replaceAll('.', '\\.')}$" "${target}"`).join('\n');
@@ -147,7 +155,8 @@ function render(config, production, netlify = false) {
     if (production) throw new Error('Netlify static hosting requires projectIntake to be disabled.');
     config = { ...config, projectIntake: false };
   }
-  const origin = validateConfig(config, production);
+  const siteOrigin = validateConfig(config, production);
+  const origin = config.domainReady === false ? '' : siteOrigin;
   const { byId, routes } = createRoutes();
   const url = href => origin ? origin + href : '';
   const files = new Map();
@@ -195,11 +204,13 @@ function render(config, production, netlify = false) {
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     sitemap.join('\n') + '\n</urlset>\n');
-  for (const [target, content] of Object.entries(deploymentFiles(production, aliasRoutes(routes), netlify))) files.set(target, content);
+  const hostingFiles = deploymentFiles(production, config.domainReady, aliasRoutes(routes), netlify);
+  if (netlify) delete hostingFiles['.htaccess'];
+  for (const [target, content] of Object.entries(hostingFiles)) files.set(target, content);
   return files;
 }
 
-function pack(files, target) {
+function pack(files, target, production = false) {
   const transaction = fs.mkdtempSync(path.join(root, '.package-'));
   const staging = path.join(transaction, 'next');
   const backup = path.join(transaction, 'previous');
@@ -210,7 +221,13 @@ function pack(files, target) {
       fs.mkdirSync(path.dirname(output), { recursive: true });
       fs.writeFileSync(output, contents, 'utf8');
     }
-    for (const entry of ['assets', 'css', 'js', 'LICENSE']) fs.cpSync(path.join(root, entry), path.join(staging, entry), { recursive: true });
+    const excludedIcon = path.join(root, previewIcon);
+    for (const entry of ['assets', 'css', 'js', 'LICENSE']) {
+      fs.cpSync(path.join(root, entry), path.join(staging, entry), {
+        recursive: true,
+        filter: source => !production || source !== excludedIcon
+      });
+    }
     if (fs.existsSync(dest)) {
       if (!fs.lstatSync(dest).isDirectory()) throw new Error('Package destination is not a directory');
       fs.renameSync(dest, backup);
@@ -233,7 +250,7 @@ function main() {
   const files = render(config, production, netlify);
   if (!process.argv.includes('--check')) {
     const target = production ? 'dist' : 'dist-staging';
-    pack(files, target);
+    pack(files, target, production);
     console.log(`Generated ${files.size} files plus assets in ${target}`);
     if (!production && !netlify) {
       const local = config.projectIntake ? render({ ...config, projectIntake: false }, false) : files;

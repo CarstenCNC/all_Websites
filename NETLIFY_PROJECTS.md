@@ -15,7 +15,7 @@ Für alle Einträge gilt [CarstenCNC/all_Websites](https://github.com/CarstenCNC
 | Website | Erforderliche Build-Variablen und Freigabequellen |
 | --- | --- |
 | step2part | Keine eigene Env-Variable. Freigabefelder und Texte gemäß `step2part/site.config.json` und Release-Check. |
-| step2automation | Keine eigene Env-Variable. Domain, Logo, bilinguale Rechtstexte und Freigaben unter `step2automation/site.config.json`. |
+| step2automation | Keine eigene Env-Variable. Schriftzug, E-Mail-Anfrage, Betreiberangaben und DE/EN-Rechtstexte in `step2automation/site.config.json`. Für den Start auf der Netlify-Adresse gilt `domainReady: false`. Nach verifizierter Unternehmensdomain und TLS aktiviert `true` deren Canonicals, Sprachverweise und Sitemap. |
 | STEP2 Calc | Keine eigene Env-Variable. Betreiber, Domain, Kontakt, bilinguale Rechtstexte und Freigaben unter `step2calc/site.config.json`. |
 | STEP2 Industries | Keine eigene Env-Variable. Betreiber, Domain, Kontakt, Rechtstexte und Freigaben unter `step2industrie/site.config.json`. |
 | WERK-CORE | `WERK_CORE_LEGAL_JSON` (Produktions-Build-Scope, freigegebene bilinguale JSON-Datei als Variablenwert) für Netlify. Lokal unterstützt das Projekt auch `release/legal.json`. `SITE_APP_URL` steuert optional den getrennten App-Link. |

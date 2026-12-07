@@ -3,6 +3,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
 }[character]));
 
 const primary = ['automation', 'engineering', 'solutions', 'knowledge', 'company'];
+const previewIcon = '/assets/brand/step2automation-icon.svg';
 const showInNavigation = (ctx, id) => !ctx.production || !ctx.byId.get(id).stagingOnlyNavigation;
 const text = {
   de: { skip: 'Zum Inhalt springen', home: 'Startseite', menu: 'Menü', nav: 'Hauptnavigation', crumbs: 'Brotkrumennavigation', language: 'English', request: 'Projekt anfragen', footer: 'Weitere Seiten', group: 'Fertigung und Oberflächen', tags: ['Automatisierung', 'Engineering', 'Lösungen', 'Wissen', 'Unternehmen'] },
@@ -28,9 +29,13 @@ function layout(ctx, body) {
   const description = escape(pageData.description);
   const nav = primary.map((id, index) => `<a href="${route(id)}"${page.id === id ? ' aria-current="page"' : ''}>${ui.tags[index]}</a>`).join('');
   const language = `<a class="language" href="${routes[other].get(page.id)}" hreflang="${other}" lang="${other}">${ui.language}</a>`;
+  const fallbackIcon = !ctx.production && config.brandMode !== 'wordmark'
+    ? `<img src="${previewIcon}" alt="" width="42" height="42">`
+    : '';
   const brandMark = config.logoUrl
     ? `<img class="brand-logo" src="${escape(config.logoUrl)}" alt="${brand}" width="160" height="42" translate="no">`
-    : `<img src="/assets/brand/step2automation-icon.svg" alt="" width="42" height="42"><span translate="no">${brand}</span>`;
+    : `${fallbackIcon}<span translate="no">${brand}</span>`;
+  const favicon = config.logoUrl || (fallbackIcon ? previewIcon : '');
   const full = url(route(page.id));
   const alternatives = full ? `
   <link rel="canonical" href="${full}">
@@ -49,7 +54,7 @@ function layout(ctx, body) {
   };
   const graph = [webpage];
   if (config.brandApproved && full) {
-    graph.push({ '@type': 'Organization', '@id': url('/#organization'), name: config.companyName, legalName: config.legalEntity, url: url('/'), email: config.contactEmail, logo: url(config.logoUrl), ...(config.contactPhone ? {telephone: config.contactPhone} : {}), ...(config.legalApproved && config.legalEntity && config.address ? { address: config.address } : {}) });
+    graph.push({ '@type': 'Organization', '@id': url('/#organization'), name: config.companyName, legalName: config.legalEntity, url: url('/'), email: config.contactEmail, ...(config.logoUrl ? { logo: url(config.logoUrl) } : {}), ...(config.contactPhone ? {telephone: config.contactPhone} : {}), ...(config.legalApproved && config.legalEntity && config.address ? { address: config.address } : {}) });
     const organization = { '@id': url('/#organization') };
     if (webpage['@type'] === 'Article') {
       webpage.headline = pageData.title;
@@ -80,7 +85,7 @@ function layout(ctx, body) {
   <meta property="og:site_name" content="${brand}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">${alternatives}
-  <link rel="icon" href="/assets/brand/step2automation-icon.svg" type="image/svg+xml">
+  ${favicon ? `<link rel="icon" href="${escape(favicon)}">` : ''}
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">${ld}</script>
@@ -116,4 +121,4 @@ function layout(ctx, body) {
 `;
 }
 
-module.exports = { escape, layout, sections, showInNavigation, text };
+module.exports = { escape, layout, previewIcon, sections, showInNavigation, text };

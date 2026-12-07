@@ -19,9 +19,9 @@ Ein gemeinsamer externer Staging-Host ist bisher nicht bestätigt. Für eine sp�
 
 ## Freigabe und statisches Produktionspaket
 
-Für den Erststart unter `https://step2automation.de` ist der statische E-Mail-Modus gewählt. Projektanfragen richten sich an `carsten@step2part.de`. Der Node-Dienst für Anfragen ist erst bei einem späteren Formularbetrieb erforderlich.
+Für den Erststart auf der Netlify-Projektadresse ist der statische E-Mail-Modus gewählt. Projektanfragen richten sich an Carsten Glaesener unter `carsten@step2part.de`. Der Node-Dienst für Anfragen ist erst bei einem späteren Formularbetrieb erforderlich. Mit `domainReady: false` versieht der Build alle Seiten mit `noindex` und hält die Einträge der Sitemap zurück. Nach gesonderter Einrichtung und erfolgreichem HTTPS-Test der Unternehmensdomain `domainReady` im Repository auf `true` setzen. Der nächste Produktionsbuild erzeugt die Canonicals, hreflang-Verweise und Sitemap für `siteUrl`.
 
-1. In `site.config.json` die freigegebene HTTPS-Domain, Kontaktadresse, Betreiber- und Adressdaten, Vertretung und geltende Register-/Umsatzsteuerangaben aus überprüften Quellen eintragen. Das Original-Logo muss unter dem lokalen Pfad `/assets/` liegen.
+1. In `site.config.json` die freigegebene HTTPS-Domain, Kontaktadresse, Betreiber- und Adressdaten, Vertretung und geltende Register-/Umsatzsteuerangaben aus überprüften Quellen eintragen. Der Erststart verwendet `brandMode: "wordmark"` mit leerer `logoUrl`. Ein späterer Wechsel zu `brandMode: "image"` erfordert ein freigegebenes Original-Logo als lokales Asset unter `/assets/`.
 2. Vollständiges Impressum und Datenschutzhinweise für beide Sprachen pflegen. Die entsprechenden Freigabewerte `brandApproved`, `contactConfirmed`, `legalApproved` und `privacyApproved` erst nach der tatsächlichen Freigabe setzen. Den Formularbetrieb separat anhand des konkreten Hostings prüfen. Wenn `projectIntake` für Produktion aktiv sein soll, nach Freigabe `intakeApproved` setzen.
 3. Build, Tests und den Release-Validator ausführen. Nach bestandenem Validator das Paket `dist/` erzeugen und prüfen.
 4. Auf den freigegebenen HTTPS-Host ausschließlich `dist/` als neuen DocumentRoot übertragen. Der Code des separaten Anfragedienstes und sein Speicher gehören außerhalb des Webroots auf den Diensthost.

@@ -5,6 +5,7 @@ const config = require('../site.config.json');
 async function checkDeployment(base, settings, staging) {
   const production = !staging;
   const documents = render(settings, production);
+  const rules = headers(production, settings.domainReady);
   const { routes } = createRoutes();
   const deadline = AbortSignal.timeout(60000);
   const request = href => fetch(new URL(href, base), {
@@ -26,16 +27,18 @@ async function checkDeployment(base, settings, staging) {
       await check(href, async response => {
         assert.equal(response.status, 200);
         assert.match(response.headers.get('content-type') || '', /text\/html/i);
-        const rules = headers(production);
-        for (const key of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', staging ? 'X-Robots-Tag' : 'Strict-Transport-Security']) {
-          assert.equal(response.headers.get(key), rules[key], key);
+        for (const key of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security', 'X-Robots-Tag']) {
+          if (rules[key]) assert.equal(response.headers.get(key), rules[key], key);
         }
-        if (production) assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
+        if (!rules['X-Robots-Tag']) assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
         const html = await response.text();
         const expected = documents.get(href.slice(1) + 'index.html');
         assert.equal(html.includes(`<html lang="${lang}">`), true, 'Language');
         for (const match of expected.matchAll(/<title>[^<]+<\/title>|<(?:meta|link) (?:name="(?:description|robots)"|rel="(?:canonical|alternate)"|property="og:(?:url|title|description)")[^>]*>/g)) {
           assert.ok(html.includes(match[0]), 'Missing or stale metadata: ' + match[0]);
+        }
+        if (!expected.includes('rel="canonical"')) {
+          assert.doesNotMatch(html, /<link rel="(?:canonical|alternate)"|<meta property="og:url"/i);
         }
         const terms = /<script type="application\/ld\+json">([^<]+)<\/script>/;
         assert.deepEqual(JSON.parse(html.match(terms)?.[1]), JSON.parse(expected.match(terms)[1]), 'JSON-LD');
@@ -96,7 +99,9 @@ async function checkDeployment(base, settings, staging) {
 
 if (require.main === module) {
   const staging = process.argv.includes('--staging');
-  const base = staging ? 'http://127.0.0.1:' + Number(process.env.PORT || 4176) : config.siteUrl;
+  const target = process.argv.find(arg => arg.startsWith('--url='));
+  const base = target ? new URL(target.slice('--url='.length)).origin
+    : staging ? 'http://127.0.0.1:' + Number(process.env.PORT || 4176) : config.siteUrl;
   checkDeployment(base, config, staging).then(count =>
     console.log(`Read-only HTTP checks passed for ${count} routes on ${base}.`)
   ).catch(error => {

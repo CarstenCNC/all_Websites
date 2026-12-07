@@ -1,10 +1,11 @@
 const { aliasRoutes, createRoutes, headers } = require('./build-site');
+const config = require('../site.config.json');
 
 const { routes } = createRoutes();
 const production = process.argv.includes('--production');
 const aliases = aliasRoutes(routes).map(([source, destination]) =>
   `location = ${source} { return 301 ${destination}$is_args$args; }`);
-const metadata = Object.entries(headers(production)).map(([key, value]) => `add_header ${key} "${value}" always;`);
+const metadata = Object.entries(headers(production, config.domainReady)).map(([key, value]) => `add_header ${key} "${value}" always;`);
 
 console.log([
   '# Include in the TLS server block after setting its site root.',

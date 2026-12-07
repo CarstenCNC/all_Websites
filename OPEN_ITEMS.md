@@ -3,7 +3,7 @@
 | Website | Ausstehende Freigaben bzw. Eingaben |
 | --- | --- |
 | step2part | Betriebskontakt Carsten Glaesener. Produktionsfreigabe für die Netlify-Projektadresse erteilt. Die separate Umschaltung von `step2part.de` bedarf eines eigenen Auftrags. |
-| step2automation | Marken-/Logo-Freigabe, bilinguale Anbieterkennzeichnung, Datenschutztexte und öffentliche Domain-/DNS-Bereitstellung. Das statische Paket setzt die Kontaktlösung der Website voraus. Ein Node-Intake braucht seinen eigenen freigegebenen Betrieb. |
+| step2automation | Die Netlify-Projektadresse ist für den öffentlichen Start mit Schriftzug und E-Mail-Anfragen freigegeben. Für den späteren Betrieb unter `step2automation.de` sind Inhaberschaft, DNS und HTTPS zu klären. Nach erfolgreicher Domainabnahme `domainReady` aktivieren. [Offene Betreiberangaben](step2automation/OPEN_ITEMS.md) |
 | STEP2 Calc | Öffentliche Origin festlegen und Betreiber, Kontakt, Vertretung, Rechtstexte sowie Produkt-/Medienfreigabe in der Website-Konfiguration erfassen. Historisches Netlify-Projekt vor einer Wiederverwendung prüfen. |
 | STEP2 Industries | Öffentliche Origin, bestätigte Anbieter- und Kontaktdaten, bilinguale Rechtstexte und die erforderlichen redaktionellen, Struktur-, Portfolio- und Medienfreigaben erfassen. |
 | WERK-CORE | Bilinguale Rechtstexte freigeben und dem Produktionsbuild als `WERK_CORE_LEGAL_JSON` bereitstellen. |

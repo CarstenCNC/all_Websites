@@ -1,6 +1,6 @@
 # Designsystem
 
-Die Website übernimmt Inter und die zentralen Grün-, Grau- und Anthrazitwerte von step2part. Das vorhandene Automation-Icon kennzeichnet die Vorschau. Die bestätigte Bildmarke wird später als lokales Asset konfiguriert.
+Die Website übernimmt Inter und die zentralen Grün-, Grau- und Anthrazitwerte von step2part. In Kopf- und Fußbereich steht die für den Erststart freigegebene Textwortmarke `step2automation`. Das Automation-Icon steht für Vorschauen im Bildlogo-Modus bereit. Eine später freigegebene Bildmarke lässt sich als lokales Asset konfigurieren.
 
 | Wert | Verwendung |
 | --- | --- |

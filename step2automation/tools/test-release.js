@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { createRoutes, render } = require('./build-site');
+const { previewIcon } = require('../templates/layout');
 const config = require('../site.config.json');
 
 assert.throws(() => render({
@@ -11,9 +12,11 @@ assert.throws(() => render({
 }, true), /Approval missing: brandApproved/);
 const released = {
   ...config,
+  brandMode: 'image',
   companyName: 'Isolated release fixture',
   brandApproved: true,
   siteUrl: 'https://fixture.step2part.de',
+  domainReady: true,
   contactEmail: 'fixture@step2part.de',
   contactConfirmed: true,
   legalEntity: 'Isolated release fixture',
@@ -25,15 +28,23 @@ const released = {
   imprintTextEn: 'English legal notice test fixture',
   privacyText: 'Deutscher Datenschutzhinweis des Testfalls',
   privacyTextEn: 'English privacy notice test fixture',
-  logoUrl: '/assets/brand/step2automation-icon.svg',
+  logoUrl: '/assets/visuals/automation-cell.svg',
   projectIntake: true,
   intakeApproved: true
 };
 assert.throws(() => render({ ...released, siteUrl: 'https://example.com' }, true), /HTTPS origin/);
+assert.throws(() => render({ ...released, domainReady: 'false' }, true), /domainReady must be a boolean/);
 assert.throws(() => render({ ...released, contactEmail: 'qa?subject=wrong@step2part.de' }, true), /invalid/);
 assert.throws(() => render({ ...released, privacyTextEn: '' }, true), /privacyTextEn/);
 assert.throws(() => render({ ...released, privacyTextEn: 'Contact [[operator]]' }, true), /Unresolved legal draft marker: privacyTextEn/);
 assert.throws(() => render({ ...released, intakeApproved: false }, true), /intakeApproved/);
+assert.throws(() => render({ ...released, logoUrl: '' }, true), /Missing site.config.json: logoUrl/);
+assert.throws(() => render({ ...released, logoUrl: previewIcon }, true), /preview icon may only be used in previews/);
+assert.throws(() => render({ ...released, brandMode: 'wordmark' }, true), /Logo must be empty in wordmark mode/);
+assert.throws(() => render({ ...released, brandMode: 'unknown' }, true), /brandMode must be image or wordmark/);
+
+const wordmarkRelease = { ...released, brandMode: 'wordmark', logoUrl: '', projectIntake: false, intakeApproved: false };
+assert.throws(() => render({ ...wordmarkRelease, brandApproved: false }, true), /Approval missing: brandApproved/);
 
 const { byId, routes } = createRoutes();
 const origin = released.siteUrl;
@@ -59,19 +70,67 @@ assert.equal(sitemap.match(/<loc>/g).length, indexed);
 assert.match(files.get('robots.txt'), /User-agent: OAI-SearchBot[\s\S]*Disallow: \/api\//);
 assert.match(files.get('robots.txt'), /User-agent: GPTBot[\s\S]*Disallow: \/\n/);
 assert.match(files.get('_headers'), /Strict-Transport-Security/);
+assert.doesNotMatch(files.get('_headers'), /X-Robots-Tag/);
 assert.match(files.get('_redirects'), /^\/impressum\.html \/impressum\/ 301$/m);
 assert.ok(files.get('.htaccess').includes('RedirectMatch 301 "^/impressum\\.html$" "/impressum/"'));
 assert.match(files.get('en/404.html'), /<h1>Page not found<\/h1>/);
 assert.doesNotMatch(sitemap, /404\.html/);
 assert.doesNotMatch(files.get('_headers'), /'unsafe-inline'|'unsafe-eval'/);
-assert.match(files.get('en/privacy/index.html'), /English privacy notice test fixture/);
+assert.match(files.get('en/privacy/index.html'), /<p class="legal-text">English privacy notice test fixture<\/p>/);
 assert.match(files.get('kontakt/index.html'), /mailto:fixture@step2part.de/);
 assert.match(files.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
 const emailRelease = render({ ...released, projectIntake: false, intakeApproved: false }, true);
 assert.doesNotMatch(emailRelease.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
 assert.match(emailRelease.get('projektanfrage/index.html'), /mailto:fixture@step2part.de/);
+assert.match(emailRelease.get('projektanfrage/index.html'), /individuelles Angebot.*keinen Auftrag/);
 assert.match(emailRelease.get('en/project-inquiry/index.html'), /mailto:fixture@step2part.de/);
+assert.match(emailRelease.get('en/project-inquiry/index.html'), /individual quote.*does not place an order/);
+assert.match(emailRelease.get('en/project-inquiry/index.html'), /<input type="number" id="eco-[^>]+required disabled/);
 assert.doesNotMatch(render(released, false).get('index.html'), /rel="canonical"/);
+
+const legalPreview = render({
+  ...released,
+  projectContactName: 'Fixture <Contact>',
+  imprintText: 'Kontakt\nTelefon +49 4451 973 18 10',
+  privacyTextEn: 'Controller\r\nEmail +case@example.test.\r\n\r\nThe controller handles inquiries.\r\n\r\nYour rights\r\nSee https://example.test/privacy?lang=en&scope=web. <b>Details</b> javascript:alert(1) https://user:pass@example.test/private',
+}, false);
+assert.match(legalPreview.get('impressum/index.html'), /<h2>Kontakt<\/h2><p class="legal-text">Telefon <a href="tel:\+4944519731810">\+49 4451 973 18 10<\/a>/);
+const privacy = legalPreview.get('en/privacy/index.html');
+assert.match(privacy, /<h2>Controller<\/h2><p class="legal-text">Email <a href="mailto:\+case@example.test">\+case@example.test<\/a>\.<\/p>\n<p class="legal-text">The controller handles inquiries\.<\/p><\/section>/);
+assert.match(privacy, /<h2>Your rights<\/h2><p class="legal-text">See <a href="https:\/\/example.test\/privacy\?lang=en&amp;scope=web">/);
+assert.match(privacy, /&lt;b&gt;Details&lt;\/b&gt;/);
+assert.doesNotMatch(privacy, /href="(?:javascript:|https:\/\/user:pass@)/);
+assert.match(legalPreview.get('kontakt/index.html'), /<h2>Ansprechpartner für Projekte<\/h2><p>Fixture &lt;Contact&gt;<\/p>/);
+assert.match(legalPreview.get('en/contact/index.html'), /<h2>Project contact<\/h2><p>Fixture &lt;Contact&gt;<\/p>/);
+assert.doesNotMatch(render({ ...released, privacyApproved: false }, false).get('en/privacy/index.html'), /English privacy notice test fixture/);
+
+const pendingDomain = render({ ...released, domainReady: false, projectIntake: false }, true, true);
+assert.equal(pendingDomain.get('robots.txt'), 'User-agent: *\nDisallow: /\n');
+assert.doesNotMatch(pendingDomain.get('sitemap.xml'), /<loc>|xhtml:link/);
+assert.match(pendingDomain.get('_headers'), /X-Robots-Tag: noindex, nofollow/);
+assert.match(pendingDomain.get('_headers'), /Strict-Transport-Security: max-age=31536000/);
+for (const links of Object.values(routes)) {
+  for (const route of links.values()) {
+    const page = pendingDomain.get(route.slice(1) + 'index.html');
+    assert.match(page, /<meta name="robots" content="noindex, nofollow">/);
+    assert.doesNotMatch(page, /<link rel="(?:canonical|alternate)"|<meta property="og:(?:url|image)"/);
+    assert.ok(!page.includes(origin));
+  }
+}
+assert.match(pendingDomain.get('en/privacy/index.html'), /English privacy notice test fixture/);
+assert.match(pendingDomain.get('kontakt/index.html'), /mailto:fixture@step2part.de/);
+assert.match(pendingDomain.get('index.html'), /<nav class="desktop-nav"/);
+assert.doesNotMatch(pendingDomain.get('impressum.html'), /rel="canonical"/);
+const wordmark = render(wordmarkRelease, true, true);
+for (const file of ['index.html', 'en/index.html']) {
+  const html = wordmark.get(file);
+  assert.equal(html.split('<span translate="no">Isolated release fixture</span>').length, 3);
+  assert.doesNotMatch(html, /rel="icon"|step2automation-icon\.svg|class="brand-logo"/);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const organization = graph.find(item => item['@type'] === 'Organization');
+  assert.equal(organization.name, wordmarkRelease.companyName);
+  assert.ok(!Object.hasOwn(organization, 'logo'));
+}
 
 const project = path.resolve(__dirname, '..');
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'step2automation-release-'));
@@ -95,9 +154,11 @@ try {
   assert.equal(netlifyPreview.status, 0, netlifyPreview.stderr);
   assert.doesNotMatch(fs.readFileSync(path.join(fixture, 'dist-staging', 'projektanfrage', 'index.html'), 'utf8'), /action="\/api\/project-request"/);
   assert.match(fs.readFileSync(path.join(fixture, 'dist-staging', '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
-  fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify({ ...released, projectIntake: false }));
+  fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify(wordmarkRelease));
   const netlifyResult = netlifyRelease();
   assert.equal(netlifyResult.status, 0, netlifyResult.stderr);
+  assert.ok(!fs.existsSync(path.join(output, '.htaccess')));
+  assert.ok(!fs.existsSync(path.join(output, previewIcon)));
   assert.match(fs.readFileSync(path.join(output, '_redirects'), 'utf8'), /^\/impressum\.html \/impressum\/ 301!$/m);
   assert.match(fs.readFileSync(path.join(output, 'projektanfrage', 'index.html'), 'utf8'), /mailto:fixture@step2part.de/);
   console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
