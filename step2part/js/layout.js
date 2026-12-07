@@ -109,7 +109,10 @@
     }
   }[lang];
 
-  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function labelMarkup(text){
+    return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="keep-word">$&</span>');
+  }
 
   function logoMarkup(modifier) {
     var extraClass = modifier ? " " + modifier : "";
@@ -123,11 +126,11 @@
     var megaId = "mega-" + group.id;
     var rows = group.items.map(function(it){
       var active = it[0] === file ? " aria-current=\"page\"" : "";
-      return '<a href="'+pageHref(it[0])+'"'+active+'>'+esc(it[1][lang])+'<small>'+esc(it[2][lang])+'</small></a>';
+      return '<a href="'+pageHref(it[0])+'"'+active+'>'+labelMarkup(it[1][lang])+'<small>'+labelMarkup(it[2][lang])+'</small></a>';
     }).join("");
     return '<li class="has-mega" data-group="'+group.id+'">'
-      + '<a class="nav-link" href="'+pageHref(group.items[0][0])+'" aria-controls="'+megaId+'" aria-expanded="false">'+esc(group.label[lang])+'<i class="chev" aria-hidden="true"></i></a>'
-      + '<div class="mega" id="'+megaId+'"><div class="mega-grid"><span class="mega-title">'+esc(group.title[lang])+'</span>'+rows+'</div></div>'
+      + '<a class="nav-link" href="'+pageHref(group.items[0][0])+'" aria-controls="'+megaId+'" aria-expanded="false">'+labelMarkup(group.label[lang])+'<i class="chev" aria-hidden="true"></i></a>'
+      + '<div class="mega" id="'+megaId+'"><div class="mega-grid"><span class="mega-title">'+labelMarkup(group.title[lang])+'</span>'+rows+'</div></div>'
       + '</li>';
   }
 
@@ -135,7 +138,7 @@
     if (!group.direct) return buildMega(group);
     var active = file.startsWith(group.direct) ? " active" : "";
     var current = file === group.direct ? " aria-current=\"page\"" : "";
-    return '<li data-group="'+group.id+'"><a class="nav-link'+active+'" href="'+pageHref(group.direct)+'"'+current+'>'+esc(group.label[lang])+'</a></li>';
+    return '<li data-group="'+group.id+'"><a class="nav-link'+active+'" href="'+pageHref(group.direct)+'"'+current+'>'+labelMarkup(group.label[lang])+'</a></li>';
   }
 
   var enHref = (isEN ? "./" : "en/") + file;
@@ -177,14 +180,14 @@
   // ---- FOOTER -----------------------------------------------------------
   function footerLinks(groupId){
     var g = NAV.filter(function(x){return x.id===groupId;})[0];
-    return g.items.map(function(it){ return '<li><a href="'+pageHref(it[0])+'">'+esc(it[1][lang])+'</a></li>'; }).join("");
+    return g.items.map(function(it){ return '<li><a href="'+pageHref(it[0])+'">'+labelMarkup(it[1][lang])+'</a></li>'; }).join("");
   }
   var footer =
     '<div class="container">'
     + '<div class="footer-top">'
     +   '<div class="footer-brand">'
     +     logoMarkup("logo--footer")
-    +     '<p>'+T.footerAbout+'</p>'
+    +     '<p>'+labelMarkup(T.footerAbout)+'</p>'
     +     '<div class="footer-social" style="margin-top:18px">'
     +       '<a href="mailto:office@step2part.de" aria-label="'+T.email+'">@</a>'
     +     '</div>'

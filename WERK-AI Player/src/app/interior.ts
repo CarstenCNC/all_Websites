@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { PageKey, pages } from './content';
 import { Icon } from './icon';
+import { Words } from './words';
 import { RouteKey, site } from './navigation';
 import { PageBase } from './page-base';
 
@@ -27,7 +28,7 @@ const pageIcons: Partial<Record<PageKey, string>> = {
 
 @Component({
   selector: 'werk-interior',
-  imports: [Icon],
+  imports: [Icon, Words],
   templateUrl: './interior.html'
 })
 export class Interior extends PageBase {

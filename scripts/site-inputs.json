@@ -9,5 +9,7 @@
     "werk-ai-player": "WERK-AI Player",
     "werk-ai-studio": "WERK-AI Studio"
   },
-  "sharedInputs": {}
+  "sharedInputs": {
+    "scripts/keep-words.cjs": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-studio"]
+  }
 }

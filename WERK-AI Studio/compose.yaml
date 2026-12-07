@@ -3,6 +3,8 @@ services:
     image: werk-ai-studio:${STUDIO_IMAGE_TAG:-local}
     build:
       context: .
+      additional_contexts:
+        typography: ../scripts
       args:
         SITE_ORIGIN: ${SITE_ORIGIN:-}
         SITE_INDEXABLE: ${SITE_INDEXABLE:-false}

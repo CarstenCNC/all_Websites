@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { Icon } from './icon';
+import { Words } from './words';
 import { site } from './navigation';
 import { PageBase } from './page-base';
 
@@ -49,7 +50,7 @@ const profiles: { name: string; question: Localized; answer: Localized; source: 
 
 @Component({
   selector: 'werk-home',
-  imports: [Icon],
+  imports: [Icon, Words],
   templateUrl: './home.html'
 })
 export class Home extends PageBase {

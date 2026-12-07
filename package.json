@@ -4,7 +4,7 @@
   "engines": { "node": "24.x" },
   "scripts": {
     "build": "node scripts/run-sites.mjs build",
-    "check": "node --test scripts/netlify-ignore.test.mjs && node scripts/run-sites.mjs check",
+    "check": "node --test scripts/keep-words.test.mjs scripts/netlify-ignore.test.mjs && node scripts/run-sites.mjs check",
     "build:step2part": "npm --prefix step2part run package:netlify",
     "preview:step2part": "npm --prefix step2part run package:netlify:preview",
     "build:step2automation": "npm --prefix step2automation run package:production -- --netlify",

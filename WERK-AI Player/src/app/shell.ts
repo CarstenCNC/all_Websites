@@ -1,11 +1,12 @@
 import { Component, input, signal } from '@angular/core';
 import type { Language } from './content';
 import { Icon } from './icon';
+import { Words } from './words';
 import { footer, label, path, primary, RouteKey, site, translate } from './navigation';
 
 @Component({
   selector: 'werk-shell',
-  imports: [Icon],
+  imports: [Icon, Words],
   templateUrl: './shell.html'
 })
 export class Shell {

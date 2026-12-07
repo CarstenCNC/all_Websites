@@ -1,6 +1,7 @@
 const { topics } = require('../content/topics.mjs');
 const { knowledge } = require('../content/knowledge.mjs');
 const { homeContent, homeBody } = require('../content/home.js');
+const { keepWords } = require('../../scripts/keep-words.cjs');
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -95,6 +96,12 @@ function linkList(entries, lang, classes = '') {
     `<li><a href="${canonical(entry, lang)}">${escape(entry[lang].title)}</a></li>`).join('')}</ul>`;
 }
 
+function legalCopy(text) {
+  // A URL may wrap between its host and its path segments. Its text stays copyable.
+  return escape(text).replace(/https:\/\/[^\s<>]+/g, url =>
+    url.replace(/https:\/\/[^/]+|\/[^/]*/g, part => `<span class="url-part">${part}</span>`));
+}
+
 function renderPage(page, lang, all, config, origin) {
   const localized = page[lang];
   const ui = labels[lang];
@@ -124,13 +131,14 @@ function renderPage(page, lang, all, config, origin) {
   const relatedLinks = localized.related?.map(byId).filter(Boolean) || related;
   const sourcesList = localized.sources?.length ? `<section class="prose-section"><h2>${ui.sources}</h2><ul>${localized.sources.map(source =>
     `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')}</ul></section>` : '';
-  const articleBody = `<div class="page-head"><div class="container">${breadcrumb}<h1>${escape(localized.title)}</h1>
+  const headingClass = /\S{17}/u.test(localized.title) ? ' class="long-title"' : '';
+  const articleBody = `<div class="page-head"><div class="container">${breadcrumb}<h1${headingClass}>${escape(localized.title)}</h1>
     <p class="lead">${escape(localized.description)}</p></div></div>
     <div class="container article-layout"><div class="prose">
     ${(localized.sections || []).map(section => `<section class="prose-section"><h2>${escape(section.title)}</h2>
       ${section.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</section>`).join('')}
     ${localized.calculatorMarkup || ''}
-    ${localized.legalText ? `<div class="legal-text">${escape(localized.legalText)}</div>` : ''}
+    ${localized.legalText ? `<div class="legal-text">${legalCopy(localized.legalText)}</div>` : ''}
     ${page.id === 'contact' ? contactBody(config, lang) : ''}
     ${sourcesList}
     ${hub === page && relatedLinks.length ? linkList(relatedLinks, lang, 'topic-links') : ''}
@@ -189,7 +197,7 @@ function renderPage(page, lang, all, config, origin) {
 </body>
 </html>
 `;
-  return { html: html.replace(/^[ \t]+$/gm, ''), schema };
+  return { html: keepWords(html.replace(/^[ \t]+$/gm, '')), schema };
 }
 
 function structuredData(page, lang, config, origin, trail) {

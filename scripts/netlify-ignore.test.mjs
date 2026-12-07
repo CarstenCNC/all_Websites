@@ -43,7 +43,7 @@ test('Netlify ignore decisions against real Git history (local simulation)', asy
   copyFileSync(new URL('./netlify-ignore.mjs', import.meta.url), join(cwd, 'scripts', 'netlify-ignore.mjs'));
   write('scripts/site-inputs.json', JSON.stringify({
     ...inputs,
-    sharedInputs: { 'packages/ui/': ['step2part', 'werk-core'] }
+    sharedInputs: { ...inputs.sharedInputs, 'packages/ui/': ['step2part', 'werk-core'] }
   }));
   const all = Object.keys(inputs.sites);
   const initial = commit('README.md');
@@ -61,6 +61,8 @@ test('Netlify ignore decisions against real Git history (local simulation)', asy
   await t.test('D: shared component rebuilds precisely its registered consumers', () => {
     const before = git('rev-parse', 'HEAD');
     expectBuilds(before, commit('packages/ui/button.js'), ['step2part', 'werk-core']);
+    const sharedFileBase = git('rev-parse', 'HEAD');
+    expectBuilds(sharedFileBase, commit('scripts/keep-words.cjs'), inputs.sharedInputs['scripts/keep-words.cjs']);
   });
   await t.test('E: central scripts and root lockfile rebuild all, local lockfile rebuilds one', () => {
     const before = git('rev-parse', 'HEAD');

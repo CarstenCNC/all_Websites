@@ -55,7 +55,7 @@ export const pages = [
     ]], ['agents', 'workflow', 'purchasing', 'security']),
 
   page('workflow', 'platform',
-    ['workflow-automatisierung', 'KI-Workflow-Automatisierung', 'Strukturieren Sie wiederkehrende Arbeit mit Auslösern, Bearbeitungsschritten, Zuständigkeiten und Freigaben.', [
+    ['workflow-automatisierung', 'Workflows mit KI automatisieren', 'Strukturieren Sie wiederkehrende Arbeit mit Auslösern, Bearbeitungsschritten, Zuständigkeiten und Freigaben.', [
       ['Wie ein Ablauf entsteht', 'Definierte Schritte verbinden zum Beispiel einen Eingang mit einer Prüfung und einer Aufgabe. Der Workflow-Manager dient zum Modellieren und Testen von Abläufen im Betreiberbetrieb. Verfügbare Auslöser und Aktionen hängen von der jeweiligen Installation ab.'],
       ['Wo Menschen eingreifen', 'Eine Lieferantenanfrage lässt sich als Entwurf vorbereiten und zur Sichtung an den Einkauf geben. Vor einem Versand prüft die zuständige Person Kontaktdaten, Inhalt und Zweck.'],
     ]],

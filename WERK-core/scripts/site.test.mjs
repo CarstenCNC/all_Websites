@@ -16,8 +16,11 @@ async function htmlFiles(folder) {
 }
 
 test('Preview isolation, approved release and every published language route', async (context) => {
-  const project = await mkdtemp(join(tmpdir(), 'werk-core-test-'));
-  context.after(() => rm(project, { recursive: true, force: true }));
+  const workspace = await mkdtemp(join(tmpdir(), 'werk-core-test-'));
+  const project = join(workspace, 'WERK-core');
+  context.after(() => rm(workspace, { recursive: true, force: true }));
+  await mkdir(join(workspace, 'scripts'));
+  await cp(join(root, '..', 'scripts', 'keep-words.cjs'), join(workspace, 'scripts', 'keep-words.cjs'));
   for (const dir of ['content', 'scripts', 'static']) await cp(join(root, dir), join(project, dir), { recursive: true });
   const checkedInCopy = join(project, 'content', 'legal.json');
   const originalCopy = await readFile(checkedInCopy, 'utf8');

@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { Icon } from './icon';
+import { Words } from './words';
 import { site } from './navigation';
 import { PageBase } from './page-base';
 
 @Component({
   selector: 'werk-inquiry',
-  imports: [Icon],
+  imports: [Icon, Words],
   templateUrl: './inquiry.html'
 })
 export class Inquiry extends PageBase {

@@ -47,8 +47,10 @@ test('company cards offer direct localised websites and distinct holding profile
 });
 
 test('preview and production build and check all generated pages', async () => {
-  const tmp = await mkdtemp(path.join(os.tmpdir(), 'step2-industries-test-'));
+  const workspace = await mkdtemp(path.join(os.tmpdir(), 'step2-industries-test-'));
+  const tmp = path.join(workspace, 'step2industrie');
   try {
+    await cp(path.join(root, '../scripts/keep-words.cjs'), path.join(workspace, 'scripts/keep-words.cjs'));
     await Promise.all(['assets', 'public', 'src', 'tools'].map(dir =>
       cp(path.join(root, dir), path.join(tmp, dir), { recursive: true })
     ));
@@ -146,7 +148,7 @@ test('preview and production build and check all generated pages', async () => {
     }
     assert.match(await read(path.join(dist, '_headers')), /Strict-Transport-Security/);
   } finally {
-    await rm(tmp, { recursive: true, force: true });
+    await rm(workspace, { recursive: true, force: true });
   }
 });
 

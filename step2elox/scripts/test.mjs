@@ -133,8 +133,10 @@ function checkOutput(files) {
 }
 
 test('step2elox publishes isolated webroots and preserves them on build failure', async t => {
-  const fixture = await mkdtemp(join(tmpdir(), 'step2elox-build-test-'));
-  t.after(() => rm(fixture, { recursive: true, force: true }));
+  const workspace = await mkdtemp(join(tmpdir(), 'step2elox-build-test-'));
+  const fixture = join(workspace, 'step2elox');
+  t.after(() => rm(workspace, { recursive: true, force: true }));
+  await cp(join(project, '../scripts/keep-words.cjs'), join(workspace, 'scripts/keep-words.cjs'));
   const excluded = new Set([published, preview, 'node_modules', '.git', '.netlify']);
   await cp(project, fixture, { recursive: true, filter: source =>
     !excluded.has(relative(project, source).split(sep)[0])
