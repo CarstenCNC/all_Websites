@@ -2,11 +2,12 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { buildPages, canonical } = require('./render-site.js');
-const publicAssets = new Set(require('./public-files.js').map(file => '/' + file));
+const { publicFiles } = require('./public-files.js');
 
 const root = fs.realpathSync(path.resolve(__dirname, '..'));
 const port = Number(process.env.PORT || 4175);
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
+const publicAssets = new Set(publicFiles(config).map(file => '/' + file));
 const headerLines = fs.readFileSync(path.join(root, '_headers'), 'utf8');
 const redirectRules = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
 const types = {

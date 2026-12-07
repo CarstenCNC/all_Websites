@@ -1,11 +1,16 @@
-module.exports = [
-  'assets/brand/step2calc-icon.svg',
-  'assets/brand/step2calc-logo.svg',
-  'assets/fonts/inter-latin.woff2',
-  'assets/fonts/OFL-Inter.txt',
-  'assets/visuals/feature-tree-light.png',
-  'assets/visuals/mixed-holes.png',
-  'css/style.css',
-  'js/main.js',
-  'js/machine-rate.js'
-];
+const homeScreenshot = 'assets/visuals/feature-tree-light.png';
+
+function showsHomeScreenshot(config) {
+  return config.homeScreenshotApproved === true || config.showDevelopmentMedia === true;
+}
+
+function publicFiles(config) {
+  const files = ['assets/fonts/inter-latin.woff2', 'assets/fonts/OFL-Inter.txt',
+    'css/style.css', 'js/main.js', 'js/machine-rate.js'];
+  if (config.logoUrl) files.push('assets/brand/step2calc-icon.svg', 'assets/brand/step2calc-logo.svg');
+  if (showsHomeScreenshot(config)) files.push(homeScreenshot);
+  if (config.showDevelopmentMedia === true) files.push('assets/visuals/mixed-holes.png');
+  return files;
+}
+
+module.exports = { homeScreenshot, showsHomeScreenshot, publicFiles };

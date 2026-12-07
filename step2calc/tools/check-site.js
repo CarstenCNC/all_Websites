@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { buildPages, canonical } = require('./render-site.js');
+const { homeScreenshot, showsHomeScreenshot } = require('./public-files.js');
 
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
@@ -44,8 +45,12 @@ for (const page of pages) {
     }
     assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}|%%[A-Z_]+%%/);
     if (!config.siteUrl || config.domainReady === false) assert.match(html, /name="robots" content="noindex, nofollow"/);
+    if (route === '/' || route === '/en/') {
+      assert.equal(html.includes(homeScreenshot), showsHomeScreenshot(config), route);
+      assert.equal(/class="container hero-layout"/.test(html), showsHomeScreenshot(config), route);
+      assert.equal(html.includes('assets/visuals/mixed-holes.png'), config.showDevelopmentMedia === true, route);
+      assert.equal(html.includes('class="feature-detail"'), config.showDevelopmentMedia === true, route);
+    }
   }
 }
-const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.equal(home.includes('assets/visuals/feature-tree-light.png'), config.showDevelopmentMedia === true);
 console.log('Verified localized titles, descriptions, internal URLs, language switches and anchors for ' + pages.length * 2 + ' pages.');

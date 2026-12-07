@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { buildPages, renderPage, canonical, escape } = require('./render-site.js');
-const publicFiles = require('./public-files.js');
+const { publicFiles } = require('./public-files.js');
 const { filePreviewLinks } = require('./file-preview-links.js');
 
 const root = path.resolve(__dirname, '..');
@@ -12,6 +12,7 @@ const pack = args.has('--package');
 const staging = args.has('--staging');
 const netlify = args.has('--netlify');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
+const assets = publicFiles(config);
 
 function originFor(value) {
   try {
@@ -31,7 +32,7 @@ if (staging && (pack || check || args.has('--production'))) errors.push('Run --s
 if (config.siteUrl && !origin) errors.push('siteUrl must be a confirmed HTTPS origin');
 if (config.domainReady !== undefined && typeof config.domainReady !== 'boolean') errors.push('domainReady must be a boolean');
 if (config.industriesUrl && !originFor(config.industriesUrl)) errors.push('industriesUrl must be a confirmed HTTPS origin');
-if (config.logoUrl && !publicFiles.some(file => file.startsWith('assets/brand/') && config.logoUrl === '/' + file)) {
+if (config.logoUrl && !assets.some(file => file.startsWith('assets/brand/') && config.logoUrl === '/' + file)) {
   errors.push('logoUrl must refer to a packaged local brand asset');
 }
 if (config.contactEmail && !/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(config.contactEmail)) errors.push('Invalid contactEmail');
@@ -154,9 +155,7 @@ if (pack || staging) {
       if (netlify && file === '.htaccess') continue;
       writeOutput(path.join(webroot, file), content);
     }
-    for (const file of publicFiles) {
-      if (config.showDevelopmentMedia !== true && file.startsWith('assets/visuals/')) continue;
-      if (!config.logoUrl && file.startsWith('assets/brand/')) continue;
+    for (const file of assets) {
       const destination = path.join(webroot, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(root, file), destination);

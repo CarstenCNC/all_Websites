@@ -5,6 +5,7 @@ const { spawn, execFileSync } = require('node:child_process');
 const { once } = require('node:events');
 const { buildPages, canonical } = require('./render-site.js');
 const { createFixture } = require('./release-fixture.js');
+const { homeScreenshot } = require('./public-files.js');
 
 const configured = process.argv.includes('--configured');
 let chromium;
@@ -31,12 +32,56 @@ async function startServer(fixture) {
   return { server, url };
 }
 
+async function checkHomeMedia(page) {
+  const route = new URL(page.url()).pathname;
+  const figure = page.locator('.hero-layout .product-figure');
+  const image = figure.locator('img');
+  assert.equal(await image.evaluate(element => element.src), new URL('/' + homeScreenshot, page.url()).href, route);
+  assert.ok(await image.getAttribute('alt'), route);
+  assert.ok(await figure.locator('figcaption').isVisible(), route);
+  assert.ok(await image.evaluate(async element => {
+    await element.decode();
+    return element.naturalWidth === 1440 && element.naturalHeight === 1080;
+  }), route);
+
+  const detail = page.locator('.feature-detail');
+  assert.equal(await detail.count(), configured ? 1 : 0, route);
+  if (configured) {
+    await detail.locator('summary').click();
+    assert.ok(await detail.evaluate(element => element.open), route);
+    assert.ok(await detail.locator('img').evaluate(async element => {
+      await element.decode();
+      return element.naturalWidth === 1280;
+    }), route);
+  }
+
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 860 });
+    const label = `${route} at ${width}px`;
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), label + ' has horizontal overflow');
+    const photo = await image.boundingBox();
+    const copy = await page.locator('.hero-copy').boundingBox();
+    assert.ok(photo && copy, label + ' must show the hero image and copy');
+    assert.ok(photo.x >= 0 && photo.x + photo.width <= width, label + ' crops the image');
+    assert.ok(Math.abs(photo.height - photo.width * 1080 / 1440) < 2, label + ' must preserve the image aspect ratio');
+    if (width <= 920) {
+      assert.ok(photo.y >= copy.y + copy.height, label + ' must stack the image below the copy');
+    } else {
+      assert.ok(photo.x >= copy.x + copy.width, label + ' must place the image beside the copy');
+    }
+  }
+}
+
 async function checkBrowser() {
   const fixture = createFixture();
   let browser;
   let server;
   try {
     if (configured) fixture.approve();
+    else {
+      fixture.config.homeScreenshotApproved = true;
+      fixture.save();
+    }
     const { temp, config } = fixture;
     execFileSync(process.execPath, [path.join(temp, 'tools/build-site.js')], { stdio: 'inherit' });
     const running = await startServer(fixture);
@@ -58,30 +103,29 @@ async function checkBrowser() {
     const legacy = await fetch(base + '/impressum.html', { redirect: 'manual' });
     assert.equal(legacy.status, 301);
     assert.equal(legacy.headers.get('location'), '/impressum/');
-    const screenshot = await fetch(base + '/assets/visuals/feature-tree-light.png', { method: 'HEAD' });
+    const screenshot = await fetch(base + '/' + homeScreenshot);
+    assert.equal(screenshot.status, 200);
     assert.equal(screenshot.headers.get('content-type'), 'image/png');
+    assert.deepEqual(Buffer.from(await screenshot.arrayBuffer()), fs.readFileSync(path.join(temp, homeScreenshot)));
+    const detail = await fetch(base + '/assets/visuals/mixed-holes.png', { method: 'HEAD' });
+    assert.equal(detail.status, configured ? 200 : 404);
 
     browser = await chromium.launch({ channel: 'chrome', headless: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('console', message => {
+      const { url } = message.location();
+      // Chrome requests its default favicon even when the site supplies no approved brand assets.
+      if (url === base + '/favicon.ico' && !config.logoUrl) return;
+      if (message.type() === 'error') errors.push(`${url}: ${message.text()}`);
+    });
     await page.goto(base + '/');
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('class'), 'skip-link');
     await page.keyboard.press('Enter');
     assert.equal(await page.locator(':focus').getAttribute('id'), 'main-content');
-    assert.ok(await page.locator('.product-image img').evaluate(image => image.complete && image.naturalWidth === 1440));
-    await page.locator('.feature-detail summary').click();
-    assert.ok(await page.locator('.feature-detail').evaluate(details => details.open));
-    assert.ok(await page.locator('.feature-detail img').evaluate(async image => {
-      await image.decode();
-      return image.naturalWidth === 1280;
-    }));
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 860 });
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Overflow at ' + width);
-    }
+    await checkHomeMedia(page);
     await page.setViewportSize({ width: 390, height: 844 });
     const menuButton = page.getByRole('button', { name: 'Menü' });
     await menuButton.focus();
@@ -93,6 +137,7 @@ async function checkBrowser() {
     await page.getByRole('link', { name: 'English' }).click();
     assert.equal(new URL(page.url()).pathname, '/en/');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await checkHomeMedia(page);
 
     const calc = buildPages(config).find(entry => entry.id === 'machine-hour-rate');
     for (const lang of ['de', 'en']) {

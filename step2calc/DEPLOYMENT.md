@@ -4,7 +4,7 @@
 
 Das Monorepo-Projekt ist für `step2calc-web` vorbereitet. Netlify baut mit `npm --prefix step2calc run package:netlify && npm --prefix step2calc test` und veröffentlicht `step2calc/dist`. Der Übergangsstand nutzt `domainReady: false`, sendet `noindex` als HTTP-Header und Meta-Angabe und liefert eine leere Sitemap. Canonicals und Domain-Metadaten werden erst für die bestätigte Unternehmensdomain erzeugt. Die [Netlify-Projektübersicht](../NETLIFY_PROJECTS.md) dokumentiert die Einrichtung.
 
-Der Erststand enthält deutsch-englische Rechtstexte, die freigegebene Textmarke und den E-Mail-Projektkontakt. Entwicklungsaufnahmen bleiben mit `showDevelopmentMedia: false` vom Paket ausgeschlossen. Die spätere Aufnahme erfordert `developmentMediaApproved`. Eine konfigurierte Bildmarke erfordert `logoApproved`. Im Netlify-Paket übernehmen erzwungene 301-Regeln die beiden rechtlichen Altpfade. Die Beta- und Anwendungsumgebungen haben eigene Deployments und Freigaben.
+Die Startseiten zeigen mit `homeScreenshotApproved: true` die freigegebene Aufnahme `feature-tree-light.png` mit zwei hervorgehobenen Bohrungen. HTML und Paket verwenden dieselbe Bildauswahl. Der vollständige Satz von Entwicklungsaufnahmen verlangt weiterhin `showDevelopmentMedia: true` und im Produktionsbuild `developmentMediaApproved: true`. Eine konfigurierte Bildmarke erfordert `logoApproved`. Im Netlify-Paket übernehmen erzwungene 301-Regeln die beiden rechtlichen Altpfade. Die Beta- und Anwendungsumgebungen haben eigene Deployments und Freigaben.
 
 ## Bestehende Infrastruktur
 

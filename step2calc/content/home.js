@@ -1,3 +1,5 @@
+const { homeScreenshot, showsHomeScreenshot } = require('../tools/public-files.js');
+
 const homeContent = {
   de: {
     slug: '',
@@ -87,9 +89,10 @@ const copy = {
 function homeBody(lang, url, escape, config) {
   const c = copy[lang];
   const e = escape;
+  const showScreenshot = showsHomeScreenshot(config);
   return `
     <section class="hero" id="software">
-      <div class="container${config.showDevelopmentMedia === true ? ' hero-layout' : ''}">
+      <div class="container${showScreenshot ? ' hero-layout' : ''}">
         <div class="hero-copy">
           <h1>${e(homeContent[lang].title)}</h1>
           <p class="brand-line">${e(c.promise)}</p>
@@ -99,8 +102,8 @@ function homeBody(lang, url, escape, config) {
             <a class="text-action" href="#prozess">${e(c.workflow)} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        ${config.showDevelopmentMedia === true ? `<figure class="product-figure">
-          <div class="product-image"><img src="/assets/visuals/feature-tree-light.png" width="1440" height="1080" alt="${e(c.heroAlt)}" fetchpriority="high"></div>
+        ${showScreenshot ? `<figure class="product-figure">
+          <div class="product-image"><img src="/${homeScreenshot}" width="1440" height="1080" alt="${e(c.heroAlt)}" fetchpriority="high"></div>
           <figcaption>${e(c.caption)}</figcaption>
         </figure>` : ''}
       </div>
