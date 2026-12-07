@@ -118,6 +118,12 @@ test('Preview isolation, approved release and every published language route', a
   await writeFile(checkedInCopy, originalCopy);
   result = build(['--netlify', '--release']);
   assert.equal(result.status, 0, result.stderr);
+  assert.equal(opening(await read('sitemap.xml'), 'loc'), entries.size);
+  assert.match(await read('index.html'), /<link rel="canonical" href="https:\/\/www\.werk-core\.de\/"/);
+
+  await writeFile(checkedInCopy, JSON.stringify({ ...JSON.parse(originalCopy), domainReady: false }));
+  result = build(['--netlify', '--release']);
+  assert.equal(result.status, 0, result.stderr);
   assert.equal(await read('robots.txt'), 'User-agent: *\nDisallow: /\n');
   assert.doesNotMatch(await read('sitemap.xml'), /<loc>|xhtml:link/);
   assert.match(await read('_headers'), /Strict-Transport-Security: max-age=31536000\n  X-Robots-Tag: noindex, nofollow/);
