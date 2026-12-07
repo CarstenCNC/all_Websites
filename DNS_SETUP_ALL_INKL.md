@@ -4,6 +4,8 @@ Stand 6. Dezember 2026. Die Domains und ihre DNS-Zonen bleiben bei ALL-INKL. Die
 
 ## Beobachteter Stand
 
+Nachtrag vom 7. Dezember 2026. Das Monorepo-Projekt für step2part ist unter [step2part-web.netlify.app](https://step2part-web.netlify.app/) erreichbar. Die Unternehmensdomain ist dem neuen Projekt noch nicht zugeordnet. Für einen späteren Cutover die projektbezogenen DNS-Vorgaben erst nach Hinzufügen der Domain im Netlify-Dashboard erfassen.
+
 Für die auflösbaren Stammdomains lieferte Google Public DNS die ALL-INKL-Nameserver `ns5.kasserver.com` und `ns6.kasserver.com`. Bei den aufgeführten Website-Hosts gab es keine IPv6-Adresse.
 
 | Website | Stammdomain und öffentlicher DNS-Stand | `www` und HTTPS | Primärdomain für Netlify |

@@ -37,4 +37,13 @@ Der offizielle Netlify-Resolver `@netlify/config@25.8.1` löste offline sieben P
 | Umbenennung zwischen Website-Verzeichnissen | Quell- und Zielprojekt bauen. |
 | Produktionsbuild stoppt mit fehlender Freigabe | Root-Befehl meldet Exit-Code 1 und prüft trotzdem die weiteren Websites. |
 
-Die kontoseitige GitHub-Verknüpfung, Netlify-CDN-Auslieferung, echte Build- und Skip-Ereignisse, Rollbacks sowie benutzerdefinierte Domains und TLS werden beim Einrichten der Netlify-Projekte abgenommen. [Deployment-Schritte](DEPLOYMENT.md)
+## Öffentliche Abnahme von step2part am 7. Dezember 2026
+
+Netlify meldete den Produktionsdeploy von `main`, Commit `8f96512a09bf`, am 7. Dezember 2026 um 13:57:57 UTC als veröffentlicht. Die GitHub-App ist mit `CarstenCNC/all_Websites` verbunden. Die folgenden Prüfungen liefen anonym gegen die öffentliche Projektadresse. [Deploy-Protokoll](https://app.netlify.com/projects/step2part-web/deploys/6b16bb48fe08c45c85b8e423)
+
+- Alle 60 Sitemap-URLs lieferten HTTP 200 mit passendem Canonical auf `https://step2part.de`.
+- Beide Sprachfassungen von Startseite, Impressum, Datenschutz, Vertragsinformationen, Kontakt und Maschinenpark lieferten HTTP 200 mit CSP und MIME-Schutz. Der Legacy-Pfad `/cnc-zerspanung/` antwortete mit HTTP 301.
+- Anfragen nach Paketmanifest, Website-Konfiguration, Release-Skript, Git-Konfiguration, Intake-API und unbekannter englischer Seite lieferten HTTP 404.
+- Je sechs Routen bestanden den öffentlichen Desktop- und Mobiltest in Chrome. Die Rechtslinks waren im Footer erreichbar. Der Browser verzeichnete dabei keine JavaScript-Fehler oder externen Ressourcenabrufe.
+
+Die Umschaltung und TLS-Abnahme der Unternehmensdomain sind für einen separaten Termin vorgesehen. [Deployment-Schritte](DEPLOYMENT.md)
