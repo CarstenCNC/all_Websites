@@ -25,7 +25,10 @@ for (const relative of pageFiles()) {
   assert(!titles.has(key), "Duplicate title: " + title);
   titles.add(key);
   assert(html.match(/<meta name="description" content="[^"]+"/), relative + " description");
-  assert(html.includes("<noscript data-navigation>"), relative + " no-script navigation");
+  const fallback = html.match(/<noscript data-navigation>([\s\S]*?)<\/noscript>/)?.[1];
+  assert(fallback, relative + " no-script navigation");
+  assert(fallback.includes('href="impressum.html"'), relative + " no-script legal notice link");
+  assert(fallback.includes('href="datenschutz.html"'), relative + " no-script privacy link");
   assert(html.includes(`<meta property="og:url" content="${url}">`), relative + " social URL");
   const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const graph = schemas.find(schema => schema["@graph"])?.["@graph"];

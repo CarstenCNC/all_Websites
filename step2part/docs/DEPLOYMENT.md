@@ -2,6 +2,8 @@
 
 ## Netlify im gemeinsamen Repository
 
+Für den Betrieb der statischen Website bei Netlify ist Carsten Glaesener der Ansprechpartner. Domainregistrierung und DNS liegen bei ALL-INKL. Eine spätere Umschaltung der Unternehmensdomain wird separat beauftragt.
+
 Die aktuelle Konfiguration in [netlify.toml](../netlify.toml) verwendet `step2part` als Package Directory und `main` als Production Branch. Die Befehle zum Einrichten und Prüfen stehen in der [Projektübersicht](../../NETLIFY_PROJECTS.md). Der Produktionsbuild verwendet das bestehende Freigabe-Gate für Unternehmensdaten, Rechtstexte, Datenschutz und Hosting.
 
 Die Vorschau aus dem Monorepo verwendet den bestehenden bereinigten öffentlichen Inhalt. Der Produktionsbuild veröffentlicht aus einem separaten Webroot. Die statische Netlify-Website bietet den E-Mail-Entwurf an. Der Online-Annahmeprozess hat eine [eigene Betriebsanleitung](../services/inquiry/README.md).

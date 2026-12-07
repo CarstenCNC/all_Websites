@@ -123,9 +123,9 @@ function finalize(html, relative) {
   html = html.replace(/<noscript data-navigation>[\s\S]*?<\/noscript>/g, "");
   const language = en ? "../" + deRoute.slice(1) : "en/" + deRoute.slice(1);
   const labels = en
-    ? ["Home", "Services", "Technologies", "Industries", "Machine park", "Guidance", "Contact", "Deutsch"]
-    : ["Start", "Leistungen", "Technologien", "Branchen", "Maschinenpark", "Wissen", "Kontakt", "English"];
-  const links = ["./", "leistungen/", "technologien/", "branchen/", "maschinenpark/", "wissen/", "kontakt.html", language || "./"];
+    ? ["Home", "Services", "Technologies", "Industries", "Machine park", "Guidance", "Contact", "Legal notice", "Privacy", "Deutsch"]
+    : ["Start", "Leistungen", "Technologien", "Branchen", "Maschinenpark", "Wissen", "Kontakt", "Impressum", "Datenschutz", "English"];
+  const links = ["./", "leistungen/", "technologien/", "branchen/", "maschinenpark/", "wissen/", "kontakt.html", "impressum.html", "datenschutz.html", language || "./"];
   const nav = links.map((href, index) => `<a href="${href}">${labels[index]}</a>`).join(" · ");
   const fallback = `<noscript data-navigation><nav aria-label="${en ? "Main navigation" : "Hauptnavigation"}" class="container">${nav}</nav></noscript>`;
   html = html.replace('<header id="site-header"></header>', '<header id="site-header"></header>' + fallback);

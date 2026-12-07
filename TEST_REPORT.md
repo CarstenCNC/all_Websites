@@ -4,6 +4,8 @@ Durchgeführt am 6. Dezember 2026 unter Windows mit Node.js 24.22.1, npm 11.19.1
 
 ## Builds und Website-Tests
 
+Nachtrag vom 7. Dezember 2026 für step2part. Mit den bestätigten Unternehmensdaten, den neuen DE/EN-Rechtstexten und der betrieblichen Freigabe bestanden `npm run build:step2part`, `npm --prefix step2part test` und `npm --prefix step2part run validate:production`. Die Tabelle unten dokumentiert den vorherigen Testlauf vom 6. Dezember.
+
 `npm run check` endete mit Exit-Code 0. Alle sieben Vorschau-Builds und die Website-Tests liefen durch. Die Playwright-Suite von WERK-AI Player bestand 14 Tests mit der Netlify-Vorschau. Der bestehende Testmodus für das Produktionsartefakt bestand ebenfalls 14 Tests mit Testdaten. Die Studio-Suite prüfte zusätzlich den weiterhin separat betriebenen Node-Kontakt-Endpunkt.
 
 `npm run build` versuchte in einer isolierten Kopie jeden konfigurierten Produktionsbuild einzeln und endete erwartungsgemäß mit Exit-Code 1. In der Spalte **Testartefakt** steht die separate Prüfung mit lokalen Testdaten, die die jeweiligen Release-Bedingungen erfüllen.

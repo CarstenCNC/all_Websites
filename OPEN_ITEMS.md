@@ -2,7 +2,7 @@
 
 | Website | Ausstehende Freigaben bzw. Eingaben |
 | --- | --- |
-| step2part | Freigaben für Unternehmensdaten, Recht, Datenschutz und Hosting sowie freigegebene Datenschutz-/AGB-Fassungen auf Deutsch und Englisch. |
+| step2part | Betriebskontakt Carsten Glaesener. Produktionsfreigabe für die Netlify-Projektadresse erteilt. Die separate Umschaltung von `step2part.de` bedarf eines eigenen Auftrags. |
 | step2automation | Marken-/Logo-Freigabe, bilinguale Anbieterkennzeichnung, Datenschutztexte und öffentliche Domain-/DNS-Bereitstellung. Das statische Paket setzt die Kontaktlösung der Website voraus. Ein Node-Intake braucht seinen eigenen freigegebenen Betrieb. |
 | STEP2 Calc | Öffentliche Origin festlegen und Betreiber, Kontakt, Vertretung, Rechtstexte sowie Produkt-/Medienfreigabe in der Website-Konfiguration erfassen. Historisches Netlify-Projekt vor einer Wiederverwendung prüfen. |
 | STEP2 Industries | Öffentliche Origin, bestätigte Anbieter- und Kontaktdaten, bilinguale Rechtstexte und die erforderlichen redaktionellen, Struktur-, Portfolio- und Medienfreigaben erfassen. |

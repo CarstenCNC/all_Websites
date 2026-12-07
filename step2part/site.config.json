@@ -20,9 +20,9 @@
   "vatId": "DE369833166",
   "source": "https://step2part.de/impressum/",
   "verifiedOn": "2026-10-08",
-  "companyDataApproved": false,
-  "legalApproved": false,
-  "privacyApproved": false,
-  "hostingApproved": false,
+  "companyDataApproved": true,
+  "legalApproved": true,
+  "privacyApproved": true,
+  "hostingApproved": true,
   "inquiryEnabled": false
 }
