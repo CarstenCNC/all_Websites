@@ -1,0 +1,27 @@
+# Set the package directory to step2elox and leave the base at the repository root.
+[build]
+  command = "npm run preview:step2elox"
+  publish = "step2elox/dist-preview"
+  ignore = "node ./scripts/netlify-ignore.mjs 'step2elox'"
+
+[build.environment]
+  NODE_VERSION = "24.22.1"
+
+[context.production]
+  command = "npm run build:step2elox"
+  publish = "step2elox/dist"
+
+[[redirects]]
+  from = "/datenschutz/"
+  to = "/datenschutzerklaerung/"
+  status = 301
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
