@@ -5,7 +5,7 @@
 | step2part | Betriebskontakt Carsten Glaesener. Produktionsfreigabe für die Netlify-Projektadresse erteilt. Die separate Umschaltung von `step2part.de` bedarf eines eigenen Auftrags. |
 | step2automation | Die Netlify-Projektadresse ist für den öffentlichen Start mit Schriftzug und E-Mail-Anfragen freigegeben. Für den späteren Betrieb unter `step2automation.de` sind Inhaberschaft, DNS und HTTPS zu klären. Nach erfolgreicher Domainabnahme `domainReady` aktivieren. [Offene Betreiberangaben](step2automation/OPEN_ITEMS.md) |
 | STEP2 Calc | Eigene Unternehmensdomain und TLS für die Marketingwebsite separat bestätigen. Softwarezugang und Veröffentlichung weiterer Produktmedien benötigen die jeweilige Produktfreigabe. |
-| STEP2 Industries | Unternehmensdomain separat festlegen. Aussagen zu Gesellschaftsstruktur, Beteiligungen und Markenrechten sowie zusätzliche Medien vor Aufnahme belegen. |
+| STEP2 Industries | Aussagen zu Gesellschaftsstruktur, Beteiligungen und Markenrechten sowie zusätzliche Medien vor Aufnahme belegen. |
 | WERK-CORE | Eine spätere Umschaltung von `www.werk-core.de` separat mit dem Betreiber abstimmen. Die Anwendung hat eine eigene Betriebsumgebung. |
 | WERK-AI Player | Bei einer späteren Unternehmensdomain die verifizierte Origin über `SITE_URL` setzen. Download von Software oder Modellpaketen setzt eine freigegebene Version einschließlich Prüfsumme voraus. |
 | WERK-AI Studio | Bei einer späteren Unternehmensdomain die verifizierte Origin über `SITE_ORIGIN` setzen. Der öffentliche Auftritt verwendet den bestätigten E-Mail-Kontakt. |
