@@ -61,8 +61,40 @@
   gap: .25rem 1rem;
   padding-inline: clamp(.6rem, 1.4vw, 1rem);
 }
-.cell-planner .cp-viewbar { min-height: 54px; padding-block: .2rem; border-bottom: 1px solid var(--rule); }
-.cell-planner .cp-size { font-size: .79rem; }
+.cell-planner .cp-viewbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  min-height: 54px;
+  padding-block: .2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.cell-planner .cp-floor { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
+.cell-planner .cp-size {
+  width: fit-content;
+  min-height: 44px;
+  padding: .8rem 0;
+  cursor: pointer;
+  color: var(--green-deep);
+  font-size: .83rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.cell-planner .cp-floor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(4rem, 8rem)) auto;
+  align-items: end;
+  justify-content: start;
+  gap: .6rem;
+  margin: .45rem 0;
+}
+.cell-planner .cp-floor p, .cell-planner .cp-properties p, .cell-planner .cp-planning-hint {
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cell-planner .cp-floor p { margin-bottom: .65rem; }
+.cell-planner .cp-viewbar .cp-views { grid-column: 2; grid-row: 1; justify-self: end; }
 .cell-planner .cp-size strong { margin-left: .35rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .cell-planner .cp-views, .cell-planner .cp-edit-actions, .cell-planner .cp-axes {
   display: flex;
@@ -131,14 +163,17 @@
   padding: 1rem;
   border-top: 1px solid var(--rule);
 }
-.cell-planner .cp-picker, .cell-planner .cp-prices label {
+.cell-planner .cp-picker, .cell-planner .cp-prices label,
+.cell-planner .cp-floor-fields label, .cell-planner .cp-properties-body label {
   display: grid;
+  min-width: 0;
   gap: .35rem;
   color: var(--ink);
   font-weight: 650;
   font-size: .85rem;
 }
-.cell-planner .cp-picker select, .cell-planner .cp-prices input {
+.cell-planner .cp-picker select, .cell-planner .cp-prices input,
+.cell-planner .cp-floor-fields input, .cell-planner .cp-properties-body :is(input, select) {
   display: block;
   width: 100%;
   min-width: 0;
@@ -159,6 +194,26 @@
 .cell-planner .cp-axes .cp-step:last-child { border-radius: 0 3px 3px 0; }
 .cell-planner .cp-edit-actions svg { width: 16px; height: 16px; }
 .cell-planner .cp-position { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.cell-planner .cp-properties {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: .9rem;
+  margin-top: .5rem;
+}
+.cell-planner .cp-properties header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.cell-planner .cp-properties h3 { margin: 0; font-size: 1.02rem; }
+.cell-planner .cp-properties [data-variant] { color: var(--muted); font-size: .83rem; }
+.cell-planner .cp-properties-body {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem 1rem;
+  padding-top: .65rem;
+}
+.cell-planner .cp-properties-body:empty { padding: 0; }
+.cell-planner .cp-properties p { margin: .55rem 0 0; }
+.cell-planner .cp-planning-hint { margin: .75rem 0 .25rem; }
 .cell-planner .cp-costs { background: var(--page); border-top: 1px solid var(--rule); border-radius: 0 0 4px 4px; }
 .cell-planner .cp-costs summary {
   min-height: 48px;
@@ -191,10 +246,16 @@
 @media (max-width: 460px) {
   .cell-planner .cp-viewbar { gap: .1rem; padding-inline: .5rem; }
   .cell-planner .cp-views { gap: 0; }
-  .cell-planner .cp-size { font-size: .73rem; }
+  .cell-planner .cp-size { font-size: .75rem; padding-block: .3rem; }
   .cell-planner .cp-size strong { display: block; margin-left: 0; }
+  .cell-planner .cp-floor-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cell-planner .cp-floor-fields button { grid-column: 1 / -1; justify-self: start; }
   .cell-planner .cp-viewport canvas { height: clamp(225px, 69vw, 295px); }
   .cell-planner .cp-caption { align-items: start; gap: .4rem; }
   .cell-planner .cp-editor { padding: .75rem; }
   .cell-planner .cp-prices { display: grid; }
+}
+@media (max-width: 380px) {
+  .cell-planner .cp-views [data-action="top"] svg { display: none; }
+  .cell-planner .cp-floor .cp-size { max-width: calc(100% - 11.5rem); }
 }

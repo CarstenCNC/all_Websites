@@ -81,6 +81,59 @@ async function testUploadInquiry(page) {
   return ['required and invalid email', 'file filters and inline server error', 'multipart PDF accepted by staging', 'reset and reference'];
 }
 
+async function testPlannerVariants(page) {
+  const setNumber = (selector, value) => page.$eval(selector, (input, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, String(value));
+  const variant = () => page.$eval('[data-variant]', el => el.textContent);
+  const select = (field, value) => page.select('[data-option="' + field + '"]', value);
+  await page.click('.cp-floor summary');
+  await setNumber('[data-area-x]', 14);
+  await setNumber('[data-area-z]', 9);
+  await page.click('[data-action="resize"]');
+  assert.equal(await page.$eval('[data-area-size]', el => el.textContent), '14 × 9 m');
+
+  await page.click('[data-add="robot"]');
+  await select('payload', '500');
+  assert.match(await variant(), /500 kg/);
+  await select('family', 'cobot');
+  await select('payload', '50');
+  assert.match(await variant(), /Cobot 50 kg/);
+  assert.equal(await page.$eval('[data-cost]', el => el.value), '', 'Variant must have its own price');
+  await setNumber('[data-cost]', 3000);
+  await page.click('[data-action="transfer"]');
+  assert.equal(await page.$eval('#eco-investment', el => el.valueAsNumber), 4250);
+
+  await page.click('[data-add="machine"]');
+  for (const model of ['lathe', 'press', 'injection', 'inspection']) {
+    await select('model', model);
+    assert.equal(await page.$eval('[data-option="model"]', el => el.value), model);
+  }
+  await page.click('[data-add="fence"]');
+  await select('width', '1.2');
+  await select('height', '2.2');
+  assert.match(await variant(), /1[.,]2 × 2[.,]2 m/);
+  await page.click('[data-add="gate"]');
+  await select('kind', 'sliding');
+  await select('width', '2.5');
+  await select('lock', 'escape');
+  assert.match(await variant(), /Fluchtentriegelung|escape release/i);
+  await page.click('[data-add="safety"]');
+  for (const device of ['curtain', 'scanner', 'estop', 'beam']) {
+    await select('device', device);
+    assert.equal(await page.$eval('[data-option="device"]', el => el.value), device);
+  }
+  await page.click('[data-add="conveyor"]');
+  await setNumber('[data-option="length"]', 10.5);
+  await setNumber('[data-option="width"]', 1.15);
+  assert.match(await variant(), /10[.,]5 × 1[.,]15 m/);
+  await setNumber('[data-area-x]', 4);
+  await page.click('[data-action="resize"]');
+  assert.equal(await page.$eval('[data-area-size]', el => el.textContent), '14 × 9 m', 'Long conveyor must still fit');
+}
+
 async function testPlanner(page) {
   const count = () => page.$eval('[data-count]', el => Number(el.textContent));
   assert.ok(await count() > 0, 'Example cell is visible on first visit');
@@ -121,11 +174,15 @@ async function testPlanner(page) {
   await page.click('[data-action="remove"]');
   await page.click('[data-action="transfer"]');
   assert.equal(await page.$eval('#eco-investment', el => el.valueAsNumber), 1250);
+  await testPlannerVariants(page);
   if (config.contactConfirmed && config.contactEmail) {
     await page.click('[data-include]');
     const body = await page.$eval('[data-inquiry-email]', el => new URL(el.href).searchParams.get('body'));
     assert.equal(body.replace(/\r\n/g, '\n'), await page.evaluate(() => window.CellPlanner.summary()));
-    assert.match(body, /Robot/i);
+    assert.match(body, /14 × 9 m/);
+    assert.match(body, /Cobot 50 kg/);
+    assert.match(body, /Fluchtentriegelung|escape release/i);
+    assert.match(body, /10[.,]5 × 1[.,]15 m/);
     await page.click('[data-include]');
     assert.equal(await page.$eval('[data-inquiry-email]', el => el.search), '');
   }
