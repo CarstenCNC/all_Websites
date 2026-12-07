@@ -23,7 +23,8 @@ export function readSettings(env = process.env) {
   return { siteOrigin, indexable };
 }
 
-export async function build({ output = projectOutput, netlify = false, ...settings } = readSettings()) {
+export async function build({ output = projectOutput, netlify = false, production = false, ...settings } = readSettings()) {
+  const rendererSettings = { ...settings, netlify };
   if (output.href === projectOutput.href) {
     const expected = join(await realpath(root), 'dist');
     let existing;
@@ -44,9 +45,9 @@ export async function build({ output = projectOutput, netlify = false, ...settin
       const prefix = href(lang, slug).slice(1);
       const dir = prefix ? new URL(prefix, output) : output;
       await mkdir(dir, { recursive: true });
-      await writeFile(new URL('index.html', dir), renderPage(lang, slug, settings));
+      await writeFile(new URL('index.html', dir), renderPage(lang, slug, rendererSettings));
     }
-    await writeFile(new URL(`${lang === 'en' ? 'en/' : ''}404.html`, output), renderPage(lang, null, settings));
+    await writeFile(new URL(`${lang === 'en' ? 'en/' : ''}404.html`, output), renderPage(lang, null, rendererSettings));
   }
 
   const mapOrigin = settings.siteOrigin || 'http://127.0.0.1:4173';
@@ -63,8 +64,11 @@ export async function build({ output = projectOutput, netlify = false, ...settin
     ? `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${mapOrigin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (netlify) {
-    const header = settings.indexable ? 'Strict-Transport-Security: max-age=31536000' : 'X-Robots-Tag: noindex, nofollow';
-    await writeFile(new URL('_headers', output), `/*\n  ${header}\n`);
+    const headers = [
+      ...(!settings.indexable ? ['X-Robots-Tag: noindex, nofollow'] : []),
+      ...(production ? ['Strict-Transport-Security: max-age=31536000'] : []),
+    ];
+    await writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`);
   }
   console.log(`Built ${routes.length * 2} localized pages and 2 error pages in ${fileURLToPath(output)}`);
 }
@@ -74,11 +78,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (netlify) {
     const production = process.argv.includes('--production');
     const siteOrigin = production ? process.env.SITE_ORIGIN : undefined;
-    if (production && (!siteOrigin || /(?:^|\.)netlify\.app\.?$/i.test(new URL(siteOrigin).hostname))) {
-      throw new Error('Netlify production requires SITE_ORIGIN with the approved public HTTPS domain.');
+    const host = siteOrigin ? new URL(siteOrigin).hostname : '';
+    const localHosts = ['localhost', '127.0.0.1', '[::1]'];
+    if (localHosts.includes(host) || /(?:^|\.)(?:netlify\.app|werk-ai\.de)\.?$/i.test(host)) {
+      throw new Error('SITE_ORIGIN must be an approved corporate HTTPS domain. Leave it unset for the interim Netlify address.');
     }
-    const settings = readSettings({ SITE_ORIGIN: siteOrigin, SITE_INDEXABLE: String(production) });
-    await build({ ...settings, netlify, contactAvailable: false });
+    const settings = readSettings({ SITE_ORIGIN: siteOrigin, SITE_INDEXABLE: String(Boolean(siteOrigin)) });
+    await build({ ...settings, netlify, production, contactAvailable: false });
   } else {
     await build();
   }

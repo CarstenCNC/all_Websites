@@ -8,15 +8,16 @@ const routes = JSON.parse(await readFile(file('../src/app/routes.json'), 'utf8')
 const config = JSON.parse(await readFile(file('../src/app/site-config.json'), 'utf8'));
 const netlify = process.argv.includes('--netlify');
 const preview = netlify && process.argv.includes('--preview');
-const origin = preview ? null : new URL(process.env.SITE_URL || config.siteUrl);
+const configuredOrigin = process.env.SITE_URL || (!netlify && config.siteUrl);
+const origin = preview || !configuredOrigin ? null : new URL(configuredOrigin);
 const isLoopback = origin && ['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname);
 
 if (origin && ((origin.protocol !== 'https:' && !(isLoopback && origin.protocol === 'http:'))
     || origin.pathname !== '/' || origin.search || origin.hash || origin.username || origin.password)) {
   throw new Error('SITE_URL must be an HTTPS origin without a path. HTTP is allowed for loopback testing.');
 }
-if (netlify && !preview && (!process.env.SITE_URL || isLoopback || /(?:^|\.)netlify\.app\.?$/i.test(origin.hostname))) {
-  throw new Error('Netlify production requires SITE_URL with the approved public HTTPS domain.');
+if (netlify && origin && (isLoopback || /(?:^|\.)(?:netlify\.app|werk-ai\.de)\.?$/i.test(origin.hostname))) {
+  throw new Error('SITE_URL must be an approved corporate HTTPS domain. Leave it unset for the interim Netlify address.');
 }
 if (config.studioUrl !== null) {
   const studio = new URL(config.studioUrl);
@@ -84,7 +85,7 @@ for (const language of languages) {
       '<meta property="og:image:alt" content="WERK-AI Player">',
       `<meta property="og:locale:alternate" content="${language === 'de' ? 'en_US' : 'de_DE'}">`,
     ];
-    if (preview || errorPage) tags.push(`<meta name="robots" content="noindex, ${preview ? 'nofollow' : 'follow'}">`);
+    if (!origin || errorPage) tags.push(`<meta name="robots" content="noindex, ${origin ? 'follow' : 'nofollow'}">`);
     if (origin) {
       const url = absolute(path);
       const alternates = languages.map(code => ({
@@ -109,12 +110,15 @@ for (const language of languages) {
 }
 
 if (netlify) {
-  const headers = preview ? 'X-Robots-Tag: noindex, nofollow' : 'Strict-Transport-Security: max-age=31536000';
+  const headers = [
+    ...(!origin ? ['X-Robots-Tag: noindex, nofollow'] : []),
+    ...(!preview ? ['Strict-Transport-Security: max-age=31536000'] : []),
+  ];
   await Promise.all([
     copyFile(new URL(routePath('de', 'notFound') + 'index.html', output), new URL('404.html', output)),
     copyFile(new URL(routePath('en', 'notFound') + 'index.html', output), new URL('en/404.html', output)),
     rm(new URL('index.csr.html', output), { force: true }),
-    writeFile(new URL('_headers', output), `/*\n  ${headers}\n`),
+    writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`),
   ]);
 }
 if (origin) {
@@ -126,5 +130,5 @@ if (origin) {
   console.log(`SEO metadata and sitemap generated for ${entries.length} indexable pages.`);
 } else {
   await writeFile(new URL('robots.txt', output), 'User-agent: *\nDisallow: /\n');
-  console.log('Generated a preview with noindex metadata.');
+  console.log('Generated the site with noindex metadata.');
 }

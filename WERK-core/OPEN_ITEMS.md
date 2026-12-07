@@ -4,10 +4,10 @@
 
 | Zuständigkeit | Entscheidung oder Nachweis |
 | --- | --- |
-| Recht und Datenschutz | Betreiberangaben, tatsächliche Verarbeitung durch Hosting und Mail, Protokollfristen, Empfänger und gegebenenfalls Auftragsverarbeitung bestätigen. Freigegebene deutsche und englische Rechtstexte nach `release/legal.json` übernehmen. [Deployment](DEPLOYMENT.md) |
-| Vertrieb und Produkt | Vor der öffentlichen Verlinkung die ausgewählten Postfächer und Zuständigkeiten sowie die Veröffentlichung der synthetischen Originalaufnahmen bestätigen. Gültigen Ablauf für die Bearbeitung einer Demo-Anfrage festlegen. [Produktumfang](PRODUCT_CAPABILITIES.md) |
-| Hosting | Separaten Webroot oder statischen Dienst bestimmen, Staging absichern und produktive Website-Zuordnung dem eigenständigen Releaseprozess übergeben. Im Staging den nächsten App-Release und den Website-Rollback prüfen. [Deployment](DEPLOYMENT.md) |
-| Veröffentlichung | Nach schriftlicher Betreiberfreigabe das Release bauen und im Staging prüfen. Sicherung, Zielversion und Prüfsumme festhalten. HTTPS, App-Weiterleitung, Fehlerseiten, alte Rechts-URLs, Header, vollständige Sprachpfade und Indexierbarkeit am Ziel kontrollieren. [Testbericht](TEST_REPORT.md) |
+| Recht und Datenschutz | Die deutsche und englische Fassung für die statische Netlify-Website steht in `content/legal.json`. Änderungen am Einsatz von Hostingdiensten, Kontaktwegen und Empfängern in der Fassung nachführen. [Deployment](DEPLOYMENT.md) |
+| Vertrieb und Produkt | Demo-Anfragen gehen an `carsten@step2part.de`. Die eigenständige Freigabe der synthetischen Originalaufnahmen steht aus. [Produktumfang](PRODUCT_CAPABILITIES.md) |
+| Hosting | Das separate Netlify-Ziel anbinden und abnehmen. Die öffentliche Domain und Indexierung erst nach bestätigter Umschaltung aktivieren. Anwendung und ihre Zuständigkeiten laufen separat weiter. [Deployment](DEPLOYMENT.md) |
+| Veröffentlichung | HTTPS, App-Verlinkung, Fehlerseiten, alte Rechts-URLs, Header und Sprachpfade am Ziel kontrollieren. Nach der Domainumschaltung Sitemap und Indexierung prüfen. [Testbericht](TEST_REPORT.md) |
 
 ## Nach Inbetriebnahme oder späterer Produktfreigabe
 

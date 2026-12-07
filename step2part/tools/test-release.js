@@ -81,6 +81,27 @@ assert.notStrictEqual(check({ ...approved, siteUrl: "https://example[domain]" })
 assert.notStrictEqual(check({ ...approved, contactEmail: "" }).status, 0);
 assert.notStrictEqual(check({ ...approved, contactPhone: null }).status, 0, "Primary phone is unconfirmed");
 assert.notStrictEqual(check({ ...approved, addressVerifiedOn: null }).status, 0, "Address confirmation missing");
+// A flat stub shadows the machine inventory directory on Netlify's CDN.
+const input = fs.mkdtempSync(path.join(fixture, "netlify-input-"));
+const previewHtml = '<meta name="robots" content="noindex, nofollow, noarchive">';
+for (const locale of ["", "en/"]) {
+  fs.mkdirSync(path.join(input, locale, "maschinenpark"), { recursive: true });
+  fs.writeFileSync(path.join(input, locale, "maschinenpark.html"), previewHtml);
+  fs.writeFileSync(path.join(input, locale, "maschinenpark/index.html"), previewHtml + "<h1>Inventory</h1>");
+}
+fs.mkdirSync(path.join(input, "js"));
+fs.copyFileSync(path.join(root, "js/layout.js"), path.join(input, "js/layout.js"));
+const previewPackage = path.join(fixture, "netlify-preview");
+require("./prepare-netlify-preview").prepare(input, previewPackage);
+const productionPackage = require("./prepare-netlify-release").prepare(input);
+for (const output of [previewPackage, productionPackage]) {
+  const redirects = fs.readFileSync(path.join(output, "_redirects"), "utf8").split("\n");
+  for (const locale of ["", "en/"]) {
+    assert(!fs.existsSync(path.join(output, locale, "maschinenpark.html")));
+    assert(fs.existsSync(path.join(output, locale, "maschinenpark/index.html")));
+    assert(redirects.includes(`/${locale}maschinenpark.html /${locale}maschinenpark/ 301!`));
+  }
+}
 fs.writeFileSync(path.join(fixture, "en/datenschutz.html"), '<meta name="legal-status" content="draft">');
 assert.notStrictEqual(check(approved).status, 0, "Approval flags cannot bypass draft metadata");
 fs.writeFileSync(path.join(fixture, "en/datenschutz.html"), "placeholder");

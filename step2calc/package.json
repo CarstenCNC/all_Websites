@@ -10,6 +10,7 @@
     "validate:production": "node tools/build-site.js --production --check",
     "package:staging": "node tools/build-site.js --staging",
     "package:production": "node tools/build-site.js --production --package",
+    "package:netlify": "node tools/build-site.js --production --package --netlify",
     "package:netlify:preview": "node tools/build-site.js --staging --netlify",
     "test:configured-browser": "node tools/test-browser-config.js --configured"
   }

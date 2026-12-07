@@ -2,7 +2,9 @@
 
 Vorbereitung vom 6. Dezember 2026. Die Anschlusswerte unten sind für die spätere Freigabe dokumentiert. Die [Netlify-Projektübersicht des Monorepos](../NETLIFY_PROJECTS.md) enthält die aktuellen Build-Einstellungen und den gemeinsamen GitHub-Anschluss. Die Angaben zum bisher verbundenen Projekt dokumentieren den damaligen Stand.
 
-## Ist-Stand
+## Historischer Infrastrukturabgleich vom 6. Dezember 2026
+
+Für den geplanten Übergangsstand ist `step2calc-web` das vorgesehene Monorepo-Projekt. Die folgenden Bestandswerte beziehen sich auf das damalige Projekt `step2calc`. Der aktuell vorgesehene Ablauf und Projektstatus stehen in der [Monorepo-Übersicht](../NETLIFY_PROJECTS.md).
 
 - ALL-INKL ist autoritativer DNS-Betreiber. `ns5.kasserver.com` und `ns6.kasserver.com` liefern die bisherigen Webeinträge. Apex und www antworten auf dem ALL-INKL-Host per HTTPS mit HTTP 200. Das dortige Zertifikat deckt beide Namen ab und ist bis 6. März 2027 gültig.
 - Das richtige Netlify-Projekt heißt `step2calc` und ist mit `step2part/step2calc_Website`, Branch `main`, verbunden. Netlify meldet keine Custom Domain, keinen Alias und keinen expliziten Build-Befehl oder Publish-Ordner. Im verbundenen Konto wurde keine Belegung der beiden Domainnamen durch ein anderes Projekt gefunden. Der Schutz für Nichtproduktionsdeploys ist aktiv.
@@ -16,7 +18,7 @@ Empfohlene Hauptadresse bei externer DNS-Verwaltung ist `https://www.step2calc.d
 | Name in ALL-INKL | Typ | Ist | Geplantes Standardziel |
 | --- | --- | --- | --- |
 | `@` bzw. leeres Namensfeld | A | `85.13.152.95` | `75.2.60.5` |
-| `www` | CNAME | `w021bb1b.kasserver.com` | `step2calc.netlify.app` |
+| `www` | CNAME | `w021bb1b.kasserver.com` | Vom verbundenen Monorepo-Projekt für die Domain bestätigtes Ziel |
 
 Vor dem Ändern die konkreten Werte in Netlifys DNS-Verifizierungsdialog abgleichen. Für High-Performance Edge haben die projektspezifischen Werte Vorrang. Alternativ unterstützt Netlify am Apex einen ALIAS, ANAME oder abgeflachten CNAME zu `apex-loadbalancer.netlify.com`, sofern der DNS-Anbieter dies unterstützt. Für die Apex- und www-Namen wurden keine alten AAAA-Einträge gefunden. [Netlify mit externem DNS](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/) · [ALL-INKL A-Record](https://all-inkl.com/en/support/tutorials/provider-change/setup/dns/how-to-change-the-a-record-of-a-domain_241.html) · [ALL-INKL CNAME](https://all-inkl.com/wichtig/anleitungen/providerwechsel/einrichtung/dns/cname_178.html)
 

@@ -53,6 +53,7 @@ function prepare(source, target) {
         fs.mkdirSync(to);
         traverse(relative);
       } else if (entry.isFile() && relative.endsWith(".html")) {
+        if (Object.hasOwn(allRedirects, "/" + relative)) continue;
         fs.writeFileSync(to, netlifyHtml(fs.readFileSync(from, "utf8"), relative));
         pages++;
       } else if (entry.isFile() && relative === "js/layout.js") {

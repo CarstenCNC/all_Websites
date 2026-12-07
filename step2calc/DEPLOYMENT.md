@@ -1,5 +1,11 @@
 # Deployment und Rollback
 
+## Statischer Erststart auf Netlify
+
+Das Monorepo-Projekt ist für `step2calc-web` vorbereitet. Netlify baut mit `npm --prefix step2calc run package:netlify && npm --prefix step2calc test` und veröffentlicht `step2calc/dist`. Der Übergangsstand nutzt `domainReady: false`, sendet `noindex` als HTTP-Header und Meta-Angabe und liefert eine leere Sitemap. Canonicals und Domain-Metadaten werden erst für die bestätigte Unternehmensdomain erzeugt. Die [Netlify-Projektübersicht](../NETLIFY_PROJECTS.md) dokumentiert die Einrichtung.
+
+Der Erststand enthält deutsch-englische Rechtstexte, die freigegebene Textmarke und den E-Mail-Projektkontakt. Entwicklungsaufnahmen bleiben mit `showDevelopmentMedia: false` vom Paket ausgeschlossen. Die spätere Aufnahme erfordert `developmentMediaApproved`. Eine konfigurierte Bildmarke erfordert `logoApproved`. Im Netlify-Paket übernehmen erzwungene 301-Regeln die beiden rechtlichen Altpfade. Die Beta- und Anwendungsumgebungen haben eigene Deployments und Freigaben.
+
 ## Bestehende Infrastruktur
 
 Das Website-Repository `step2part/step2calc_Website` ist unabhängig von der Anwendung `step2calc/step2calc`. Der Build verwendet den bestehenden Node-Einstieg und erzeugt statische Seiten, Apache-Regeln und `_headers` für kompatible Hosts. `step2industrie` und `step2automation` nutzen denselben Grundaufbau für Build und Release-Gates. `step2part` ergänzt zweisprachige Verzeichnisse, statische Routen, nginx-Konfiguration und eine eigene CI-Validierung ohne automatische Website-Umschaltung. Diese Repositories dienen als Vergleich für die vorhandene Gruppeninfrastruktur. Ein gemeinsamer CMS- oder Analytics-Dienst war für die Calc-Website im Bestand nicht belegbar.
@@ -31,7 +37,7 @@ Ein späterer Umzug zu Netcup benötigt einen konkret bestätigten Zielhost sowi
 
 Der Netlify-Draft vom 6. Dezember 2026 ist für angemeldete Teammitglieder erreichbar. Bei der Abnahme lieferten Startseiten, CSS, Produktbild, robots.txt und Sitemap für anonyme Aufrufe HTTP 401. Die deutsche und englische Startseite wurden mit Team-Login im Browser geöffnet. Die veröffentlichte Netlify-Startseite hatte vor und nach dem Draft denselben SHA-256-Wert. [Geschützte Vorschau](https://6b1598c9ca58c2edc89f3fd8--step2calc.netlify.app/) · [Deploy-Protokoll](https://app.netlify.com/projects/step2calc/deploys/6b1598c9ca58c2edc89f3fd8)
 
-Für Netlify den Paketordner `staging-dist/webroot` als CLI-Draft deployen. Dessen `_headers` enthält dieselben Sperr- und Cache-Header. Der manuelle Upload auf der Produktions-Deploy-Seite setzt einen Live-Stand. Bei einem CLI-Draft zuerst mit einem neutralen Testpaket prüfen, dass die anonyme Draft-URL inklusive Assets eine Anmeldung verlangt. [Netlify CLI](https://cli.netlify.com/commands/deploy/) · [Netlify Produktions-Deploys](https://docs.netlify.com/deploy/deploy-types/production-deploy/)
+Netlify Deploy Previews werden mit `npm run preview:step2calc` aus dem Repository gebaut und veröffentlichen `step2calc/staging-dist/webroot`. Der Zugriffsschutz wird am Netlify-Projekt konfiguriert. [Netlify Deploy Previews](https://docs.netlify.com/deploy/deploy-types/deploy-previews/)
 
 ## Lokal prüfen
 
@@ -47,8 +53,8 @@ Der lokale Standardport ist `4175`. Der Server lauscht auf `127.0.0.1` und verwe
 
 Die konkreten DNS-Ziele, bestätigten Hosting-Befunde und noch fehlenden Rechts- und Produktfreigaben für die Netlify-Produktivschaltung stehen in [NETLIFY_CUTOVER.md](NETLIFY_CUTOVER.md).
 
-1. HTTPS-Origin, Betreiber, erreichbaren Kontakt und die freigegebenen deutschen und englischen Rechtsinhalte in `site.config.json` pflegen. Die Bestätigungsfelder erst nach der jeweiligen Freigabe aktivieren. `productMediaApproved` setzt die Prüfung der Veröffentlichungsrechte und sichtbaren Daten aller vorgesehenen Originalaufnahmen voraus.
-2. `npm run build`, `npm test` und `npm run validate:production` ausführen. Anschließend das Paket mit `npm run package:production` erzeugen. Das aktuelle Paket bleibt bis zur vollständigen Konfiguration durch das vorhandene Release-Gate gesperrt.
+1. Betreiber, erreichbaren Kontakt und die freigegebenen deutschen und englischen Rechtsinhalte in `site.config.json` pflegen. Für den Unternehmensdomain-Wechsel die bestätigte HTTPS-Origin setzen und `domainReady` aktivieren. `productMediaApproved` bezieht sich auf den tatsächlich ausgewählten Medienumfang. Originalaufnahmen erst nach Prüfung ihrer Veröffentlichungsrechte und sichtbaren Daten aufnehmen.
+2. `npm run build`, `npm test` und `npm run validate:production` ausführen. Für Netlify den Git-Deploy auf `main` verwenden. `npm run package:production` erzeugt das Paket für weitere kompatible statische Hosts.
 3. Ausschließlich `dist` für das freigegebene Release verwenden. Bei Apache `mod_headers`, `mod_rewrite`, `mod_deflate` und die passenden `AllowOverride`-Freigaben prüfen. Hosting mit `_headers` und `_redirects` verarbeitet die dort erzeugten Regeln. TLS und HTTP→HTTPS am Hoster einrichten und für beide gewünschten Hostnamen prüfen.
 4. Im Zielhosting Startseite, Sprachwechsel, DE/EN-Canonical und `hreflang`, Sitemap, Crawlerzugriff, Altpfade, Kontakt, Fehlerseiten, Headergröße und tatsächliche Sicherheitsheader prüfen. Lighthouse ausführen und Score, Gerät, Datum und URL protokollieren.
 5. Den zuletzt funktionierenden Webroot außerhalb der Auslieferung sichern. Nach Freigabe durch den zuständigen Betreiber auf den versionierten neuen Webroot umschalten. Status, Redirects, TLS und zentrale Nutzerwege danach extern prüfen.

@@ -1,13 +1,13 @@
 const homeContent = {
   de: {
     slug: '',
-    title: 'CNC-Bauteile automatisch kalkulieren – direkt aus dem 3D-Modell',
+    title: 'CNC-Bauteile aus dem 3D-Modell kalkulieren',
     metaTitle: 'CNC-Bauteile aus dem STEP-Modell kalkulieren',
     description: 'Vom STEP-Modell zur digitalen Bauteilkalkulation. Erfahren Sie, wie step2calc Geometrieanalyse und CNC-Kalkulation im Entwicklungsstand verbindet.'
   },
   en: {
     slug: '',
-    title: 'Automate CNC part costing directly from the 3D model',
+    title: 'Estimate CNC part costs from a 3D model',
     metaTitle: 'CNC part costing from STEP models',
     description: 'From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.'
   }
@@ -89,7 +89,7 @@ function homeBody(lang, url, escape, config) {
   const e = escape;
   return `
     <section class="hero" id="software">
-      <div class="container hero-layout">
+      <div class="container${config.showDevelopmentMedia === true ? ' hero-layout' : ''}">
         <div class="hero-copy">
           <h1>${e(homeContent[lang].title)}</h1>
           <p class="brand-line">${e(c.promise)}</p>
@@ -99,10 +99,10 @@ function homeBody(lang, url, escape, config) {
             <a class="text-action" href="#prozess">${e(c.workflow)} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="product-figure">
+        ${config.showDevelopmentMedia === true ? `<figure class="product-figure">
           <div class="product-image"><img src="/assets/visuals/feature-tree-light.png" width="1440" height="1080" alt="${e(c.heroAlt)}" fetchpriority="high"></div>
           <figcaption>${e(c.caption)}</figcaption>
-        </figure>
+        </figure>` : ''}
       </div>
     </section>
     <section class="section problem">
@@ -122,11 +122,11 @@ function homeBody(lang, url, escape, config) {
       <div class="container evidence-grid">
         <div>
           <h2>${e(c.analysis)}</h2><p>${e(c.analysisText)}</p>
-          <details class="feature-detail">
+          ${config.showDevelopmentMedia === true ? `<details class="feature-detail">
             <summary>${e(c.testPhoto)}</summary>
             <figure><img src="/assets/visuals/mixed-holes.png" width="1280" height="720" alt="${e(c.viewerAlt)}" loading="lazy">
             <figcaption>${e(c.caption)}</figcaption></figure>
-          </details>
+          </details>` : ''}
         </div>
         <div class="example">
           <h3 id="costs-heading">${e(c.costs)}</h3><p id="costs-note">${e(c.costNote)}</p>

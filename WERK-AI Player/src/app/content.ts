@@ -1,3 +1,5 @@
+import { legalPages } from './legal';
+
 export type Language = 'de' | 'en';
 
 export type PageKey =
@@ -30,6 +32,7 @@ export interface Section {
   title: string;
   text?: string;
   items?: Item[];
+  links?: { label: string; href: string }[];
   steps?: boolean;
 }
 
@@ -530,62 +533,8 @@ const german: Record<PageKey, Page> = {
       }
     ]
   },
-  legal: {
-    title: 'Impressum',
-    description:
-      'Diese Seite ist für die Anbieterkennzeichnung vorbereitet. Die verbindlichen Angaben zum Betreiber werden vor dem öffentlichen Betrieb ergänzt.',
-    sections: [
-      {
-        title: 'Ausstehende Betreiberangaben',
-        items: [
-          {
-            title: 'Identität und Anschrift',
-            text: 'Vollständiger Name oder Firma, Rechtsform und ladungsfähige Anschrift.'
-          },
-          {
-            title: 'Vertretung und Kontakt',
-            text: 'Vertretungsberechtigte Person, E-Mail und weitere zutreffende Kontaktdaten.'
-          },
-          {
-            title: 'Weitere Angaben',
-            text: 'Registerdaten, Umsatzsteuer-ID und sonstige zutreffende Pflichtangaben.'
-          }
-        ]
-      }
-    ]
-  },
-  privacyPolicy: {
-    title: 'Datenschutzerklärung',
-    description:
-      'Vorbereitete Angaben zur Website. Verantwortlicher, Hostingdetails und die verbindliche Fassung werden vor dem öffentlichen Betrieb ergänzt.',
-    sections: [
-      {
-        title: 'Daten auf dieser Website',
-        items: [
-          {
-            title: 'Aufruf der Website',
-            text: 'Beim Seitenaufruf verarbeitet der Webserver technische Verbindungsdaten. Angaben zu Hosting, Protokollierung und Speicherdauer werden nach Festlegung der konkreten Betriebsumgebung ergänzt.'
-          },
-          {
-            title: 'Produktdemo',
-            text: 'Die Demo zeigt vorgefertigte Beispiele im Browser. Bei der Auswahl eines Beispiels bleiben die Interaktionen in der Website und werden an kein KI-Modell gesendet.'
-          },
-          {
-            title: 'Produktanfragen',
-            text: 'Die Website verarbeitet Formularangaben im Browser und erstellt daraus bei eingerichtetem Kontakt einen Entwurf im E-Mail-Programm. Ohne eingerichteten Kontakt kannst du die Angaben als Textdatei speichern. Beim Versand über dein E-Mail-Programm verarbeitet der Maildienst die Nachricht.'
-          },
-          {
-            title: 'Cookies und Tracking',
-            text: 'Die bereitgestellte Website verwendet weder Analyse- und Werbedienste noch Cookies.'
-          }
-        ]
-      },
-      {
-        title: 'Vor Veröffentlichung zu ergänzen',
-        text: 'Die endgültige Erklärung benötigt die tatsächlichen Betreiber- und Kontaktdaten, Angaben zum Hosting und zur Protokollierung, Verarbeitungszwecke, Rechtsgrundlagen, Empfänger, Speicherfristen und Informationen zu Betroffenenrechten.'
-      }
-    ]
-  },
+  legal: legalPages.de.legal,
+  privacyPolicy: legalPages.de.privacyPolicy,
   licensing: {
     title: 'Lizenzinformationen',
     description:
@@ -605,17 +554,7 @@ const german: Record<PageKey, Page> = {
       }
     ]
   },
-  terms: {
-    title: 'Nutzungsbedingungen',
-    description:
-      'Diese Seite ist für künftige Nutzungsbedingungen vorbereitet. Ob und welche Bedingungen erforderlich sind, wird vor Veröffentlichung der jeweiligen Dienste geprüft.',
-    sections: [
-      {
-        title: 'Themen für die Freigabe',
-        text: 'Vor der Veröffentlichung werden Anbieter, Geltungsbereich, Nutzungsrechte, Bedingungen für bereitgestellte Modelle sowie Kontakt und Support anhand des tatsächlichen Angebots festgelegt.'
-      }
-    ]
-  },
+  terms: legalPages.de.terms,
   notFound: {
     title: 'Diese Seite wurde nicht gefunden.',
     description:
@@ -1081,62 +1020,8 @@ const english: Record<PageKey, Page> = {
       }
     ]
   },
-  legal: {
-    title: 'Legal notice',
-    description:
-      'This page is prepared for the website operator’s legal details. Verified information is pending before public operation.',
-    sections: [
-      {
-        title: 'Operator details to be confirmed',
-        items: [
-          {
-            title: 'Identity and address',
-            text: 'The full legal name or company name, legal form and address for service.'
-          },
-          {
-            title: 'Representative and contact',
-            text: 'The authorized representative, email address and any other applicable contact details.'
-          },
-          {
-            title: 'Additional details',
-            text: 'Registration information, VAT identification number and other required details where applicable.'
-          }
-        ]
-      }
-    ]
-  },
-  privacyPolicy: {
-    title: 'Privacy policy',
-    description:
-      'Draft information about this website. The responsible party, hosting details and final policy are pending before public operation.',
-    sections: [
-      {
-        title: 'Data on this website',
-        items: [
-          {
-            title: 'Accessing the website',
-            text: 'The web server processes technical connection data when you open the site. Details about hosting, logging and retention depend on the final operating environment.'
-          },
-          {
-            title: 'Product demo',
-            text: 'The demo uses prepared examples in your browser. The browser handles your selections locally and sends no input to an AI model.'
-          },
-          {
-            title: 'Product inquiries',
-            text: 'The site processes form entries in your browser and opens a draft in your email app when a contact address is configured. If no address is configured, you can save your entries as a text file. If you send the message, your email service processes it.'
-          },
-          {
-            title: 'Cookies and tracking',
-            text: 'This website uses no cookies, advertising services or analytics.'
-          }
-        ]
-      },
-      {
-        title: 'Details to complete before publication',
-        text: 'The final policy needs the actual operator and contact details, hosting and logging practices, purposes, legal bases, recipients, retention periods and information about data subject rights.'
-      }
-    ]
-  },
+  legal: legalPages.en.legal,
+  privacyPolicy: legalPages.en.privacyPolicy,
   licensing: {
     title: 'Licensing information',
     description: 'Pricing and binding license terms will be published with an approved offer.',
@@ -1155,17 +1040,7 @@ const english: Record<PageKey, Page> = {
       }
     ]
   },
-  terms: {
-    title: 'Terms of use',
-    description:
-      'This page is prepared for future terms. The need for terms and their scope will be reviewed before the relevant services are published.',
-    sections: [
-      {
-        title: 'Information to confirm before release',
-        text: 'Provider details, scope, usage rights, conditions for supplied models and contact and support arrangements will be defined against the actual offer.'
-      }
-    ]
-  },
+  terms: legalPages.en.terms,
   notFound: {
     title: 'This page could not be found.',
     description: 'Use the main navigation or return home to explore WERK-AI Player.'

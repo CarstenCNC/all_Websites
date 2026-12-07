@@ -6,10 +6,11 @@ RewriteRule ^impressum\.html$ /impressum/ [R=301,L]
 RewriteRule ^datenschutz\.html$ /datenschutz/ [R=301,L]
 </IfModule>
 <IfModule mod_headers.c>
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self' mailto:"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self' mailto:; upgrade-insecure-requests"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Strict-Transport-Security "max-age=31536000"
 Header always set X-Robots-Tag "noindex, nofollow"
 Header always set Cache-Control "no-cache"
 <FilesMatch "\.(css|js|svg|png|jpg|jpeg|webp|avif|ico|woff2)$">

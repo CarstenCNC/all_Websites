@@ -12,7 +12,7 @@
   <meta property="og:description" content="From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.">
   <meta property="og:locale" content="en_GB">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="../assets/brand/step2calc-icon.svg">
+
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/main.js" defer></script>
@@ -21,7 +21,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header"><div class="container header-inner">
-    <a class="wordmark" href="index.html" aria-label="step2calc · Home"><img src="../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <a class="wordmark" href="index.html" aria-label="STEP2 Calc · Home"><span translate="no">STEP2 Calc</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="software/index.html">Software</a><a href="solutions/index.html">Solutions</a><a href="technology/index.html">Technology</a><a href="knowledge/index.html">Knowledge</a><a href="support/index.html">Support</a>
@@ -30,9 +30,9 @@
   </div></header>
   <main id="main-content" tabindex="-1">
     <section class="hero" id="software">
-      <div class="container hero-layout">
+      <div class="container">
         <div class="hero-copy">
-          <h1>Automate CNC part costing directly from the 3D model</h1>
+          <h1>Estimate CNC part costs from a 3D model</h1>
           <p class="brand-line">From STEP model to digital part costing.</p>
           <p class="lead">The reviewed step2calc release candidate connects 3D geometry, recognised machining features and shop-specific costing data. Estimators review the proposal before using it in a quote.</p>
           <div class="actions">
@@ -40,10 +40,7 @@
             <a class="text-action" href="#prozess">How CNC costing works <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="product-figure">
-          <div class="product-image"><img src="../assets/visuals/feature-tree-light.png" width="1440" height="1080" alt="step2calc showing a STEP model with two holes highlighted in orange in the 3D view." fetchpriority="high"></div>
-          <figcaption>Original development interface · synthetic STEP test part</figcaption>
-        </figure>
+
       </div>
     </section>
     <section class="section problem">
@@ -62,11 +59,7 @@
       <div class="container evidence-grid">
         <div>
           <h2>Review recognised features on the part</h2><p>On the test part, holes can be matched with entries in the feature list and with the 3D model. In the reviewed development build, pockets, slots and steps are supported for selected geometries.</p>
-          <details class="feature-detail">
-            <summary>Open the original screenshot of the synthetic test part</summary>
-            <figure><img src="../assets/visuals/mixed-holes.png" width="1280" height="720" alt="Original development interface with a list of recognised holes beside the 3D model." loading="lazy">
-            <figcaption>Original development interface · synthetic STEP test part</figcaption></figure>
-          </details>
+
         </div>
         <div class="example">
           <h3 id="costs-heading">Worked cost breakdown</h3><p id="costs-note">Illustrative hand calculation for a hypothetical batch of ten. All values are assumptions.</p>
@@ -90,10 +83,11 @@
         <div><h2>Technical documentation</h2><p>Product status, inputs and limitations of the reviewed workflows.</p><a class="text-action" href="documentation/index.html">Read the documentation</a></div>
       </div>
     </section>
-
+    <section class="section contact-band" id="kontakt"><div class="container">
+      <h2>Questions about step2calc?</h2><a class="btn" href="contact/index.html">Get in touch</a></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-inner">
-    <div><a class="wordmark" href="index.html"><img src="../assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <div><a class="wordmark" href="index.html"><span translate="no">STEP2 Calc</span></a>
       <p>From STEP model to digital part costing.</p><p>Gewerbestraße 9, 26316 Varel</p></div>
     <nav aria-label="More about step2calc"><ul class=""><li><a href="company/index.html">About step2calc</a></li><li><a href="contact/index.html">Contact step2calc</a></li><li><a href="legal-notice/index.html">Legal notice</a></li><li><a href="privacy/index.html">Privacy</a></li></ul></nav>
   </div></footer>

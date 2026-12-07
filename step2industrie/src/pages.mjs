@@ -223,20 +223,20 @@ export const pages = {
     de: {
       slug: 'management',
       title: 'Management und organisatorische Zuständigkeiten',
-      description: 'Aktueller Informationsstand zu Management und organisatorischen Zuständigkeiten im Unternehmensgruppenkonzept step2industries.',
+      description: 'Zuständigkeiten für den Webauftritt von STEP2 Industries und für Anfragen zur industriellen Zusammenarbeit.',
       heading: 'Management',
-      intro: 'Angaben zu Leitung, Verantwortlichkeiten und Vertretung werden nach ihrer Freigabe ergänzt.',
+      intro: 'Die step2part GmbH betreibt diesen Webauftritt. Angaben zur Vertretung der Betreiberin stehen im Impressum. Anfragen zum Kompetenzmodell oder zur Zusammenarbeit richten Sie an den Projektkontakt.',
       sections: [],
-      related: [{ slug: 'unternehmensgruppe', label: 'Unternehmensgruppe' }, { slug: 'kontakt', label: 'Kontakt' }],
+      related: [{ slug: 'impressum', label: 'Impressum' }, { slug: 'kontakt', label: 'Kontakt' }],
     },
     en: {
       slug: 'management',
       title: 'Management and Organisational Responsibilities',
-      description: 'Current information on management and organisational responsibilities for the step2industries strategic group concept.',
+      description: 'Responsibilities for the STEP2 Industries website and contact for industrial collaboration enquiries.',
       heading: 'Management',
-      intro: 'Details of leadership, responsibilities and authorised representatives will be added after approval.',
+      intro: 'step2part GmbH operates this website. The legal notice identifies the operator’s representative. For questions about the capability model or collaboration, get in touch with the project contact.',
       sections: [],
-      related: [{ slug: 'unternehmensgruppe', label: 'Industrial group concept' }, { slug: 'kontakt', label: 'Contact' }],
+      related: [{ slug: 'impressum', label: 'Legal notice' }, { slug: 'kontakt', label: 'Contact' }],
     },
   },
   unternehmen: {
@@ -565,7 +565,7 @@ export const pages = {
       title: 'Beteiligungen und Gesellschaftsstruktur',
       description: 'Aktueller Informationsstand zu bestätigten Beteiligungen und gesellschaftsrechtlichen Angaben bei step2industries.',
       heading: 'Beteiligungen',
-      intro: 'Gesellschaftsrechtliche Angaben können nach Bestätigung und Freigabe ergänzt werden. Informationen zur fachlichen Zusammenarbeit finden Sie unter Partnerschaften.',
+      intro: 'Die Portfolioprofile ordnen den Marken fachliche Rollen zu. Für Informationen zu konkreten Kooperationsmöglichkeiten und Zuständigkeiten wenden Sie sich an den Projektkontakt.',
       sections: [],
       related: [{ slug: 'partnerschaften', label: 'Partnerschaften' }, { slug: 'unternehmensentwicklung', label: 'Unternehmensentwicklung' }],
     },
@@ -574,7 +574,7 @@ export const pages = {
       title: 'Investments and Corporate Structure',
       description: 'Current publication status of verified investment and legal structure information for step2industries.',
       heading: 'Investments',
-      intro: 'Legal structure information can be added after verification and approval. See Partnerships for information on technical collaboration.',
+      intro: 'The portfolio profiles describe each brand’s area of work. For specific collaboration opportunities and responsibilities, get in touch with the project contact.',
       sections: [],
       related: [{ slug: 'partnerschaften', label: 'Partnerships' }, { slug: 'unternehmensentwicklung', label: 'Corporate development' }],
     },
@@ -707,7 +707,7 @@ export const pages = {
       title: 'Karriere in Fertigung, Automatisierung und Software',
       description: 'Berufliche Aufgabenfelder an den Schnittstellen von industrieller Fertigung, Automatisierung, Softwareentwicklung und Digitalisierung.',
       heading: 'Karriere',
-      intro: 'Das Kompetenzmodell zeigt berufliche Aufgabenfelder an den Schnittstellen von Fertigung, Automatisierung und Software. Freigegebene Stellenangebote können hier ergänzt werden.',
+      intro: 'Das Kompetenzmodell zeigt berufliche Aufgabenfelder an den Schnittstellen von Fertigung, Automatisierung und Software.',
       sections: [
         {
           heading: 'Industrielle Aufgabenfelder',
@@ -722,7 +722,7 @@ export const pages = {
       title: 'Careers in Manufacturing, Automation and Software',
       description: 'Explore areas of work at the intersection of industrial manufacturing, automation, software development and digitalisation.',
       heading: 'Careers',
-      intro: 'The capability model describes areas of work across manufacturing, automation and software. Approved vacancies can be added here.',
+      intro: 'The capability model describes areas of work across manufacturing, automation and software.',
       sections: [
         {
           heading: 'Areas of industrial work',

@@ -3,9 +3,9 @@
 | Punkt | Benötigter Nachweis |
 | --- | --- |
 | Marketingdomain und TLS | Gewünschten HTTPS-Origin bestätigen. Zertifikatsprüfung für Apex und www wiederholen. Umleitung und Hostingzuständigkeit festlegen. |
-| Betreiber und Recht | Betreiber, vollständige Anbieterinformationen einschließlich betrieblicher Zuordnung der Adresse, Verantwortlichkeit, Hosting- und E-Mail-Prozesse bestätigen. Deutsche und englische Rechtstexte freigeben. |
-| Kontakt und Vertrieb | Zuständige Kontaktadresse bestätigen. Preise, Lizenzangebote, Demo, Test, Download und Portal erst bei bestätigtem Vertriebsweg veröffentlichen. |
-| Produktmedien | Freigabe für Logo, beide Entwicklungsaufnahmen, sichtbare Daten und Zuschnitt dokumentieren. Weitere Qualifizierung für Referenzen, Kundenfälle oder freigegebene CAD-Fixtures. |
+| Recht und Betrieb | Die step2part GmbH und die E-Mail-Adressen sind bestätigt. Die deutsch-englischen Rechtstexte beschreiben Netlify und E-Mail-Kontakt. Bei Änderungen des Hosting- oder Kontaktbetriebs erneut prüfen. |
+| Vertrieb | Preise, Lizenzangebote, Demo, Test, Download und Portal erst bei bestätigtem Vertriebsweg veröffentlichen. |
+| Produktmedien | Der Erststand verwendet die freigegebene Textmarke. Für spätere Bildmarke, Entwicklungsaufnahmen, sichtbare Daten, Kundenfälle und CAD-Fixtures die jeweilige Freigabe dokumentieren. |
 | Anwendungsrelease | Produktiver Zugang, Kundenworkflow, Systemanforderungen, Funktionsabdeckung und Integrationen für den tatsächlich bereitgestellten Build abnehmen. |
 | Produktdokumentation | Freigegebene Handbücher, Versionen, Roadmap und Supportabläufe mit dem Produktverantwortlichen abstimmen. |
 | Datenschutz und Anwendungssicherheit | Aktive Uploadprüfung, Schadsoftwarebehandlung, komplexitätsbezogene Limits, Aufbewahrung und externe Datenflüsse im vorgesehenen Bereitstellungsprofil abnehmen. |

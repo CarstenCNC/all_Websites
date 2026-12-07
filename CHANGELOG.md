@@ -2,6 +2,9 @@
 
 ## 7. Dezember 2026
 
+- STEP2 Calc, STEP2 Industries, WERK-CORE, WERK-AI Player und WERK-AI Studio erhalten deutsche und englische Betreiber- und Datenschutzhinweise für ihre öffentlichen Netlify-Auftritte. Projektanfragen gehen an Carsten Glaesener. Softwareanwendungen und Upload-Dienste werden separat betrieben.
+- Der Netlify-Build von step2part hält die Verzeichnisse für den deutschen und englischen Maschinenpark frei von kollidierenden HTML-Aliasdateien.
+
 - step2automation für den eigenständigen Netlify-Produktionsbetrieb mit freigegebenem Schriftzug, zweisprachigem Impressum, Datenschutzhinweisen und Projektanfragen per E-Mail eingerichtet.
 - Für den Start auf der Netlify-Adresse bleibt die Indexierung bis zur Anbindung der Unternehmensdomain gesperrt. Der Produktionsbuild behält dabei die Rechtstexte, Navigation und Sicherheitsheader bei.
 

@@ -1,4 +1,4 @@
-import { pages } from './content.mjs';
+import { pages, publicPages } from './content.mjs';
 import { renderWidget } from './widgets.mjs';
 import { baseDiagram, home, homeMeta } from './home.mjs';
 import { editions, releases } from './releases.mjs';
@@ -35,7 +35,7 @@ function header(lang, slug) {
         <details class="nav-more"><summary>${t(lang, 'Ressourcen', 'Resources')} ${icon('chevron', 13)}</summary><div class="nav-panel">${['', ...mainNav.slice(7), 'hardware', 'security', 'licenses'].map((item) => siteLink(lang, item, slug)).join('')}</div></details>
       </nav>
       <div class="header-actions">
-        <a class="language" href="${langHref}" hreflang="${alt}" lang="${alt}" aria-label="${t(lang, 'Read this page in English', 'Diese Seite auf Deutsch lesen')}">${icon('globe', 16)}${alt.toUpperCase()}</a>
+        <a class="language" href="${langHref}" hreflang="${alt}" lang="${alt}" aria-label="${t(lang, 'EN English', 'DE Deutsch')}">${icon('globe', 16)}${alt.toUpperCase()}</a>
         ${actionLink(lang, 'header-cta')}
       </div>
       <details class="mobile-nav"><summary aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${icon('menu', 23)}</summary><nav aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${mainNav.map((item) => siteLink(lang, item, slug)).join('')}${actionLink(lang, 'button button-primary')}</nav></details>
@@ -89,8 +89,7 @@ function renderSection(lang, slug, section, contactAvailable) {
   </section>`;
 }
 
-function article(lang, slug, contactAvailable) {
-  const { label: pageLabel, title, lead, sections } = pages[slug][lang];
+function article(lang, slug, { label: pageLabel, title, lead, sections }, contactAvailable) {
   const d = (de, en) => t(lang, de, en);
   return `<div class="page-hero"><div class="frame page-hero-inner">
       <nav class="breadcrumbs" aria-label="${d('Brotkrumennavigation', 'Breadcrumb')}"><a href="${href(lang)}">${d('Startseite', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${e(pageLabel)}</span></nav>
@@ -111,13 +110,14 @@ function notFound(lang) {
   return `<section class="frame missing"><p>404</p><h1>${t(lang, 'Seite nicht gefunden', 'Page not found')}</h1><p>${t(lang, 'Prüfe die Adresse oder öffne die Startseite.', 'Check the address or go to the home page.')}</p><a class="button button-primary" href="${href(lang)}">${label(lang, '')} ${icon('arrow', 17)}</a></section>`;
 }
 
-export function renderPage(lang, slug, { siteOrigin, indexable = false, contactAvailable = true } = {}) {
+export function renderPage(lang, slug, { siteOrigin, indexable = false, contactAvailable = true, netlify = false } = {}) {
   const missing = slug === null;
+  const page = netlify && publicPages[slug] ? publicPages[slug] : pages[slug];
   const metadata = missing
     ? { title: t(lang, 'Seite nicht gefunden', 'Page not found'), lead: t(lang, 'Diese Seite ist nicht verfügbar.', 'This page is unavailable.') }
-    : (slug ? pages[slug][lang] : homeMeta[lang]);
+    : (slug ? page[lang] : homeMeta[lang]);
   const title = `${metadata.title} | ${platformName}`;
-  const hasWidgets = !missing && slug && pages[slug][lang].sections.some(({ widget }) => ['training', 'hardware', 'contact'].includes(widget));
+  const hasWidgets = !missing && slug && metadata.sections.some(({ widget }) => ['training', 'hardware', 'contact'].includes(widget));
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -147,7 +147,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
 <body>
   <a class="skip" href="#main">${t(lang, 'Zum Inhalt', 'Skip to content')}</a>
   ${header(lang, slug)}
-  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, contactAvailable) : home(lang)}</main>
+  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, metadata, contactAvailable) : home(lang)}</main>
   ${footer(lang)}
 </body>
 </html>`;

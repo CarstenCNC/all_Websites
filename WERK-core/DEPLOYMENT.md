@@ -1,5 +1,15 @@
 # Deployment der WERK-CORE-Website
 
+## Unabhängige Auslieferung über Netlify
+
+Für den öffentlichen Marketingauftritt ist ein eigenes Projekt `werk-core-web` vorgesehen. Die native GitHub-Integration verwendet das Monorepo, den Production Branch `main`, ein leeres Base Directory und `WERK-core` als Package Directory. Die projektbezogene [netlify.toml](netlify.toml) veröffentlicht ausschließlich `WERK-core/dist`. Bestehende Anwendungs- und Netlify-Projekte behalten ihren eigenen Betrieb. [Netlify-Projektübersicht](../NETLIFY_PROJECTS.md)
+
+Der vorliegende Produktionsstand verwendet die zweisprachigen Anbieter- und Datenschutzangaben in [content/legal.json](content/legal.json). `approved` muss für jedes veröffentlichte Rechtstextpaket `true` sein. Netlify kann die Fassung bei Bedarf über `WERK_CORE_LEGAL_JSON` ersetzen. Die lokale Datei `release/legal.json` wird ebenfalls als freigabepflichtige Überschreibung unterstützt.
+
+`domainReady: false` hält den bereitgestellten Stand bis zur bestätigten Umschaltung auf `www.werk-core.de` aus der Indexierung. Beide Sprachfassungen liefern die Produktionsinhalte mit `noindex`, Crawlersperre und leerer Sitemap. Erst nach geprüfter Domain- und TLS-Zuordnung `domainReady` auf `true` setzen. Der nächste Produktionsbuild erzeugt die Canonicals, Sprachalternativen und die vollständige Sitemap für die Unternehmensdomain.
+
+Die öffentlichen Kontaktlinks führen zu `carsten@step2part.de` für Anfragen und Demos sowie zu `office@step2part.de` für Datenschutz. Der Zugang der Firmenkunden bleibt eine direkte Verlinkung auf `www.app.werk-core.de`. Die Website enthält eine statische Demo mit Beispieldaten. `screenshotsApproved` bleibt bis zur gesonderten Medienfreigabe auf `false`. Öffentliche Pakete enthalten in diesem Zustand ausschließlich die Industrieillustration aus der bestehenden Website und keine App-Aufnahmen.
+
 ## Beobachteter Betrieb am 6. Dezember 2026
 
 | Adresse | Prüfung |
@@ -29,15 +39,17 @@ Die App verwendet für „Zur Produktseite“ derzeit `/`, was auf dem App-Host 
 
 1. Node-Version und Projektbefehle aus `README.md` übernehmen. Mit `npm test` den Build und die integrierten Prüfungen ausführen.
 2. `npm run build` erzeugt die Vorschau in `dist/`. Vorschauzugänge über HTTPS sichern. `noindex` dient der Suchmaschinensteuerung. Pflichtangaben und personenbezogene Inhalte gehören ausschließlich in eine für den jeweiligen Einsatz freigegebene Umgebung.
-3. Rechtsverantwortliche bestätigen Anbieter, Datenschutzerklärung und beide Sprachfassungen. Die freigegebenen Texte kommen in die lokale Datei `release/legal.json`. Verantwortliche prüfen zudem Erreichbarkeit und Zuständigkeit der E-Mail-Postfächer sowie die Freigabe veröffentlichter Abbildungen. Bei Änderung der App-Adresse `SITE_APP_URL` auf den bestätigten HTTPS-Einstieg setzen.
+3. Rechtsverantwortliche prüfen Änderungen an Anbieterkennzeichnung, Datenschutzerklärung und ihren beiden Sprachfassungen. Die versionierte Fassung liegt in `content/legal.json`. Lokale Builds können bei Bedarf eine freigegebene `release/legal.json` verwenden. Bei Änderung der App-Adresse `SITE_APP_URL` auf den bestätigten HTTPS-Einstieg setzen.
 4. `npm run release` für `https://www.werk-core.de` ausführen. Nur das Ergebnis unter `dist/` einschließlich der erforderlichen Hostkonfiguration verpacken. Dem Paket eine Prüfsumme, die Website-Version aus `CHANGELOG.md` und den zugehörigen Quellstand zuordnen. Die bisherige Website und Proxy-Konfiguration vor der Umschaltung datiert sichern.
 5. Das geprüfte Paket in einen neuen, außerhalb weiterer Projekte liegenden Release-Pfad übertragen. `dist/` enthält das gesamte öffentliche Artefakt. Rechtstextquelle, Repository-Historie, Build-Quellen, Vorschaukonfiguration, Screenshots mit Echtdaten und Anwendungsdateien bleiben außerhalb des Website-Webroots.
 
-`release/legal.json` erwartet für `imprint` und `privacy` jeweils die Abschnitte beider Sprachfassungen. Jeder Abschnitt enthält eine Überschrift und Klartext. Das folgende Format zeigt ausschließlich Platzhalter. `approved` erst nach der tatsächlichen Freigabe auf `true` setzen.
+Die Rechtstextdatei erwartet für `imprint` und `privacy` jeweils die Abschnitte beider Sprachfassungen. Jeder Abschnitt enthält eine Überschrift und Klartext. Das folgende Format zeigt ausschließlich Platzhalter. `approved` erst nach der tatsächlichen Freigabe auf `true` setzen.
 
 ```json
 {
   "approved": false,
+  "domainReady": false,
+  "screenshotsApproved": false,
   "imprint": {
     "de": [{"title": "…", "text": "…"}],
     "en": [{"title": "…", "text": "…"}]

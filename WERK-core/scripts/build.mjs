@@ -11,6 +11,7 @@ const filePreviewRoot = '/dateivorschau';
 const languages = ['de', 'en'];
 const production = 'https://www.werk-core.de';
 const defaultApp = 'https://www.app.werk-core.de/';
+const screenshots = new Set(['werk-core-dashboard.png', 'werk-core-workflow.png'].map((file) => join(root, 'static', 'assets', file)));
 const allPages = [...pages, ...articles.map((article) => ({
   ...article,
   article: true,
@@ -32,26 +33,37 @@ async function loadLegal(release, netlify) {
   let legal;
   try {
     const suppliedLegal = release && netlify && process.env.WERK_CORE_LEGAL_JSON;
-    legal = JSON.parse(suppliedLegal || await readFile(join(root, 'release', 'legal.json'), 'utf8'));
+    const source = suppliedLegal || await readFile(join(root, 'release', 'legal.json'), 'utf8').catch((error) => {
+      if (error.code !== 'ENOENT' || !release) throw error;
+      return readFile(join(root, 'content', 'legal.json'), 'utf8');
+    });
+    legal = JSON.parse(source);
   } catch (error) {
     if (error.code === 'ENOENT' && !release) return undefined;
     if (error.code === 'ENOENT' && netlify) {
-      throw new Error('Production release requires approved legal copy in WERK_CORE_LEGAL_JSON or release/legal.json.');
+      throw new Error('Production release requires approved legal copy in WERK_CORE_LEGAL_JSON, release/legal.json or content/legal.json.');
     }
-    if (error.code === 'ENOENT') throw new Error('Production release requires approved legal copy in release/legal.json.');
+    if (error.code === 'ENOENT') throw new Error('Production release requires approved legal copy in release/legal.json or content/legal.json.');
     if (error instanceof SyntaxError) throw new Error('Approved legal copy must be valid JSON.');
     throw error;
+  }
+  if (!legal || typeof legal !== 'object' || Array.isArray(legal)) throw new Error('Legal copy must be an object.');
+  for (const setting of ['domainReady', 'screenshotsApproved']) {
+    if (legal[setting] !== undefined && typeof legal[setting] !== 'boolean') throw new Error(`${setting} must be a boolean.`);
   }
   for (const id of ['imprint', 'privacy']) {
     for (const code of languages) {
       const sections = legal[id]?.[code];
       if (!Array.isArray(sections) || sections.length === 0 || sections.some((section) =>
         !section || typeof section.title !== 'string' || !section.title.trim() || typeof section.text !== 'string' || !section.text.trim())) {
-        throw new Error(`release/legal.json requires non-empty ${id}.${code} sections with title and text.`);
+        throw new Error(`Legal copy requires non-empty ${id}.${code} sections with title and text.`);
+      }
+      if (release && sections.some(({ title, text }) => /\[\[/.test(title) || /\[\[/.test(text))) {
+        throw new Error(`Legal copy contains an unresolved draft marker in ${id}.${code}.`);
       }
     }
   }
-  if (release && legal.approved !== true) throw new Error('Production release requires approved=true in release/legal.json.');
+  if (release && legal.approved !== true) throw new Error('Production release requires approved=true in the legal copy.');
   return legal;
 }
 
@@ -86,7 +98,9 @@ async function build() {
   }
 
   const legal = await loadLegal(release, netlify);
-  const rendererOptions = { siteUrl: site.origin, appUrl: app?.href, legal, release };
+  const indexable = release && legal.domainReady !== false;
+  const showScreenshots = release ? legal.screenshotsApproved === true : !netlify;
+  const rendererOptions = { siteUrl: site.origin, appUrl: app?.href, legal, indexable, showScreenshots };
   const render = createRenderer(allPages, rendererOptions);
   const renderFilePreview = release || netlify ? undefined : createRenderer(allPages, { ...rendererOptions, filePreviewRoot });
   const files = new Map();
@@ -104,23 +118,26 @@ async function build() {
   };
   for (const code of languages) files.set(code === 'de' ? '/404.html' : '/en/404.html', render(missing, code));
 
-  const sitemap = allPages.flatMap((page) => languages.map((language) => {
+  const sitemap = indexable ? allPages.flatMap((page) => languages.map((language) => {
     const url = (code) => escape(site.origin + path(page, code));
     return `  <url><loc>${url(language)}</loc>${languages.map((code) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${url(code)}"/>`).join('')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('de')}"/>\n  </url>`;
-  })).join('\n');
+  })).join('\n') : '';
   if (release) files.set('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
-  files.set('/robots.txt', release ? `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+  files.set('/robots.txt', indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 
   // Only reset the fixed generated child of this project, after content has validated.
   await rm(output, { recursive: true, force: true });
   await cp(join(root, 'static'), output, {
     recursive: true,
-    filter: (source) => !netlify || source !== join(root, 'static', '.htaccess'),
+    filter: (source) => (showScreenshots || !screenshots.has(source)) && (!netlify || source !== join(root, 'static', '.htaccess')),
   });
   if (netlify) {
     const headers = await readFile(join(output, '_headers'), 'utf8');
-    const contextHeader = release ? 'Strict-Transport-Security: max-age=31536000' : 'X-Robots-Tag: noindex, nofollow';
-    await writeFile(join(output, '_headers'), `${headers.trimEnd()}\n  ${contextHeader}\n`);
+    const contextHeaders = [
+      ...(release ? ['Strict-Transport-Security: max-age=31536000'] : []),
+      ...(!indexable ? ['X-Robots-Tag: noindex, nofollow'] : []),
+    ];
+    await writeFile(join(output, '_headers'), `${headers.trimEnd()}\n  ${contextHeaders.join('\n  ')}\n`);
   }
   await Promise.all([...files].map(async ([route, contents]) => {
     const filename = join(output, route.slice(1));

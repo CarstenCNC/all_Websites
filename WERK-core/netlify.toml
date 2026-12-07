@@ -13,11 +13,13 @@
   from = "/impressum.html"
   to = "/impressum/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/datenschutz.html"
   to = "/datenschutz/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/api"

@@ -2,11 +2,10 @@
 export const companies = [
   {
     id: 'step2part',
-    usesGroupAddress: true,
     name: 'step2part',
     legalName: 'step2part GmbH',
     operator: 'step2part GmbH',
-    status: { de: 'Eigenständige Gesellschaft', en: 'Separate legal entity' },
+    status: { de: 'CNC-Fertigungsbetrieb', en: 'CNC machining company' },
     description: {
       de: 'Die step2part GmbH fertigt CNC-Einzelteile, Sonderteile und Prototypen. Grundlage sind Zeichnungen, digitale Konstruktionsdaten oder Muster.',
       en: 'step2part GmbH manufactures CNC-machined one-off parts, special components and prototypes from drawings, digital design files or samples.',
@@ -16,7 +15,7 @@ export const companies = [
       en: ['CNC machining', 'Industrial precision manufacturing', 'Prototypes and special components'],
     },
     website: 'https://step2part.de/',
-    contact: { email: 'office@step2part.de', phone: null, address: null },
+    contact: { email: 'office@step2part.de', phone: null, address: 'Gewerbestraße 9, 26316 Varel' },
     color: '#96dd55',
     logo: '/assets/brands/step2part-logo.png',
     images: [],
@@ -25,11 +24,10 @@ export const companies = [
   },
   {
     id: 'step2automation',
-    usesGroupAddress: true,
     name: 'step2automation',
     legalName: null,
-    operator: null,
-    status: { de: 'Markenkonzept', en: 'Brand concept' },
+    operator: 'step2part GmbH',
+    status: { de: 'Automatisierung und Robotik', en: 'Automation and robotics' },
     description: {
       de: 'step2automation steht im Kompetenzmodell für Robotik und Sondermaschinenbau. Das Konzept betrachtet, wie sich Maschinenbeschickung, Werkstückhandhabung und Anlagensteuerung verbinden lassen.',
       en: 'step2automation represents robotics and special-purpose machinery in the capability model. The concept explores how machine tending, part handling and equipment control can work together.',
@@ -48,10 +46,9 @@ export const companies = [
   },
   {
     id: 'step2calc',
-    usesGroupAddress: true,
     name: 'step2calc',
     legalName: null,
-    operator: null,
+    operator: 'step2part GmbH',
     status: { de: 'Softwareprojekt', en: 'Software project' },
     description: {
       de: 'step2calc ist ein Softwareprojekt für die digitale Kalkulation von CNC-Bauteilen. Es befasst sich damit, wie Bauteildaten und Fertigungsannahmen für nachvollziehbare Kostenschätzungen zusammengeführt werden können.',
@@ -71,7 +68,6 @@ export const companies = [
   },
   {
     id: 'step2elox',
-    usesGroupAddress: true,
     name: 'step2elox',
     legalName: null,
     operator: 'step2part GmbH',
@@ -107,7 +103,7 @@ export const companies = [
       en: ['AI-assisted business automation', 'Digital workflows', 'Industrial process data'],
     },
     website: 'https://www.werk-core.de/',
-    contact: { email: 'posteingang-ai@werk-core.de', phone: null, address: null },
+    contact: null,
     color: '#0e7490',
     logo: null,
     images: [],

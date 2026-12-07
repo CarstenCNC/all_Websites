@@ -15,8 +15,8 @@ Die Vorschau liegt unter [Deutsch](http://127.0.0.1:4174/) und [Englisch](http:/
 
 ## Produktionspaket erstellen
 
-1. Öffentliche HTTPS-Domain und zuständigen Diensteanbieter bestätigen. Firmierung, Anschrift, Vertretung, Register- und Steuerangaben soweit anwendbar, bestätigten Kontakt und die freigegebenen deutschen sowie englischen Texte in `site.config.json` eintragen.
-2. Gruppenstruktur, Markenprofile, Medien und redaktionellen Stand fachlich prüfen und in derselben Konfiguration freigeben. `projectIntake` nur für den genehmigten Kontaktweg und nach Abgleich mit den Datenschutzhinweisen aktivieren. Details stehen in [OPEN_ITEMS.md](OPEN_ITEMS.md).
+1. Betreiberin, Projektkontakt und freigegebene deutsche und englische Rechtstexte stehen in `site.config.json`. Für den freigegebenen Übergangsstand `domainReady: false` verwenden. Sobald die Unternehmensdomain zugeordnet und per HTTPS geprüft ist, die bestätigte Basisadresse in `siteUrl` eintragen und `domainReady` aktivieren.
+2. Der freigegebene Umfang beschreibt das Kompetenzmodell und die Markenprofile in Textform. Für den Erststand bleibt `projectIntake` deaktiviert, Anfragen laufen über die bestätigte E-Mail-Adresse. Details stehen in [OPEN_ITEMS.md](OPEN_ITEMS.md).
 3. Tests, Freigabeprüfung und Paketierung für denselben Quellstand ausführen.
 
 ```powershell
@@ -25,7 +25,7 @@ npm.cmd run validate:production
 npm.cmd run package:production
 ```
 
-Die aktuelle Konfiguration wird bei der Freigabeprüfung erwartungsgemäß abgelehnt. Nach erfolgreicher Prüfung erzeugt die Paketierung `dist` mit den Seiten, Assets, produktiven Crawl-Regeln und den Dateien für unterstützte Hostkonfigurationen. Nur `dist` als Grundlage für das Deployment verwenden. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Pakets. Die Datei `.step2-build-output` kennzeichnet intern das verwaltete Ausgabeverzeichnis und kann bei der Übertragung ausgeschlossen werden.
+Die Paketierung erzeugt `dist` mit den Seiten und öffentlichen Assets. Im Übergangsstand bleibt die Sitemap leer. Er sendet `noindex` als HTTP-Header und Meta-Angabe. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Produktionspakets. Die Datei `.step2-build-output` kennzeichnet das verwaltete Ausgabeverzeichnis.
 
 ## Zielhost konfigurieren und abnehmen
 
@@ -38,4 +38,4 @@ Die aktuelle Konfiguration wird bei der Freigabeprüfung erwartungsgemäß abgel
 | Liveprüfung | HTTPS-Zertifikat, HTTP-Weiterleitung, Canonicals, Sprachalternativen, Sitemap und Crawlerzugriff prüfen. Rechtstexte, Kontaktweg, Markenlinks, Fehlerseiten und Header in beiden Sprachen kontrollieren. |
 | Rollback | Den zuletzt freigegebenen Stand separat aufbewahren. Den neuen Build als eigenes Release veröffentlichen und bei Fehlern auf den vorigen Stand umschalten. |
 
-Die Netlify-Konfiguration verwendet das gemeinsame GitHub-Repository mit `main` als Production Branch. Das Netlify-Projekt übernimmt bei erfolgreicher Freigabe das Produktionspaket aus `dist`. Deploy Previews verwenden `.preview` mit Crawlersperre. Die Einrichtung des Projekts, der Vorschau-Zugriffsschutz und die noch zu bestätigende Domain sind in der [zentralen Projektübersicht](../NETLIFY_PROJECTS.md) dokumentiert.
+Das vorgesehene Netlify-Projekt `step2industries` verwendet das gemeinsame GitHub-Repository mit `main` als Production Branch. Der Produktionsbefehl `npm --prefix step2industrie run package:netlify` veröffentlicht aus `step2industrie/dist`. Deploy Previews bauen mit `npm --prefix step2industrie run package:netlify:preview` und veröffentlichen aus `step2industrie/.preview`. Die rechtlichen Altpfade werden über `_redirects` ausgeliefert. Einrichtung, Vorschauzugriff und Domainstatus stehen in der [zentralen Projektübersicht](../NETLIFY_PROJECTS.md).

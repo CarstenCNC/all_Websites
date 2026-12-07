@@ -69,6 +69,7 @@ p { max-width: 70ch; }
 .status span, .window-dot { width: .56rem; height: .56rem; flex: none; border-radius: 50%; background: #18866f; }
 .hero-visual { position: relative; min-width: 0; padding: 1.1rem; background: var(--ink); border: 1px solid #214047; border-radius: 12px; box-shadow: 0 20px 46px #163c4626; }
 .hero-visual img { width: 100%; border: 1px solid #5b787d; border-radius: 5px; }
+.hero-illustration img { aspect-ratio: 4 / 3; object-fit: cover; }
 .hero-visual a { display: block; border-radius: 5px; }
 .hero-visual a:focus-visible { outline-color: var(--mint); }
 .window-heading { display: flex; align-items: center; gap: .65rem; padding-bottom: .8rem; color: #e6f4f3; font-weight: 650; font-size: .83rem; }

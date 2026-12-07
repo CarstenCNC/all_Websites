@@ -35,6 +35,7 @@ export function routeFile(url) {
 export function validateConfig(config, production) {
   const errors = [];
   let origin = '';
+  if (config.domainReady !== undefined && typeof config.domainReady !== 'boolean') errors.push('domainReady must be a boolean');
   if (config.siteUrl) {
     try {
       const url = new URL(config.siteUrl);
@@ -55,12 +56,19 @@ export function validateConfig(config, production) {
     errors.push('Invalid contactPhone');
   }
   if (production) {
-    for (const field of ['siteUrl', 'companyName', 'contactEmail', 'legalEntity', 'address',
-      'representative', 'imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn']) {
+    const required = ['companyName', 'contactEmail', 'legalEntity', 'address',
+      'representative', 'imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn'];
+    if (config.domainReady !== false) required.push('siteUrl');
+    for (const field of required) {
       if (typeof config[field] !== 'string' || !config[field].trim()) errors.push('Missing: ' + field);
     }
-    for (const field of ['brandApproved', 'contactConfirmed', 'legalApproved', 'privacyApproved',
-      'structureApproved', 'portfolioApproved', 'mediaApproved', 'editorialApproved']) {
+    for (const field of ['imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn']) {
+      if (/\[\[/.test(config[field] || '')) errors.push('Unresolved legal draft marker: ' + field);
+    }
+    const approvals = ['brandApproved', 'contactConfirmed', 'legalApproved', 'privacyApproved',
+      'structureApproved', 'portfolioApproved', 'mediaApproved', 'editorialApproved'];
+    if (config.showBrandAssets === true) approvals.push('brandAssetsApproved');
+    for (const field of approvals) {
       if (config[field] !== true) errors.push('Approval missing: ' + field);
     }
   }
@@ -68,7 +76,7 @@ export function validateConfig(config, production) {
   return origin;
 }
 
-export function securedHeaders(production) {
+export function securedHeaders(production, indexable = production) {
   return {
     'Content-Security-Policy': [
       "default-src 'none'",
@@ -84,9 +92,8 @@ export function securedHeaders(production) {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-    ...(production ? { 'Strict-Transport-Security': 'max-age=31536000' } : {
-      'X-Robots-Tag': 'noindex, nofollow'
-    }),
+    ...(production ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}),
+    ...(indexable ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
     'Cache-Control': 'no-cache'
   };
 }

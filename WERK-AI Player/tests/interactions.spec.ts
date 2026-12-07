@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 const networkCalls = (page: Page) => {
@@ -76,7 +75,7 @@ for (const language of ['de', 'en'] as const) {
     expect(calls).toEqual([]);
   });
 
-  test(`inquiry validates input and saves a local draft in ${language}`, async ({ page }) => {
+  test(`inquiry validates input and prepares a local email draft in ${language}`, async ({ page }) => {
     await page.goto(language === 'de' ? '/de/anfrage' : '/en/inquiry');
     const calls = networkCalls(page);
     const name = page.getByTestId('inquiry-name');
@@ -101,16 +100,16 @@ for (const language of ['de', 'en'] as const) {
     await submit.click();
     await expect(page.getByRole('status')).toContainText(/Gib deinen Namen|Enter your name/);
     await name.fill('Mika Prüfer');
-    const downloadPromise = page.waitForEvent('download');
     await submit.click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe(language === 'de' ? 'werk-ai-anfrage.txt' : 'werk-ai-inquiry.txt');
-    expect(await download.failure()).toBeNull();
-    const draft = await readFile((await download.path())!, 'utf8');
-    expect(draft).toContain('Mika Prüfer');
-    expect(draft).toContain('mika@example.com');
-    expect(draft).toContain('Pilotprojekt für Fertigungswissen, Rückfragen und Updates.');
-    await expect(page.getByRole('status')).toContainText(/Textdatei|text file/);
+    const draftLink = page.getByRole('link', { name: /Entwurf im E-Mail-Programm öffnen|Open draft in email app/ });
+    await expect(draftLink).toBeVisible();
+    const draft = new URL((await draftLink.getAttribute('href'))!);
+    expect(draft.protocol).toBe('mailto:');
+    expect(draft.pathname).toBe('carsten@step2part.de');
+    expect(draft.searchParams.get('body')).toContain('Mika Prüfer');
+    expect(draft.searchParams.get('body')).toContain('mika@example.com');
+    expect(draft.searchParams.get('body')).toContain('Pilotprojekt für Fertigungswissen, Rückfragen und Updates.');
+    await expect(page.getByRole('status')).toContainText(/vorbereitet|ready/);
     expect(calls).toEqual([]);
   });
 }
@@ -122,6 +121,17 @@ test('download routes identify the release status and offer no placeholder binar
     await expect(main).toContainText(/(?:kein.{0,80}(?:veröffentlicht|verfügbar)|(?:no|not).{0,80}(?:released|published|available))/i);
     const binaryLinks = main.locator('a[href$=".exe" i], a[href$=".werkai" i], a[download]');
     await expect(binaryLinks).toHaveCount(0);
+  }
+});
+
+test('both legal notices identify the provider and both privacy pages expose your rights', async ({ page }) => {
+  for (const [notice, privacy] of [['/de/impressum/', '/de/datenschutzerklaerung/'], ['/en/legal-notice/', '/en/privacy-policy/']]) {
+    await page.goto(notice);
+    await expect(page.getByText(/step2part GmbH, Gewerbestraße 9/)).toBeVisible();
+    await expect(page.getByText(/HRB 221163/)).toBeVisible();
+    await page.goto(privacy);
+    await expect(page.getByRole('heading', { name: /Widerspruchsrecht nach Art. 21|right to object under Article 21/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'office@step2part.de' }).first()).toHaveAttribute('href', 'mailto:office@step2part.de');
   }
 });
 
