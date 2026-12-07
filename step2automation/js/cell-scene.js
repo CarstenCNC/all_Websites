@@ -1,0 +1,372 @@
+(() => {
+  'use strict';
+
+  const sizes = {
+    robot: [1.8, 1.3], machine: [2.4, 1.65], fence: [2, 0.26],
+    conveyor: [2.25, 0.78], pallet: [1.2, 0.8]
+  };
+  const radians = degrees => degrees * Math.PI / 180;
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const minus = (a, b) => a.map((v, i) => v - b[i]);
+  const cross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]
+  ];
+  function unit(a) {
+    const length = Math.hypot(...a);
+    return a.map(v => v / length);
+  }
+
+  function model(build) {
+    const faces = [];
+    function face(points, colour, outward) {
+      let normal = unit(cross(minus(points[1], points[0]), minus(points[2], points[0])));
+      if (dot(normal, outward) < 0) normal = normal.map(v => -v);
+      faces.push({ points, normal, colour: parseInt(colour.slice(1), 16) });
+    }
+    // Boxes are specified by their centre in X/Z and their base elevation.
+    function box(x, y, z, width, height, depth, colour) {
+      const l = x - width / 2, r = x + width / 2, b = z - depth / 2, f = z + depth / 2, t = y + height;
+      face([[l,t,b],[l,t,f],[r,t,f],[r,t,b]], colour, [0,1,0]);
+      face([[l,y,f],[r,y,f],[r,t,f],[l,t,f]], colour, [0,0,1]);
+      face([[r,y,b],[l,y,b],[l,t,b],[r,t,b]], colour, [0,0,-1]);
+      face([[l,y,b],[l,y,f],[l,t,f],[l,t,b]], colour, [-1,0,0]);
+      face([[r,y,f],[r,y,b],[r,t,b],[r,t,f]], colour, [1,0,0]);
+      face([[l,y,b],[r,y,b],[r,y,f],[l,y,f]], colour, [0,-1,0]);
+    }
+    function shaft(a, b, rA, rB, colour, sides = 12) {
+      const axis = unit(minus(b, a));
+      const u = unit(cross(axis, Math.abs(axis[1]) > 0.8 ? [1,0,0] : [0,1,0]));
+      const v = cross(axis, u);
+      const directions = Array.from({ length: sides }, (_, i) => {
+        const angle = i * Math.PI * 2 / sides;
+        return u.map((value, j) => value * Math.cos(angle) + v[j] * Math.sin(angle));
+      });
+      const ring = (centre, radius) => directions.map(d => d.map((value, i) => centre[i] + radius * value));
+      const bottom = ring(a, rA), top = ring(b, rB);
+      face(bottom, colour, axis.map(value => -value));
+      face(top, colour, axis);
+      directions.forEach((dir, i) => {
+        const j = (i + 1) % sides;
+        face([bottom[i],bottom[j],top[j],top[i]], colour, dir);
+      });
+    }
+    build(box, shaft);
+    return partition(faces);
+  }
+
+  // A static BSP per component keeps windows, joints and mesh wires correctly
+  // occluded from every camera angle, including a vertical plan view.
+  function partition(faces) {
+    if (!faces.length) return null;
+    const plane = faces[Math.floor(faces.length / 2)];
+    const n = plane.normal, distance = dot(n, plane.points[0]);
+    const front = [], back = [], flat = [];
+    const epsilon = 0.00001;
+    for (const polygon of faces) {
+      const points = polygon.points;
+      const distances = points.map(p => dot(n, p) - distance);
+      const positive = distances.some(d => d > epsilon), negative = distances.some(d => d < -epsilon);
+      if (!(positive && negative)) {
+        (positive ? front : negative ? back : flat).push(polygon);
+        continue;
+      }
+      const frontVertices = [], backVertices = [];
+      points.forEach((a, i) => {
+        const j = (i + 1) % points.length, da = distances[i], db = distances[j];
+        if (da >= -epsilon) frontVertices.push(a);
+        if (da <= epsilon) backVertices.push(a);
+        if ((da > epsilon && db < -epsilon) || (da < -epsilon && db > epsilon)) {
+          const intersection = a.map((value, k) => value + (points[j][k] - value) * da / (da - db));
+          frontVertices.push(intersection);
+          backVertices.push(intersection);
+        }
+      });
+      front.push({ ...polygon, points: frontVertices });
+      back.push({ ...polygon, points: backVertices });
+    }
+    return { n, flat, front: partition(front), back: partition(back) };
+  }
+
+  const steel = '#8b9b9d', iron = '#39484b', foot = '#55646a', silver = '#cad2cf';
+  const amber = '#ee8d31', joint = '#ba6825', rubber = '#283335';
+  const builders = {
+    robot(box, shaft) {
+      const spindle = (x, y, z1, z2, radius, colour) => shaft([x,y,z1],[x,y,z2],radius,radius,colour,16);
+      box(-0.4, 0, 0, 0.9, 0.09, 0.85, foot);
+      for (const x of [-0.76, -0.04]) for (const z of [-0.34, 0.34]) {
+        shaft([x,0.09,z],[x,0.12,z],0.045,0.045,silver,6);
+      }
+      shaft([-0.4,0.09,0],[-0.4,0.25,0],0.36,0.36,rubber,18);
+      shaft([-0.4,0.25,0],[-0.4,0.49,0],0.36,0.27,amber,18);
+      box(-0.4, 0.46, 0, 0.41, 0.28, 0.44, amber);
+      shaft([-0.39,0.68,0],[-0.67,1.58,0],0.205,0.155,amber,8);
+      shaft([-0.2,0.72,-0.17],[-0.45,1.43,-0.17],0.07,0.07,iron,10);
+      shaft([-0.45,1.43,-0.17],[-0.52,1.64,-0.17],0.042,0.042,silver,10);
+      spindle(-0.4,0.69,-0.26,0.26,0.245,joint);
+      spindle(-0.4,0.69,0.26,0.292,0.16,iron);
+      spindle(-0.4,0.69,0.292,0.308,0.075,silver);
+      shaft([-0.66,1.59,0],[0.12,1.99,0],0.18,0.135,amber,8);
+      spindle(-0.66,1.59,-0.19,0.19,0.217,amber);
+      spindle(-0.66,1.59,0.19,0.218,0.126,iron);
+      shaft([-0.6,1.82,-0.08],[0.12,2.1,-0.08],0.035,0.035,rubber,8);
+      spindle(0.12,1.99,-0.16,0.16,0.154,joint);
+      shaft([0.13,1.99,0],[0.57,1.77,0],0.13,0.087,amber,10);
+      shaft([0.55,1.78,0],[0.68,1.68,0],0.104,0.09,iron,12);
+      box(0.68,1.56,0,0.24,0.13,0.24,silver);
+      for (const z of [-0.09,0.09]) {
+        box(0.72,1.4,z,0.06,0.16,0.045,iron);
+        box(0.72,1.39,z * 0.79,0.06,0.035,0.065,rubber);
+      }
+    },
+    machine(box, shaft) {
+      box(0,0,0,2.21,0.17,1.47,iron);
+      box(0,0.17,-0.035,2.35,1.68,1.48,'#bdc9c8');
+      box(0,1.85,-0.035,2.4,0.08,1.53,'#d7e0da');
+      box(0,0.18,0.727,2.34,0.24,0.08,foot);
+      for (const x of [-0.81,-0.11]) {
+        box(x,0.43,0.726,0.68,1.37,0.1,'#e2e8e2');
+        box(x,0.89,0.784,0.54,0.66,0.022,iron);
+        box(x,0.94,0.799,0.46,0.55,0.014,'#628b91');
+        box(x,1.36,0.81,0.45,0.035,0.009,'#96b2b1');
+      }
+      box(-0.50,0.83,0.799,0.033,0.34,0.05,iron);
+      box(-0.42,0.83,0.799,0.033,0.34,0.05,iron);
+      box(0.73,0.83,0.735,0.56,0.77,0.14,foot);
+      box(0.73,1.17,0.808,0.44,0.32,0.02,'#22393f');
+      box(0.71,1.37,0.822,0.31,0.024,0.006,'#8dc6c0');
+      for (let i = 0; i < 4; i++) box(0.59 + i * 0.085,1.01,0.811,0.047,0.055,0.018,silver);
+      box(0.87,0.89,0.813,0.063,0.07,0.018,'#d9633c');
+      for (let i = 0; i < 7; i++) {
+        box(1.179,0.57 + i * 0.071,-0.29,0.011,0.025,0.54,foot);
+      }
+      box(-0.52,1.93,-0.18,0.76,0.055,0.54,foot);
+      for (let i = 0; i < 6; i++) box(-0.82 + i * 0.12,1.985,-0.18,0.055,0.012,0.48,steel);
+      shaft([0.94,1.93,-0.51],[0.94,2.08,-0.51],0.046,0.046,foot,10);
+      shaft([0.94,2.08,-0.51],[0.94,2.19,-0.51],0.061,0.061,'#7fc26c',10);
+    },
+    fence(box) {
+      const yellow = '#e9b848', wire = '#697570';
+      for (const x of [-0.93,0.93]) {
+        box(x,0,0,0.14,0.045,0.26,foot);
+        box(x,0.045,0,0.083,1.7,0.085,yellow);
+        box(x,1.745,0,0.09,0.035,0.09,iron);
+      }
+      for (const x of [-0.865,0.865]) box(x,0.16,0,0.032,1.47,0.04,iron);
+      for (const y of [0.15,1.61]) box(0,y,0,1.75,0.045,0.046,iron);
+      for (let i = 1; i < 14; i++) box(-0.87 + i * 0.124,0.19,0,0.012,1.42,0.012,wire);
+      for (let i = 1; i < 9; i++) box(0,0.16 + i * 0.16,0.009,1.71,0.012,0.011,wire);
+    },
+    conveyor(box, shaft) {
+      for (const x of [-0.84,0.84]) {
+        for (const z of [-0.27,0.27]) {
+          box(x,0,z,0.13,0.05,0.13,rubber);
+          box(x,0.05,z,0.062,0.72,0.062,steel);
+        }
+        box(x,0.22,0,0.07,0.06,0.57,steel);
+      }
+      for (const z of [-0.345,0.345]) {
+        box(0,0.72,z,2.25,0.14,0.074,foot);
+        box(0,0.84,z,2.25,0.025,0.078,silver);
+      }
+      for (let i = 0; i < 13; i++) {
+        const x = -1.02 + i * 0.17;
+        shaft([x,0.805,-0.31],[x,0.805,0.31],0.076,0.076,silver,8);
+      }
+      box(0.45,0.51,0.18,0.33,0.2,0.32,iron);
+    },
+    pallet(box) {
+      const wood = '#c69a66', grain = '#ab825d';
+      for (const z of [-0.32,0,0.32]) {
+        box(0,0,z,1.2,0.028,0.15,wood);
+        for (const x of [-0.49,0,0.49]) box(x,0.028,z,0.18,0.085,0.14,grain);
+      }
+      for (let i = 0; i < 5; i++) box(0,0.113,-0.326 + i * 0.163,1.2,0.041,0.144,wood);
+      for (const x of [-0.276,0.276]) {
+        box(x,0.154,0,0.53,0.32,0.67,'#c9b392');
+        box(x,0.474,0,0.067,0.008,0.673,'#988974');
+        box(x,0.154,0.336,0.067,0.32,0.009,'#988974');
+        box(x - 0.13,0.25,0.338,0.13,0.1,0.006,'#e9ebdd');
+      }
+    }
+  };
+  const models = new Map();
+  function getModel(type) {
+    if (!models.has(type)) models.set(type, model(builders[type]));
+    return models.get(type);
+  }
+
+  function camera(width, height, yaw, top) {
+    const angle = radians(yaw), elevation = radians(top ? 90 : 33);
+    const s = Math.sin(angle), c = Math.cos(angle), up = Math.sin(elevation), rise = Math.cos(elevation);
+    const halfWidth = 4 * Math.abs(c) + 3 * Math.abs(s);
+    const floorHeight = (4 * Math.abs(s) + 3 * Math.abs(c)) * up;
+    const headroom = rise * 1.58;
+    const margin = Math.min(37, width * 0.074, height * 0.1);
+    const scale = Math.max(1, Math.min((width - 2 * margin) / (halfWidth * 2), (height - 2 * margin) / (floorHeight * 2 + headroom)));
+    const ox = width / 2, oy = height / 2 + (headroom * scale) / 2;
+    return {
+      s, c, scale, eye: [s * rise,up,c * rise],
+      project([x,y,z]) { return [ox + scale * (c*x - s*z), oy + scale * (up*(s*x + c*z) - rise*y)]; },
+      ground(px, py) {
+        const h = (px - ox) / scale, d = (py - oy) / (scale * up);
+        return { x: c*h + s*d, z: -s*h + c*d };
+      }
+    };
+  }
+
+  function path(ctx, points, close = true) {
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
+    if (close) ctx.closePath();
+  }
+  const corners = (w,d) => [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2]];
+  function floor(ctx, cam, width, height) {
+    ctx.fillStyle = '#eff3f2';
+    ctx.fillRect(0,0,width,height);
+    const frame = corners(8,6).map(cam.project);
+    path(ctx, frame);
+    ctx.fillStyle = '#fcfdf9';
+    ctx.fill();
+    ctx.strokeStyle = '#82968b';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    function line(a,b) { path(ctx, [cam.project(a),cam.project(b)], false); ctx.stroke(); }
+    for (let i = -7; i < 8; i++) {
+      ctx.strokeStyle = i % 2 ? '#e5eae4' : '#cdd8ce';
+      ctx.lineWidth = i % 2 ? 0.55 : 0.8;
+      line([i/2,0,-3],[i/2,0,3]);
+    }
+    for (let i = -5; i < 6; i++) {
+      ctx.strokeStyle = i % 2 ? '#e5eae4' : '#cdd8ce';
+      ctx.lineWidth = i % 2 ? 0.55 : 0.8;
+      line([-4,0,i/2],[4,0,i/2]);
+    }
+    const signX = cam.s >= 0 ? 1 : -1, signZ = cam.c >= 0 ? 1 : -1;
+    function dimension(a,b,label) {
+      const start = cam.project(a), end = cam.project(b);
+      const dx = end[0] - start[0], dy = end[1] - start[1], length = Math.hypot(dx,dy);
+      if (length < 39) return;
+      const nx = -dy / length * 3, ny = dx / length * 3;
+      ctx.strokeStyle = '#92a39a';
+      ctx.lineWidth = 0.8;
+      path(ctx, [start,end], false);
+      ctx.stroke();
+      for (const [x,y] of [start,end]) {
+        path(ctx, [[x-nx,y-ny],[x+nx,y+ny]], false);
+        ctx.stroke();
+      }
+      ctx.save();
+      ctx.translate((start[0]+end[0])/2, (start[1]+end[1])/2);
+      ctx.rotate(Math.atan2(dy,dx) + (dx < 0 ? Math.PI : 0));
+      ctx.fillStyle = '#eff3f2';
+      ctx.fillRect(-15,-7,30,14);
+      ctx.fillStyle = '#485f53';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillText(label,0,0);
+      ctx.restore();
+    }
+    dimension([-4,0,3.35*signZ],[4,0,3.35*signZ],'8 m');
+    dimension([4.35*signX,0,-3],[4.35*signX,0,3],'6 m');
+  }
+
+  function instance(item, cam) {
+    const a = radians(item.rotation || 0), s = Math.sin(a), c = Math.cos(a);
+    return {
+      item,
+      localEye: [cam.eye[0]*c + cam.eye[2]*s, cam.eye[1], -cam.eye[0]*s + cam.eye[2]*c],
+      project([x,y,z]) { return cam.project([item.x + c*x - s*z, y, item.z + s*x + c*z]); },
+      light: [c*-0.39 + s*0.52, 0.76, s*0.39 + c*0.52]
+    };
+  }
+  function footprint(ctx, object, selected) {
+    const [w,d] = sizes[object.item.type];
+    const base = corners(w,d);
+    path(ctx, base.map(([x,y,z]) => object.project([x+0.07,y,z+0.05])));
+    ctx.fillStyle = 'rgba(49, 69, 58, 0.11)';
+    ctx.fill();
+    if (!selected) return;
+    const outline = corners(w + 0.16, d + 0.16);
+    path(ctx, outline.map(object.project));
+    ctx.fillStyle = 'rgba(129, 199, 80, 0.15)';
+    ctx.fill();
+    ctx.strokeStyle = '#45842a';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    for (const p of outline) {
+      const [x,y] = object.project(p);
+      ctx.fillStyle = '#4d872f';
+      ctx.fillRect(x-2,y-2,4,4);
+    }
+  }
+  function paintModel(ctx, object, polygons) {
+    const { localEye, light, project, item } = object;
+    function visit(node) {
+      if (!node) return;
+      const facing = dot(node.n,localEye) > 0;
+      visit(facing ? node.back : node.front);
+      for (const face of node.flat) {
+        if (dot(face.normal,localEye) < 0.0001) continue;
+        const points = face.points.map(project);
+        const lightness = 0.81 + 0.22 * dot(face.normal,light);
+        const colour = face.colour;
+        const shade = channel => Math.min(255, Math.round(channel * lightness));
+        const paint = 'rgb(' + [shade(colour >> 16),shade(colour >> 8 & 255),shade(colour & 255)].join(',') + ')';
+        path(ctx, points);
+        ctx.fillStyle = ctx.strokeStyle = paint;
+        ctx.fill();
+        ctx.lineWidth = 0.4;
+        ctx.stroke();
+        polygons.push(points);
+      }
+      visit(facing ? node.front : node.back);
+    }
+    visit(getModel(item.type));
+  }
+
+  function contains(points, x, y) {
+    let inside = false;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const [xi,yi] = points[i], [xj,yj] = points[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function draw(canvas, items, selectedId, yaw = 35, topView = false) {
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1,rect.width), height = Math.max(1,rect.height);
+    const pixelRatio = Math.min(2,window.devicePixelRatio || 1);
+    const backingWidth = Math.round(width * pixelRatio), backingHeight = Math.round(height * pixelRatio);
+    if (canvas.width !== backingWidth) canvas.width = backingWidth;
+    if (canvas.height !== backingHeight) canvas.height = backingHeight;
+    const ctx = canvas.getContext('2d');
+    const cam = camera(width,height,yaw,topView);
+    ctx.setTransform(backingWidth / width,0,0,backingHeight / height,0,0);
+    ctx.lineJoin = 'round';
+    floor(ctx,cam,width,height);
+    const objects = items.map(item => instance(item, cam));
+    const depth = ({item}) => cam.s * item.x + cam.c * item.z;
+    objects.sort((a,b) => depth(a) - depth(b));
+    for (const object of objects) footprint(ctx, object, object.item.id === selectedId);
+    const surfaces = objects.map(object => {
+      const polygons = [];
+      paintModel(ctx, object, polygons);
+      return { id: object.item.id, polygons, base: corners(...sizes[object.item.type]).map(object.project) };
+    }).reverse();
+    function local(clientX,clientY) {
+      const current = canvas.getBoundingClientRect();
+      return [(clientX - current.left) * width / current.width, (clientY - current.top) * height / current.height];
+    }
+    return {
+      ground(clientX,clientY) { return cam.ground(...local(clientX,clientY)); },
+      pick(clientX,clientY) {
+        const [x,y] = local(clientX,clientY);
+        const hit = surfaces.find(surface => surface.polygons.some(poly => contains(poly,x,y)));
+        return hit?.id ?? surfaces.find(surface => contains(surface.base,x,y))?.id ?? null;
+      }
+    };
+  }
+  window.CellScene = { draw, sizes };
+})();

@@ -89,7 +89,10 @@ function layout(ctx, body) {
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">${ld}</script>
-  ${page.id === 'inquiry' ? '<script src="/js/inquiry.js" defer></script>' : ''}
+  ${page.id === 'inquiry' ? `<link rel="stylesheet" href="/css/cell-planner.css">
+  <script src="/js/cell-scene.js" defer></script>
+  <script src="/js/cell-planner.js" defer></script>
+  <script src="/js/inquiry.js" defer></script>` : ''}
 </head>
 <body>
   <a class="skip-link" href="#main-content">${ui.skip}</a>

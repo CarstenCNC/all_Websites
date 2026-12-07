@@ -34,6 +34,7 @@ async function testUploadInquiry(page) {
   await page.type('[name="email"]', 'invalid');
   assert.equal(await page.$eval('[name="email"]', field => field.validity.typeMismatch), true);
   await page.evaluate(() => {
+    document.querySelector('[data-include]').click();
     const fields = document.querySelector('#project-request').elements;
     fields.projectType.selectedIndex = 1;
     fields.name.value = 'Synthetic QA';
@@ -72,6 +73,7 @@ async function testUploadInquiry(page) {
   await page.click('#project-request button');
   const response = await post;
   assert.equal(response.status(), 201);
+  assert.match(await response.request().fetchPostData(), /name="cellLayout"/);
   const result = await response.json();
   assert.equal(result.preview, true);
   await page.waitForFunction(reference => document.querySelector('#request-status').textContent.includes(reference), {}, result.reference);
@@ -79,8 +81,59 @@ async function testUploadInquiry(page) {
   return ['required and invalid email', 'file filters and inline server error', 'multipart PDF accepted by staging', 'reset and reference'];
 }
 
+async function testPlanner(page) {
+  const count = () => page.$eval('[data-count]', el => Number(el.textContent));
+  assert.ok(await count() > 0, 'Example cell is visible on first visit');
+  assert.equal(await page.evaluate(() => window.CellPlanner.summary()), '');
+  for (let remaining = await count(); remaining > 0; remaining--) {
+    await page.click('[data-action="remove"]');
+  }
+  assert.equal(await count(), 0);
+  await page.evaluate(() => {
+    const paletteButton = document.querySelector('[data-add="robot"]');
+    const canvas = document.querySelector('[data-scene]');
+    canvas.scrollIntoView({ block: 'center' });
+    const rect = canvas.getBoundingClientRect();
+    const data = { dataTransfer: new DataTransfer(), bubbles: true, cancelable: true,
+      clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 };
+    paletteButton.dispatchEvent(new DragEvent('dragstart', data));
+    canvas.dispatchEvent(new DragEvent('dragover', data));
+    canvas.dispatchEvent(new DragEvent('drop', data));
+    paletteButton.dispatchEvent(new DragEvent('dragend', data));
+  });
+  assert.equal(await count(), 1);
+  await page.click('[data-add="robot"]');
+  assert.equal(await count(), 2);
+  const position = () => page.$eval('[data-position]', el => el.textContent);
+  const beforeMove = await position();
+  await page.focus('[data-scene]');
+  await page.keyboard.press('ArrowRight');
+  assert.notEqual(await position(), beforeMove);
+  const beforeRotate = await position();
+  await page.click('[data-action="rotate"]');
+  assert.notEqual(await position(), beforeRotate);
+  await page.click('[data-action="top"]');
+  assert.equal(await page.$eval('[data-action="top"]', el => el.getAttribute('aria-pressed')), 'true');
+  await page.click('.cp-costs summary');
+  await page.type('[data-cost]', '1250');
+  await page.click('[data-action="transfer"]');
+  assert.equal(await page.$eval('#eco-investment', el => el.valueAsNumber), 2500);
+  await page.click('[data-action="remove"]');
+  await page.click('[data-action="transfer"]');
+  assert.equal(await page.$eval('#eco-investment', el => el.valueAsNumber), 1250);
+  if (config.contactConfirmed && config.contactEmail) {
+    await page.click('[data-include]');
+    const body = await page.$eval('[data-inquiry-email]', el => new URL(el.href).searchParams.get('body'));
+    assert.equal(body.replace(/\r\n/g, '\n'), await page.evaluate(() => window.CellPlanner.summary()));
+    assert.match(body, /Robot/i);
+    await page.click('[data-include]');
+    assert.equal(await page.$eval('[data-inquiry-email]', el => el.search), '');
+  }
+}
+
 async function testInquiry(page, lang) {
   await evaluateRoute(page, routes[lang].get('inquiry'));
+  await testPlanner(page);
   let checks = [];
   if (config.projectIntake) {
     checks = await testUploadInquiry(page);
@@ -122,8 +175,11 @@ async function run() {
     page.on('pageerror', error => evidence.issues.push(error.message));
     page.on('console', message => {
       if (message.type() !== 'error') return;
-      const expectedRejection = message.location().url === base + '/api/project-request' && /\b415\b/.test(message.text());
-      if (!expectedRejection) evidence.issues.push(message.text());
+      const url = message.location().url;
+      const expectedRejection = url === base + '/api/project-request' && /\b415\b/.test(message.text());
+      // Chrome probes /favicon.ico on its own when the wordmark layout omits an icon.
+      const implicitIcon = config.brandMode === 'wordmark' && !config.logoUrl && url === base + '/favicon.ico' && /\b404\b/.test(message.text());
+      if (!expectedRejection && !implicitIcon) evidence.issues.push(url + ' ' + message.text());
     });
     await page.setViewport({ width: 1440, height: 1000 });
     for (const [lang, links] of Object.entries(routes)) {
