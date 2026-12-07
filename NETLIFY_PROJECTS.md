@@ -4,7 +4,7 @@ Für alle Einträge gilt [CarstenCNC/all_Websites](https://github.com/CarstenCNC
 
 | Website / Betreiberstand | Package Directory | Framework | Produktionsbefehl | Publish Directory | Netlify-Projekt / URL | Unternehmensdomain |
 | --- | --- | --- | --- | --- | --- | --- |
-| step2part GmbH | `step2part` | HTML, CSS, JS, Node-Generator | `npm run build:step2part` | `step2part/release/netlify` | Vorschlag `step2part`. Historisch [step2part-vorschau](https://step2part-vorschau.netlify.app/) aus separater Quellverbindung. | `https://step2part.de` |
+| step2part GmbH | `step2part` | HTML, CSS, JS, Node-Generator | `npm run build:step2part` | `step2part/release/netlify` | [step2part-web](https://step2part-web.netlify.app/) im Team step2part. Die älteren Projekte `step2part` und `step2part-vorschau` verwenden das frühere Repository. | `https://step2part.de` bei ALL-INKL. Die Netlify-Projektadresse ist öffentlich. |
 | step2automation, laut Projekt Betreiber step2part GmbH | `step2automation` | HTML, CSS, JS, Node-Generator | `npm run build:step2automation` | `step2automation/dist` | Vorschlag `step2automation`. URL offen. | `https://step2automation.de` konfiguriert. Öffentliche DNS-Delegation offen. |
 | STEP2 Calc, Betreiberfreigabe offen | `step2calc` | HTML, CSS, JS, Node-Generator | `npm run build:step2calc` | `step2calc/dist` | Historisch [step2calc](https://step2calc.netlify.app/) aus separater Quellverbindung. Wiederverwendung oder neuer Name nach Kontoprüfung. | Cutover-Kandidat `https://www.step2calc.de`. Im Release offen. |
 | STEP2 Industries, Betreiberfreigabe offen | `step2industrie` | HTML, CSS, JS, Node-Generator | `npm run build:step2industrie` | `step2industrie/dist` | Vorschlag `step2industries`. URL offen. | Offen |
@@ -24,4 +24,6 @@ Für alle Einträge gilt [CarstenCNC/all_Websites](https://github.com/CarstenCNC
 
 **Änderungserkennung** · Für jedes Projekt prüft Netlify den eigenen Pfad und deklarierte gemeinsame Eingaben. Zentraler Build-Code und Root-Lockfiles betreffen alle. Details und Sonderfälle stehen unter [Continuous Deployment](DEPLOYMENT.md).
 
-**Status** · Lokale Ergebnisse der einzelnen Builds stehen im [Testbericht](TEST_REPORT.md), projektspezifische Freigaben unter [Offene Punkte](OPEN_ITEMS.md). Die Monorepo-Netlify-Verknüpfungen, ihre Projekt-URLs und Produktivdeploys sind ausstehend und werden bei Einrichtung erfasst. DNS-Stand und spätere Zielwerte stehen unter [ALL-INKL](DNS_SETUP_ALL_INKL.md).
+**Status** · Am 7. Dezember 2026 hat Netlify `step2part-web` aus `main` veröffentlicht. Package Directory, GitHub-Verbindung, Deploy-Commit und öffentliche HTTPS-Antworten wurden geprüft. [Produktionsdeploy](https://app.netlify.com/projects/step2part-web/deploys/6b16bb48fe08c45c85b8e423)
+
+Die übrigen sechs Websites warten auf ihren Monorepo-Anschluss. Weitere Ergebnisse und offene Schritte stehen im [Testbericht](TEST_REPORT.md), unter [Offene Punkte](OPEN_ITEMS.md) und im [DNS-Plan](DNS_SETUP_ALL_INKL.md).
