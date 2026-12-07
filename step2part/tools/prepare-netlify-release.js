@@ -11,6 +11,12 @@ function prepare(candidate) {
     if (!relative.endsWith(".html")) continue;
     const file = path.join(candidate, relative);
     const page = relative.split(path.sep).join("/");
+    // Netlify resolves a flat HTML alias before its same-named directory.
+    // _redirects already serves the legacy URL and preserves the directory's index.
+    if (Object.hasOwn(allRedirects, "/" + page)) {
+      fs.unlinkSync(file);
+      continue;
+    }
     let html = fs.readFileSync(file, "utf8");
     if (page === "kontakt.html" || page === "en/kontakt.html") html = disableInquiry(html);
     fs.writeFileSync(file, netlifyHtml(html, page));
