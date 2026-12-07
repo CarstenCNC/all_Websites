@@ -99,7 +99,9 @@ function card(key, lang) {
 function brandGrid(lang, config) {
   return `<div class="brand-grid">${companies.map(company => `<a class="brand-card brand-${company.id}" href="${route(companyKey(company.id), lang)}" aria-labelledby="brand-${company.id}">
     <h3 class="brand-media" id="brand-${company.id}">${company.logo && config.showBrandAssets === true
-      ? `<img class="brand-logo" src="${e(company.logo)}" alt="${e(company.name)}" width="128" height="38" loading="lazy">`
+      ? company.logoIsIcon
+        ? `<span class="brand-with-icon" translate="no"><img src="${e(company.logo)}" alt="" width="32" height="32" loading="lazy">${e(company.name)}</span>`
+        : `<img class="brand-logo" src="${e(company.logo)}" alt="${e(company.name)}" width="128" height="38" loading="lazy">`
       : `<span translate="no">${e(company.name)}</span>`}</h3>
     <div class="brand-details"><p class="brand-status">${e(company.status[lang])}</p>
     <p>${company.competencies[lang].map(e).join(' · ')}</p><span class="brand-arrow" aria-hidden="true">↗</span></div>

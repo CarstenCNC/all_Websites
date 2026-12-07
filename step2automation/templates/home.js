@@ -104,7 +104,8 @@ function home(ctx) {
         <div class="service-media">${id === 'cnc'
           ? '<img class="service-photo" src="/assets/visuals/cnc-tending-640.jpg" width="640" height="480" loading="lazy" decoding="async" alt="" aria-describedby="tending-photo-credit">'
           : `<img src="/assets/visuals/automation-cell.svg#${id}" width="280" height="150" loading="lazy" decoding="async" alt="">`}</div>
-        <div class="service-body"><h3 id="service-${id}">${escape(label(id))}<span aria-hidden="true">↗</span></h3><p>${t.tiles[i]}</p></div></a>`).join('')}</div>
+        <div class="service-body"><h3 id="service-${id}">${escape(label(id)).replace('Roboterautomatisierung', 'Roboter&shy;automatisierung').replace('Maschinenbeschickung', 'Maschinen&shy;beschickung')}</h3>
+        <p>${t.tiles[i]}</p><span class="service-arrow" aria-hidden="true">↗</span></div></a>`).join('')}</div>
     </div>
   </section>
   <section class="section section-dark" id="prozess">

@@ -62,6 +62,7 @@ export const companies = [
     contact: null,
     color: '#2347d7',
     logo: '/assets/brands/step2calc-icon.svg',
+    logoIsIcon: true,
     images: [],
     approval: { de: 'Projektmarke im Bestandsprojekt freigegeben, Produkt- und Profilfreigabe offen', en: 'Brand approved in the existing project, product and profile approvals pending' },
     relationship: null,
