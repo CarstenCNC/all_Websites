@@ -6,12 +6,12 @@ Stand 6. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zw
 
 | Prüfobjekt | Befund | Status |
 | --- | --- | --- |
-| Betreiber von step2industries | Markenname und Icon stammen aus dem Bestandsrepository. | Produktionsdomain, Rechtsträger, Rechtsform, Anschrift, Vertretung, Register-, Steuer- und Kontaktdaten sowie Rechtsseiten DE/EN bleiben zu bestätigen. |
+| Betreiber von STEP2 Industries | Der Auftraggeber hat step2part GmbH, Gewerbestraße 9, 26316 Varel, als Websitebetreiberin sowie die Vertretungs-, Register- und Steuerangaben bestätigt. Projektanfragen gehen an Carsten Glaesener, Datenschutzanliegen an `office@step2part.de`. | Die Rechtsseiten liegen in beiden Sprachen vor. Die Unternehmensdomain bleibt offen. [Projektkonfiguration](site.config.json) |
 | step2part GmbH | Die Unterlagen des Schwesterprojekts dokumentieren Gewerbestraße 9, 26316 Varel. Das Live-Impressum nennt Melanie Maiolo, Amtsgericht Oldenburg HRB 221163 und DE369833166. `office@step2part.de` stimmt zwischen Live-Auftritt und Repository überein. Für die Telefonnummer weichen die Quellen ab. | Standort und Mailbox sind belegt. Telefonnummer bleibt offen. Register- und Geschäftsführungsangaben betreffen ausschließlich step2part GmbH. |
 | step2elox | Die Startseite bezeichnet den Auftritt als im Aufbau. Das Impressum nennt step2part GmbH, Melanie Maiolo und HRB 221163. `office@step2part.de` erscheint auf beiden Websites. Ein Anbieterprofil auf WLW nennt Eloxieren. | Websiteanbieter laut Impressum belegbar. Markenrechte, Leistungsumfang und Profilfreigabe offen. |
-| step2automation | Die lokale Projektkonfiguration führt keine Produktionsdomain, Anfragedaten oder Anbieterangaben. Die Markenfreigabe des Bestandsprojekts steht aus. | Beschreibung als Markenkonzept anhand des Projektauftrags. |
-| step2calc | Lokale Projektmarke `STEP2 Calc` mit `brandApproved: true` im Ausgangsstand. Projektseiten zur Kalkulation liegen lokal vor. Eine freigegebene Produktionsdomain und ein veröffentlichter Leistungsstand fehlen. | Beschreibung als Softwareprojekt. Konkrete Produktmerkmale, ggf. Betreiber und Domain bestätigen. |
-| WERK-CORE | Die offizielle Produktseite beschreibt Aufgaben, Dokumente, Freigaben und KI-Fachagenten für den industriellen Einsatz. Sie führt `posteingang-ai@werk-core.de` als Kontakt für den Posteingang. Der lokale Ordner `WERK-core` ist leer. | Plattformauftritt und Kontakt belegt. Betreiber, Produktivstatus und Portfoliofreigabe offen. |
+| step2automation | Die Projektkonfiguration bestätigt step2part GmbH als Betreiberin. | Das Profil beschreibt Automatisierung und Robotik im Kompetenzmodell. [Projektkonfiguration](../step2automation/site.config.json) |
+| step2calc | STEP2 Calc stellt ein Softwareprojekt zur Kalkulation vor. Betreiberin der Website ist step2part GmbH. | Die Freigabe des Marketingauftritts behandelt den vorgesehenen Übergangsstand. Die Kundenversion der Software hat eine separate Freigabe. [Projektkonfiguration](../step2calc/site.config.json) |
+| WERK-CORE | Die offizielle Produktseite beschreibt Aufgaben, Dokumente, Freigaben und KI-Fachagenten für den industriellen Einsatz. | Das Profil verweist auf die öffentliche Produktseite. |
 
 [step2part](https://step2part.de/) · [step2part Impressum](https://step2part.de/impressum/) · [step2elox](https://step2elox.de/) · [step2elox Impressum](https://step2elox.de/impressum/) · [Eloxal-Anbieterprofil](https://www.wlw.de/de/firma/step2elox-22276725/produkte/eloxal-35824058) · [WERK-CORE](https://www.werk-core.de/)
 
@@ -32,6 +32,8 @@ Die Startseiten von step2part, step2elox und WERK-CORE sowie die beiden Impresse
 | Originalfotos | Das step2part-Maschineninventar kennzeichnet Bildrechte als ungeklärt. Das Automation-Projekt führt Fotos realer Roboterzellen als offen. | Das Portfolio-Array `images` bleibt bis zur Motiv- und Rechtefreigabe leer. |
 
 Rechteprüfung für die Produktion einzeln nach Motiv, Urheberschaft, Verwendungsumfang und Freigabe dokumentieren. Die MIT-Lizenz der Bestandsprojekte regelt die Nutzung der Software. Bilder und Marken benötigen ihren jeweiligen Nutzungsnachweis. [step2part Logoquelle](https://step2part.de/wp-content/uploads/2024/09/step2part-logo.png) · [step2elox Logoquelle](https://step2elox.de/wp-content/uploads/2024/09/step2elox-logo-e1725538858407.png)
+
+Der Erststand verwendet Textmarken für den Webauftritt und die fünf Profile. Die vorhandenen Logo-Dateien bleiben bei `showBrandAssets: false` in den Quellen. Spätere Bildmarken erfordern die Freigabe `brandAssetsApproved`. Das CNC-Symbolfoto stammt von Daniel Smyth und ist nach der Pexels-Lizenz als illustrative Aufnahme verwendbar. [Fotoquelle](https://www.pexels.com/photo/close-up-photo-of-metal-tool-10406128/) · [Pexels-Lizenz](https://www.pexels.com/license/)
 
 ## Repository- und Infrastrukturabgleich
 

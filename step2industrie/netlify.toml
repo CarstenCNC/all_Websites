@@ -1,6 +1,6 @@
 # Package directory in Netlify: step2industrie. The base is the repository root.
 [build]
-  command = "npm run preview:step2industrie"
+  command = "npm --prefix step2industrie run package:netlify:preview"
   publish = "step2industrie/.preview"
   ignore = "node ./scripts/netlify-ignore.mjs 'step2industrie'"
 
@@ -8,7 +8,7 @@
   NODE_VERSION = "24.22.1"
 
 [context.production]
-  command = "npm run build:step2industrie"
+  command = "npm --prefix step2industrie run package:netlify"
   publish = "step2industrie/dist"
 
 # The build generates the context-specific _headers and _redirects.

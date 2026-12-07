@@ -17,6 +17,13 @@ try {
   assert.equal(run('--staging').status, 0, 'Staging can be prepared before production approval');
   assert.notEqual(run('--staging', '--package').status, 0, 'Staging and production package commands are distinct');
   approve();
+  config.developmentMediaApproved = false;
+  config.logoApproved = false;
+  save();
+  const missingMediaApprovals = run('--production').stderr;
+  assert.match(missingMediaApprovals, /Approval missing: developmentMediaApproved/);
+  assert.match(missingMediaApprovals, /Approval missing: logoApproved/);
+  approve();
   config.productMediaApproved = false;
   save();
   assert.match(run('--production').stderr, /productMediaApproved/);
@@ -77,11 +84,28 @@ try {
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'site.config.json')));
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'nginx-staging-vhost.conf.template')));
   assert.equal(run('--staging', '--netlify').status, 0, 'Netlify preview builds from approved data as a preview');
-  assert.equal(read(stageRoot + '_redirects'), read('dist/_redirects'));
+  assert.equal(read(stageRoot + '_redirects'), '/impressum.html /impressum/ 301!\n/datenschutz.html /datenschutz/ 301!\n');
   assert.match(read(stageRoot + '_headers'), /X-Robots-Tag: noindex, nofollow/);
   assert.doesNotMatch(read(stageRoot + 'index.html'), /rel="canonical"/);
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, '.htaccess')));
   assert.ok(!fs.existsSync(path.join(temp, 'staging-dist/nginx-staging-vhost.conf.template')));
+  Object.assign(config, { siteUrl: '', domainReady: false, projectIntake: false, showDevelopmentMedia: false, logoUrl: '' });
+  save();
+  assert.equal(run('--production', '--package', '--netlify').status, 0);
+  assert.equal(read('dist/robots.txt'), 'User-agent: *\nDisallow: /\n');
+  assert.equal(read('dist/_redirects'), read(stageRoot + '_redirects'));
+  assert.doesNotMatch(read('dist/sitemap.xml'), /<loc>/);
+  assert.match(read('dist/_headers'), /X-Robots-Tag: noindex, nofollow/);
+  assert.match(read('dist/_headers'), /Strict-Transport-Security/);
+  for (const route of ['index.html', 'en/index.html', 'impressum/index.html', 'datenschutz/index.html', 'en/legal-notice/index.html', 'en/privacy/index.html']) {
+    assert.match(read('dist/' + route), /noindex, nofollow/);
+    assert.doesNotMatch(read('dist/' + route), /rel="canonical"|og:url|feature-tree-light\.png|mixed-holes\.png/);
+  }
+  assert.match(read('dist/kontakt/index.html'), /mailto:contact@qa-fixture\.net/);
+  for (const file of ['impressum.html', 'datenschutz.html', '.htaccess', 'assets/visuals', 'assets/brand']) {
+    assert.ok(!fs.existsSync(path.join(temp, 'dist', file)), file);
+  }
+  approve();
   fs.appendFileSync(path.join(temp, 'en/index.html'), '<!-- stale -->');
   assert.match(run('--production', '--check').stderr, /is stale/);
   approve();

@@ -65,7 +65,10 @@ function contactBody(config, lang) {
       'A direct contact channel for step2calc is being prepared.') + '</p>';
   }
   const email = escape(config.contactEmail);
-  let body = location + `<p><a href="mailto:${email}">${email}</a></p>`;
+  const contact = config.projectContactName ? `<p>${escape(config.projectContactName)}</p>` : '';
+  const guidance = de ? 'Beschreiben Sie Ihren Kalkulationsablauf und Ihre Fragen zu step2calc. Bitte senden Sie vor einer Abstimmung keine CAD-Dateien oder vertraulichen Projektunterlagen.' :
+    'Describe your costing workflow and any questions about step2calc. Please agree a transfer method before sharing CAD files or confidential project documents.';
+  let body = location + contact + `<p><a href="mailto:${email}">${email}</a></p><p>${guidance}</p>`;
   if (config.contactPhone) {
     body += `<p><a href="tel:${escape(config.contactPhone.replace(/[^+\d]/g, ''))}">${escape(config.contactPhone)}</a></p>`;
   }
@@ -104,6 +107,9 @@ function renderPage(page, lang, all, config, origin) {
   const navNames = lang === 'de' ? ['Software', 'Lösungen', 'Technologie', 'Wissen', 'Support'] :
     ['Software', 'Solutions', 'Technology', 'Knowledge', 'Support'];
   const brand = escape(config.companyName);
+  const mark = config.logoUrl
+    ? `<img src="${escape(config.logoUrl)}" width="140" height="32" alt="${brand}">`
+    : `<span translate="no">${brand}</span>`;
   const hub = byId(hubs[page.group]);
   const ancestor = hub && hub !== page ? hub : null;
   const trail = home ? [] : [
@@ -133,7 +139,7 @@ function renderPage(page, lang, all, config, origin) {
     </div>`;
   const header = `<a class="skip-link" href="#main-content">${ui.skip}</a>
   <header class="site-header"><div class="container header-inner">
-    <a class="wordmark" href="${url('home')}" aria-label="step2calc · ${ui.home}"><img src="/assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <a class="wordmark" href="${url('home')}" aria-label="${brand} · ${ui.home}">${mark}</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>${lang === 'de' ? 'Menü' : 'Menu'}</button>
     <nav id="main-nav" class="main-nav" aria-label="${ui.nav}">
       ${navLinks.map((id, index) => `<a href="${url(id)}"${page.id === id ? ' aria-current="page"' : ''}>${navNames[index]}</a>`).join('')}
@@ -141,7 +147,7 @@ function renderPage(page, lang, all, config, origin) {
     <a class="language" href="${canonical(page, otherLang)}" hreflang="${otherLang}" lang="${otherLang}">${ui.lang}</a>
   </div></header>`;
   const footer = `<footer class="site-footer"><div class="container footer-inner">
-    <div><a class="wordmark" href="${url('home')}"><img src="/assets/brand/step2calc-logo.svg" width="140" height="32" alt="step2calc"></a>
+    <div><a class="wordmark" href="${url('home')}">${mark}</a>
       <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}</div>
     <nav aria-label="${ui.more}">${linkList(['company', 'contact', 'imprint', 'privacy'].map(byId), lang)}</nav>
   </div></footer>`;
@@ -164,13 +170,13 @@ function renderPage(page, lang, all, config, origin) {
   <meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_GB'}">
   ${origin ? `<link rel="canonical" href="${escape(origin + current)}">
   ${['de', 'en', 'x-default'].map(code => `<link rel="alternate" hreflang="${code}" href="${escape(origin + canonical(page, code === 'x-default' ? 'de' : code))}">`).join('\n  ')}
-  <meta property="og:url" content="${escape(origin + current)}">
+  <meta property="og:url" content="${escape(origin + current)}">${config.showDevelopmentMedia === true ? `
   <meta property="og:image" content="${escape(socialImage)}">
   <meta property="og:image:alt" content="${lang === 'de' ? 'step2calc-Entwicklungsansicht mit einem synthetischen STEP-Modell' : 'step2calc development interface with a synthetic STEP model'}">
   <meta property="og:image:width" content="1440">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:image:height" content="1080">` : ''}
   <script type="application/ld+json">${schema}</script>` : '<meta name="robots" content="noindex, nofollow">'}
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/step2calc-icon.svg">
+  ${config.logoUrl ? '<link rel="icon" href="/assets/brand/step2calc-icon.svg" type="image/svg+xml">' : ''}
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/main.js" defer></script>
@@ -193,7 +199,7 @@ function structuredData(page, lang, config, origin, trail) {
   const webSite = origin + '/#website';
   const graph = [
     { '@type': 'Organization', '@id': organization, name: config.companyName, legalName: config.legalEntity,
-      url: origin + '/', logo: origin + '/assets/brand/step2calc-logo.svg',
+      url: origin + '/', ...(config.logoUrl ? { logo: origin + config.logoUrl } : {}),
       ...(config.address ? { address: config.address } : {}) },
     { '@type': 'WebSite', '@id': webSite, name: config.companyName, url: origin + '/', inLanguage: ['de', 'en'],
       publisher: { '@id': organization } }

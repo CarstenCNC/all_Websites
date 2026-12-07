@@ -45,7 +45,7 @@ p:last-child, figure:last-child { margin-bottom: 0; }
 
 .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .header-inner { min-height: 74px; display: flex; align-items: center; gap: clamp(.85rem, 2.3vw, 2.1rem); }
-.wordmark { flex: none; display: inline-flex; min-height: 44px; align-items: center; }
+.wordmark { flex: none; display: inline-flex; min-height: 44px; align-items: center; color: inherit; font-weight: 750; text-decoration: none; }
 .wordmark img { width: 140px; }
 .main-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(.6rem, 1.95vw, 1.85rem); }
 .main-nav a, .language, .nav-toggle { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .9rem; font-weight: 620; text-decoration: none; }

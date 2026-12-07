@@ -8,6 +8,7 @@ import { filePreviewLinks } from './file-preview-links.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const production = process.argv.includes('--production');
 const validateOnly = process.argv.includes('--check');
+const netlify = process.argv.includes('--netlify');
 const legacy = { '/impressum.html': 'impressum', '/datenschutz.html': 'datenschutz' };
 
 function sitemap(origin) {
@@ -24,7 +25,7 @@ ${entries.join('\n')}
 `;
 }
 
-async function writeBuild(files, targetName) {
+async function writeBuild(files, targetName, showBrandAssets) {
   const target = path.join(root, targetName);
   const stage = await mkdtemp(path.join(root, '.step2-build-'));
   try {
@@ -35,8 +36,9 @@ async function writeBuild(files, targetName) {
       !(await readdir(target)).includes('.step2-build-output'))) {
       throw new Error('Output directory is not managed by the site build: ' + target);
     }
-    await cp(path.join(root, 'public'), stage, { recursive: true });
-    for (const dir of ['fonts', 'brand']) {
+    const logos = path.join(root, 'public', 'assets', 'brands');
+    await cp(path.join(root, 'public'), stage, { recursive: true, filter: source => showBrandAssets || source !== logos });
+    for (const dir of showBrandAssets ? ['fonts', 'brand'] : ['fonts']) {
       await cp(path.join(root, 'assets', dir), path.join(stage, 'assets', dir), { recursive: true });
     }
     for (const [file, contents] of files) {
@@ -62,30 +64,34 @@ async function writeBuild(files, targetName) {
 
 async function build() {
   const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
-  const origin = validateConfig(config, production);
+  const siteOrigin = validateConfig(config, production);
+  const indexable = production && config.domainReady !== false;
+  const origin = indexable ? siteOrigin : '';
+  const showBrandAssets = config.showBrandAssets === true;
   const files = new Map();
   for (const key of Object.keys(routes)) {
     for (const lang of languages) {
       const file = routeFile(route(key, lang));
       if (files.has(file)) throw new Error('Duplicate route: ' + file);
-      files.set(file, renderPage(key, lang, config, origin, production).html);
+      files.set(file, renderPage(key, lang, config, origin).html);
     }
   }
   const pageCount = files.size;
   for (const lang of languages) files.set(lang === 'en' ? 'en/404.html' : '404.html', renderNotFound(config, lang));
-  for (const [from, key] of Object.entries(legacy)) {
+  // Netlify uses forced redirects for these aliases and ships only the targets.
+  for (const [from, key] of netlify ? [] : Object.entries(legacy)) {
     const to = route(key, 'de');
     files.set(from.slice(1), `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${escape(routes[key].de.heading)}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${to}"></head><body><main><p><a href="${to}">${escape(routes[key].de.heading)}</a></p></main></body></html>\n`);
   }
-  const headers = Object.entries(securedHeaders(production));
-  files.set('robots.txt', production
+  const headers = Object.entries(securedHeaders(production, indexable));
+  files.set('robots.txt', indexable
     ? 'User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n'
     : 'User-agent: *\nDisallow: /\n');
-  files.set('sitemap.xml', sitemap(production ? origin : ''));
+  files.set('sitemap.xml', sitemap(origin));
   files.set('_headers', '/*\n' + headers.map(([key, value]) => `  ${key}: ${value}\n`).join('') +
     '/assets/*\n  Cache-Control: public, max-age=3600, must-revalidate\n');
   files.set('_redirects', Object.entries(legacy).map(([from, key]) => `${from} ${route(key, 'de')} 301!\n`).join(''));
-  files.set('.htaccess', `Options -Indexes
+  if (!netlify) files.set('.htaccess', `Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
@@ -104,14 +110,14 @@ AddOutputFilterByType DEFLATE text/html text/css text/javascript application/jav
 </IfModule>
 `);
   if (!validateOnly) {
-    await writeBuild(files, production ? 'dist' : '.preview');
-    if (!production) {
+    await writeBuild(files, production ? 'dist' : '.preview', showBrandAssets);
+    if (!production && !netlify) {
       const preview = new Map();
       for (const [file, html] of files) {
         if (file.endsWith('.html')) preview.set(file, filePreviewLinks(file, html));
       }
       preview.set('open.js', "location.replace(new URL('index.html', document.currentScript.src));\n");
-      await writeBuild(preview, '.file-preview');
+      await writeBuild(preview, '.file-preview', showBrandAssets);
       console.log('Dateivorschau aktualisiert. Öffne index.html im Website-Ordner.');
     }
   }

@@ -7,5 +7,5 @@
   NODE_VERSION = "24.22.1"
 
 [context.production]
-  command = "npm run build:step2calc"
+  command = "npm --prefix step2calc run package:netlify && npm --prefix step2calc test"
   publish = "step2calc/dist"

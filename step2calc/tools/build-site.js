@@ -17,7 +17,7 @@ function originFor(value) {
   try {
     const url = new URL(value);
     if (url.protocol === 'https:' && url.pathname === '/' && !url.search && !url.hash &&
-        !url.username && !url.password && url.hostname.includes('.') &&
+        !url.username && !url.password && !url.port && url.hostname.includes('.') &&
         !/[%{}]|localhost|^example\.|\.(invalid|test|localhost|example)$/.test(url.hostname)) return url.origin;
   } catch {
     return '';
@@ -29,17 +29,26 @@ const origin = originFor(config.siteUrl);
 const errors = [];
 if (staging && (pack || check || args.has('--production'))) errors.push('Run --staging separately from production and check commands');
 if (config.siteUrl && !origin) errors.push('siteUrl must be a confirmed HTTPS origin');
+if (config.domainReady !== undefined && typeof config.domainReady !== 'boolean') errors.push('domainReady must be a boolean');
 if (config.industriesUrl && !originFor(config.industriesUrl)) errors.push('industriesUrl must be a confirmed HTTPS origin');
+if (config.logoUrl && !publicFiles.some(file => file.startsWith('assets/brand/') && config.logoUrl === '/' + file)) {
+  errors.push('logoUrl must refer to a packaged local brand asset');
+}
 if (config.contactEmail && !/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(config.contactEmail)) errors.push('Invalid contactEmail');
 if (config.contactPhone && !/^\+?[\d ()./-]+$/.test(config.contactPhone)) errors.push('Invalid contactPhone');
-const requiredFields = ['siteUrl', 'companyName', 'contactEmail', 'legalEntity', 'address', 'representative',
+const requiredFields = ['companyName', 'contactEmail', 'legalEntity', 'address', 'representative',
   'imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn'];
+if (config.domainReady !== false) requiredFields.push('siteUrl');
 const flags = ['brandApproved', 'contactConfirmed', 'legalApproved', 'privacyApproved', 'productMediaApproved'];
+if (config.showDevelopmentMedia === true) flags.push('developmentMediaApproved');
+if (config.logoUrl) flags.push('logoApproved');
 const missing = [
-  ...requiredFields.filter(field => !config[field]?.trim()).map(field => 'Missing site.config.json: ' + field),
+  ...requiredFields.filter(field => typeof config[field] !== 'string' || !config[field].trim()).map(field => 'Missing site.config.json: ' + field),
+  ...['imprintText', 'privacyText', 'imprintTextEn', 'privacyTextEn'].filter(field => /\[\[/.test(config[field] || '')).map(field => 'Unresolved legal draft marker: ' + field),
   ...flags.filter(field => config[field] !== true).map(field => 'Approval missing: ' + field)
 ];
-const releaseReady = !staging && Boolean(origin && !missing.length);
+const releaseReady = !staging && !missing.length;
+const indexable = releaseReady && config.domainReady !== false;
 if (args.has('--production') || pack) errors.push(...missing);
 if (errors.length) {
   console.error(errors.join('\n'));
@@ -56,21 +65,21 @@ for (const page of pages) {
     const url = canonical(page, lang);
     const file = url.slice(1) + 'index.html';
     if (outputs.has(file)) throw Error('Duplicate route: ' + url);
-    const { html, schema } = renderPage(page, lang, pages, renderConfig, releaseReady ? origin : '');
+    const { html, schema } = renderPage(page, lang, pages, renderConfig, indexable ? origin : '');
     if (schema) hashes.add("'sha256-" + crypto.createHash('sha256').update(schema).digest('base64') + "'");
     outputs.set(file, html);
   }
 }
 
 for (const [file, slug, label] of [['impressum.html', '/impressum/', 'Impressum'], ['datenschutz.html', '/datenschutz/', 'Datenschutz']]) {
-  const preferred = releaseReady ? '<link rel="canonical" href="' + escape(origin + slug) + '">' : '';
+  const preferred = indexable ? '<link rel="canonical" href="' + escape(origin + slug) + '">' : '';
   outputs.set(file, '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + preferred + '<title>' + label + ' | step2calc</title></head><body><main><h1>' + label + '</h1><a href="' + slug + '">' + label + ' öffnen</a></main></body></html>\n');
 }
 
-outputs.set('robots.txt', releaseReady
+outputs.set('robots.txt', indexable
   ? 'User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n'
   : 'User-agent: *\nDisallow: /\n');
-const sitemapEntries = releaseReady ? pages.flatMap(page => languages.map(lang => {
+const sitemapEntries = indexable ? pages.flatMap(page => languages.map(lang => {
   const alternates = [...languages, 'x-default'].map(code => '<xhtml:link rel="alternate" hreflang="' + code +
     '" href="' + escape(origin + canonical(page, code === 'x-default' ? 'de' : code)) + '"/>').join('');
   return '  <url><loc>' + escape(origin + canonical(page, lang)) + '</loc>' + alternates + '</url>';
@@ -90,13 +99,14 @@ const headers = {
   'Referrer-Policy': staging ? 'no-referrer' : 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   ...(releaseReady ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}),
-  ...(releaseReady ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
+  ...(indexable ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
   'Cache-Control': staging ? 'private, no-store' : 'no-cache'
 };
 const assetCache = staging ? headers['Cache-Control'] : 'public, max-age=3600, must-revalidate';
 outputs.set('_headers', '/*\n' + Object.entries(headers).map(([name, value]) => '  ' + name + ': ' + value).join('\n') +
   '\n' + ['assets', 'css', 'js'].map(dir => '/' + dir + '/*\n  Cache-Control: ' + assetCache + '\n').join(''));
-outputs.set('_redirects', '/impressum.html /impressum/ 301\n/datenschutz.html /datenschutz/ 301\n');
+const redirectStatus = netlify ? '301!' : '301';
+outputs.set('_redirects', `/impressum.html /impressum/ ${redirectStatus}\n/datenschutz.html /datenschutz/ ${redirectStatus}\n`);
 const apacheHeaders = Object.entries(headers).map(([name, value]) => 'Header always set ' + name + ' "' + value + '"').join('\n');
 outputs.set('.htaccess', [
   'Options -Indexes', 'DirectoryIndex index.html',
@@ -127,7 +137,7 @@ function writeOutput(destination, content) {
   fs.writeFileSync(destination, content);
 }
 
-if (!staging) {
+if (!staging && !netlify) {
   for (const [file, content] of outputs) {
     writeOutput(path.join(root, file), file.endsWith('.html') ? filePreviewLinks(file, content) : content);
   }
@@ -145,6 +155,8 @@ if (pack || staging) {
       writeOutput(path.join(webroot, file), content);
     }
     for (const file of publicFiles) {
+      if (config.showDevelopmentMedia !== true && file.startsWith('assets/visuals/')) continue;
+      if (!config.logoUrl && file.startsWith('assets/brand/')) continue;
       const destination = path.join(webroot, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(root, file), destination);

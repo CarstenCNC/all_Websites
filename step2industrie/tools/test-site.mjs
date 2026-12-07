@@ -47,7 +47,7 @@ test('preview and production build and check all generated pages', async () => {
     assert.doesNotMatch(await read(path.join(previewDir, 'sitemap.xml')), /<loc>/);
     const origin = 'https://release-fixture.step2part.de';
     const approved = {
-      ...incomplete, siteUrl: origin, legalEntity: 'Test fixture', representative: 'Testing',
+      ...incomplete, siteUrl: origin, domainReady: true, legalEntity: 'Test fixture', representative: 'Testing',
       contactEmail: 'fixture@step2part.de', address: 'Test address', contactConfirmed: true, projectIntake: true,
       brandApproved: true, legalApproved: true, privacyApproved: true, structureApproved: true,
       portfolioApproved: true, mediaApproved: true, editorialApproved: true,
@@ -101,8 +101,31 @@ test('preview and production build and check all generated pages', async () => {
     const imprint = await read(path.join(dist, routeFile(route('impressum', 'de'))));
     assert.match(imprint, /&lt;script&gt;/);
     assert.match(await read(path.join(dist, routeFile(route('impressum', 'en')))), /English legal test content/);
+    for (const alias of ['impressum.html', 'datenschutz.html']) {
+      assert.match(await read(path.join(dist, alias)), /http-equiv="refresh"/);
+    }
     const repeat = run('--production');
     assert.equal(repeat.status, 0, repeat.stderr);
+    await writeFile(configFile, JSON.stringify({ ...approved, siteUrl: '', domainReady: false, projectIntake: false }));
+    const netlifyRelease = run('--production', '--netlify');
+    assert.equal(netlifyRelease.status, 0, netlifyRelease.stderr);
+    const netlifyPreview = run('--netlify');
+    assert.equal(netlifyPreview.status, 0, netlifyPreview.stderr);
+    for (const webroot of [dist, previewDir]) {
+      assert.equal(await read(path.join(webroot, 'robots.txt')), 'User-agent: *\nDisallow: /\n');
+      assert.doesNotMatch(await read(path.join(webroot, 'sitemap.xml')), /<loc>/);
+      assert.match(await read(path.join(webroot, '_headers')), /X-Robots-Tag: noindex, nofollow/);
+      assert.equal(await read(path.join(webroot, '_redirects')), '/impressum.html /impressum/ 301!\n/datenschutz.html /datenschutz/ 301!\n');
+      for (const name of ['impressum.html', 'datenschutz.html', '.htaccess', 'assets/brand', 'assets/brands']) {
+        await assert.rejects(stat(path.join(webroot, name)), { code: 'ENOENT' });
+      }
+      for (const name of ['index.html', 'en/index.html', 'impressum/index.html', 'datenschutz/index.html']) {
+        const page = await read(path.join(webroot, name));
+        assert.match(page, /noindex, nofollow/);
+        assert.doesNotMatch(page, /rel="canonical"|og:url|assets\/brands?\//);
+      }
+    }
+    assert.match(await read(path.join(dist, '_headers')), /Strict-Transport-Security/);
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
@@ -114,4 +137,7 @@ test('configuration rejects invalid canonical origins and mailto parameters', ()
     assert.throws(() => validateConfig({ ...config, siteUrl }, false), /HTTPS origin/);
   }
   assert.throws(() => validateConfig({ ...config, contactEmail: 'qa?subject=wrong@step2part.de' }, false), /contactEmail/);
+  assert.throws(() => validateConfig({ ...config, domainReady: 'false' }, false), /domainReady must be a boolean/);
+  assert.throws(() => validateConfig({ ...config, domainReady: true, siteUrl: '' }, true), /Missing: siteUrl/);
+  assert.throws(() => validateConfig({ ...config, showBrandAssets: true }, true), /Approval missing: brandAssetsApproved/);
 });

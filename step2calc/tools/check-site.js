@@ -43,8 +43,9 @@ for (const page of pages) {
       }
     }
     assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}|%%[A-Z_]+%%/);
-    if (!config.siteUrl) assert.match(html, /name="robots" content="noindex, nofollow"/);
+    if (!config.siteUrl || config.domainReady === false) assert.match(html, /name="robots" content="noindex, nofollow"/);
   }
 }
-assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /assets\/visuals\/feature-tree-light\.png/);
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.equal(home.includes('assets/visuals/feature-tree-light.png'), config.showDevelopmentMedia === true);
 console.log('Verified localized titles, descriptions, internal URLs, language switches and anchors for ' + pages.length * 2 + ' pages.');

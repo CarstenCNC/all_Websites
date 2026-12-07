@@ -6,7 +6,9 @@
     "serve": "node tools/serve.js",
     "build": "node tools/build.mjs",
     "validate:production": "node tools/build.mjs --production --check",
-    "package:production": "node tools/build.mjs --production"
+    "package:production": "node tools/build.mjs --production",
+    "package:netlify": "node tools/build.mjs --production --netlify",
+    "package:netlify:preview": "node tools/build.mjs --netlify"
   },
   "engines": { "node": ">=22" }
 }
