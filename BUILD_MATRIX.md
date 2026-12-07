@@ -14,6 +14,8 @@ Aufrufe vom Repository-Root mit Node.js **24.22.1** und npm. `npm run build` ver
 
 Die drei WERK-Projekte schreiben je Website beide Kontexte in denselben lokalen Pfad. Diese Kontexte in einem Worktree nacheinander bauen. Auf Netlify entstehen daraus getrennte Deploys. Für Produktionspfade und Variablen gilt die [Projektübersicht](NETLIFY_PROJECTS.md).
 
+STEP2 Calc und STEP2 Industries bieten zusätzlich ein Netlify-Paket an. Netlify ruft bei Calc `npm --prefix step2calc run package:netlify && npm --prefix step2calc test` auf. Industries verwendet `npm --prefix step2industrie run package:netlify` in Produktion und `npm --prefix step2industrie run package:netlify:preview` in der Vorschau. Die Netlify-Pakete stellen die jeweiligen Altpfade über HTTP-Weiterleitungen bereit.
+
 Der step2part-Generator aktualisiert eingecheckte HTML-Dateien, wenn sich seine Quellen geändert haben. Für eine Prüfung unveröffentlichter Generatoränderungen einen separaten Worktree verwenden und den resultierenden Diff kontrollieren.
 
 Die Projektbefehle in den Unterverzeichnissen bleiben gültig. Für eine einzelne Testsuite beispielsweise `npm --prefix step2calc test` verwenden. Bei step2automation zuerst die Vorschau bauen, deren Dateien die Suite prüft. Für Chromium auf einem frischen Rechner nach dem ersten Player-Build aus `WERK-AI Player` einmal `npx playwright install chromium` ausführen.
