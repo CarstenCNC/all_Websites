@@ -1,10 +1,14 @@
 (() => {
   const planner = document.querySelector('#cell-planner');
-  if (!planner || !window.CellScene) return;
+  const catalog = window.CellCatalog;
+  if (!planner || !window.CellScene || !catalog) return;
 
   const find = selector => planner.querySelector(selector);
   const canvas = find('[data-scene]');
   const selection = find('[data-selection]');
+  const properties = find('[data-options]');
+  const widthInput = find('[data-area-x]');
+  const depthInput = find('[data-area-z]');
   const cost = find('[data-cost]');
   const include = find('[data-include]');
   const transfer = find('[data-action="transfer"]');
@@ -12,21 +16,28 @@
   const status = find('[data-status]');
   const palette = [...planner.querySelectorAll('[data-add]')];
   const names = Object.fromEntries(palette.map(button => [button.dataset.add, button.dataset.label]));
-  const isDE = document.documentElement.lang === 'de';
+  const lang = document.documentElement.lang;
+  const isDE = lang === 'de';
   const locale = isDE ? 'de-DE' : 'en-GB';
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
   const words = isDE ? {
     empty: 'Keine Bauteile', added: 'hinzugefügt.', removed: 'entfernt.',
     limit: 'Maximal 20 Bauteile pro Entwurf.', missing: 'Preise fehlen',
-    heading: 'Zellenentwurf (8 × 6 m, Koordinaten ab Flächenmitte)',
-    prices: 'Eigene Stückpreise', total: 'Investitionsschätzung',
+    heading: 'Zellenentwurf', origin: 'Koordinaten ab Flächenmitte',
+    unitPrice: 'Stückpreis', total: 'Investitionsschätzung',
+    noFit: 'passt in dieser Ausrichtung nicht auf die Planungsfläche.',
+    dimensions: 'Geben Sie 3 bis 40 m in Schritten von 0,25 m ein.',
+    invalid: 'Bitte prüfen Sie die Eingabe.', resized: 'Planungsfläche angepasst.',
     transferred: 'In die Wirtschaftlichkeitsrechnung übernommen.'
   } : {
     empty: 'No components', added: 'added.', removed: 'removed.',
     limit: 'Maximum of 20 components per layout.', missing: 'Prices missing',
-    heading: 'Cell layout (8 × 6 m, coordinates from floor centre)',
-    prices: 'Your unit prices', total: 'Estimated investment',
+    heading: 'Cell layout', origin: 'coordinates from floor centre',
+    unitPrice: 'Unit price', total: 'Estimated investment',
+    noFit: 'does not fit on the planning floor in this orientation.',
+    dimensions: 'Enter 3 to 40 m in steps of 0.25 m.',
+    invalid: 'Please check the value.', resized: 'Planning floor resized.',
     transferred: 'Applied to the project economics estimate.'
   };
   const step = 0.25;
@@ -34,6 +45,7 @@
   const items = [];
   const serials = {};
   const unitPrices = new Map();
+  let area = { width: 8, depth: 6 };
   let nextId = 1;
   let selectedId;
   let yaw = 35;
@@ -47,10 +59,10 @@
   let preview;
   let lastSummary = '';
 
-  function makeItem(type, x, z, rotation = 0) {
+  function makeItem(type, x, z, rotation = 0, options = catalog.defaults(type)) {
     const serial = (serials[type] || 0) + 1;
     serials[type] = serial;
-    return { id: nextId++, type, serial, x, z, rotation };
+    return { id: nextId++, type, serial, x, z, rotation, options };
   }
   items.push(makeItem('machine', 1.5, -1.25));
   items.push(makeItem('robot', -0.75, 0.5));
@@ -60,35 +72,46 @@
   const current = () => items.find(item => item.id === selectedId);
   const title = item => names[item.type] + ' ' + item.serial;
   const pose = item => 'X ' + number.format(item.x) + ' m · Z ' + number.format(item.z) + ' m · ' + item.rotation + '°';
+  const areaSize = () => number.format(area.width) + ' × ' + number.format(area.depth) + ' m';
   function bounds(item) {
-    const [width, depth] = window.CellScene.sizes[item.type];
+    const [width, depth] = catalog.size(item);
     return item.rotation % 180 === 0 ? [width / 2, depth / 2] : [depth / 2, width / 2];
+  }
+  function fits(item, floor = area) {
+    const [halfWidth, halfDepth] = bounds(item);
+    return halfWidth * 2 <= floor.width && halfDepth * 2 <= floor.depth;
   }
   function place(item, x, z) {
     const [halfWidth, halfDepth] = bounds(item);
+    const increment = ['fence', 'gate'].includes(item.type) ? 0.05 : step;
     const snap = (value, limit) => {
-      const end = Math.floor(limit / step);
-      return Math.max(-end, Math.min(end, Math.round(value / step))) * step;
+      const end = Math.floor(limit / increment + 1e-8);
+      const ticks = Math.max(-end, Math.min(end, Math.round(value / increment)));
+      return Math.round(ticks * increment * 100) / 100;
     };
-    item.x = snap(x, 4 - halfWidth);
-    item.z = snap(z, 3 - halfDepth);
+    item.x = snap(x, area.width / 2 - halfWidth);
+    item.z = snap(z, area.depth / 2 - halfDepth);
   }
 
   // When adding by button, start at a clear position near the middle of the work area.
   function autoPlace(item) {
     const [halfWidth, halfDepth] = bounds(item);
+    const maxX = Math.floor((area.width / 2 - halfWidth) / step) * step;
+    const maxZ = Math.floor((area.depth / 2 - halfDepth) / step) * step;
+    const obstacles = items.map(other => ({ x: other.x, z: other.z, bounds: bounds(other) }));
     let bestDistance = Infinity;
-    for (let x = -4; x <= 4; x += step * 2) {
-      for (let z = -3; z <= 3; z += step * 2) {
+    for (let x = -maxX; x <= maxX; x += step) {
+      for (let z = -maxZ; z <= maxZ; z += step) {
         const distance = x * x + z * z;
-        if (distance >= bestDistance || Math.abs(x) + halfWidth > 4 || Math.abs(z) + halfDepth > 3) continue;
-        const clear = items.every(other => {
-          const [w, d] = bounds(other);
+        if (distance >= bestDistance) continue;
+        const clear = obstacles.every(other => {
+          const [w, d] = other.bounds;
           return Math.abs(x - other.x) > halfWidth + w + 0.05 || Math.abs(z - other.z) > halfDepth + d + 0.05;
         });
         if (clear) {
           bestDistance = distance;
-          place(item, x, z);
+          item.x = x;
+          item.z = z;
         }
       }
     }
@@ -96,22 +119,26 @@
 
   function draw() {
     frame = undefined;
-    scene = window.CellScene.draw(canvas, preview ? [...items, preview] : items, preview ? preview.id : selectedId, yaw, topView);
+    scene = window.CellScene.draw(canvas, preview ? [...items, preview] : items, preview ? preview.id : selectedId, yaw, topView, area);
   }
   function scheduleDraw() {
     if (frame === undefined) frame = requestAnimationFrame(draw);
   }
   function estimate() {
-    const priced = items.filter(item => unitPrices.has(item.type));
-    const cents = priced.reduce((sum, item) => sum + unitPrices.get(item.type), 0);
+    const prices = items.map(item => unitPrices.get(catalog.key(item)));
+    const priced = prices.filter(price => price !== undefined);
+    const cents = priced.reduce((sum, price) => sum + price, 0);
     return { amount: cents / 100, complete: items.length > 0 && priced.length === items.length, hasPrice: priced.length > 0 };
   }
   function summary() {
     if (!include.checked || !items.length) return '';
-    const lines = [words.heading, ...items.map(item => title(item) + ' · ' + pose(item))];
-    const placedTypes = new Set(items.map(item => item.type));
-    const prices = [...placedTypes].filter(type => unitPrices.has(type)).map(type => names[type] + ' ' + euro.format(unitPrices.get(type) / 100));
-    if (prices.length) lines.push(words.prices + ': ' + prices.join(', '));
+    const lines = [words.heading + ' (' + areaSize() + ', ' + words.origin + ')'];
+    for (const item of items) {
+      const line = [title(item), catalog.describe(item, lang), pose(item)];
+      const cents = unitPrices.get(catalog.key(item));
+      if (cents !== undefined) line.push(words.unitPrice + ' ' + euro.format(cents / 100));
+      lines.push(line.filter(Boolean).join(' · '));
+    }
     const { amount, complete } = estimate();
     if (complete) lines.push(words.total + ': ' + euro.format(amount));
     return lines.join('\n');
@@ -128,12 +155,53 @@
     find('[data-total]').textContent = (hasPrice ? euro.format(amount) : '—') + missing;
     transfer.disabled = !investment || !complete || amount < Number(investment.min) || amount > Number(investment.max);
   }
+  function updateProperties(item) {
+    const fields = item ? catalog.fields(item, lang) : [];
+    const hint = find('[data-payload-hint]');
+    hint.hidden = item?.type !== 'robot';
+    const retained = new Set();
+    for (const [index, field] of fields.entries()) {
+      let wrapper = Array.from(properties.children).find(label => label.dataset.field === field.key);
+      const tag = field.values ? 'SELECT' : 'INPUT';
+      if (!wrapper || wrapper.lastElementChild.tagName !== tag) {
+        wrapper = document.createElement('label');
+        wrapper.dataset.field = field.key;
+        wrapper.append(document.createTextNode(field.label), document.createElement(tag));
+      }
+      wrapper.firstChild.textContent = field.label;
+      const control = wrapper.lastElementChild;
+      control.dataset.option = field.key;
+      if (field.values) {
+        const sameChoices = control.options.length === field.values.length && field.values.every(({ value, label }, i) =>
+          control.options[i].value === String(value) && control.options[i].text === label);
+        if (!sameChoices) control.replaceChildren(...field.values.map(({ value, label }) => new Option(label, value)));
+      } else {
+        control.type = 'number';
+        control.inputMode = 'decimal';
+        control.min = field.min;
+        control.max = field.max;
+        control.step = field.step;
+        control.required = true;
+      }
+      control.value = String(item.options[field.key]);
+      if (item.type === 'robot' && field.key === 'payload') control.setAttribute('aria-describedby', hint.id);
+      else control.removeAttribute('aria-describedby');
+      if (properties.children[index] !== wrapper) properties.insertBefore(wrapper, properties.children[index] || null);
+      retained.add(wrapper);
+    }
+    for (const wrapper of Array.from(properties.children)) {
+      if (!retained.has(wrapper)) wrapper.remove();
+    }
+    find('[data-variant]').textContent = item ? catalog.describe(item, lang) : '—';
+  }
   function updateSelection() {
     const item = current();
     selection.value = item ? String(item.id) : '';
     find('[data-position]').textContent = item ? pose(item) : '—';
     cost.disabled = !item;
-    cost.value = item && unitPrices.has(item.type) ? String(unitPrices.get(item.type) / 100) : '';
+    const cents = item ? unitPrices.get(catalog.key(item)) : undefined;
+    cost.value = cents === undefined ? '' : String(cents / 100);
+    updateProperties(item);
     for (const control of planner.querySelectorAll('[data-move], [data-action="rotate"], [data-action="remove"]')) {
       control.disabled = !item;
     }
@@ -158,7 +226,12 @@
       status.textContent = words.limit;
       return;
     }
-    const item = makeItem(type, 0, 0);
+    const options = catalog.defaults(type);
+    if (!fits({ type, rotation: 0, options })) {
+      status.textContent = names[type] + ' ' + words.noFit;
+      return;
+    }
+    const item = makeItem(type, 0, 0, 0, options);
     if (point) place(item, point.x, point.z);
     else autoPlace(item);
     items.push(item);
@@ -177,7 +250,14 @@
       status.textContent = title(item) + ' ' + words.removed;
       return;
     }
-    if (action === 'rotate') item.rotation = (item.rotation + 90) % 360;
+    if (action === 'rotate') {
+      const rotation = (item.rotation + 90) % 360;
+      if (!fits({ ...item, rotation })) {
+        status.textContent = title(item) + ' ' + words.noFit;
+        return;
+      }
+      item.rotation = rotation;
+    }
     const movement = { 'x-': [-step, 0], 'x+': [step, 0], 'z-': [0, -step], 'z+': [0, step] }[action] || [0, 0];
     place(item, item.x + movement[0], item.z + movement[1]);
     updateSelection();
@@ -189,6 +269,64 @@
     selectedId = Number(selection.value);
     updateSelection();
   });
+  properties.addEventListener('change', ({ target }) => {
+    const item = current();
+    if (!item || !target.dataset.option) return;
+    const key = target.dataset.option;
+    const options = target.validity.valid && catalog.change(item, key, target.value);
+    if (!options || !fits({ ...item, options })) {
+      status.textContent = options ? title(item) + ' ' + words.noFit : words.invalid;
+      target.value = String(item.options[key]);
+      return;
+    }
+    item.options = options;
+    place(item, item.x, item.z);
+    updateSelection();
+    updateEstimate();
+    notifyChange();
+    status.textContent = title(item) + ' · ' + catalog.describe(item, lang);
+  });
+  function resize() {
+    widthInput.setCustomValidity('');
+    depthInput.setCustomValidity('');
+    const floor = { width: widthInput.valueAsNumber, depth: depthInput.valueAsNumber };
+    for (const input of [widthInput, depthInput]) {
+      const value = input.valueAsNumber;
+      if (!Number.isFinite(value) || value < 3 || value > 40 || !Number.isInteger(value / step)) {
+        status.textContent = words.dimensions;
+        input.focus();
+        input.reportValidity();
+        return;
+      }
+    }
+    const oversized = items.find(item => !fits(item, floor));
+    if (oversized) {
+      status.textContent = title(oversized) + ' ' + words.noFit;
+      const input = bounds(oversized)[0] * 2 > floor.width ? widthInput : depthInput;
+      input.setCustomValidity(status.textContent);
+      input.focus();
+      input.reportValidity();
+      return;
+    }
+    area = floor;
+    for (const item of items) place(item, item.x, item.z);
+    find('[data-area-size]').textContent = areaSize();
+    updateSelection();
+    notifyChange();
+    status.textContent = words.resized + ' ' + areaSize();
+  }
+  for (const input of [widthInput, depthInput]) {
+    input.addEventListener('input', () => {
+      widthInput.setCustomValidity('');
+      depthInput.setCustomValidity('');
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        resize();
+      }
+    });
+  }
   planner.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
@@ -198,6 +336,7 @@
     }
     if (button.dataset.add) return add(button.dataset.add);
     const action = button.dataset.action;
+    if (action === 'resize') return resize();
     if (button.dataset.move || action === 'remove' || action === 'rotate') return edit(button.dataset.move || action);
     if (action === 'transfer') {
       investment.value = String(estimate().amount);
@@ -219,9 +358,9 @@
     const item = current();
     if (!item) return;
     if (cost.validity.valid && Number.isFinite(cost.valueAsNumber) && cost.valueAsNumber >= 0) {
-      unitPrices.set(item.type, Math.round(cost.valueAsNumber * 100));
+      unitPrices.set(catalog.key(item), Math.round(cost.valueAsNumber * 100));
     } else {
-      unitPrices.delete(item.type);
+      unitPrices.delete(catalog.key(item));
     }
     updateEstimate();
     notifyChange();
@@ -235,7 +374,11 @@
   }
   function showPreview(type, event) {
     const point = scene.ground(event.clientX, event.clientY);
-    preview = { id: -1, type, rotation: 0 };
+    preview = { id: -1, type, rotation: 0, options: catalog.defaults(type) };
+    if (!fits(preview)) {
+      clearPreview();
+      return;
+    }
     place(preview, point.x, point.z);
     scheduleDraw();
   }

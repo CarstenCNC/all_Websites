@@ -1,10 +1,6 @@
 (() => {
   'use strict';
 
-  const sizes = {
-    robot: [1.8, 1.3], machine: [2.4, 1.65], fence: [2, 0.26],
-    conveyor: [2.25, 0.78], pallet: [1.2, 0.8]
-  };
   const radians = degrees => degrees * Math.PI / 180;
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const minus = (a, b) => a.map((v, i) => v - b[i]);
@@ -51,7 +47,14 @@
       });
     }
     build(box, shaft);
-    return partition(faces);
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (const { points } of faces) for (const vertex of points) {
+      vertex.forEach((v, i) => { min[i] = Math.min(min[i],v); max[i] = Math.max(max[i],v); });
+    }
+    return {
+      tree: partition(faces), centre: [(min[0]+max[0])/2,min[1],(min[2]+max[2])/2],
+      span: max.map((value,i) => value-min[i])
+    };
   }
 
   // A static BSP per component keeps windows, joints and mesh wires correctly
@@ -89,7 +92,148 @@
 
   const steel = '#8b9b9d', iron = '#39484b', foot = '#55646a', silver = '#cad2cf';
   const amber = '#ee8d31', joint = '#ba6825', rubber = '#283335';
+  const enamel = '#bacac5', blue = '#5490a7', yellow = '#edbb45';
+  function display(box, x, y, z) {
+    box(x,y,z,0.43,0.49,0.09,iron);
+    box(x,y+0.18,z+0.05,0.33,0.24,0.017,'#4d737b');
+    for (let i=0; i<3; i++) box(x-0.1+0.1*i,y+0.085,z+0.05,0.05,0.045,0.019,silver);
+  }
+  function gate(box, shaft, kind, lock) {
+    for (const x of [-0.95,0.95]) {
+      box(x,0,0,0.14,0.055,0.29,foot);
+      box(x,0.055,0,0.11,1.77,0.12,yellow);
+    }
+    // The sliding leaf hangs from its guide, the swing leaf sits on two hinges.
+    const leafWidth = 1.74;
+    const left = -leafWidth/2, right = leafWidth/2;
+    for (const x of [left,right]) box(x,0.13,0,0.065,1.54,0.065,foot);
+    for (const y of [0.13,0.77,1.63]) box(0,y,0,leafWidth,0.05,0.065,foot);
+    for (let i=1;i<12;i++) box(left+leafWidth*i/12,0.18,0,0.014,1.45,0.014,steel);
+    for (let i=1;i<8;i++) box(0,0.16+0.18*i,0.016,leafWidth,0.014,0.014,steel);
+    if (kind === 'sliding') {
+      box(0,1.81,0,2.0,0.11,0.16,'#e1ac35');
+      box(0,1.865,0.087,2.0,0.03,0.018,foot);
+      for (const x of [left+0.13,right-0.13]) {
+        box(x,1.66,0,0.07,0.18,0.06,iron);
+        shaft([x,1.85,0.087],[x,1.85,0.12],0.06,0.06,rubber);
+      }
+    } else {
+      for (const y of [0.29,1.37]) shaft([-0.9,y,0.062],[-0.9,y+0.17,0.062],0.051,0.051,silver);
+    }
+    if (lock === 'escape') {
+      box(0,0.87,0.066,leafWidth*0.78,0.11,0.12,'#cb513f');
+      box(right-0.045,0.76,0.048,0.16,0.34,0.12,yellow);
+    } else if (lock === 'locking') {
+      box(right-0.06,0.77,0.062,0.20,0.37,0.15,yellow);
+      box(right-0.06,0.95,0.144,0.13,0.14,0.05,iron);
+      box(right-0.17,0.84,0.14,0.29,0.055,0.06,iron);
+    } else {
+      box(right,1.38,0.045,0.12,0.16,0.1,'#55746c');
+      box(right-0.11,0.84,0.07,0.17,0.045,0.09,silver);
+    }
+  }
+  function opticalGuard(box, count) {
+    for (const x of [-0.63,0.63]) {
+      box(x,0,0,0.19,0.04,0.22,foot);
+      box(x,0.04,0,0.09,1.53,0.11,yellow);
+      box(x,0.19,0.055,0.058,1.28,0.03,iron);
+    }
+    for (let i=0;i<count;i++) {
+      const y = count === 1 ? 0.84 : 0.29+i*1.1/(count-1);
+      box(0,y,0,1.22,0.012,0.015,count === 1 ? '#d16955' : '#86bdc3');
+    }
+  }
   const builders = {
+    cobot(box, shaft) {
+      const mount = [-0.4,0.17,0], shoulder = [-0.4,0.45,0];
+      const elbow = [-0.57,1.23,0.08], wrist = [0.07,1.54,0.08], tool = [0.42,1.31,0];
+      box(-0.4,0,0,0.44,0.06,0.41,foot);
+      shaft([-0.4,0.06,0],mount,0.17,0.15,steel,16);
+      shaft(mount,shoulder,0.112,0.112,silver,16);
+      shaft(shoulder,elbow,0.098,0.085,silver,16);
+      shaft(elbow,wrist,0.083,0.074,silver,16);
+      shaft(wrist,tool,0.066,0.057,silver,16);
+      for (const [pivot, radius] of [[shoulder,0.145],[elbow,0.122],[wrist,0.096],[tool,0.072]]) {
+        const [x,y,z] = pivot;
+        shaft([x,y,z-radius],[x,y,z+radius],radius,radius,enamel,16);
+        shaft([x,y,z+radius],[x,y,z+radius+0.018],radius*0.81,radius*0.77,blue,16);
+      }
+      box(tool[0],1.18,0,0.135,0.095,0.15,rubber);
+      for (const z of [-0.055,0.055]) box(tool[0],1.07,z,0.034,0.12,0.03,steel);
+    },
+    lathe(box,shaft) {
+      box(0,0,0,2.82,0.72,1.14,foot);
+      box(0,0.72,-0.41,2.84,0.95,0.24,enamel);
+      box(0,0.72,0,2.86,0.12,1.16,silver);
+      box(-0.98,0.84,0,0.89,0.97,1.11,enamel);
+      shaft([-0.54,1.3,0.01],[-0.33,1.3,0.01],0.28,0.28,iron,16);
+      shaft([-0.33,1.3,0.01],[0.44,1.3,0.01],0.107,0.107,'#b3c2c3',12);
+      for (const z of [-0.19,0.28]) box(0.44,0.84,z,1.75,0.08,0.085,steel);
+      box(0.12,0.92,0.2,0.48,0.16,0.57,iron);
+      box(0.10,1.08,0.23,0.26,0.17,0.21,'#65968e');
+      box(0.97,0.92,0,0.57,0.56,0.57,enamel);
+      shaft([0.69,1.3,0.01],[0.45,1.3,0.01],0.105,0.035,silver);
+      display(box,-0.99,1.15,0.54);
+    },
+    press(box,shaft) {
+      box(0,0,0,1.68,0.16,1.27,iron);
+      box(0,0.16,0,1.55,0.62,1.15,'#709e93');
+      box(0,0.78,0,1.49,0.12,1.09,silver);
+      for (const x of [-0.68,0.68]) for (const z of [-0.4,0.4]) {
+        shaft([x,0.9,z],[x,2.02,z],0.078,0.078,silver);
+      }
+      box(0,1.98,0,1.66,0.37,1.22,'#6c9e8e');
+      shaft([0,2.35,0],[0,2.57,0],0.29,0.27,foot);
+      shaft([0,1.59,0],[0,1.99,0],0.21,0.21,steel);
+      box(0,1.47,0,1.04,0.14,0.73,iron);
+      box(0,0.9,0,0.81,0.12,0.59,iron);
+      box(0,1.49,0.373,1.03,0.065,0.018,yellow);
+    },
+    injection(box,shaft) {
+      box(0,0,0,3.54,0.61,1.05,foot);
+      box(-0.97,0.61,0,1.5,0.97,1.07,'#8eb0a4');
+      box(-0.95,0.86,0.55,1.11,0.54,0.05,iron);
+      box(-0.95,0.91,0.58,0.96,0.43,0.02,'#659295');
+      for (const x of [-0.12,0.51,1.38]) box(x,0.61,0,0.13,0.41,0.49,steel);
+      shaft([-0.26,1.07,0],[1.37,1.07,0],0.15,0.19,iron);
+      for (let i=0;i<6;i++) {
+        const x = -0.07+i*0.22;
+        shaft([x,1.07,0],[x+0.11,1.07,0],0.185,0.185,'#c6ad72');
+      }
+      box(1.48,0.64,0,0.51,0.65,0.7,enamel);
+      shaft([1.3,1.28,0],[1.3,1.52,0],0.09,0.09,silver);
+      shaft([1.3,1.52,0],[1.3,1.91,0],0.09,0.31,silver,16);
+      shaft([1.3,1.91,0],[1.3,1.98,0],0.31,0.31,steel,16);
+    },
+    inspection(box,shaft) {
+      for (const x of [-0.62,0.62]) for (const z of [-0.44,0.44]) box(x,0,z,0.23,0.61,0.21,foot);
+      box(0,0.61,0,1.68,0.22,1.24,iron);
+      for (const x of [-0.69,0.69]) {
+        box(x,0.83,0,0.17,0.065,1.15,silver);
+        box(x,0.895,-0.05,0.2,0.82,0.24,enamel);
+      }
+      box(0,1.67,-0.05,1.6,0.25,0.28,blue);
+      box(0.1,1.55,0.09,0.24,0.42,0.21,enamel);
+      shaft([0.1,1.22,0.11],[0.1,1.56,0.11],0.064,0.064,steel);
+      shaft([0.1,1.12,0.11],[0.1,1.22,0.11],0.013,0.04,rubber);
+      box(0.1,0.83,0.1,0.53,0.16,0.34,'#bd9b72');
+    },
+    beam(box) { opticalGuard(box,1); },
+    curtain(box) { opticalGuard(box,13); },
+    scanner(box,shaft) {
+      box(0,0,0,0.31,0.045,0.26,foot);
+      shaft([0,0.045,0],[0,0.32,0],0.058,0.058,steel);
+      box(0,0.32,0,0.27,0.14,0.23,yellow);
+      shaft([0,0.46,0],[0,0.58,0],0.147,0.144,'#344e5b',16);
+      shaft([0,0.58,0],[0,0.615,0],0.15,0.143,yellow,16);
+    },
+    estop(box,shaft) {
+      box(0,0,0,0.29,0.06,0.24,foot);
+      box(0,0.06,0,0.085,0.78,0.085,steel);
+      box(0,0.84,0,0.25,0.25,0.17,yellow);
+      shaft([0,0.97,0.085],[0,0.97,0.13],0.054,0.054,iron);
+      shaft([0,0.97,0.13],[0,0.97,0.17],0.091,0.091,'#d94e39',16);
+    },
     robot(box, shaft) {
       const spindle = (x, y, z1, z2, radius, colour) => shaft([x,y,z1],[x,y,z2],radius,radius,colour,16);
       box(-0.4, 0, 0, 0.9, 0.09, 0.85, foot);
@@ -156,8 +300,11 @@
       for (let i = 1; i < 14; i++) box(-0.87 + i * 0.124,0.19,0,0.012,1.42,0.012,wire);
       for (let i = 1; i < 9; i++) box(0,0.16 + i * 0.16,0.009,1.71,0.012,0.011,wire);
     },
-    conveyor(box, shaft) {
-      for (const x of [-0.84,0.84]) {
+    conveyor(box, shaft, length) {
+      const stands = Math.max(2,Math.ceil(length/2) + 1);
+      const standSpan = Math.max(0.25,length - 0.45);
+      for (let i=0; i<stands; i++) {
+        const x = standSpan * (i/(stands-1) - 0.5);
         for (const z of [-0.27,0.27]) {
           box(x,0,z,0.13,0.05,0.13,rubber);
           box(x,0.05,z,0.062,0.72,0.062,steel);
@@ -165,14 +312,18 @@
         box(x,0.22,0,0.07,0.06,0.57,steel);
       }
       for (const z of [-0.345,0.345]) {
-        box(0,0.72,z,2.25,0.14,0.074,foot);
-        box(0,0.84,z,2.25,0.025,0.078,silver);
+        box(0,0.72,z,length,0.14,0.074,foot);
+        box(0,0.84,z,length,0.025,0.078,silver);
       }
-      for (let i = 0; i < 13; i++) {
-        const x = -1.02 + i * 0.17;
-        shaft([x,0.805,-0.31],[x,0.805,0.31],0.076,0.076,silver,8);
+      const rollerX = length/2 - 0.08;
+      box(0,0.74,0,rollerX*2,0.135,0.61,'#455e5c');
+      for (const x of [-rollerX,rollerX]) {
+        shaft([x,0.807,-0.31],[x,0.807,0.31],0.068,0.068,'#455e5c',12);
       }
-      box(0.45,0.51,0.18,0.33,0.2,0.32,iron);
+      for (let i=0; i<Math.floor(length); i++) {
+        box(-length/2+0.5+i,0.875,0,0.013,0.006,0.59,'#83958c');
+      }
+      box(rollerX-0.09,0.51,0.18,0.28,0.2,0.32,iron);
     },
     pallet(box) {
       const wood = '#c69a66', grain = '#ab825d';
@@ -190,17 +341,36 @@
     }
   };
   const models = new Map();
-  function getModel(type) {
-    if (!models.has(type)) models.set(type, model(builders[type]));
-    return models.get(type);
+  function getModel(item) {
+    let key = item.type;
+    const options = item.options || {};
+    if (key === 'robot' && options.family === 'cobot') key = 'cobot';
+    if (key === 'machine' && ['lathe','press','injection','inspection'].includes(options.model)) key = options.model;
+    if (key === 'safety') key = options.device || 'beam';
+    let build = builders[key];
+    if (key === 'gate') {
+      const kind = options.kind === 'sliding' ? 'sliding' : 'hinged';
+      const lock = ['escape','locking'].includes(options.lock) ? options.lock : 'switch';
+      key = [key,kind,lock].join('-');
+      build = (box,shaft) => gate(box,shaft,kind,lock);
+    }
+    if (key === 'conveyor') {
+      // Reuse a metre-length mesh with the appropriate number of supports.
+      // Fractional dimensions are applied to each instance below.
+      const metres = Math.min(12,Math.max(1,Math.round(options.length || 2.25)));
+      key = 'conveyor-' + metres;
+      build = (box,shaft) => builders.conveyor(box,shaft,metres);
+    }
+    if (!models.has(key)) models.set(key, model(build));
+    return models.get(key);
   }
 
-  function camera(width, height, yaw, top) {
+  function camera(width, height, yaw, top, area, maxHeight) {
     const angle = radians(yaw), elevation = radians(top ? 90 : 33);
     const s = Math.sin(angle), c = Math.cos(angle), up = Math.sin(elevation), rise = Math.cos(elevation);
-    const halfWidth = 4 * Math.abs(c) + 3 * Math.abs(s);
-    const floorHeight = (4 * Math.abs(s) + 3 * Math.abs(c)) * up;
-    const headroom = rise * 1.58;
+    const halfWidth = (area.width * Math.abs(c) + area.depth * Math.abs(s)) / 2;
+    const floorHeight = (area.width * Math.abs(s) + area.depth * Math.abs(c)) * up / 2;
+    const headroom = rise * maxHeight;
     const margin = Math.min(37, width * 0.074, height * 0.1);
     const scale = Math.max(1, Math.min((width - 2 * margin) / (halfWidth * 2), (height - 2 * margin) / (floorHeight * 2 + headroom)));
     const ox = width / 2, oy = height / 2 + (headroom * scale) / 2;
@@ -221,10 +391,10 @@
     if (close) ctx.closePath();
   }
   const corners = (w,d) => [[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2]];
-  function floor(ctx, cam, width, height) {
+  function floor(ctx, cam, width, height, area) {
     ctx.fillStyle = '#eff3f2';
     ctx.fillRect(0,0,width,height);
-    const frame = corners(8,6).map(cam.project);
+    const frame = corners(area.width,area.depth).map(cam.project);
     path(ctx, frame);
     ctx.fillStyle = '#fcfdf9';
     ctx.fill();
@@ -232,21 +402,25 @@
     ctx.lineWidth = 1.2;
     ctx.stroke();
     function line(a,b) { path(ctx, [cam.project(a),cam.project(b)], false); ctx.stroke(); }
-    for (let i = -7; i < 8; i++) {
+    const halfX = area.width/2, halfZ = area.depth/2;
+    const step = cam.scale < 8 ? 2 : cam.scale < 18 ? 1 : 0.5;
+    for (let i = 1-Math.ceil(halfX/step); i*step < halfX; i++) {
       ctx.strokeStyle = i % 2 ? '#e5eae4' : '#cdd8ce';
       ctx.lineWidth = i % 2 ? 0.55 : 0.8;
-      line([i/2,0,-3],[i/2,0,3]);
+      line([i*step,0,-halfZ],[i*step,0,halfZ]);
     }
-    for (let i = -5; i < 6; i++) {
+    for (let i = 1-Math.ceil(halfZ/step); i*step < halfZ; i++) {
       ctx.strokeStyle = i % 2 ? '#e5eae4' : '#cdd8ce';
       ctx.lineWidth = i % 2 ? 0.55 : 0.8;
-      line([-4,0,i/2],[4,0,i/2]);
+      line([-halfX,0,i*step],[halfX,0,i*step]);
     }
     const signX = cam.s >= 0 ? 1 : -1, signZ = cam.c >= 0 ? 1 : -1;
     function dimension(a,b,label) {
       const start = cam.project(a), end = cam.project(b);
       const dx = end[0] - start[0], dy = end[1] - start[1], length = Math.hypot(dx,dy);
-      if (length < 39) return;
+      ctx.font = '600 11px Inter, sans-serif';
+      const labelWidth = ctx.measureText(label).width + 7;
+      if (length < labelWidth+6) return;
       const nx = -dy / length * 3, ny = dx / length * 3;
       ctx.strokeStyle = '#92a39a';
       ctx.lineWidth = 0.8;
@@ -260,49 +434,55 @@
       ctx.translate((start[0]+end[0])/2, (start[1]+end[1])/2);
       ctx.rotate(Math.atan2(dy,dx) + (dx < 0 ? Math.PI : 0));
       ctx.fillStyle = '#eff3f2';
-      ctx.fillRect(-15,-7,30,14);
+      ctx.fillRect(-labelWidth/2,-7,labelWidth,14);
       ctx.fillStyle = '#485f53';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '600 11px Inter, sans-serif';
       ctx.fillText(label,0,0);
       ctx.restore();
     }
-    dimension([-4,0,3.35*signZ],[4,0,3.35*signZ],'8 m');
-    dimension([4.35*signX,0,-3],[4.35*signX,0,3],'6 m');
+    const gap = 16/cam.scale;
+    const format = new Intl.NumberFormat(document.documentElement.lang);
+    dimension([-halfX,0,(halfZ+gap)*signZ],[halfX,0,(halfZ+gap)*signZ],format.format(area.width)+' m');
+    dimension([(halfX+gap)*signX,0,-halfZ],[(halfX+gap)*signX,0,halfZ],format.format(area.depth)+' m');
   }
 
-  function instance(item, cam) {
+  function instance(item, cam, size) {
     const a = radians(item.rotation || 0), s = Math.sin(a), c = Math.cos(a);
+    const mesh = getModel(item);
+    const [w,d,h] = size;
+    const factors = [w/mesh.span[0],h/mesh.span[1],d/mesh.span[2]];
+    const eye = [cam.eye[0]*c + cam.eye[2]*s, cam.eye[1], -cam.eye[0]*s + cam.eye[2]*c];
+    function projectMetres([x,y,z]) { return cam.project([item.x + c*x - s*z, y, item.z + s*x + c*z]); }
     return {
-      item,
-      localEye: [cam.eye[0]*c + cam.eye[2]*s, cam.eye[1], -cam.eye[0]*s + cam.eye[2]*c],
-      project([x,y,z]) { return cam.project([item.x + c*x - s*z, y, item.z + s*x + c*z]); },
+      item, size, mesh, projectMetres,
+      localEye: eye.map((v,i) => v/factors[i]),
+      project(point) { return projectMetres(point.map((v,i) => (v-mesh.centre[i])*factors[i])); },
       light: [c*-0.39 + s*0.52, 0.76, s*0.39 + c*0.52]
     };
   }
   function footprint(ctx, object, selected) {
-    const [w,d] = sizes[object.item.type];
+    const [w,d] = object.size;
     const base = corners(w,d);
-    path(ctx, base.map(([x,y,z]) => object.project([x+0.07,y,z+0.05])));
+    path(ctx, base.map(([x,y,z]) => object.projectMetres([x+0.07,y,z+0.05])));
     ctx.fillStyle = 'rgba(49, 69, 58, 0.11)';
     ctx.fill();
     if (!selected) return;
     const outline = corners(w + 0.16, d + 0.16);
-    path(ctx, outline.map(object.project));
+    path(ctx, outline.map(object.projectMetres));
     ctx.fillStyle = 'rgba(129, 199, 80, 0.15)';
     ctx.fill();
     ctx.strokeStyle = '#45842a';
     ctx.lineWidth = 1.3;
     ctx.stroke();
     for (const p of outline) {
-      const [x,y] = object.project(p);
+      const [x,y] = object.projectMetres(p);
       ctx.fillStyle = '#4d872f';
       ctx.fillRect(x-2,y-2,4,4);
     }
   }
   function paintModel(ctx, object, polygons) {
-    const { localEye, light, project, item } = object;
+    const { localEye, light, project, mesh } = object;
     function visit(node) {
       if (!node) return;
       const facing = dot(node.n,localEye) > 0;
@@ -323,7 +503,7 @@
       }
       visit(facing ? node.front : node.back);
     }
-    visit(getModel(item.type));
+    visit(mesh.tree);
   }
 
   function contains(points, x, y) {
@@ -334,7 +514,7 @@
     }
     return inside;
   }
-  function draw(canvas, items, selectedId, yaw = 35, topView = false) {
+  function draw(canvas, items, selectedId, yaw = 35, topView = false, area = { width: 8, depth: 6 }) {
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(1,rect.width), height = Math.max(1,rect.height);
     const pixelRatio = Math.min(2,window.devicePixelRatio || 1);
@@ -342,18 +522,19 @@
     if (canvas.width !== backingWidth) canvas.width = backingWidth;
     if (canvas.height !== backingHeight) canvas.height = backingHeight;
     const ctx = canvas.getContext('2d');
-    const cam = camera(width,height,yaw,topView);
+    const sizes = items.map(item => window.CellCatalog.size(item));
+    const cam = camera(width,height,yaw,topView,area,Math.max(0,...sizes.map(size => size[2])));
     ctx.setTransform(backingWidth / width,0,0,backingHeight / height,0,0);
     ctx.lineJoin = 'round';
-    floor(ctx,cam,width,height);
-    const objects = items.map(item => instance(item, cam));
+    floor(ctx,cam,width,height,area);
+    const objects = items.map((item,i) => instance(item, cam, sizes[i]));
     const depth = ({item}) => cam.s * item.x + cam.c * item.z;
     objects.sort((a,b) => depth(a) - depth(b));
     for (const object of objects) footprint(ctx, object, object.item.id === selectedId);
     const surfaces = objects.map(object => {
       const polygons = [];
       paintModel(ctx, object, polygons);
-      return { id: object.item.id, polygons, base: corners(...sizes[object.item.type]).map(object.project) };
+      return { id: object.item.id, polygons, base: corners(...object.size).map(object.projectMetres) };
     }).reverse();
     function local(clientX,clientY) {
       const current = canvas.getBoundingClientRect();
@@ -368,5 +549,5 @@
       }
     };
   }
-  window.CellScene = { draw, sizes };
+  window.CellScene = { draw };
 })();
