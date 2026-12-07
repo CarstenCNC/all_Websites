@@ -189,7 +189,9 @@ function render(config, production, netlify = false) {
       }
     }
   }
-  for (const [source, id] of Object.entries(aliases)) {
+  // Netlify redirects aliases at the edge. A flat HTML alias can shadow its
+  // directory destination when Netlify normalizes URLs.
+  for (const [source, id] of netlify ? [] : Object.entries(aliases)) {
     const lang = source.startsWith('/en/') ? 'en' : 'de';
     const target = routes[lang].get(id);
     const title = byId.get(id)[lang].title;

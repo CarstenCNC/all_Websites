@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { createRoutes, render } = require('./build-site');
+const { aliasRoutes, createRoutes, render } = require('./build-site');
 const { previewIcon } = require('../templates/layout');
 const config = require('../site.config.json');
 
@@ -120,7 +120,6 @@ for (const links of Object.values(routes)) {
 assert.match(pendingDomain.get('en/privacy/index.html'), /English privacy notice test fixture/);
 assert.match(pendingDomain.get('kontakt/index.html'), /mailto:fixture@step2part.de/);
 assert.match(pendingDomain.get('index.html'), /<nav class="desktop-nav"/);
-assert.doesNotMatch(pendingDomain.get('impressum.html'), /rel="canonical"/);
 const wordmark = render(wordmarkRelease, true, true);
 for (const file of ['index.html', 'en/index.html']) {
   const html = wordmark.get(file);
@@ -142,6 +141,13 @@ try {
   const output = path.join(fixture, 'dist');
   assert.ok(fs.existsSync(path.join(output, 'en', 'index.html')));
   assert.ok(fs.existsSync(path.join(output, '.htaccess')));
+  const redirects = aliasRoutes(routes);
+  assert.equal(redirects.length, 7);
+  const aliasFile = source => source.slice(1) + (source.endsWith('/') ? 'index.html' : '');
+  for (const [source, target] of redirects) {
+    const alias = fs.readFileSync(path.join(output, aliasFile(source)), 'utf8');
+    assert.ok(alias.includes(`content="0;url=${target}"`), source);
+  }
   for (const name of ['site.config.json', 'services', 'data', 'tools', 'templates', 'DEPLOYMENT.md']) {
     assert.ok(!fs.existsSync(path.join(output, name)), name);
   }
@@ -159,7 +165,18 @@ try {
   assert.equal(netlifyResult.status, 0, netlifyResult.stderr);
   assert.ok(!fs.existsSync(path.join(output, '.htaccess')));
   assert.ok(!fs.existsSync(path.join(output, previewIcon)));
-  assert.match(fs.readFileSync(path.join(output, '_redirects'), 'utf8'), /^\/impressum\.html \/impressum\/ 301!$/m);
+  const expectedRedirects = redirects.map(([source, target]) => `${source} ${target} 301!\n`).join('');
+  for (const webroot of [output, path.join(fixture, 'dist-staging')]) {
+    assert.equal(fs.readFileSync(path.join(webroot, '_redirects'), 'utf8'), expectedRedirects);
+    for (const [source, target] of redirects) {
+      assert.ok(!fs.existsSync(path.join(webroot, aliasFile(source))), source);
+      assert.ok(fs.existsSync(path.join(webroot, aliasFile(target))), target);
+    }
+  }
+  for (const [, target] of redirects) {
+    const destination = fs.readFileSync(path.join(output, aliasFile(target)), 'utf8');
+    assert.ok(destination.includes(`rel="canonical" href="${origin + target}"`), target);
+  }
   assert.match(fs.readFileSync(path.join(output, 'projektanfrage', 'index.html'), 'utf8'), /mailto:fixture@step2part.de/);
   console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
 } finally {
