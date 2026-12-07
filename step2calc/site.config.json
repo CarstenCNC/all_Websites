@@ -1,7 +1,7 @@
 {
   "companyName": "STEP2 Calc",
   "brandApproved": true,
-  "siteUrl": "",
+  "siteUrl": "https://www.step2calc.de",
   "contactEmail": "carsten@step2part.de",
   "contactPhone": "",
   "contactConfirmed": true,
@@ -20,7 +20,7 @@
   "industriesUrl": "",
   "logoUrl": "",
   "projectIntake": false,
-  "domainReady": false,
+  "domainReady": true,
   "projectContactName": "Carsten Glaesener",
   "showDevelopmentMedia": false,
   "homeScreenshotApproved": true
