@@ -13,14 +13,15 @@ function createFixture() {
   const save = () => fs.writeFileSync(configPath, JSON.stringify(config));
   Object.assign(config, {
     siteUrl: '', contactEmail: '', contactConfirmed: false, legalApproved: false,
-    privacyApproved: false, productMediaApproved: false, projectIntake: false
+    privacyApproved: false, productMediaApproved: false, projectIntake: false,
+    showDevelopmentMedia: false, homeScreenshotApproved: false, developmentMediaApproved: false
   });
   save();
   const approve = () => {
     Object.assign(config, {
       siteUrl: 'https://qa-fixture.net', contactEmail: 'contact@qa-fixture.net',
       domainReady: true, showDevelopmentMedia: true, logoUrl: '/assets/brand/step2calc-logo.svg',
-      developmentMediaApproved: true, logoApproved: true,
+      homeScreenshotApproved: false, developmentMediaApproved: true, logoApproved: true,
       companyName: 'step2calc QA fixture', brandApproved: true, contactConfirmed: true,
       legalEntity: 'QA fixture', address: 'QA fixture', representative: 'QA fixture',
       imprintText: 'Deutsche Impressums-Testdaten.', privacyText: 'Deutsche Datenschutz-Testdaten.',

@@ -92,3 +92,10 @@ Netlify veröffentlichte den GitHub-Commit `308327a04e14` von `main`. Die API me
 - Chrome prüfte die sechs öffentlichen Inhaltsseiten bei 320, 390 und 1440 Pixeln Breite. axe meldete in diesen 18 Prüfungen keine Verstöße. Die Sprachwechsel funktionierten. Es gab weder horizontale Überläufe noch Fremdanfragen, Cookies oder Einträge im Web Storage.
 - Die Aufnahme änderte die Root-Befehle und die zentrale Website-Zuordnung. Netlify baute deshalb bei diesem Merge auch die sieben bestehenden Websites gemäß ihrer Erkennungsregeln neu. Sie veröffentlichten denselben Commit. Künftige Änderungen nur im Verzeichnis `step2elox/` betreffen ausschließlich das step2elox-Projekt.
 - Die bestehende Domain lieferte weiterhin den WordPress-Auftritt. Eine erneute öffentliche DNS-Abfrage bestätigte die bisherigen ALL-INKL-Nameserver, den A-Record und den MX-Eintrag. [DNS-Bestandsaufnahme](DNS_SETUP_ALL_INKL.md)
+
+## Startseiten und Produktbilder am 7. Dezember 2026
+
+Ein Abruf vor der Korrektur erreichte alle 420 Inhaltsseiten der acht Netlify-Projekte mit HTTP 200. Chrome prüfte die deutschen und englischen Startseiten bei 390 und 1440 Pixeln. Die eingebundenen Bilder luden. Auf beiden step2calc-Startseiten fehlte die erwartete Produktaufnahme bereits im HTML und beim direkten Abruf. Bei step2automation brach die deutsche Überschrift bei 1440 Pixeln vor dem letzten Buchstaben um.
+
+- Der korrigierte step2calc-Build zeigt das Originalbild mit zwei orange markierten Bohrungen in DE und EN. Die Produktions- und Vorschautests vergleichen die gepackten PNG-Bytes mit dem Original und prüfen die Bildauswahl für beide Sprachen. Chrome bestätigte bei fünf Fensterbreiten von 320 bis 1440 Pixeln die richtige Ausrichtung und das Seitenverhältnis.
+- Der Produktionsbuild von step2automation wurde für DE und EN bei acht Fensterbreiten von 320 bis 1920 Pixeln geprüft. Das Wort „Sondermaschinenbau“ blieb jeweils zusammen. Es gab keinen horizontalen Überlauf.

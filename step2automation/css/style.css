@@ -67,7 +67,7 @@ button, input, select, textarea { font: inherit; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1.55rem; }
 .hero { background: var(--page); border-bottom: 1px solid var(--rule); }
 .hero-grid { display: grid; align-items: center; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); gap: clamp(1.25rem, 4vw, 4.25rem); padding-block: clamp(2.75rem, 6.4vw, 6.1rem); }
-.hero h1 { margin-bottom: .28em; font-size: clamp(2rem, 4.35vw, 4rem); hyphens: manual; }
+.hero h1 { margin-bottom: .28em; font-size: clamp(2rem, 4.2vw, 3.8rem); hyphens: manual; }
 .hero-compound { display: inline-block; max-width: 100%; }
 .hero .btn { font-size: .92rem; }
 .hero-copy .lead { max-width: 37ch; margin: 1.2rem 0 0; }

@@ -5,11 +5,30 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { buildPages, canonical } = require('./render-site.js');
 const { createFixture } = require('./release-fixture.js');
+const { homeScreenshot } = require('./public-files.js');
 
 const fixture = createFixture();
 const { temp, config, save, approve, dispose } = fixture;
 const run = (...args) => spawnSync(process.execPath, [path.join(temp, 'tools/build-site.js'), ...args], { encoding: 'utf8' });
 const read = file => fs.readFileSync(path.join(temp, file), 'utf8');
+const stageRoot = 'staging-dist/webroot/';
+const mixedHoles = 'assets/visuals/mixed-holes.png';
+
+function checkPackagedMedia(root, { hero, details }) {
+  for (const route of ['index.html', 'en/index.html']) {
+    const file = root + route;
+    const html = read(file);
+    assert.equal(html.includes('src="/' + homeScreenshot + '"'), hero, file + ' hero image');
+    assert.equal(html.includes('class="container hero-layout"'), hero, file + ' hero layout');
+    assert.equal(html.includes('src="/' + mixedHoles + '"'), details, file + ' detail image');
+    assert.equal(html.includes('class="feature-detail"'), details, file + ' detail view');
+  }
+  for (const [asset, expected] of [[homeScreenshot, hero], [mixedHoles, details]]) {
+    const destination = path.join(temp, root, asset);
+    assert.equal(fs.existsSync(destination), expected, destination);
+    if (expected) assert.deepEqual(fs.readFileSync(destination), fs.readFileSync(path.join(temp, asset)), destination);
+  }
+}
 
 try {
   assert.notEqual(run('--production').status, 0, 'Unapproved website must block release');
@@ -66,7 +85,6 @@ try {
   assert.equal(run('--production', '--check').status, 0);
   assert.equal(run('--staging').status, 0, 'Approved data must also produce a protected staging build');
   assert.equal(run('--production', '--check').status, 0, 'Staging must preserve release output');
-  const stageRoot = 'staging-dist/webroot/';
   assert.match(read(stageRoot + '.htaccess'), /^Require all denied$/m);
   assert.match(read(stageRoot + '.htaccess'), /Cache-Control "private, no-store"/);
   assert.match(read(stageRoot + '_headers'), /X-Robots-Tag: noindex, nofollow/);
@@ -89,9 +107,29 @@ try {
   assert.doesNotMatch(read(stageRoot + 'index.html'), /rel="canonical"/);
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, '.htaccess')));
   assert.ok(!fs.existsSync(path.join(temp, 'staging-dist/nginx-staging-vhost.conf.template')));
-  Object.assign(config, { siteUrl: '', domainReady: false, projectIntake: false, showDevelopmentMedia: false, logoUrl: '' });
+  const fullMedia = run('--production', '--package', '--netlify');
+  assert.equal(fullMedia.status, 0, fullMedia.stderr);
+  checkPackagedMedia('dist/', { hero: true, details: true });
+  checkPackagedMedia(stageRoot, { hero: true, details: true });
+
+  Object.assign(config, {
+    siteUrl: '', domainReady: false, projectIntake: false, logoUrl: '',
+    showDevelopmentMedia: false, homeScreenshotApproved: true, developmentMediaApproved: false
+  });
+  save();
+  const heroProduction = run('--production', '--package', '--netlify');
+  assert.equal(heroProduction.status, 0, heroProduction.stderr);
+  const heroPreview = run('--staging', '--netlify');
+  assert.equal(heroPreview.status, 0, heroPreview.stderr);
+  checkPackagedMedia('dist/', { hero: true, details: false });
+  checkPackagedMedia(stageRoot, { hero: true, details: false });
+
+  config.homeScreenshotApproved = false;
   save();
   assert.equal(run('--production', '--package', '--netlify').status, 0);
+  assert.equal(run('--staging', '--netlify').status, 0);
+  checkPackagedMedia('dist/', { hero: false, details: false });
+  checkPackagedMedia(stageRoot, { hero: false, details: false });
   assert.equal(read('dist/robots.txt'), 'User-agent: *\nDisallow: /\n');
   assert.equal(read('dist/_redirects'), read(stageRoot + '_redirects'));
   assert.doesNotMatch(read('dist/sitemap.xml'), /<loc>/);
@@ -116,7 +154,7 @@ try {
   config.contactEmail = 'qa?subject=wrong@qa-fixture.net';
   save();
   assert.notEqual(run('--production').status, 0);
-  console.log('Verified release gate, approved fixture, isolated packaging, SEO metadata, CSP and stale output handling.');
+  console.log('Verified release gate, isolated packaging and media modes, SEO metadata, CSP and stale output handling.');
 } finally {
   dispose();
 }
