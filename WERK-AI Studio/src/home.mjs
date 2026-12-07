@@ -93,7 +93,10 @@ export function home(lang) {
   </div></div>
   <section class="frame overview section-block" aria-labelledby="overview-heading">
     <div class="overview-heading"><h2 id="overview-heading">${d('Der Modelllebenszyklus<br>in einem Studio.', 'The model lifecycle<br>in one studio.')}</h2><p>${d('WERK-AI Studio ist als Arbeitsumgebung für Entwicklungsteams konzipiert, die Sprachmodelle auf ihr Fachgebiet und ihre Infrastruktur abstimmen.', 'WERK-AI Studio is designed for development teams that want to adapt language models to their domain and infrastructure.')}</p></div>
-    <div class="capabilities">${capabilities.map(([slug, symbol, title, copy]) => `<a href="${href(lang, slug)}" class="capability"><span class="feature-icon">${icon(symbol, 24)}</span><strong>${e(title)}</strong><span>${e(copy)}</span>${icon('diagonal', 17)}</a>`).join('')}</div>
+    <div class="capabilities">${capabilities.map(([slug, symbol, title, copy]) => `<a href="${href(lang, slug)}" class="capability" aria-labelledby="capability-${slug}">
+      <div class="capability-visual">${icon(symbol, 38)}</div>
+      <div class="capability-copy"><h3 id="capability-${slug}">${e(title)} ${icon('arrow', 19)}</h3><p>${e(copy)}</p></div>
+    </a>`).join('')}</div>
   </section>
   <section class="model-section" aria-labelledby="base-heading">
     <div class="frame model-layout">

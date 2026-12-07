@@ -51,8 +51,8 @@ assert.strictEqual(data.machines.filter((item) => item.model === "Hermle C800V")
 assert.strictEqual(data.machines.filter((item) => item.model === "KUKA KR210 Ultra").length, 5);
 assert.strictEqual(occurrences(de, " data-machine-card "), 15, "German page must contain 15 static machine cards");
 assert.strictEqual(occurrences(en, " data-machine-card "), 15, "English page must contain 15 static machine cards");
-assert.strictEqual(occurrences(homeDe, " data-machine-card "), 4, "German homepage must contain four preview cards");
-assert.strictEqual(occurrences(homeEn, " data-machine-card "), 4, "English homepage must contain four preview cards");
+assert.strictEqual(occurrences(homeDe, " data-machine-card "), 3, "German homepage must contain three preview cards");
+assert.strictEqual(occurrences(homeEn, " data-machine-card "), 3, "English homepage must contain three preview cards");
 assertUniqueDomIds(de, "German machine park");
 assertUniqueDomIds(en, "English machine park");
 assertUniqueDomIds(homeDe, "German homepage");
@@ -61,6 +61,22 @@ assertLocalReferencesExist(de, "https://example.test/maschinenpark/", "German ma
 assertLocalReferencesExist(en, "https://example.test/en/maschinenpark/", "English machine park");
 assertLocalReferencesExist(homeDe, "https://example.test/", "German homepage");
 assertLocalReferencesExist(homeEn, "https://example.test/en/", "English homepage");
+
+const artwork = { milling: "mill", turning: "lathe", "industrial-robotics": "robot" };
+for (const [html, lang] of [[de, "de"], [en, "en"], [homeDe, "de"], [homeEn, "en"]]) {
+  const featuredProcesses = new Set();
+  for (const match of html.matchAll(/<article class="machine-card[^"]*" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const [, id, card] = match;
+    const machine = data.machines.find((item) => item.id === id);
+    const process = machine.processes[0];
+    featuredProcesses.add(process);
+    if (!machine.image.src) {
+      assert.ok(card.includes(`machine-types/${artwork[process]}.webp"`), `Wrong machine type for ${id}`);
+      assert.ok(card.includes(`<figcaption>${lang === "de" ? "Bauartillustration" : "Machine type illustration"}</figcaption>`));
+    }
+  }
+  assert.equal(featuredProcesses.size, 3, "Milling, turning and robotics must be represented");
+}
 
 for (const machine of data.machines) {
   assert.strictEqual(occurrences(de, `id="${machine.id}" data-machine-card`), 1, `${machine.id} missing or duplicated on German page`);
@@ -103,6 +119,15 @@ assert.throws(() => validate(proposed), /requires a confirmed source/);
 fixture.configuration.source = "client-confirmation";
 validate(proposed);
 const sample = renderPage(proposed, "en");
+fixture.image = {
+  rightsStatus: "cleared", src: "/assets/approved.webp", alt: { de: "Fräszentrum im Werk", en: "Mill in the workshop" }, credit: "Factory photographer"
+};
+for (const lang of ["de", "en"]) {
+  const card = renderPage(proposed, lang).split(`id="${fixture.id}" data-machine-card`)[1].split("</article>")[0];
+  assert.ok(card.includes('class="machine-photo"') && card.includes(`alt="${fixture.image.alt[lang]}"`));
+  assert.ok(card.includes("Factory photographer") && !card.includes("machine-illustration"));
+}
+
 assert.ok(sample.includes('data-axis-filter') && sample.includes('data-axes="4"'));
 assert.ok(sample.includes('data-size-filter="x"') && sample.includes('data-size-x="90"'));
 

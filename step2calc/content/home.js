@@ -86,6 +86,13 @@ const copy = {
   }
 };
 
+const workflowTopics = [
+  { page: 'step-files', icon: 'm12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9L4 7.5m8 4.5 8-4.5M12 12v9M8 5.3l8 4.5' },
+  { page: 'feature-recognition', icon: 'm12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5' },
+  { page: 'manufacturing-cost', icon: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z' },
+  { page: 'quoting', icon: 'M6 3h7l5 5v13H6V3Zm7 0v5h5M9 12h6m-6 4h6' }
+];
+
 function homeBody(lang, url, escape, config) {
   const c = copy[lang];
   const e = escape;
@@ -117,8 +124,13 @@ function homeBody(lang, url, escape, config) {
     <section class="section workflow" id="prozess">
       <div class="container">
         <h2>${e(c.process)}</h2>
-        <ol class="steps">${c.steps.map(([title, detail], index) =>
-          `<li><span aria-hidden="true">0${index + 1}</span><h3>${e(title)}</h3><p>${e(detail)}</p></li>`).join('')}</ol>
+        <ol class="steps">${c.steps.map(([title, detail], index) => {
+          const { page, icon } = workflowTopics[index];
+          return `<li><a class="step-card" href="${url(page)}" aria-labelledby="step-title-${index}">
+            <div class="step-visual" aria-hidden="true"><span>0${index + 1}</span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></div>
+            <div class="step-copy"><h3 id="step-title-${index}">${e(title)} <span aria-hidden="true">→</span></h3><p>${e(detail)}</p></div>
+          </a></li>`;
+        }).join('')}</ol>
       </div>
     </section>
     <section class="section" id="features">

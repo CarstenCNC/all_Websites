@@ -83,10 +83,17 @@ button, input, select, textarea { font: inherit; }
 .section-dark h2, .section-dark h3 { color: var(--white); }
 .section-alternate { background: var(--page); }
 .service-grid, .process-grid, .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
-.service-card { position: relative; border: 1px solid var(--rule); border-top: 3px solid var(--green); border-radius: 4px; padding: 1.4rem; }
+.service-card { display: flex; flex-direction: column; min-width: 0; color: var(--body); text-decoration: none; border: 1px solid var(--rule); border-radius: 4px; }
+.service-media { aspect-ratio: 28 / 15; overflow: hidden; border-radius: 3px 3px 0 0; background: var(--page); border-bottom: 2px solid var(--green); }
+.service-media img { width: 100%; height: 100%; object-fit: contain; }
+.service-media .service-photo { object-fit: cover; object-position: center 49%; }
+.service-body { padding: clamp(1rem, 1.6vw, 1.4rem); }
+.service-body h3 { display: flex; justify-content: space-between; align-items: baseline; gap: .45rem; }
+.service-body h3 span { color: var(--green-deep); font-size: .95em; flex: none; }
+.service-card:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .17em; }
 .service-card p { margin-bottom: 0; }
-.service-card a, .card a { color: var(--ink); }
-.service-card a::after, .card a::after { content: ''; position: absolute; inset: 0; }
+.card a { color: var(--ink); }
+.card a::after { content: ''; position: absolute; inset: 0; }
 .service-card:hover, .card:hover { background: var(--page); }
 .process-grid { margin: 1.8rem 0 0; padding: 0; list-style: none; }
 .process-grid li { border-top: 1px solid var(--dark-rule); padding: 1rem .5rem 0 0; }

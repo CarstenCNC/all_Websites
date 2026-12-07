@@ -34,7 +34,7 @@ for (const file of publicFiles) {
 function isPublic(relative) {
   return publicFiles.has(relative) || publicDirectories.has(relative) ||
     /^(?:assets|css|js)\/(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|avif|jpeg|jpg|svg|ico|woff2|txt|css|js)$/.test(relative) ||
-    relative === "assets/brand" || relative === "assets/fonts";
+    relative === "assets/brand" || relative === "assets/fonts" || relative === "assets/machine-types";
 }
 
 function nginxRedirects() {

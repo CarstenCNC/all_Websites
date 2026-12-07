@@ -70,9 +70,12 @@ function renderHome(lang) {
     <figcaption>${escape(t.imageCaption)}</figcaption></figure></div></section>
     <section class="shell processes section" id="verfahren"><div class="section-intro">
     <h2>${escape(t.processHeading)}</h2><p>${escape(t.processIntro)}</p></div>
-    <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}">
-      <h3>${escape(s.name)}</h3><p>${escape(s.summary)}</p>
-      <span class="read-link">${escape(s.link)}<span aria-hidden="true">→</span></span></a>`).join('')}</div></section>
+    <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}" aria-labelledby="process-${s.page}">
+      <div class="process-media">${s.page === 'anodising'
+        ? `<img src="${home.heroImage.small}" srcset="${home.heroImage.small} 650w, ${home.heroImage.src} 1300w" sizes="(max-width: 33rem) 90vw, 46vw" width="${home.heroImage.width}" height="${home.heroImage.height}" loading="lazy" decoding="async" alt="">`
+        : `<img src="${home.finishImage.src}" width="${home.finishImage.width}" height="${home.finishImage.height}" loading="lazy" decoding="async" alt="">`}</div>
+      <div class="process-details"><h3 id="process-${s.page}">${escape(s.name)}</h3><p>${escape(s.summary)}</p>
+      <span class="read-link">${escape(s.link)}<span aria-hidden="true">→</span></span></div></a>`).join('')}</div></section>
     <section class="shell prepare"><div class="prepare-inner">
     <img src="${home.finishImage.src}" width="${home.finishImage.width}" height="${home.finishImage.height}" alt="${escape(t.materialAlt)}" loading="lazy">
     <div><h2>${escape(t.materialHeading)}</h2><p>${escape(t.materialText)}</p>

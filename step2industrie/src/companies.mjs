@@ -71,10 +71,10 @@ export const companies = [
     name: 'step2elox',
     legalName: null,
     operator: 'step2part GmbH',
-    status: { de: 'Markenauftritt im Aufbau', en: 'Brand website under development' },
+    status: { de: 'Eloxal und Harteloxal', en: 'Anodising and hard anodising' },
     description: {
-      de: 'step2elox steht im Kompetenzmodell für das Eloxieren von Aluminium und technische Oberflächenveredelung. Der Markenauftritt befindet sich im Aufbau. Im Impressum ist die step2part GmbH als Anbieterin aufgeführt.',
-      en: 'step2elox represents aluminium anodising and technical surface finishing in the capability model. Its website is under development and lists step2part GmbH as the provider in its legal notice.',
+      de: 'step2elox steht im Kompetenzmodell für das Eloxieren von Aluminium und technische Oberflächenveredelung. Im Impressum ist die step2part GmbH als Anbieterin aufgeführt.',
+      en: 'step2elox represents aluminium anodising and technical surface finishing in the capability model. Its website lists step2part GmbH as the provider in its legal notice.',
     },
     competencies: {
       de: ['Eloxieren von Aluminium', 'Technische Oberflächenveredelung'],

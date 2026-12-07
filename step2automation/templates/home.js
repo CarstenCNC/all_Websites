@@ -93,15 +93,18 @@ function home(ctx) {
     </div>
     <figure class="hero-photo">
       <img src="/assets/visuals/cnc-tending-1280.jpg" srcset="/assets/visuals/cnc-tending-640.jpg 640w, /assets/visuals/cnc-tending-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1280px) 44vw, 570px" width="1280" height="960" fetchpriority="high" alt="${t.alt}">
-      <figcaption><span>${t.caption}</span><span><a href="${source}" lang="de">EGU-Metall CNC-Fräsen mit Roboterautomatisierung</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (${t.licenseChange})</span></figcaption>
+      <figcaption id="tending-photo-credit"><span>${t.caption}</span><span><a href="${source}" lang="de">EGU-Metall CNC-Fräsen mit Roboterautomatisierung</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (${t.licenseChange})</span></figcaption>
     </figure>
   </div>
   </section>
   <section class="section" id="automation">
     <div class="container">
       <div class="section-heading"><h2>${t.services}</h2><p>${t.servicesIntro}</p></div>
-      <div class="service-grid">${services.map((id, i) => `<article class="service-card">
-        <h3><a href="${route(id)}">${escape(label(id))}</a></h3><p>${t.tiles[i]}</p></article>`).join('')}</div>
+      <div class="service-grid">${services.map((id, i) => `<a class="service-card" href="${route(id)}" aria-labelledby="service-${id}">
+        <div class="service-media">${id === 'cnc'
+          ? '<img class="service-photo" src="/assets/visuals/cnc-tending-640.jpg" width="640" height="480" loading="lazy" decoding="async" alt="" aria-describedby="tending-photo-credit">'
+          : `<img src="/assets/visuals/automation-cell.svg#${id}" width="280" height="150" loading="lazy" decoding="async" alt="">`}</div>
+        <div class="service-body"><h3 id="service-${id}">${escape(label(id))}<span aria-hidden="true">↗</span></h3><p>${t.tiles[i]}</p></div></a>`).join('')}</div>
     </div>
   </section>
   <section class="section section-dark" id="prozess">
