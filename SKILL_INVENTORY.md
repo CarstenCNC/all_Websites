@@ -8,3 +8,4 @@
 | Vorhandene lokale Agent-Skills | Command Monitor für längere lokale Prüfungen verwendet. Frontend Design und Web Design Guidelines wurden im Katalog gefunden. Für die Deployment-Aufgabe ohne visuelles Redesign wurden die vorhandenen Generatoren und Tests verwendet. |
 | Verfügbare MCP-Werkzeuge | GitHub für Remote- und Branch-Metadaten, Web für offizielle Netlify-/GitHub-/DNS-Referenzen. Kein Netlify-Kontozugriff über MCP verfügbar. |
 | Netlify-Prüfwerkzeug | Offizielles `@netlify/config` außerhalb des Projekts für die Offline-Auflösung der Deploy-Konfiguration. |
+| step2elox | Der Command Monitor begleitete die acht Builds. Chrome und axe prüften die deutsche und englische Fassung bei drei Fensterbreiten. Die native Git-Verbindung und der veröffentlichte Commit lassen sich über die Netlify-API abgleichen. |
