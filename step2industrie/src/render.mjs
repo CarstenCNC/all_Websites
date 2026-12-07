@@ -96,16 +96,25 @@ function card(key, lang) {
   return `<a class="card" href="${route(key, lang)}"><h3>${e(label(key, lang))}</h3><p>${e(page.description)}</p><span class="card-more" aria-hidden="true">${translate(lang, 'Mehr erfahren', 'Explore')}</span></a>`;
 }
 
+function websiteUrl(company, lang) {
+  return new URL(lang === 'en' ? 'en/' : '', company.website).href;
+}
+
 function brandGrid(lang, config) {
-  return `<div class="brand-grid">${companies.map(company => `<a class="brand-card brand-${company.id}" href="${route(companyKey(company.id), lang)}" aria-labelledby="brand-${company.id}">
+  const visit = translate(lang, 'Zur Website', 'Visit website');
+  const profile = translate(lang, 'Unternehmensprofil', 'Company profile');
+  return `<div class="brand-grid">${companies.map(company => `<article class="brand-card brand-${company.id}">
+    <a class="brand-website" href="${e(websiteUrl(company, lang))}" aria-labelledby="brand-${company.id} visit-${company.id}">
     <h3 class="brand-media" id="brand-${company.id}">${company.logo && config.showBrandAssets === true
       ? company.logoIsIcon
         ? `<span class="brand-with-icon" translate="no"><img src="${e(company.logo)}" alt="" width="32" height="32" loading="lazy">${e(company.name)}</span>`
         : `<img class="brand-logo" src="${e(company.logo)}" alt="${e(company.name)}" width="128" height="38" loading="lazy">`
       : `<span translate="no">${e(company.name)}</span>`}</h3>
+    <span class="brand-visit" id="visit-${company.id}">${visit}<span aria-hidden="true">↗</span></span></a>
     <div class="brand-details"><p class="brand-status">${e(company.status[lang])}</p>
-    <p>${company.competencies[lang].map(e).join(' · ')}</p><span class="brand-arrow" aria-hidden="true">↗</span></div>
-  </a>`).join('')}</div>`;
+    <p>${company.competencies[lang].map(e).join(' · ')}</p>
+    <a class="brand-profile" href="${route(companyKey(company.id), lang)}" aria-labelledby="profile-${company.id} brand-${company.id}"><span id="profile-${company.id}">${profile}</span></a></div>
+  </article>`).join('')}</div>`;
 }
 
 function section(heading, inner, modifier = '') {
@@ -184,7 +193,6 @@ function companyContent(lang, company) {
     ${company.legalName ? `<p><strong>${e(company.legalName)}</strong></p>` : ''}
     <p>${e(company.status[lang])}</p>
     ${company.operator && company.operator !== company.legalName ? `<p>${t('Website-Betreiber', 'Website operator')} <strong>${e(company.operator)}</strong></p>` : ''}
-    ${company.website ? `<p><a class="text-link" href="${e(company.website)}">${t('Website von', 'Website for')} ${e(company.name)}</a></p>` : ''}
     ${company.contact?.email ? `<p><a href="mailto:${e(company.contact.email)}">${e(company.contact.email)}</a></p>` : ''}
     ${address ? `<p>${e(address)}</p>` : ''}
   </section>`;
@@ -210,6 +218,7 @@ function interior(key, lang, page, config) {
     .map(item => [item.slug, item])).values()];
   return `<div class="page-intro"><div class="container">${crumbs(key, lang)}
     <h1>${e(page.heading)}</h1>${hasLegal ? '' : `<p class="lead">${e(page.intro)}</p>`}
+    ${page.company ? `<div class="actions"><a class="button" href="${e(websiteUrl(page.company, lang))}">${translate(lang, 'Zur Website von', 'Visit the website of')} ${e(page.company.name)}&nbsp;<span aria-hidden="true">↗</span></a></div>` : ''}
   </div></div>
   <div class="section"><div class="container">
     ${key === 'unternehmen' ? brandGrid(lang, config) : ''}

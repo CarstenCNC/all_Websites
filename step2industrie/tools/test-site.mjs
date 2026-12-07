@@ -6,6 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { companies } from '../src/companies.mjs';
+import { renderPage } from '../src/render.mjs';
 import { languages, route, routeFile, routes, validateConfig } from '../src/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -23,7 +24,25 @@ test('required routes and safety-sensitive portfolio fields', () => {
   assert.deepEqual(Object.values(routes).map(page => page.de.slug).sort(), slugs.sort());
   for (const brand of companies) {
     assert.equal(brand.relationship, null);
-    if (brand.website) assert.equal(new URL(brand.website).protocol, 'https:');
+    assert.equal(new URL(brand.website).protocol, 'https:');
+  }
+});
+
+test('company cards offer direct localised websites and distinct holding profiles', () => {
+  for (const lang of languages) {
+    for (const key of ['', 'unternehmen']) {
+      const { html } = renderPage(key, lang, config, config.siteUrl);
+      for (const company of companies) {
+        const website = company.website + (lang === 'en' ? 'en/' : '');
+        const profile = route('unternehmen/' + company.id, lang);
+        const start = html.indexOf(`<article class="brand-card brand-${company.id}">`);
+        assert.ok(start >= 0);
+        const card = html.slice(start, html.indexOf('</article>', start));
+        assert.ok(card.includes(`class="brand-website" href="${website}"`));
+        assert.ok(card.includes(`class="brand-profile" href="${profile}"`));
+        assert.equal((card.match(/<a /g) || []).length, 2);
+      }
+    }
   }
 });
 
