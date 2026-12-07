@@ -1,0 +1,19 @@
+# Build- und Prüfmatrix
+
+Aufrufe vom Repository-Root mit Node.js **24.22.1** und npm. `npm run build` versucht alle sieben Produktionsbuilds und meldet jede fehlgeschlagene Website. `npm run check` prüft die Git-Änderungserkennung und führt pro Website den Vorschau-Build und die bestehende npm-Testsuite aus. WERK-AI Player installiert seine Abhängigkeiten über sein eigenes Lockfile. Für seinen Browsertest ist Playwright Chromium erforderlich. Auf Windows erkennt die Suite vorhandenes Chrome.
+
+| Website-ID | Produktion vom Root | Vorschau vom Root | Publish-Pfad der Vorschau |
+| --- | --- | --- | --- |
+| `step2part` | `npm run build:step2part` | `npm run preview:step2part` | `step2part/release/netlify-git-preview/public` |
+| `step2automation` | `npm run build:step2automation` | `npm run preview:step2automation` | `step2automation/dist-staging` |
+| `step2calc` | `npm run build:step2calc` | `npm run preview:step2calc` | `step2calc/staging-dist/webroot` |
+| `step2industrie` | `npm run build:step2industrie` | `npm run preview:step2industrie` | `step2industrie/.preview` |
+| `werk-core` | `npm run build:werk-core` | `npm run preview:werk-core` | `WERK-core/dist` |
+| `werk-ai-player` | `npm run build:werk-ai-player` | `npm run preview:werk-ai-player` | `WERK-AI Player/dist/werk-ai-player/browser` |
+| `werk-ai-studio` | `npm run build:werk-ai-studio` | `npm run preview:werk-ai-studio` | `WERK-AI Studio/dist` |
+
+Die drei WERK-Projekte schreiben je Website beide Kontexte in denselben lokalen Pfad. Diese Kontexte in einem Worktree nacheinander bauen. Auf Netlify entstehen daraus getrennte Deploys. Für Produktionspfade und Variablen gilt die [Projektübersicht](NETLIFY_PROJECTS.md).
+
+Der step2part-Generator aktualisiert eingecheckte HTML-Dateien, wenn sich seine Quellen geändert haben. Für eine Prüfung unveröffentlichter Generatoränderungen einen separaten Worktree verwenden und den resultierenden Diff kontrollieren.
+
+Die Projektbefehle in den Unterverzeichnissen bleiben gültig. Für eine einzelne Testsuite beispielsweise `npm --prefix step2calc test` verwenden. Bei step2automation zuerst die Vorschau bauen, deren Dateien die Suite prüft. Für Chromium auf einem frischen Rechner nach dem ersten Player-Build aus `WERK-AI Player` einmal `npx playwright install chromium` ausführen.

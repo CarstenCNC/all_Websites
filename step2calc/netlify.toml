@@ -1,10 +1,11 @@
 [build]
-  command = "npm run package:staging"
-  publish = "staging-dist/webroot"
+  command = "npm run preview:step2calc"
+  publish = "step2calc/staging-dist/webroot"
+  ignore = "node ./scripts/netlify-ignore.mjs 'step2calc'"
 
 [build.environment]
-  NODE_VERSION = "24"
+  NODE_VERSION = "24.22.1"
 
 [context.production]
-  command = "npm run package:production && npm test"
-  publish = "dist"
+  command = "npm run build:step2calc"
+  publish = "step2calc/dist"

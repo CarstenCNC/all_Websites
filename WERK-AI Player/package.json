@@ -10,6 +10,8 @@
     "start": "ng serve --host 127.0.0.1",
     "dev": "npm run start",
     "build": "ng build && node scripts/seo.mjs",
+    "netlify:production": "npm run build -- --netlify",
+    "netlify:preview": "npm run build -- --netlify --preview",
     "preview": "node scripts/preview.mjs",
     "preview:file": "npm run build && node scripts/file-preview.mjs",
     "test": "playwright test"

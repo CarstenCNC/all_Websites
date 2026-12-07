@@ -66,7 +66,7 @@ function releaseList(lang) {
   </div>`).join('')}</div>`;
 }
 
-function renderSection(lang, slug, section) {
+function renderSection(lang, slug, section, contactAvailable) {
   const { id, title, body, flow, items, note, links, widget } = section;
   const modules = widget === 'modules';
   const paragraphs = Array.isArray(body) ? body : body ? [body] : [];
@@ -83,13 +83,13 @@ function renderSection(lang, slug, section) {
       ${slug === 'licenses' && editionOrder[i]?.price?.[lang] ? `<p class="edition-price">${e(editionOrder[i].price[lang])}</p>` : ''}
     </div>`).join('')}</div>` : ''}
     ${widget === 'download' ? releaseList(lang) : ''}
-    ${['training', 'hardware', 'contact'].includes(widget) ? renderWidget(widget, lang, { privacyUrl: href(lang, 'privacy') }) : ''}
+    ${['training', 'hardware', 'contact'].includes(widget) ? renderWidget(widget, lang, { privacyUrl: href(lang, 'privacy'), contactAvailable }) : ''}
     ${note ? `<aside class="notice"><p>${e(note)}</p></aside>` : ''}
     ${links?.length ? `<ul class="section-links">${links.map(({ label: linkLabel, url }) => `<li><a href="${e(url)}">${e(linkLabel)} ${icon(url.startsWith('http') ? 'diagonal' : 'arrow', 15)}</a></li>`).join('')}</ul>` : ''}
   </section>`;
 }
 
-function article(lang, slug) {
+function article(lang, slug, contactAvailable) {
   const { label: pageLabel, title, lead, sections } = pages[slug][lang];
   const d = (de, en) => t(lang, de, en);
   return `<div class="page-hero"><div class="frame page-hero-inner">
@@ -101,7 +101,7 @@ function article(lang, slug) {
         <nav aria-label="${d('Auf dieser Seite', 'On this page')}"><h2>${d('Auf dieser Seite', 'On this page')}</h2><ul>${sections.map(({ id, title: sectionTitle }) => `<li><a href="#${e(id)}">${e(sectionTitle)}</a></li>`).join('')}</ul></nav>
       </aside>
       <div class="article-body">
-        ${sections.map((section) => renderSection(lang, slug, section)).join('')}
+        ${sections.map((section) => renderSection(lang, slug, section, contactAvailable)).join('')}
         ${['contact', 'imprint', 'privacy'].includes(slug) ? '' : `<div class="article-end"><a class="button button-primary" href="${href(lang, 'contact')}">${d('Produktanfrage', 'Product inquiry')} ${icon('arrow', 17)}</a><a class="text-link" href="${href(lang, slug === 'docs' ? 'platform' : 'docs')}">${d(slug === 'docs' ? 'Plattformübersicht' : 'Technische Dokumentation', slug === 'docs' ? 'Platform overview' : 'Technical documentation')}</a></div>`}
       </div>
     </div>`;
@@ -111,7 +111,7 @@ function notFound(lang) {
   return `<section class="frame missing"><p>404</p><h1>${t(lang, 'Seite nicht gefunden', 'Page not found')}</h1><p>${t(lang, 'Prüfe die Adresse oder öffne die Startseite.', 'Check the address or go to the home page.')}</p><a class="button button-primary" href="${href(lang)}">${label(lang, '')} ${icon('arrow', 17)}</a></section>`;
 }
 
-export function renderPage(lang, slug, { siteOrigin, indexable = false } = {}) {
+export function renderPage(lang, slug, { siteOrigin, indexable = false, contactAvailable = true } = {}) {
   const missing = slug === null;
   const metadata = missing
     ? { title: t(lang, 'Seite nicht gefunden', 'Page not found'), lead: t(lang, 'Diese Seite ist nicht verfügbar.', 'This page is unavailable.') }
@@ -147,7 +147,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false } = {}) {
 <body>
   <a class="skip" href="#main">${t(lang, 'Zum Inhalt', 'Skip to content')}</a>
   ${header(lang, slug)}
-  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug) : home(lang)}</main>
+  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, contactAvailable) : home(lang)}</main>
   ${footer(lang)}
 </body>
 </html>`;

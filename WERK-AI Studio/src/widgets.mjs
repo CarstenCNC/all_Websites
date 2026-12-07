@@ -267,8 +267,9 @@ function hardwareWidget(lang) {
   </section>`;
 }
 
-function contactWidget(lang, privacyUrl) {
+function contactWidget(lang, privacyUrl, contactAvailable) {
   const c = contactCopy[lang];
+  if (!contactAvailable) return `<aside class="notice"><p>${c.unavailable}</p></aside>`;
   const messages = ['checking', 'unavailable', 'ready', 'sending', 'success', 'invalid', 'large', 'limited', 'failure']
     .map((key) => `data-${key}="${escapeHTML(c[key])}"`)
     .join(' ');
@@ -303,9 +304,9 @@ function contactWidget(lang, privacyUrl) {
   </section>`;
 }
 
-export function renderWidget(id, lang, { privacyUrl = lang === 'en' ? '/en/privacy/' : '/datenschutz/' } = {}) {
+export function renderWidget(id, lang, { privacyUrl = lang === 'en' ? '/en/privacy/' : '/datenschutz/', contactAvailable = true } = {}) {
   if (id === 'training') return trainingWidget(lang);
   if (id === 'hardware') return hardwareWidget(lang);
-  if (id === 'contact') return contactWidget(lang, privacyUrl);
+  if (id === 'contact') return contactWidget(lang, privacyUrl, contactAvailable);
   return '';
 }

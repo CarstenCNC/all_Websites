@@ -1,0 +1,12 @@
+{
+  "sites": {
+    "step2part": "step2part",
+    "step2automation": "step2automation",
+    "step2calc": "step2calc",
+    "step2industrie": "step2industrie",
+    "werk-core": "WERK-core",
+    "werk-ai-player": "WERK-AI Player",
+    "werk-ai-studio": "WERK-AI Studio"
+  },
+  "sharedInputs": {}
+}

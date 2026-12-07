@@ -1,10 +1,12 @@
 # Staging, Produktion und Rollback
 
-## Öffentliche Netlify-Vorschau aus GitHub
+## Netlify im gemeinsamen Repository
 
-Der GitHub-Branch `netlify-preview` im Repository `step2part/step2part_Website` enthält ausschließlich den bereinigten öffentlichen Vorschau-Stand. Das separate Netlify-Projekt `step2part-vorschau` ist mit diesem Branch verbunden. Die im Branch hinterlegte Konfiguration veröffentlicht `public/` ohne Build-Befehl. Der erste Git-Deploy von Commit `6ae6d40` ist öffentlich erreichbar. [Vorschau](https://step2part-vorschau.netlify.app/) · [Netlify-Projekt](https://app.netlify.com/projects/step2part-vorschau)
+Die aktuelle Konfiguration in [netlify.toml](../netlify.toml) verwendet `step2part` als Package Directory und `main` als Production Branch. Die Befehle zum Einrichten und Prüfen stehen in der [Projektübersicht](../../NETLIFY_PROJECTS.md). Der Produktionsbuild verwendet das bestehende Freigabe-Gate für Unternehmensdaten, Rechtstexte, Datenschutz und Hosting.
 
-Für Aktualisierungen im lokalen Quellprojekt `node tools/build-netlify-preview.js` ausführen und das Ergebnis aus `release/netlify-git-preview/` in einen Checkout des Vorschau-Branches übernehmen. Ein Push auf diesen Branch löst den automatischen Netlify-Deploy aus. Am veröffentlichten Stand wurden 60 Sitemap-Pfade, der `noindex`-Header, die Anfrage- und Datenschutzweiterleitungen und die Sperre von `/api/anfragen` geprüft. Die ausgeschlossenen Artikel- und AGB-Routen liefern 404. Die ALL-INKL-Staging-Adresse ist weiterhin separat.
+Die Vorschau aus dem Monorepo verwendet den bestehenden bereinigten öffentlichen Inhalt. Der Produktionsbuild veröffentlicht aus einem separaten Webroot. Die statische Netlify-Website bietet den E-Mail-Entwurf an. Der Online-Annahmeprozess hat eine [eigene Betriebsanleitung](../services/inquiry/README.md).
+
+Die frühere Netlify-Vorschau `step2part-vorschau` war mit dem Branch `netlify-preview` aus `step2part/step2part_Website` verbunden. Die dort dokumentierte Abnahme von Commit `6ae6d40` gilt für diesen historischen Stand. [Historisches Netlify-Projekt](https://app.netlify.com/projects/step2part-vorschau)
 
 ## Staging-Paket erzeugen
 

@@ -38,4 +38,4 @@ Die aktuelle Konfiguration wird bei der Freigabeprüfung erwartungsgemäß abgel
 | Liveprüfung | HTTPS-Zertifikat, HTTP-Weiterleitung, Canonicals, Sprachalternativen, Sitemap und Crawlerzugriff prüfen. Rechtstexte, Kontaktweg, Markenlinks, Fehlerseiten und Header in beiden Sprachen kontrollieren. |
 | Rollback | Den zuletzt freigegebenen Stand separat aufbewahren. Den neuen Build als eigenes Release veröffentlichen und bei Fehlern auf den vorigen Stand umschalten. |
 
-Eine gruppenübergreifende CI/CD- oder CMS-Installation wurde für dieses Projekt nicht bestätigt. Ein späterer automatisierter Build kann dieselben Befehle verwenden. Die Veröffentlichung benötigt weiterhin die Freigabe für diese Website und eigene Berechtigungen am Zielhost.
+Die Netlify-Konfiguration verwendet das gemeinsame GitHub-Repository mit `main` als Production Branch. Das Netlify-Projekt übernimmt bei erfolgreicher Freigabe das Produktionspaket aus `dist`. Deploy Previews verwenden `.preview` mit Crawlersperre. Die Einrichtung des Projekts, der Vorschau-Zugriffsschutz und die noch zu bestätigende Domain sind in der [zentralen Projektübersicht](../NETLIFY_PROJECTS.md) dokumentiert.

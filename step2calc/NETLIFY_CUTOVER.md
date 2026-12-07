@@ -1,6 +1,6 @@
 # Netlify-Produktivschaltung für step2calc.de
 
-Vorbereitung vom 6. Dezember 2026. Die Anschlusswerte unten sind für die spätere Freigabe dokumentiert.
+Vorbereitung vom 6. Dezember 2026. Die Anschlusswerte unten sind für die spätere Freigabe dokumentiert. Die [Netlify-Projektübersicht des Monorepos](../NETLIFY_PROJECTS.md) enthält die aktuellen Build-Einstellungen und den gemeinsamen GitHub-Anschluss. Die Angaben zum bisher verbundenen Projekt dokumentieren den damaligen Stand.
 
 ## Ist-Stand
 
@@ -36,7 +36,7 @@ Die Stammdaten der Schwesterfirma sind als Quellenabgleich verfügbar. Der Betre
 
 ## Reihenfolge bei späterer Freigabe
 
-1. Freigaben in `site.config.json` erfassen. `npm run build`, `npm test`, `npm run validate:production` und `npm run package:production` ausführen. Die lokale `netlify.toml` ist vorbereitet. Sie hält Vorschauen auf `staging-dist/webroot` und verwendet im Produktionskontext ausschließlich das freigegebene `dist`. [Netlify Build-Konfiguration](https://docs.netlify.com/build/configure-builds/file-based-configuration/)
+1. Freigaben in `site.config.json` erfassen. `npm run build`, `npm test`, `npm run validate:production` und `npm run package:production` ausführen. In Netlify das gemeinsame Repository und Package Directory `step2calc` nach der [Projektübersicht](../NETLIFY_PROJECTS.md) einrichten. Die `netlify.toml` veröffentlicht Vorschauen aus `step2calc/staging-dist/webroot` und Produktion aus `step2calc/dist`. [Netlify Build-Konfiguration](https://docs.netlify.com/build/configure-builds/file-based-configuration/)
 2. Vor dem ersten Push auf den verbundenen Branch die automatische Veröffentlichung im Netlify-Projekt für die Freigabeplanung berücksichtigen. Nur einen geprüften Produktionsbuild freigeben. Am Netlify-Ziel die 70 Routen, Weiterleitungen, Rechtstexte, Kontakt, Sitemap, Canonicals, hreflang, Sicherheitsheader und die HTTP-404-Antworten für die drei zuvor ausgelieferten Source-Pfade prüfen. [Netlify Deploy-Sperre](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/)
 3. Den vorhandenen ALL-INKL-Webroot samt Zertifikat und DNS-Istwerten für den Rückfall erhalten. In Netlify die beiden Domains verbinden, www als Hauptadresse wählen und das tatsächliche DNS-Ziel prüfen. Die DNS-Umschaltung erst im freigegebenen Fenster vornehmen. Netlify stellt das verwaltete Zertifikat nach erfolgreicher Domain- und DNS-Prüfung aus. Wenn durchgehend gültiges TLS gefordert ist, Verfahren zur Vorabbereitstellung eines Zertifikats vor dem Umschaltfenster mit Netlify klären. [Netlify HTTPS-Diagnose](https://docs.netlify.com/manage/domains/troubleshooting-tips/)
 4. Bei beiden autoritativen Nameservern und externen Resolvern die Werte verifizieren. HTTPS samt Zertifikat, HTTP-Weiterleitung, Apex-Weiterleitung mit Pfad und Query, Landingpages, Ausschluss interner Dateien sowie Mail und Anwendungs-Subdomains nachprüfen. Bei Fehlern DNS-Istwerte aus der Tabelle wiederherstellen und die alte ALL-INKL-Auslieferung erneut prüfen. DNS-Caches machen einen sofortigen weltweiten Rückfall unmöglich. Die alte Netlify-Version mit den öffentlich erreichbaren Source-Dateien ist kein geeignetes Rückfallpaket.

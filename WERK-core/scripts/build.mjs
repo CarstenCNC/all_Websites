@@ -28,13 +28,18 @@ function httpsUrl(value, setting) {
   return url;
 }
 
-async function loadLegal(release) {
+async function loadLegal(release, netlify) {
   let legal;
   try {
-    legal = JSON.parse(await readFile(join(root, 'release', 'legal.json'), 'utf8'));
+    const suppliedLegal = release && netlify && process.env.WERK_CORE_LEGAL_JSON;
+    legal = JSON.parse(suppliedLegal || await readFile(join(root, 'release', 'legal.json'), 'utf8'));
   } catch (error) {
     if (error.code === 'ENOENT' && !release) return undefined;
+    if (error.code === 'ENOENT' && netlify) {
+      throw new Error('Production release requires approved legal copy in WERK_CORE_LEGAL_JSON or release/legal.json.');
+    }
     if (error.code === 'ENOENT') throw new Error('Production release requires approved legal copy in release/legal.json.');
+    if (error instanceof SyntaxError) throw new Error('Approved legal copy must be valid JSON.');
     throw error;
   }
   for (const id of ['imprint', 'privacy']) {
@@ -52,6 +57,7 @@ async function loadLegal(release) {
 
 async function build() {
   const release = process.argv.includes('--release');
+  const netlify = process.argv.includes('--netlify');
   const site = httpsUrl(process.env.SITE_URL ?? production, 'SITE_URL');
   if (site.pathname !== '/' || (release && site.origin !== production)) {
     throw new Error(`SITE_URL must be an origin. Production requires ${production}.`);
@@ -79,10 +85,10 @@ async function build() {
     }
   }
 
-  const legal = await loadLegal(release);
+  const legal = await loadLegal(release, netlify);
   const rendererOptions = { siteUrl: site.origin, appUrl: app?.href, legal, release };
   const render = createRenderer(allPages, rendererOptions);
-  const renderFilePreview = release ? undefined : createRenderer(allPages, { ...rendererOptions, filePreviewRoot });
+  const renderFilePreview = release || netlify ? undefined : createRenderer(allPages, { ...rendererOptions, filePreviewRoot });
   const files = new Map();
   for (const page of allPages) {
     for (const language of languages) {
@@ -107,7 +113,15 @@ async function build() {
 
   // Only reset the fixed generated child of this project, after content has validated.
   await rm(output, { recursive: true, force: true });
-  await cp(join(root, 'static'), output, { recursive: true });
+  await cp(join(root, 'static'), output, {
+    recursive: true,
+    filter: (source) => !netlify || source !== join(root, 'static', '.htaccess'),
+  });
+  if (netlify) {
+    const headers = await readFile(join(output, '_headers'), 'utf8');
+    const contextHeader = release ? 'Strict-Transport-Security: max-age=31536000' : 'X-Robots-Tag: noindex, nofollow';
+    await writeFile(join(output, '_headers'), `${headers.trimEnd()}\n  ${contextHeader}\n`);
+  }
   await Promise.all([...files].map(async ([route, contents]) => {
     const filename = join(output, route.slice(1));
     await mkdir(join(filename, '..'), { recursive: true });

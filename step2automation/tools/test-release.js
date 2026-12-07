@@ -59,7 +59,7 @@ assert.equal(sitemap.match(/<loc>/g).length, indexed);
 assert.match(files.get('robots.txt'), /User-agent: OAI-SearchBot[\s\S]*Disallow: \/api\//);
 assert.match(files.get('robots.txt'), /User-agent: GPTBot[\s\S]*Disallow: \/\n/);
 assert.match(files.get('_headers'), /Strict-Transport-Security/);
-assert.match(files.get('_redirects'), /\/impressum\.html \/impressum\/ 301/);
+assert.match(files.get('_redirects'), /^\/impressum\.html \/impressum\/ 301$/m);
 assert.ok(files.get('.htaccess').includes('RedirectMatch 301 "^/impressum\\.html$" "/impressum/"'));
 assert.match(files.get('en/404.html'), /<h1>Page not found<\/h1>/);
 assert.doesNotMatch(sitemap, /404\.html/);
@@ -86,6 +86,20 @@ try {
   for (const name of ['site.config.json', 'services', 'data', 'tools', 'templates', 'DEPLOYMENT.md']) {
     assert.ok(!fs.existsSync(path.join(output, name)), name);
   }
+
+  const netlifyRelease = () => spawnSync(process.execPath, ['tools/build-site.js', '--production', '--netlify'], { cwd: fixture, encoding: 'utf8' });
+  const rejected = netlifyRelease();
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stderr, /Netlify static hosting requires projectIntake to be disabled/);
+  const netlifyPreview = spawnSync(process.execPath, ['tools/build-site.js', '--netlify'], { cwd: fixture, encoding: 'utf8' });
+  assert.equal(netlifyPreview.status, 0, netlifyPreview.stderr);
+  assert.doesNotMatch(fs.readFileSync(path.join(fixture, 'dist-staging', 'projektanfrage', 'index.html'), 'utf8'), /action="\/api\/project-request"/);
+  assert.match(fs.readFileSync(path.join(fixture, 'dist-staging', '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
+  fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify({ ...released, projectIntake: false }));
+  const netlifyResult = netlifyRelease();
+  assert.equal(netlifyResult.status, 0, netlifyResult.stderr);
+  assert.match(fs.readFileSync(path.join(output, '_redirects'), 'utf8'), /^\/impressum\.html \/impressum\/ 301!$/m);
+  assert.match(fs.readFileSync(path.join(output, 'projektanfrage', 'index.html'), 'utf8'), /mailto:fixture@step2part.de/);
   console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
 } finally {
   if (path.basename(fixture).startsWith('step2automation-release-')) fs.rmSync(fixture, { recursive: true, force: true });

@@ -76,6 +76,12 @@ try {
   }
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'site.config.json')));
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'nginx-staging-vhost.conf.template')));
+  assert.equal(run('--staging', '--netlify').status, 0, 'Netlify preview builds from approved data as a preview');
+  assert.equal(read(stageRoot + '_redirects'), read('dist/_redirects'));
+  assert.match(read(stageRoot + '_headers'), /X-Robots-Tag: noindex, nofollow/);
+  assert.doesNotMatch(read(stageRoot + 'index.html'), /rel="canonical"/);
+  assert.ok(!fs.existsSync(path.join(temp, stageRoot, '.htaccess')));
+  assert.ok(!fs.existsSync(path.join(temp, 'staging-dist/nginx-staging-vhost.conf.template')));
   fs.appendFileSync(path.join(temp, 'en/index.html'), '<!-- stale -->');
   assert.match(run('--production', '--check').stderr, /is stale/);
   approve();

@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "release": "node scripts/build.mjs --release",
+    "netlify:production": "node scripts/build.mjs --netlify --release",
+    "netlify:preview": "node scripts/build.mjs --netlify",
     "preview": "node scripts/preview.mjs",
     "test": "node --test scripts/site.test.mjs"
   }
