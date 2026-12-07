@@ -2,6 +2,12 @@
 
 Das Netlify-Projekt verwendet das gemeinsame GitHub-Repository mit `main` als Production Branch. Die [zentrale Projektübersicht](../NETLIFY_PROJECTS.md) enthält die Einstellungen. Netlify veröffentlicht das freigegebene statische E-Mail-Paket. Der Produktionsbuild schlägt fehl, wenn `projectIntake` aktiviert ist, weil der separate Node-Dienst für Anfragen auf einem eigenen Diensthost betrieben wird. Deploy Previews nutzen ebenfalls den E-Mail-Modus und liefern `noindex` aus. Für externe Vorschauen mit unveröffentlichten Inhalten den Zugriff im Netlify-Projekt beschränken.
 
+Der folgende Befehl überprüft die öffentliche Projektadresse aus dem Repository-Root.
+
+```powershell
+npm --prefix step2automation run check:deployment -- --url=https://step2automation.netlify.app
+```
+
 ## Lokale Staging-Umgebung
 
 Die Website baut mit Node.js 24 eigenständig aus diesem Repository. `npm run package:staging` erzeugt das statische Verzeichnis `dist-staging/`. Die lokale Vorschau nutzt das Staging-Paket und bindet an `127.0.0.1`. Sie ist für redaktionelle und technische Abnahme auf dem Entwicklungsrechner vorgesehen.
@@ -36,7 +42,7 @@ npm run package:production
 
 Für Apache enthält der Build `.htaccess`. Prüfe, dass die Module und die vorgesehenen `AllowOverride`-Einstellungen wirksam sind. Hosts mit `_headers` können diese Datei unmittelbar verwenden. Bei nginx müssen die aus dem Build stammenden Response-Header und Weiterleitungen passend zur eingesetzten Serverkonfiguration übernommen werden. `index.html` in Verzeichnissen ausliefern und fehlende Seiten mit HTTP 404 behandeln. HSTS auf dem bestätigten HTTPS-Host prüfen. Der Kontaktbetrieb über die API erfordert einen Node-Dienst mit Reverse-Proxy.
 
-- Apache erhält sieben exakte 301-Regeln über `mod_alias` und ein eigenes 404-Dokument. Die Netlify-Builds erzeugen sieben erzwungene 301-Regeln in `_redirects`, die Vorrang vor den statischen Aliasdateien haben. [Apache mod_alias](https://httpd.apache.org/docs/2.4/en/mod/mod_alias.html) · [Netlify Redirect Options](https://docs.netlify.com/manage/routing/redirects/redirect-options/)
+- Apache erhält sieben exakte 301-Regeln über `mod_alias` und ein eigenes 404-Dokument. Für Netlify stellt `_redirects` alle sieben Altpfade per HTTP 301 zu. Die Inhalte der Zielseiten liegen im jeweiligen Verzeichnis als `index.html`. [Apache mod_alias](https://httpd.apache.org/docs/2.4/en/mod/mod_alias.html) · [Netlify Redirect Options](https://docs.netlify.com/manage/routing/redirects/redirect-options/)
 - Für nginx `node tools/export-nginx.js --production` ausführen und die Ausgabe in den freigegebenen TLS-Serverblock übernehmen. Der Ausschnitt setzt Header, Weiterleitungen und zweisprachige 404-Antworten. Root, Zertifikat und bei freigegebenem Formular die separate Proxy-Route gehören zur Hostkonfiguration. Vor einem Reload die vollständige Konfiguration mit `nginx -t` validieren. [nginx HTTP-Kernmodul](https://nginx.org/en/docs/http/ngx_http_core_module.html)
 - Nach dem Bereitstellen prüft `npm run check:deployment` alle erwarteten Inhalts- und Aliasrouten, HTTP-Header, Metadaten, Sitemap, robots.txt, 404-Antworten, relevante Dateien und den Status des Anfragedienstes auf der freigegebenen Domain. Der Befehl ruft Seiten und Status nur lesend ab. Für die lokale Vorschau `npm run check:deployment -- --staging` verwenden. Der direkte Proxy-, ClamAV- und Warteschlangentest mit einem abgestimmten synthetischen Eingang bleibt ein separater Abnahmeschritt.
 
