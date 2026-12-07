@@ -6,6 +6,8 @@ Stand 6. Dezember 2026. Die Domains und ihre DNS-Zonen bleiben bei ALL-INKL. Die
 
 Nachtrag vom 7. Dezember 2026. Das Monorepo-Projekt für step2part ist unter [step2part-web.netlify.app](https://step2part-web.netlify.app/) erreichbar. Die Unternehmensdomain ist dem neuen Projekt noch nicht zugeordnet. Für einen späteren Cutover die projektbezogenen DNS-Vorgaben erst nach Hinzufügen der Domain im Netlify-Dashboard erfassen.
 
+Alle sieben Monorepo-Projekte verwenden zunächst ihre eigenen Netlify-Adressen. Die öffentliche DNS-Bestandsaufnahme und das Anlegen der Hostingprojekte haben die Zonen, Mailrouten und Anwendungsdomains bei ALL-INKL unverändert gelassen. Die zugewiesenen Projektadressen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md).
+
 Für die auflösbaren Stammdomains lieferte Google Public DNS die ALL-INKL-Nameserver `ns5.kasserver.com` und `ns6.kasserver.com`. Bei den aufgeführten Website-Hosts gab es keine IPv6-Adresse.
 
 | Website | Stammdomain und öffentlicher DNS-Stand | `www` und HTTPS | Primärdomain für Netlify |
@@ -31,4 +33,5 @@ Die Bestandsprojekte [step2part-vorschau](https://step2part-vorschau.netlify.app
 
 - `app.step2calc.de` und `beta.step2calc.de` lösten beide auf `91.99.214.249` auf. Sie gehören zum separaten Calc-Anwendungsbetrieb. [STEP2-Calc-Anwendungszuordnung](step2calc/DEPLOYMENT.md)
 - `www.app.werk-core.de` löste auf `62.83.129.49` auf und antwortete per HTTPS mit 200. `app.werk-core.de` verwies per CNAME auf `w021bb1b.kasserver.com.` und lieferte einen abweichenden TLS-Zertifikatsnamen. Für den Website-Umzug zählen ausschließlich `werk-core.de` und `www.werk-core.de`. [WERK-CORE-Anwendungszuordnung](WERK-core/DEPLOYMENT.md)
-- `player.werk-ai.de` und `studio.werk-ai.de` antworteten mit NXDOMAIN. Ihre Software- und Produktkontexte werden separat geführt. `staging.step2part.de` ist in der bestehenden Dokumentation als eigene Vorschau bei ALL-INKL erfasst. [step2part-Staging](step2part/docs/DEPLOYMENT.md)
+- Für WERK-AI Player und Studio ist keine eigene Unternehmensdomain freigegeben. Die früher in den Unterlagen vorgeschlagenen Hosts `player.werk-ai.de` und `studio.werk-ai.de` antworteten mit NXDOMAIN. Unter der übergeordneten Domain nennt das bestehende Angebot einen anderen Betreiber. Für beide Projekte ist eine vom Betreiber kontrollierte Domain gesondert festzulegen. [Anbieterangaben des bestehenden Angebots](https://www.werk-ai.de/agb)
+- `staging.step2part.de` ist in der bestehenden Dokumentation als eigene Vorschau bei ALL-INKL erfasst. [step2part-Staging](step2part/docs/DEPLOYMENT.md)
