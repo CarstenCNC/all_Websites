@@ -1,0 +1,89 @@
+{
+  "approved": true,
+  "domainReady": false,
+  "screenshotsApproved": false,
+  "imprint": {
+    "de": [
+      {
+        "title": "Anbieterin dieser Website",
+        "text": "step2part GmbH\nGewerbestraße 9\n26316 Varel\nDeutschland"
+      },
+      {
+        "title": "Vertretung und Kontakt",
+        "text": "Geschäftsführerin Melanie Maiolo\nAnfragen zu WERK-CORE an Carsten Glaesener, carsten@step2part.de\nTelefon der Anbieterin +49 4451 973 18 10"
+      },
+      {
+        "title": "Handelsregister und Umsatzsteuer",
+        "text": "Amtsgericht Oldenburg, HRB 221163\nUmsatzsteuer-Identifikationsnummer gemäß § 27a UStG DE369833166"
+      }
+    ],
+    "en": [
+      {
+        "title": "Website operator",
+        "text": "step2part GmbH\nGewerbestraße 9\n26316 Varel\nGermany"
+      },
+      {
+        "title": "Legal representation and contact",
+        "text": "Managing director Melanie Maiolo\nFor WERK-CORE inquiries, contact Carsten Glaesener at carsten@step2part.de\nOperator’s telephone +49 4451 973 18 10"
+      },
+      {
+        "title": "Commercial register and VAT",
+        "text": "Local Court of Oldenburg, HRB 221163\nVAT identification number under section 27a UStG DE369833166"
+      }
+    ]
+  },
+  "privacy": {
+    "de": [
+      {
+        "title": "Verantwortliche Stelle",
+        "text": "step2part GmbH, Gewerbestraße 9, 26316 Varel, Deutschland. Für Datenschutzanliegen erreichen Sie uns unter office@step2part.de. Diese Hinweise gelten für die öffentlich zugängliche Website von WERK-CORE. Der Link zur Firmenanmeldung führt zu einer separat betriebenen Anwendung."
+      },
+      {
+        "title": "Auslieferung und Sicherheit der Website",
+        "text": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, stellt das Hosting und das Auslieferungsnetz bereit. Beim Abruf verarbeitet der Dienst Verbindungsdaten wie IP-Adresse, Zeitpunkt, angeforderte Ressource und Antwortstatus. Je nach Anfrage kommen Informationen zum Browser und zur verweisenden Seite hinzu. Wir stützen die Verarbeitung zur zuverlässigen Bereitstellung, Fehlerdiagnose und Abwehr von Missbrauch auf Art. 6 Abs. 1 lit. f DSGVO.\nNetlify nennt für CDN-Verkehrs- und Zugriffsprotokolle 30 Tage Online-Speicherung und bis zu 13 Monate im Archiv. Für Sicherheits- und Missbrauchsprotokolle nennt der Anbieter 365 Tage online und bis zu sechs Jahre im Archiv. Diese Angaben stehen in Netlifys Auftragsverarbeitungsvereinbarung unter https://www.netlify.com/pdf/netlify-dpa.pdf#page=17."
+      },
+      {
+        "title": "Dienstleister und internationale Übermittlungen",
+        "text": "Netlify und seine Unterauftragsverarbeiter können technische Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, unter anderem in den USA. Netlifys Auftragsverarbeitungsbedingungen sehen für die erfassten Übermittlungen, soweit anwendbar, das EU–US Data Privacy Framework oder die EU-Standardvertragsklauseln vor. Eine Kopie einschlägiger Garantien können Sie über office@step2part.de anfragen. Die Liste der Unterauftragsverarbeiter und ihrer Standorte stellt Netlify unter https://www.netlify.com/trust-center/ bereit."
+      },
+      {
+        "title": "Kontakt und Demo-Anfragen",
+        "text": "Unsere E-Mail-Links öffnen Ihr E-Mail-Programm. Erst wenn Sie eine Nachricht versenden, erhalten wir Ihre Absenderadresse, den Inhalt und etwaige Anlagen. Wir nutzen die Angaben, um Ihnen zu antworten, eine angefragte Demo abzustimmen oder geschäftliche Rückfragen zu klären. Soweit wir auf Ihre Anfrage vorvertraglich oder für einen Vertrag mit Ihnen tätig werden, ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage. Andere Anfragen bearbeiten wir auf Grundlage unseres berechtigten Interesses an der geschäftlichen Kommunikation gemäß Art. 6 Abs. 1 lit. f DSGVO.\nZugriff erhalten zuständige Beschäftigte und die für die E-Mail-Übermittlung und den Mailbetrieb eingesetzten Dienstleister. Wir speichern Nachrichten und Kontaktdaten, solange wir sie für Ihr Anliegen und eine daraus entstehende Geschäftsbeziehung brauchen. Gesetzliche Aufbewahrungspflichten gemäß Art. 6 Abs. 1 lit. c DSGVO oder die Durchsetzung und Abwehr von Ansprüchen können eine weitere Speicherung erfordern. Stimmen Sie für vertrauliche Unterlagen den Übermittlungsweg vorab mit uns ab."
+      },
+      {
+        "title": "Demo, Endgeräte und externe Links",
+        "text": "Die Beispielvorgänge auf der Website verwenden synthetische Daten. Das Öffnen der einzelnen Schritte bleibt im Browser. Die Website bietet kein Formular und keinen Dateiupload und bindet keine Analyse- oder Werbeskripte ein. Schriftarten und Bilder werden mit der Website ausgeliefert. Folgen Sie einem Link, etwa zur separat betriebenen Firmenanmeldung, gelten am Ziel dessen eigene Datenschutzhinweise."
+      },
+      {
+        "title": "Ihre Rechte",
+        "text": "Unter den gesetzlichen Voraussetzungen können Sie Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Wenden Sie sich dafür an office@step2part.de. Sie können bei einer Datenschutzaufsichtsbehörde Beschwerde einlegen, zum Beispiel beim Landesbeauftragten für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover, https://www.lfd.niedersachsen.de/beschwerde.\nWenn wir Daten auf Grundlage berechtigter Interessen verarbeiten, können Sie der Verarbeitung aus Gründen Ihrer besonderen Situation nach Art. 21 DSGVO widersprechen. Senden Sie Ihren Widerspruch an office@step2part.de. Die öffentliche Website trifft keine ausschließlich automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung."
+      }
+    ],
+    "en": [
+      {
+        "title": "Data controller",
+        "text": "step2part GmbH, Gewerbestraße 9, 26316 Varel, Germany. For privacy matters, contact office@step2part.de. This notice covers the public WERK-CORE website. The company sign-in link opens a separately hosted application."
+      },
+      {
+        "title": "Website delivery and security",
+        "text": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, provides hosting and the content delivery network. When a visitor requests a resource, Netlify processes connection information such as the IP address, time, requested resource and response status. Depending on the request, it may also receive browser and referrer information. The legal basis is Article 6(1)(f) GDPR. Our legitimate interests are delivering the site reliably, diagnosing errors and preventing abuse.\nNetlify specifies 30 days of online retention and up to 13 months in archives for CDN traffic and access logs. For security and abuse logs, the stated periods are 365 days online and up to six years in archives. These periods are set out in Netlify’s Data Processing Agreement at https://www.netlify.com/pdf/netlify-dpa.pdf#page=17."
+      },
+      {
+        "title": "Service providers and international transfers",
+        "text": "Netlify and its subprocessors may process technical data outside the European Economic Area, including in the United States. Netlify’s data processing terms provide for the EU–US Data Privacy Framework or EU Standard Contractual Clauses for covered transfers, where applicable. You can request a copy of the relevant safeguards at office@step2part.de. Netlify publishes its list of subprocessors and their locations at https://www.netlify.com/trust-center/."
+      },
+      {
+        "title": "Contact and demo inquiries",
+        "text": "Our email links open your email client. When you send a message, we receive your address, the content and any attachments. We use that information to respond, arrange a requested demo or clarify business questions. Where we take pre-contractual steps at your request or perform a contract with you, the legal basis is Article 6(1)(b) GDPR. For other inquiries, we rely on our legitimate interest in business communication under Article 6(1)(f) GDPR.\nRelevant staff and providers involved in email transmission and hosting may have access. We retain messages and contact information while needed for your inquiry and any resulting business relationship. Legal retention obligations under Article 6(1)(c) GDPR or the establishment, exercise or defence of legal claims may require longer retention. Please agree on a suitable channel with us before sending confidential material."
+      },
+      {
+        "title": "Demo, devices and external links",
+        "text": "The example cases on the website use synthetic data. Opening the steps takes place in your browser. The site provides no forms or file uploads and embeds no analytics or advertising scripts. Fonts and images are served with the site. If you follow a link, including the link to the separately hosted company sign-in, the destination’s privacy information applies."
+      },
+      {
+        "title": "Your rights",
+        "text": "Where the statutory conditions apply, you can request access, rectification, erasure, restriction of processing and data portability. Contact office@step2part.de to exercise these rights. You can complain to a supervisory authority, for example the Lower Saxony data protection authority at Prinzenstraße 5, 30159 Hannover, Germany, https://www.lfd.niedersachsen.de/beschwerde.\nWhen we rely on legitimate interests, you can object on grounds relating to your particular situation under Article 21 GDPR. Send your objection to office@step2part.de. The public website makes no solely automated decisions with legal or similarly significant effects."
+      }
+    ]
+  }
+}

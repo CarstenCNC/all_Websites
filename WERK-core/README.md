@@ -25,7 +25,7 @@ Die HTTP-Vorschau läuft auf [127.0.0.1:4184](http://127.0.0.1:4184/). `PORT` se
 
 ## Produktion
 
-Die Vorschau ist für eine lokale Prüfung gedacht. Für `npm run release` müssen die zweisprachigen Anbieter- und Datenschutzhinweise in `release/legal.json` hinterlegt und freigegeben sein. Der Release-Build erzeugt die öffentliche Sitemap und erlaubt das Crawling. Der Übergang auf das Produktionshosting erfolgt nach [Deployment](DEPLOYMENT.md).
+Der Netlify-Produktionsbefehl `npm run netlify:production` baut das statische Paket mit den freigegebenen zweisprachigen Rechtstexten aus [content/legal.json](content/legal.json). Bis zur Domainumschaltung liefert der Build `noindex` und eine leere Sitemap. Die App-Aufnahmen bleiben bis zur gesonderten Medienfreigabe in der lokalen Vorschau. Die Einstellungen und der Ablauf stehen unter [Deployment](DEPLOYMENT.md).
 
 Die verlinkte Anmeldung lässt sich über `SITE_APP_URL` konfigurieren. Der Standard ist `https://www.app.werk-core.de/`. Eine leere Variable blendet den externen Zugang aus und bietet den technischen Kontakt an.
 

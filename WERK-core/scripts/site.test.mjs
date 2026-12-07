@@ -19,8 +19,11 @@ test('Preview isolation, approved release and every published language route', a
   const project = await mkdtemp(join(tmpdir(), 'werk-core-test-'));
   context.after(() => rm(project, { recursive: true, force: true }));
   for (const dir of ['content', 'scripts', 'static']) await cp(join(root, dir), join(project, dir), { recursive: true });
+  const checkedInCopy = join(project, 'content', 'legal.json');
+  const originalCopy = await readFile(checkedInCopy, 'utf8');
+  await rm(checkedInCopy);
   const build = (args = [], vars = {}) => spawnSync(process.execPath, ['scripts/build.mjs', ...args], {
-    cwd: project, encoding: 'utf8', env: { ...process.env, SITE_URL: site, SITE_APP_URL: 'https://www.app.werk-core.de/', ...vars },
+    cwd: project, encoding: 'utf8', env: { ...process.env, SITE_URL: site, SITE_APP_URL: 'https://www.app.werk-core.de/', WERK_CORE_LEGAL_JSON: '', ...vars },
   });
   const dist = join(project, 'dist');
   const read = (file) => readFile(join(dist, file), 'utf8');
@@ -110,4 +113,37 @@ test('Preview isolation, approved release and every published language route', a
   assert.match(await read('en/privacy/index.html'), /Test fixture/);
   assert.match(await read('login/index.html'), /href="https:\/\/www\.app\.werk-core\.de\/"/);
   assert.equal(opening(await read('demo/index.html'), 'details'), 13); // Mobile menu, three examples and nine steps.
+
+  await rm(releaseFolder, { recursive: true });
+  await writeFile(checkedInCopy, originalCopy);
+  result = build(['--netlify', '--release']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(await read('robots.txt'), 'User-agent: *\nDisallow: /\n');
+  assert.doesNotMatch(await read('sitemap.xml'), /<loc>|xhtml:link/);
+  assert.match(await read('_headers'), /Strict-Transport-Security: max-age=31536000\n  X-Robots-Tag: noindex, nofollow/);
+  assert.match(await read('impressum/index.html'), /step2part GmbH[\s\S]+Melanie Maiolo[\s\S]+HRB 221163/);
+  assert.match(await read('en/legal-notice/index.html'), /Carsten Glaesener at carsten@step2part\.de/);
+  assert.match(await read('datenschutz/index.html'), /office@step2part\.de[\s\S]+Netlify, Inc\./);
+  assert.match(await read('en/privacy/index.html'), /office@step2part\.de[\s\S]+Netlify, Inc\./);
+  assert.match(await read('en/contact/index.html'), /mailto:carsten@step2part\.de[\s\S]+mailto:office@step2part\.de/);
+  assert.match(await read('demo/index.html'), /mailto:carsten@step2part\.de/);
+  assert.match(await read('login/index.html'), /href="https:\/\/www\.app\.werk-core\.de\/"/);
+  assert.match(await read('index.html'), /leitstand-cnc\.webp/);
+  for (const file of await htmlFiles(dist)) {
+    const html = await readFile(file, 'utf8');
+    assert.match(html, /content="noindex, nofollow"/, file);
+    assert.doesNotMatch(html, /rel="(?:canonical|alternate)"|property="og:(?:url|image)"|-ai@werk-core\.de/, file);
+  }
+  for (const file of ['impressum.html', 'datenschutz.html', '.htaccess', 'content/legal.json', 'assets/werk-core-dashboard.png', 'assets/werk-core-workflow.png']) {
+    await assert.rejects(read(file), { code: 'ENOENT' });
+  }
+  result = build(['--netlify', '--release'], { WERK_CORE_LEGAL_JSON: JSON.stringify({ ...legal, domainReady: true, screenshotsApproved: true }) });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(opening(await read('sitemap.xml'), 'loc'), entries.size);
+  assert.match(await read('index.html'), /<link rel="canonical" href="https:\/\/www\.werk-core\.de\/"[\s\S]+werk-core-dashboard\.png/);
+  await access(join(dist, 'assets', 'werk-core-dashboard.png'));
+  await access(join(dist, 'assets', 'werk-core-workflow.png'));
+  result = build(['--netlify']);
+  assert.equal(result.status, 0, result.stderr);
+  await assert.rejects(read('assets/werk-core-dashboard.png'), { code: 'ENOENT' });
 });

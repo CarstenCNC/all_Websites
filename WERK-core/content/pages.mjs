@@ -176,15 +176,15 @@ export const pages = [
 
   page('login', 'home',
     ['login', 'Anmeldung für bestehende Nutzer', 'Öffnen Sie den WERK-CORE-Arbeitsplatz mit dem von Ihrem Betreiber eingerichteten Zugang.', [
-      ['Softwarezugang', 'Der Anmeldelink öffnet die separate WERK-CORE-Anwendung. Für Zugang, Berechtigungen und technische Unterstützung wenden Sie sich an Ihren Betreiber oder den technischen Kontakt.'],
+      ['Softwarezugang', 'Der Anmeldelink öffnet die separate WERK-CORE-Anwendung. Bei Fragen zu Ihrem Zugang oder Ihren Berechtigungen wenden Sie sich an Ihre Firmenadministration.'],
     ]],
     ['login', 'Sign in for existing users', 'Open the WERK-CORE workspace with the access provided by your operator.', [
-      ['Application access', 'The sign-in link opens the separate WERK-CORE application. For access, permissions or technical support, contact your operator or our technical contact.'],
+      ['Application access', 'The sign-in link opens the separate WERK-CORE application. Contact your company administrator about access or permissions.'],
     ]], ['contact', 'roadmap']),
 
   page('contact', 'home',
-    ['kontakt', 'Kontakt zu WERK-CORE', 'Wählen Sie den passenden Kontakt für Produktfragen, Demo-Anfragen, technische Unterstützung oder Datenschutz.'],
-    ['contact', 'Contact WERK-CORE', 'Choose the appropriate contact for product questions, demo requests, technical support or privacy.'],
+    ['kontakt', 'Kontakt zu WERK-CORE', 'Hier erreichen Sie uns für Produktfragen, Demo-Anfragen und Datenschutz.'],
+    ['contact', 'Contact WERK-CORE', 'Contact us for product questions, demo inquiries and privacy matters.'],
     ['demo', 'company', 'privacy']),
 
   page('insights', 'home',
@@ -234,12 +234,7 @@ export const pages = [
     ['privacy', 'Privacy notice', 'Privacy information for the WERK-CORE website.']),
 ];
 
-export const contacts = [
-  ['Allgemeine Fragen', 'General questions', 'posteingang'],
-  ['Interesse an WERK-CORE', 'Product inquiries', 'vertrieb'],
-  ['Technische Fragen', 'Technical questions', 'it'],
-  ['Zusammenarbeit und Projekte', 'Collaboration and projects', 'projekte'],
-  ['Lieferanten', 'Suppliers', 'einkauf'],
-  ['Rechnungen', 'Invoices', 'finanzen'],
-  ['Datenschutz', 'Privacy', 'datenschutz'],
-];
+export const contacts = {
+  inquiries: 'carsten@step2part.de',
+  privacy: 'office@step2part.de',
+};
