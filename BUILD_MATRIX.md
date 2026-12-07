@@ -1,6 +1,6 @@
 # Build- und Prüfmatrix
 
-Aufrufe vom Repository-Root mit Node.js **24.22.1** und npm. `npm run build` versucht alle sieben Produktionsbuilds und meldet jede fehlgeschlagene Website. `npm run check` prüft die Git-Änderungserkennung und führt pro Website den Vorschau-Build und die bestehende npm-Testsuite aus. WERK-AI Player installiert seine Abhängigkeiten über sein eigenes Lockfile. Für seinen Browsertest ist Playwright Chromium erforderlich. Auf Windows erkennt die Suite vorhandenes Chrome.
+Aufrufe vom Repository-Root mit Node.js **24.22.1** und npm. `npm run build` versucht alle acht Produktionsbuilds und meldet jede fehlgeschlagene Website. `npm run check` prüft die Git-Änderungserkennung und führt pro Website den Vorschau-Build und die bestehende npm-Testsuite aus. WERK-AI Player installiert seine Abhängigkeiten über sein eigenes Lockfile. Für seinen Browsertest ist Playwright Chromium erforderlich. Auf Windows erkennt die Suite vorhandenes Chrome.
 
 | Website-ID | Produktion vom Root | Vorschau vom Root | Publish-Pfad der Vorschau |
 | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ Aufrufe vom Repository-Root mit Node.js **24.22.1** und npm. `npm run build` ver
 | `step2automation` | `npm run build:step2automation` | `npm run preview:step2automation` | `step2automation/dist-staging` |
 | `step2calc` | `npm run build:step2calc` | `npm run preview:step2calc` | `step2calc/staging-dist/webroot` |
 | `step2industrie` | `npm run build:step2industrie` | `npm run preview:step2industrie` | `step2industrie/.preview` |
+| `step2elox` | `npm run build:step2elox` | `npm run preview:step2elox` | `step2elox/dist-preview` |
 | `werk-core` | `npm run build:werk-core` | `npm run preview:werk-core` | `WERK-core/dist` |
 | `werk-ai-player` | `npm run build:werk-ai-player` | `npm run preview:werk-ai-player` | `WERK-AI Player/dist/werk-ai-player/browser` |
 | `werk-ai-studio` | `npm run build:werk-ai-studio` | `npm run preview:werk-ai-studio` | `WERK-AI Studio/dist` |

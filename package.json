@@ -13,6 +13,8 @@
     "preview:step2calc": "npm --prefix step2calc run package:netlify:preview",
     "build:step2industrie": "npm --prefix step2industrie run package:production",
     "preview:step2industrie": "npm --prefix step2industrie run build",
+    "build:step2elox": "npm --prefix step2elox run netlify:production",
+    "preview:step2elox": "npm --prefix step2elox run netlify:preview",
     "build:werk-core": "npm --prefix WERK-core run netlify:production",
     "preview:werk-core": "npm --prefix WERK-core run netlify:preview",
     "build:werk-ai-player": "npm --prefix \"WERK-AI Player\" ci && npm --prefix \"WERK-AI Player\" run netlify:production",

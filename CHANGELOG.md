@@ -2,6 +2,8 @@
 
 ## 7. Dezember 2026
 
+- step2elox als achtes unabhängiges Website-Projekt ergänzt. Die drei öffentlichen Seiten des bestehenden WordPress-Auftritts und ihre englischen Fassungen werden statisch gebaut. Das Netlify-Paket hält die Indexierung bis zur gesonderten Domainumschaltung gesperrt.
+
 - STEP2 Calc, STEP2 Industries, WERK-CORE, WERK-AI Player und WERK-AI Studio erhalten deutsche und englische Betreiber- und Datenschutzhinweise für ihre öffentlichen Netlify-Auftritte. Projektanfragen gehen an Carsten Glaesener. Softwareanwendungen und Upload-Dienste werden separat betrieben.
 - Der Netlify-Build von step2part hält die Verzeichnisse für den deutschen und englischen Maschinenpark frei von kollidierenden HTML-Aliasdateien.
 

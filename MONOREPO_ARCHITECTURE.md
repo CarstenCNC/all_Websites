@@ -1,6 +1,6 @@
 # Monorepo-Architektur
 
-Das Repository enthält sieben öffentliche Websites. Die tatsächlichen Verzeichnisnamen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md). `step2elox` ist im Portfolio verlinkt, ein eigenes Quellverzeichnis fehlt. `index.html` am Root ist ein lokaler Projektindex, `STEP2_WEBSITE_QA/` enthält Prüfnachweise.
+Das Repository enthält acht öffentliche Website-Projekte. Die tatsächlichen Verzeichnisnamen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md). `step2elox/` enthält den statischen Nachbau der drei öffentlichen deutschen WordPress-Inhaltsseiten mit passenden englischen Fassungen. `index.html` am Root ist ein lokaler Projektindex, `STEP2_WEBSITE_QA/` enthält Prüfnachweise.
 
 - Die STEP2-Websites, WERK-CORE und WERK-AI Studio bestehen aus statischem HTML/CSS/JavaScript mit eigenen Node-Generatoren. WERK-AI Player rendert sein Angular-Projekt statisch vor.
 - Es gibt keine npm-, pnpm- oder Yarn-Workspaces, kein Turborepo und kein Nx. Jedes Projekt hat ein eigenes npm-Manifest. Das einzige eingecheckte Lockfile gehört zu WERK-AI Player. Nur dessen Build braucht eine Abhängigkeitsinstallation.

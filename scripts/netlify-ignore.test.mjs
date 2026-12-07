@@ -51,9 +51,12 @@ test('Netlify ignore decisions against real Git history (local simulation)', asy
   await t.test('A, B and C: single-site and cumulative multi-site changes', () => {
     const part = commit('step2part/index.html');
     const calc = commit('step2calc/templates/index.html');
+    const elox = commit('step2elox/src/site.mjs');
     expectBuilds(initial, part, ['step2part']);
     expectBuilds(part, calc, ['step2calc']);
     expectBuilds(initial, calc, ['step2part', 'step2calc']);
+    expectBuilds(calc, elox, ['step2elox']);
+    expectBuilds(part, elox, ['step2calc', 'step2elox']);
   });
   await t.test('D: shared component rebuilds precisely its registered consumers', () => {
     const before = git('rev-parse', 'HEAD');
@@ -63,14 +66,17 @@ test('Netlify ignore decisions against real Git history (local simulation)', asy
     const before = git('rev-parse', 'HEAD');
     const config = commit('scripts/build-config.mjs');
     const lock = commit('package-lock.json');
+    const playerLock = commit('WERK-AI Player/package-lock.json');
     expectBuilds(before, config, all);
     expectBuilds(config, lock, all);
-    expectBuilds(lock, commit('WERK-AI Player/package-lock.json'), ['werk-ai-player']);
+    expectBuilds(lock, playerLock, ['werk-ai-player']);
+    expectBuilds(playerLock, commit('step2elox/package.json'), ['step2elox']);
   });
   await t.test('F: documentation and local QA changes skip all', () => {
     const before = git('rev-parse', 'HEAD');
     expectBuilds(before, commit('DEPLOYMENT.md', 'step2part/docs/TEST_REPORT.md',
-      'WERK-AI Studio/README.md', 'STEP2_WEBSITE_QA/report.json', 'index.html'), []);
+      'step2elox/README.md', 'step2elox/docs/TEST_REPORT.md', 'WERK-AI Studio/README.md',
+      'STEP2_WEBSITE_QA/report.json', 'index.html'), []);
   });
   await t.test('rename, including deleted paths and a directory with spaces', () => {
     const before = git('rev-parse', 'HEAD');

@@ -1,0 +1,44 @@
+{
+  "brand": "step2elox",
+  "logo": {
+    "src": "/assets/step2elox-logo.png",
+    "width": 606,
+    "height": 213
+  },
+  "heroImage": {
+    "src": "/assets/eloxal-oberflaechen.jpg",
+    "width": 1920,
+    "height": 1088
+  },
+  "contact": {
+    "name": "step2elox",
+    "street": "Gewerbestraße 9",
+    "postalCode": "26316",
+    "city": "Varel",
+    "phone": "+49 4451 973 18 10",
+    "telephone": "+4944519731810",
+    "email": "office@step2part.de"
+  },
+  "de": {
+    "title": "step2elox | Eloxal und Oberflächenveredelung",
+    "description": "Der Webauftritt von step2elox in Varel befindet sich im Aufbau. Für Anfragen zur Oberflächenveredelung erreichen Sie uns per E-Mail und Telefon.",
+    "tagline": "Eloxal und Oberflächenveredelung",
+    "headline": "Unsere Website befindet sich noch im Aufbau",
+    "intro": "Für Anfragen zur Oberflächenveredelung erreichen Sie uns per E-Mail oder telefonisch.",
+    "imageAlt": "Fünf Zylinder mit unterschiedlich gefärbten metallischen Oberflächen.",
+    "contactHeading": "Kontakt",
+    "emailLabel": "E-Mail schreiben",
+    "phoneLabel": "Anrufen"
+  },
+  "en": {
+    "title": "step2elox | Anodising and surface finishing",
+    "description": "The step2elox website in Varel is under construction. Contact us about surface finishing by email or phone.",
+    "tagline": "Anodising and surface finishing",
+    "headline": "Our website is under construction",
+    "intro": "Contact us by email or phone if you have a question about surface finishing.",
+    "imageAlt": "Five metal cylinders with differently coloured surfaces.",
+    "contactHeading": "Contact",
+    "emailLabel": "Write an email",
+    "phoneLabel": "Call us"
+  }
+}

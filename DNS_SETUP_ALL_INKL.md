@@ -6,7 +6,7 @@ Stand 6. Dezember 2026. Die Domains und ihre DNS-Zonen bleiben bei ALL-INKL. Die
 
 Nachtrag vom 7. Dezember 2026. Das Monorepo-Projekt für step2part ist unter [step2part-web.netlify.app](https://step2part-web.netlify.app/) erreichbar. Die Unternehmensdomain ist dem neuen Projekt noch nicht zugeordnet. Für einen späteren Cutover die projektbezogenen DNS-Vorgaben erst nach Hinzufügen der Domain im Netlify-Dashboard erfassen.
 
-Alle sieben Monorepo-Projekte verwenden zunächst ihre eigenen Netlify-Adressen. Die öffentliche DNS-Bestandsaufnahme und das Anlegen der Hostingprojekte haben die Zonen, Mailrouten und Anwendungsdomains bei ALL-INKL unverändert gelassen. Die zugewiesenen Projektadressen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md).
+Die Monorepo-Projekte verwenden zunächst ihre eigenen Netlify-Adressen. step2elox ist als achtes Projekt in Einrichtung. Die zugewiesenen Projektadressen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md).
 
 Für die auflösbaren Stammdomains lieferte Google Public DNS die ALL-INKL-Nameserver `ns5.kasserver.com` und `ns6.kasserver.com`. Bei den aufgeführten Website-Hosts gab es keine IPv6-Adresse.
 
@@ -16,8 +16,10 @@ Für die auflösbaren Stammdomains lieferte Google Public DNS die ALL-INKL-Names
 | step2automation | `step2automation.de` ist die vorgesehene Unternehmensdomain. Am 7. Dezember 2026 meldete DENIC-RDAP „No such domain“. Public DNS antwortete für Stammdomain und `www` mit NXDOMAIN. | [Öffentliche Projektadresse](https://step2automation.netlify.app/) mit HTTPS. Die Netlify-Projektkonfiguration enthält keine Custom Domain. | Vor einer beauftragten Umschaltung Inhaberschaft und Bereitstellung über ALL-INKL klären. Projektspezifische DNS-Zielwerte sind noch offen. [DENIC-Abfrage](https://rdap.denic.de/domain/step2automation.de) |
 | STEP2 Calc | `step2calc.de`, A `85.13.152.95` | `www` CNAME `w021bb1b.kasserver.com.`, beide HTTPS 200 | Bestätigung für die Marketingwebsite steht aus. `site.config.json` enthält noch keine Produktions-URL. |
 | STEP2 Industries | Öffentliche Domain offen. `step2industries.de` und `step2industrie.de` stehen als Kandidaten in der Projektdokumentation. Stammdomains und `www` antworteten mit NXDOMAIN. | Öffentliche Domainverknüpfung offen | Betreiber bestätigt und hinterlegt die eigene Website-Domain |
-| step2elox | `step2elox.de`, A `85.13.144.217` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 | Bestehender Auftritt. Im Monorepo liegt dafür kein Website-Projekt vor. |
+| step2elox | `step2elox.de`, A `85.13.144.217`, MX `10 w01e2562.kasserver.com.` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 | `step2elox.de` nach gesondert beauftragter Umschaltung. Der WordPress-Auftritt bleibt bis dahin auf den bestehenden Webzielen erreichbar. |
 | WERK-CORE | `werk-core.de`, A `85.13.152.95` | `www` A `62.83.129.49`, Stammdomain HTTPS 301 auf `www`, dort 200 | `www.werk-core.de` gemäß bestehendem Auftritt und Website-Canonicals |
+
+Die öffentlichen DNS- und HTTPS-Werte für step2elox wurden am 7. Dezember 2026 erneut geprüft. Der Kontakt `office@step2part.de` verwendet die bereits vorhandene Mailroute der step2part-Domain. Für den Netlify-Start sind keine Änderungen an den E-Mail-Zonen vorgesehen.
 
 Die Bestandsprojekte [step2part-vorschau](https://step2part-vorschau.netlify.app/) und [step2calc](https://step2calc.netlify.app/) antworteten mit HTTP 200 über Netlify. Die Projektunterlagen ordnen diese Adressen früheren Repository-Verknüpfungen zu. Für die spätere DNS-Zuordnung gilt ausschließlich die im vorgesehenen Monorepo-Projekt bestätigte `.netlify.app`-Adresse. [step2part-Bestand](step2part/docs/DEPLOYMENT.md), [STEP2-Calc-Bestand](step2calc/DEPLOYMENT.md)
 

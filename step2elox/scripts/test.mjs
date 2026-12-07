@@ -1,0 +1,199 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cp, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+
+const project = fileURLToPath(new URL('../', import.meta.url));
+const published = 'dist';
+const preview = 'dist-preview';
+const legalSource = 'content/legal.json';
+const base = 'https://elox-build.invalid';
+const pages = [
+  ['/', 'de'],
+  ['/impressum/', 'de'],
+  ['/datenschutzerklaerung/', 'de'],
+  ['/en/', 'en'],
+  ['/en/legal-notice/', 'en'],
+  ['/en/privacy/', 'en'],
+  ['/404.html', 'de'],
+  ['/en/404.html', 'en']
+];
+
+const fileFor = pathname => decodeURIComponent(pathname.slice(1)) + (pathname.endsWith('/') ? 'index.html' : '');
+const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+async function fileTree(root, directory = '') {
+  const found = new Map();
+  for (const entry of await readdir(join(root, directory), { withFileTypes: true })) {
+    const name = directory ? directory + '/' + entry.name : entry.name;
+    if (entry.isDirectory()) {
+      for (const [file, contents] of await fileTree(root, name)) found.set(file, contents);
+    } else {
+      assert.ok(entry.isFile(), 'Unexpected output entry: ' + name);
+      found.set(name, await readFile(join(root, name)));
+    }
+  }
+  return found;
+}
+
+const fingerprints = files => new Map([...files].map(([name, bytes]) =>
+  [name, createHash('sha256').update(bytes).digest('hex')]));
+
+function assertLocalReference(files, reference, route, isNavigation) {
+  const target = new URL(reference.replaceAll('&amp;', '&'), base + route);
+  if (isNavigation && ['mailto:', 'tel:'].includes(target.protocol)) return;
+  if (isNavigation && target.protocol === 'https:' && target.origin !== base) return;
+  assert.equal(target.origin, base, `${route} loads a remote resource: ${reference}`);
+  const file = fileFor(target.pathname);
+  assert.ok(files.has(file), `${route} → ${reference} is missing`);
+  if (target.hash && file.endsWith('.html')) {
+    const anchor = decodeURIComponent(target.hash.slice(1));
+    const ids = [...files.get(file).toString('utf8').matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+    assert.ok(ids.includes(anchor), `${route} → ${reference} has a missing anchor`);
+  }
+}
+
+function checkOutput(files) {
+  const robots = files.get('robots.txt').toString('utf8');
+  const headers = files.get('_headers').toString('utf8');
+  assert.match(robots, /^Disallow:\s*\/$/m);
+  assert.doesNotMatch(robots, /^Sitemap:/mi);
+  assert.ok(!files.has('sitemap.xml'));
+  assert.match(headers, /X-Robots-Tag:\s*noindex\b/i);
+  assert.match(headers, /X-Content-Type-Options:\s*nosniff/i);
+  assert.match(headers, /Content-Security-Policy:[^\r\n]*frame-ancestors 'none'/i);
+  assert.match(headers, /Content-Security-Policy:[^\r\n]*form-action 'none'/i);
+  assert.ok(![...files.keys()].some(file => /^(?:content\/|scripts\/|package\.json$|netlify\.toml$)/.test(file)));
+
+  for (const [route, lang] of pages) {
+    const file = files.get(fileFor(route));
+    assert.ok(file, 'Missing route: ' + route);
+    const html = file.toString('utf8');
+    assert.match(html, new RegExp(`<html[^>]+lang=["']${lang}["']`, 'i'));
+    assert.match(html, /<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex\b)[^>]*>/i);
+    assert.doesNotMatch(html, /rel=["']canonical["']|property=["']og:url["']/i);
+    assert.doesNotMatch(html, /<(?:script|form|iframe|embed|object)\b|\b(?:data-netlify|onclick)=/i);
+    for (const [tag, name] of html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi)) {
+      for (const [, attribute, value] of tag.matchAll(/\s(href|src|srcset|poster)=["']([^"']+)["']/gi)) {
+        if (attribute === 'srcset') {
+          for (const candidate of value.split(',')) {
+            assertLocalReference(files, candidate.trim().split(/\s+/)[0], route, false);
+          }
+        } else {
+          assertLocalReference(files, value, route, name.toLowerCase() === 'a' && attribute === 'href');
+        }
+      }
+    }
+  }
+  assert.match(text(files.get('404.html').toString('utf8')), /Seite nicht gefunden/);
+  assert.match(text(files.get('en/404.html').toString('utf8')), /Page not found/);
+
+  for (const [file, bytes] of files) {
+    if (!file.endsWith('.css')) continue;
+    const css = bytes.toString('utf8');
+    assert.doesNotMatch(css, /@import\b/i);
+    for (const [, value] of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
+      assertLocalReference(files, value.trim(), '/' + file, false);
+    }
+  }
+
+  for (const route of ['/', '/en/']) {
+    const html = files.get(fileFor(route)).toString('utf8');
+    assert.match(html, /href=["']mailto:office@step2part\.de(?:["']|\?)/i);
+    assert.match(html, /href=["']tel:\+4944519731810["']/);
+    assert.match(text(html), /Gewerbestraße\s+9/);
+  }
+  for (const route of ['/impressum/', '/en/legal-notice/']) {
+    const html = files.get(fileFor(route)).toString('utf8');
+    for (const fact of ['step2part GmbH', 'Melanie Maiolo', 'HRB 221163', 'DE369833166',
+      'Gewerbestraße 9', '26316 Varel', 'office@step2part.de', 'DDG']) {
+      assert.ok(text(html).includes(fact), `${route} must include ${fact}`);
+    }
+    assert.match(text(html), /\+49\s*4451\s*973\s*18\s*10/);
+  }
+  for (const route of ['/datenschutzerklaerung/', '/en/privacy/']) {
+    const privacy = text(files.get(fileFor(route)).toString('utf8'));
+    assert.match(privacy, /step2part GmbH/);
+    assert.match(privacy, /office@step2part\.de/);
+    assert.match(privacy, /Netlify/);
+    assert.match(privacy, /Art(?:icle)?\.?\s*6/);
+    assert.match(privacy, /Auskunft|access/i);
+    assert.match(privacy, /Beschwerde|complaint/i);
+  }
+}
+
+test('step2elox publishes isolated webroots and preserves them on build failure', async t => {
+  const fixture = await mkdtemp(join(tmpdir(), 'step2elox-build-test-'));
+  t.after(() => rm(fixture, { recursive: true, force: true }));
+  const excluded = new Set([published, preview, 'node_modules', '.git', '.netlify']);
+  await cp(project, fixture, { recursive: true, filter: source =>
+    !excluded.has(relative(project, source).split(sep)[0])
+  });
+  const run = mode => spawnSync(process.execPath, ['scripts/build.mjs', mode], {
+    cwd: fixture, encoding: 'utf8'
+  });
+  const legalPath = join(fixture, legalSource);
+  const netlify = await readFile(join(fixture, 'netlify.toml'), 'utf8');
+  const redirects = [...netlify.matchAll(/\[\[redirects\]\]\s+from\s*=\s*"([^"]+)"\s+to\s*=\s*"([^"]+)"\s+status\s*=\s*(\d+)/g)]
+    .map(([, from, to, status]) => [from, to, Number(status)]);
+  assert.deepEqual(redirects, [
+    ['/datenschutz/', '/datenschutzerklaerung/', 301],
+    ['/en/*', '/en/404.html', 404],
+    ['/*', '/404.html', 404]
+  ]);
+  assert.doesNotMatch(netlify, /^\s*force\s*=\s*true\b/m);
+  const original = await readFile(legalPath, 'utf8');
+  const invalid = JSON.parse(original);
+  invalid.de.privacy = [];
+  const initialEntries = (await readdir(fixture)).sort();
+
+  await writeFile(legalPath, JSON.stringify(invalid));
+  const firstFailure = run('production');
+  assert.equal(firstFailure.status, 1, firstFailure.stderr);
+  await assert.rejects(stat(join(fixture, published)), { code: 'ENOENT' });
+  await assert.rejects(stat(join(fixture, preview)), { code: 'ENOENT' });
+  assert.deepEqual((await readdir(fixture)).sort(), initialEntries);
+  await writeFile(legalPath, original);
+
+  const productionBuild = run('production');
+  assert.equal(productionBuild.status, 0, productionBuild.stderr);
+  const productionFiles = await fileTree(join(fixture, published));
+  checkOutput(productionFiles);
+  await assert.rejects(stat(join(fixture, preview)), { code: 'ENOENT' });
+
+  const previewBuild = run('preview');
+  assert.equal(previewBuild.status, 0, previewBuild.stderr);
+  const previewFiles = await fileTree(join(fixture, preview));
+  checkOutput(previewFiles);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), fingerprints(productionFiles));
+
+  const refresh = run('production');
+  assert.equal(refresh.status, 0, refresh.stderr);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
+  const release = fingerprints(await fileTree(join(fixture, published)));
+  const publishedEntries = (await readdir(fixture)).sort();
+
+  await writeFile(legalPath, JSON.stringify(invalid));
+  for (const mode of ['production', 'preview']) {
+    const failure = run(mode);
+    assert.equal(failure.status, 1, `Invalid legal data must stop ${mode}: ${failure.stderr}`);
+    assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), release);
+    assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
+    assert.deepEqual((await readdir(fixture)).sort(), publishedEntries);
+  }
+
+  await writeFile(legalPath, original);
+  const home = JSON.parse(await readFile(join(fixture, 'content/home.json'), 'utf8'));
+  assert.match(home.heroImage.src, /^\/assets\/[\w-]+\.(?:png|jpg)$/);
+  await rm(join(fixture, 'public', home.heroImage.src.slice(1)));
+  const failedAsset = run('production');
+  assert.equal(failedAsset.status, 1, failedAsset.stderr);
+  assert.match(failedAsset.stderr, /ENOENT/);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), release);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
+  assert.deepEqual((await readdir(fixture)).sort(), publishedEntries);
+});
