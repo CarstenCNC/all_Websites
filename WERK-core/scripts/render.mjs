@@ -1,4 +1,5 @@
 import { relative } from 'node:path/posix';
+import { keepWords } from '../../scripts/keep-words.cjs';
 import { contacts } from '../content/pages.mjs';
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -171,7 +172,7 @@ export function createRenderer(pages, options) {
     if (page.article) graph.push({ '@type': 'Article', headline: info.title, description: info.description, inLanguage: language, mainEntityOfPage: { '@id': `${canonical}#page` }, publisher: { '@id': organisationId } });
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 
-    return `<!doctype html>
+    return keepWords(`<!doctype html>
 <html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title><meta name="description" content="${escape(info.description)}"><meta name="robots" content="${robots}">
 ${indexable ? `<link rel="canonical" href="${escape(canonical)}">${['de', 'en'].map((code) => `<link rel="alternate" hreflang="${code}" href="${escape(options.siteUrl + path(page, code))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${escape(options.siteUrl + path(page, 'de'))}">` : ''}
@@ -180,6 +181,6 @@ ${indexable ? `<link rel="canonical" href="${escape(canonical)}">${['de', 'en'].
 ${indexable ? `<script type="application/ld+json">${json}</script>` : ''}</head><body>
 <a href="#main" class="skip">${t('Zum Inhalt', 'Skip to content')}</a>${navigation()}
 <main id="main">${page.id === 'home' ? home() : page.id === 'missing' ? `<section class="container section"><h1>${escape(info.title)}</h1><p>${escape(info.description)}</p>${button('home')}</section>` : article()}</main>
-${footer()}</body></html>\n`;
+${footer()}</body></html>\n`);
   };
 }

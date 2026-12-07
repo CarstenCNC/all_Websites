@@ -11,7 +11,7 @@
     </button>
     <nav class="site-nav" id="primary-nav" [class.is-open]="open()" [attr.aria-label]="t('Hauptnavigation', 'Main navigation')">
       @for (route of primary; track route) {
-        <a [href]="url(route)" [attr.aria-current]="page() === route ? 'page' : null">{{ name(route) }}</a>
+        <a [href]="url(route)" [attr.aria-current]="page() === route ? 'page' : null" [werkText]="name(route)"></a>
       }
       <a class="nav-action" [href]="actionUrl()" (click)="open.set(false)" [attr.aria-label]="actionLabel()">
         {{ site.release ? t('Player herunterladen', 'Download Player') : t('Player entdecken', 'Explore Player') }}
@@ -36,14 +36,14 @@
       <p>{{ t('Deine KI. Einfach nutzen.', 'Your AI. Ready to work.') }}</p>
     </div>
     <nav [attr.aria-label]="t('Produktinformationen', 'Product information')">
-      <a [href]="actionUrl()">{{ actionLabel() }}</a>
-      <a [href]="url('packages')">{{ name('packages') }}</a>
-      <a [href]="site.studioUrl || url() + '#studio'">WERK-AI Studio</a>
+      <a [href]="actionUrl()" [werkText]="actionLabel()"></a>
+      <a [href]="url('packages')" [werkText]="name('packages')"></a>
+      <a [href]="site.studioUrl || url() + '#studio'"><span class="keep-word">WERK-AI</span> Studio</a>
       <a [href]="url('inquiry')">{{ t('Produktanfrage', 'Product inquiry') }}</a>
     </nav>
     <nav [attr.aria-label]="t('Rechtliche Informationen', 'Legal information')">
       @for (route of footer; track route) {
-        <a [href]="url(route)">{{ name(route) }}</a>
+        <a [href]="url(route)" [werkText]="name(route)"></a>
       }
     </nav>
   </div>

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { escape, languages, route, routeFile, routes, securedHeaders, validateConfig } from '../src/site.mjs';
 import { renderNotFound, renderPage } from '../src/render.mjs';
 import { filePreviewLinks } from './file-preview-links.js';
+import { keepWords } from '../../scripts/keep-words.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const production = process.argv.includes('--production');
@@ -73,11 +74,11 @@ async function build() {
     for (const lang of languages) {
       const file = routeFile(route(key, lang));
       if (files.has(file)) throw new Error('Duplicate route: ' + file);
-      files.set(file, renderPage(key, lang, config, origin).html);
+      files.set(file, keepWords(renderPage(key, lang, config, origin).html));
     }
   }
   const pageCount = files.size;
-  for (const lang of languages) files.set(lang === 'en' ? 'en/404.html' : '404.html', renderNotFound(config, lang));
+  for (const lang of languages) files.set(lang === 'en' ? 'en/404.html' : '404.html', keepWords(renderNotFound(config, lang)));
   // Netlify uses forced redirects for these aliases and ships only the targets.
   for (const [from, key] of netlify ? [] : Object.entries(legacy)) {
     const to = route(key, 'de');

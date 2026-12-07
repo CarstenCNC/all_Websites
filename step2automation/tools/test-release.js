@@ -132,8 +132,12 @@ for (const file of ['index.html', 'en/index.html']) {
 }
 
 const project = path.resolve(__dirname, '..');
-const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'step2automation-release-'));
+const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'step2automation-release-'));
+const fixture = path.join(workspace, 'step2automation');
 try {
+  fs.mkdirSync(fixture);
+  fs.mkdirSync(path.join(workspace, 'scripts'));
+  fs.copyFileSync(path.join(project, '../scripts/keep-words.cjs'), path.join(workspace, 'scripts/keep-words.cjs'));
   for (const entry of ['tools', 'templates', 'data', 'assets', 'css', 'js', 'LICENSE']) fs.cpSync(path.join(project, entry), path.join(fixture, entry), { recursive: true });
   fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify(released));
   const result = spawnSync(process.execPath, ['tools/build-site.js', '--production'], { cwd: fixture, encoding: 'utf8' });
@@ -180,5 +184,7 @@ try {
   assert.match(fs.readFileSync(path.join(output, 'projektanfrage', 'index.html'), 'utf8'), /mailto:fixture@step2part.de/);
   console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
 } finally {
-  if (path.basename(fixture).startsWith('step2automation-release-')) fs.rmSync(fixture, { recursive: true, force: true });
+  if (path.dirname(workspace) === os.tmpdir() && path.basename(workspace).startsWith('step2automation-release-')) {
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
 }

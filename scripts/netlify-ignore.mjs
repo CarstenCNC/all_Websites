@@ -18,7 +18,7 @@ function changedInput(website) {
   const directories = Object.values(sites);
   if (!directories.includes(website)) throw new Error('Website directory is unknown');
   for (const [prefix, consumers] of Object.entries(sharedInputs)) {
-    if (!prefix.endsWith('/') || !Array.isArray(consumers) || !consumers.length ||
+    if (!prefix || !Array.isArray(consumers) || !consumers.length ||
       consumers.some(consumer => !Object.hasOwn(sites, consumer))) {
       throw new Error('Invalid shared input mapping: ' + prefix);
     }
@@ -34,7 +34,7 @@ function changedInput(website) {
 
   return files.find(file => {
     // Unlisted root paths are potentially shared build inputs.
-    const shared = Object.entries(sharedInputs).filter(([prefix]) => file.startsWith(prefix));
+    const shared = Object.entries(sharedInputs).filter(([input]) => file === input || (input.endsWith('/') && file.startsWith(input)));
     if (shared.length) return shared.some(([, consumers]) => consumers.some(consumer => sites[consumer] === website));
     if (isDocumentation(file, directories) || file === 'index.html' ||
       ['.idea', 'STEP2_WEBSITE_QA', '.github/workflows'].some(directory => inDirectory(file, directory))) return false;

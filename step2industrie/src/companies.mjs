@@ -100,7 +100,7 @@ export const companies = [
       en: 'WERK-CORE presents a platform for tasks, documents and approvals in industrial businesses. Its approach uses specialist AI agents to help prepare recurring tasks and make information available across work areas.',
     },
     competencies: {
-      de: ['KI-gestützte Unternehmensautomatisierung', 'Digitale Arbeitsabläufe', 'Industrielle Prozessdaten'],
+      de: ['Automatisierung mit KI im Unternehmen', 'Digitale Arbeitsabläufe', 'Industrielle Prozessdaten'],
       en: ['AI-assisted business automation', 'Digital workflows', 'Industrial process data'],
     },
     website: 'https://www.werk-core.de/',

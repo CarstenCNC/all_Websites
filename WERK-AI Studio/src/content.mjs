@@ -59,7 +59,7 @@ const specializations = [
   item(pair('Robotik-Fachmodell', 'Robotics model'), pair('Wartungswissen nach Anlagenstand und eigene Beispiele für strukturierte Diagnoseberichte.', 'Maintenance knowledge filtered by equipment revision and examples for structured diagnostic reports.')),
   item(pair('Einkaufs-Fachmodell', 'Procurement model'), pair('Ein eigener Wissensbereich für Einkaufsrichtlinien und freigegebene Lieferantendokumente.', 'A dedicated collection for procurement policies and approved supplier documentation.')),
   item(pair('Engineering-Fachmodell', 'Engineering model'), pair('Projektwissen und technische Standards mit separater Quellenfreigabe.', 'Project knowledge and technical standards with separate source approvals.')),
-  item(pair('Softwareentwicklungs-Fachmodell', 'Software development model'), pair('Projektkonventionen, Schnittstellenbeschreibungen und optionale Antwortbeispiele.', 'Project conventions, interface descriptions, and optional answer examples.')),
+  item(pair('Fachmodell für Softwareentwicklung', 'Software development model'), pair('Projektkonventionen, Schnittstellenbeschreibungen und optionale Antwortbeispiele.', 'Project conventions, interface descriptions, and optional answer examples.')),
   item(pair('Kundenspezifisches Fachmodell', 'Customer-specific model'), pair('Eine separat versionierte Konfiguration mit projektbezogenen Daten und Artefakten.', 'An independently versioned configuration with project-specific data and artifacts.')),
 ];
 
@@ -296,7 +296,7 @@ const hardware = page(
   pair('Hardware nach Modell und Aufgabe planen.', 'Size hardware by model and workload.'),
   pair('Inferenz und Training beanspruchen Hardware unterschiedlich. Mit dem Rechner kannst du die Größenordnung für typische Konfigurationen abschätzen. Validierte Produktanforderungen werden mit einem Software-Release veröffentlicht.', 'Inference and training place different demands on hardware. Use the calculator to estimate the scale of typical configurations. Validated product requirements will be published with a software release.'),
   [
-    section('calculator', pair('Hardware-Orientierungsrechner', 'Hardware sizing calculator'), {
+    section('calculator', pair('Hardwarebedarf abschätzen', 'Hardware sizing calculator'), {
       widget: 'hardware',
       note: pair('Schätzung für die Planung. Laufzeit, Kontextlänge, Batch-Größe, Optimierer, Treiber und Offloading können den tatsächlichen Bedarf deutlich verändern.', 'Planning estimate. Runtime, context length, batch size, optimizer, drivers, and offloading can substantially change actual requirements.'),
     }),

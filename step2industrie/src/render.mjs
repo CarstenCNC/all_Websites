@@ -202,6 +202,18 @@ function editorialLink(lang, item) {
   return textLink(item.slug, lang, item.label);
 }
 
+const legalSources = {
+  'https://www.netlify.com/pdf/netlify-dpa.pdf#page=17': ['Datenschutzvereinbarung von Netlify (PDF)', 'Netlify data processing agreement (PDF)'],
+  'https://www.netlify.com/trust-center/': ['Netlify Trust Center', 'Netlify Trust Center'],
+  'https://www.lfd.niedersachsen.de/beschwerde': ['Beschwerde bei der Datenschutzaufsicht', 'Contact the data protection authority']
+};
+
+function legalParagraph(paragraph, lang) {
+  return e(paragraph).replace(/https:\/\/[^\s]+/g, url => legalSources[url]
+    ? `<a href="${url}">${legalSources[url][languages.indexOf(lang)]}</a>`
+    : url).replace(/\r?\n/g, '<br>');
+}
+
 function interior(key, lang, page, config) {
   const imprint = key === 'impressum' && config.legalApproved;
   const privacy = key === 'datenschutz' && config.privacyApproved;
@@ -209,7 +221,7 @@ function interior(key, lang, page, config) {
   const localisedLegal = lang === 'en' ? (imprint ? config.imprintTextEn : privacy ? config.privacyTextEn : '') : legal;
   const hasLegal = Boolean(localisedLegal?.trim());
   const copy = hasLegal ? localisedLegal.trim().split(/\r?\n\s*\r?\n/).map(paragraph =>
-    `<p>${e(paragraph).replace(/\r?\n/g, '<br>')}</p>`).join('')
+    `<p>${legalParagraph(paragraph, lang)}</p>`).join('')
     : page.sections.map(({ heading, body, links = [] }, index) =>
       `<section${key === 'news' ? ` id="article-${index + 1}"` : ''}><h2>${e(heading)}</h2>${body.map(text => `<p>${e(text)}</p>`).join('')}
         ${links.length ? `<ul>${links.map(item => `<li>${editorialLink(lang, item)}</li>`).join('')}</ul>` : ''}

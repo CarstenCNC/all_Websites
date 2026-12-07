@@ -1493,7 +1493,7 @@ for (const lang of ["de", "en"]) {
     [en ? "Managing director" : "Geschäftsführung", esc(site.managingDirector)],
     [en ? "Contact" : "Kontakt", mailLink + phoneLink],
     [en ? "Commercial register" : "Handelsregister", esc(site.registerCourt + ", " + site.registerNumber)],
-    [en ? "VAT identification number under section 27a UStG" : "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG", esc(site.vatId)]
+    [en ? "VAT identification number under section 27a UStG" : "Umsatzsteuer-ID gemäß § 27a UStG", esc(site.vatId)]
   ];
   privacy[lang].prose = en ? [
     ["Controller and contact", `${provider}<br>${mailLink}${phoneLink}<br>Please use these contact details for questions about personal data or to exercise your rights.`],

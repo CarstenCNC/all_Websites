@@ -4,7 +4,11 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 
 function createFixture() {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'step2calc-qa-'));
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'step2calc-qa-'));
+  const temp = path.join(workspace, 'step2calc');
+  fs.mkdirSync(temp);
+  fs.mkdirSync(path.join(workspace, 'scripts'));
+  fs.copyFileSync(path.join(root, '../scripts/keep-words.cjs'), path.join(workspace, 'scripts/keep-words.cjs'));
   for (const file of ['tools', 'content', 'site.config.json', 'assets', 'css', 'js', 'deployment']) {
     fs.cpSync(path.join(root, file), path.join(temp, file), { recursive: true });
   }
@@ -31,8 +35,8 @@ function createFixture() {
     save();
   };
   const dispose = () => {
-    if (path.basename(temp).startsWith('step2calc-qa-') &&
-        path.dirname(fs.realpathSync(temp)) === fs.realpathSync(os.tmpdir())) fs.rmSync(temp, { recursive: true });
+    if (path.basename(workspace).startsWith('step2calc-qa-') &&
+        path.dirname(fs.realpathSync(workspace)) === fs.realpathSync(os.tmpdir())) fs.rmSync(workspace, { recursive: true });
   };
   return { temp, config, save, approve, dispose };
 }

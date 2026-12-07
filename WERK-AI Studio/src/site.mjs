@@ -1,3 +1,4 @@
+import { keepWords } from '../../scripts/keep-words.cjs';
 import { pages, publicPages } from './content.mjs';
 import { renderWidget } from './widgets.mjs';
 import { baseDiagram, home, homeMeta } from './home.mjs';
@@ -78,7 +79,7 @@ function renderSection(lang, slug, section, contactAvailable) {
     ${widget === 'base' ? baseDiagram(lang) : ''}
     ${items?.length ? `<div class="article-items${modules ? ' module-items' : ''}">${items.map(({ title: itemTitle, text, tag, preview }, i) => `<div class="article-item">
       ${modules ? `<span class="feature-icon">${icon(moduleIcons[i])}</span>` : ''}
-      <h3>${e(itemTitle)}</h3>${tag ? `<span class="item-tag">${e(tag)}</span>` : ''}<p>${e(text)}</p>
+      <h3>${e(itemTitle)}</h3>${tag ? `<span class="item-tag">${e(tag)}</span>` : ''}<p>${slug === 'download' ? e(text).replace(/\b[\w.-]+\.exe\b/g, '<code class="keep-word">$&</code>') : e(text)}</p>
       ${preview ? `<div class="module-preview"><span>${t(lang, 'Ansichtsbeispiel', 'Example view')}</span><samp>${e(preview)}</samp></div>` : ''}
       ${slug === 'licenses' && editionOrder[i]?.price?.[lang] ? `<p class="edition-price">${e(editionOrder[i].price[lang])}</p>` : ''}
     </div>`).join('')}</div>` : ''}
@@ -118,7 +119,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
     : (slug ? page[lang] : homeMeta[lang]);
   const title = `${metadata.title} | ${platformName}`;
   const hasWidgets = !missing && slug && metadata.sections.some(({ widget }) => ['training', 'hardware', 'contact'].includes(widget));
-  return `<!doctype html>
+  return keepWords(`<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
@@ -150,5 +151,5 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
   <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, metadata, contactAvailable) : home(lang)}</main>
   ${footer(lang)}
 </body>
-</html>`;
+</html>`);
 }

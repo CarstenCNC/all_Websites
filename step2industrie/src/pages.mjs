@@ -34,7 +34,7 @@ export const pages = {
       slug: 'unternehmensgruppe',
       title: 'Unternehmensgruppe und Kompetenzmodell',
       description: 'Erfahren Sie, wie das Unternehmensgruppenkonzept von step2industries Fertigung, Automatisierung und Software entlang industrieller Aufgaben zusammenführt.',
-      heading: 'Unternehmensgruppe',
+      heading: 'Unsere Gruppe',
       intro: 'step2industries beschreibt ein strategisches Unternehmensgruppenkonzept für industrielle Fertigung, Automatisierung und digitale Technologien.',
       sections: [
         {
@@ -182,7 +182,7 @@ export const pages = {
       slug: 'unternehmensentwicklung',
       title: 'Unternehmensentwicklung und industrielle Kooperation',
       description: 'Unternehmensentwicklung bei step2industries umfasst die Zusammenarbeit mit Partnern und den gezielten Ausbau technologischer Kompetenzen.',
-      heading: 'Unternehmensentwicklung',
+      heading: 'Wie sich die Gruppe entwickelt',
       intro: 'Unternehmensentwicklung richtet das Kompetenzmodell auf künftige industrielle Anforderungen aus. Zusammenarbeit, Innovation und Technologieentwicklung sind die Schwerpunkte.',
       sections: [
         {
@@ -364,7 +364,7 @@ export const pages = {
       slug: 'softwareentwicklung',
       title: 'Softwareentwicklung für industrielle Anwendungen',
       description: 'Industrielle Softwareentwicklung für Bauteilanalyse, CNC-Kalkulation und nachvollziehbare Übergaben zwischen Arbeitsvorbereitung und Fertigung.',
-      heading: 'Softwareentwicklung',
+      heading: 'Software für die Industrie',
       intro: 'Industrielle Software macht technische Informationen nutzbar. Beispiele sind digitale Bauteilanalyse, CNC-Kalkulation und die Übergabe strukturierter Fertigungsdaten.',
       sections: [
         {
@@ -484,7 +484,7 @@ export const pages = {
       slug: 'oberflaechenveredelung',
       title: 'Oberflächenveredelung in der industriellen Wertschöpfung',
       description: 'Wie Eloxieren und weitere Anforderungen der Oberflächenveredelung bereits bei Konstruktion, mechanischer Bearbeitung und Prüfung berücksichtigt werden.',
-      heading: 'Oberflächenveredelung',
+      heading: 'Oberflächen veredeln',
       intro: 'Oberflächenveredelung kann Funktionen wie Verschleißverhalten, Korrosionsschutz oder das Erscheinungsbild eines Bauteils beeinflussen. Im Kompetenzmodell steht Eloxieren als Beispiel für die Behandlung von Aluminiumoberflächen.',
       sections: [
         {
@@ -537,7 +537,7 @@ export const pages = {
           links: [{ slug: 'kontakt', label: 'Partnerschaft anfragen' }],
         },
       ],
-      related: [{ slug: 'unternehmensentwicklung', label: 'Unternehmensentwicklung' }],
+      related: [{ slug: 'unternehmensentwicklung', label: 'Entwicklung der Gruppe' }],
     },
     en: {
       slug: 'partnerships',
@@ -567,7 +567,7 @@ export const pages = {
       heading: 'Beteiligungen',
       intro: 'Die Portfolioprofile ordnen den Marken fachliche Rollen zu. Für Informationen zu konkreten Kooperationsmöglichkeiten und Zuständigkeiten wenden Sie sich an den Projektkontakt.',
       sections: [],
-      related: [{ slug: 'partnerschaften', label: 'Partnerschaften' }, { slug: 'unternehmensentwicklung', label: 'Unternehmensentwicklung' }],
+      related: [{ slug: 'partnerschaften', label: 'Partnerschaften' }, { slug: 'unternehmensentwicklung', label: 'Entwicklung der Gruppe' }],
     },
     en: {
       slug: 'investments',
@@ -624,7 +624,7 @@ export const pages = {
       slug: 'technologieentwicklung',
       title: 'Technologieentwicklung vom Konzept zum Einsatz',
       description: 'Technologieentwicklung für industrielle Aufgaben mit messbaren Anforderungen, repräsentativen Versuchen und dokumentierten Übergaben.',
-      heading: 'Technologieentwicklung',
+      heading: 'Technologien entwickeln',
       intro: 'Technologieentwicklung bringt eine technische Idee schrittweise in den vorgesehenen Einsatz. Anforderungen, Versuchsergebnisse und Übergaben verbinden diese Schritte.',
       sections: [
         {
@@ -673,7 +673,7 @@ export const pages = {
           links: [{ slug: 'industrielle-fertigung', label: 'Industrielle Fertigung' }, { slug: 'softwareentwicklung', label: 'Digitale Bauteilkalkulation' }],
         },
         {
-          heading: 'Was vor einem Automatisierungspiloten geklärt werden sollte',
+          heading: 'Was vor einem Pilotprojekt zur Automatisierung zählt',
           body: ['Ein Pilot lässt sich besser auslegen, wenn Stückzahlen, Werkstückvarianten und die Art der Teilezuführung bekannt sind. Der Ablauf sollte auch zeigen, was bei einem Stau, einer fehlenden Komponente oder einer abweichenden Teilelage passiert.', 'Geeignete Prüffälle bilden die häufigen Varianten und die relevanten Ausnahmen ab. Die Ergebnisse können dann als Grundlage für Anforderungen an Schnittstellen, Bedienung und Wartung dienen.'],
           links: [{ slug: 'automatisierung', label: 'Industrielle Automatisierung' }, { slug: 'technologieentwicklung', label: 'Technologieentwicklung' }],
         },

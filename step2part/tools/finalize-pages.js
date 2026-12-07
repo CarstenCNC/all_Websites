@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const site = require("../site.config.json");
+const { keepWords } = require("../../scripts/keep-words.cjs");
 const { platformPages } = require("./generate-platform");
 const legacyPages = require("../data/legacy-pages.json");
 
@@ -134,7 +135,7 @@ function finalize(html, relative) {
   html = html.replace(/(<footer id="site-footer">)(?:<address class="company-address" data-company-address>[\s\S]*?<\/address>)?(<\/footer>)/, "$1" + address + "$2");
   // Preserve the published contact mailbox consistently across the static site.
   for (const match of [...html.matchAll(/mailto:([^"?<>\s]+)/g)]) html = html.split(match[1]).join(site.contactEmail);
-  return { html, canonical, noindex };
+  return { html: keepWords(html), canonical, noindex };
 }
 
 function run() {

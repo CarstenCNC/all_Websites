@@ -11,7 +11,12 @@ function legalHref(label) {
   return 'mailto:' + label.replace(/^mailto:/i, '');
 }
 
-function linkLegalText(value) {
+const legalDocuments = {
+  'https://www.lfd.niedersachsen.de/beschwerde': { de: 'Beschwerde einreichen', en: 'File a complaint' },
+  'https://www.netlify.com/pdf/netlify-dpa.pdf#page=17': { de: 'Netlifys Regeln zur Datenverarbeitung', en: 'Netlify data processing agreement' }
+};
+
+function linkLegalText(value, lang) {
   let html = '';
   let cursor = 0;
   for (const match of value.matchAll(legalLink)) {
@@ -20,14 +25,14 @@ function linkLegalText(value) {
     const href = legalHref(label);
     html += escape(value.slice(cursor, match.index));
     html += href
-      ? `<a href="${escape(href)}">${escape(label)}</a>${escape(token.slice(label.length))}`
+      ? `<a href="${escape(href)}">${escape(legalDocuments[href]?.[lang] || label)}</a>${escape(token.slice(label.length))}`
       : escape(token);
     cursor = match.index + token.length;
   }
   return html + escape(value.slice(cursor));
 }
 
-function renderLegalText(value) {
+function renderLegalText(value, lang) {
   const groups = [{ title: '', paragraphs: [] }];
   for (const block of value.trim().split(/\r?\n[ \t]*\r?\n/)) {
     // A heading occupies the first line of a block, followed by its first paragraph.
@@ -36,7 +41,7 @@ function renderLegalText(value) {
     else if (title) groups.at(-1).paragraphs.push(title);
   }
   return groups.map(({ title, paragraphs }) => {
-    const body = paragraphs.map(paragraph => `<p class="legal-text">${linkLegalText(paragraph)}</p>`).join('\n');
+    const body = paragraphs.map(paragraph => `<p class="legal-text">${linkLegalText(paragraph, lang)}</p>`).join('\n');
     return title ? `<section class="article-section"><h2>${escape(title)}</h2>${body}</section>` : body;
   }).join('\n');
 }
@@ -83,7 +88,7 @@ function generic(ctx) {
     const approved = imprint ? config.legalApproved : config.privacyApproved;
     const legal = config[field + (german ? '' : 'En')];
     content += approved === true && typeof legal === 'string' && legal.trim() && !/\[\[/.test(legal)
-      ? renderLegalText(legal)
+      ? renderLegalText(legal, lang)
       : `<p class="notice">${german ? 'Für diese Vorschau stehen veröffentlichte Rechtstexte noch aus.' : 'Published legal text is pending for this preview.'}</p>`;
   }
   const hub = ['automation', 'engineering', 'company', 'knowledge'].includes(page.id);

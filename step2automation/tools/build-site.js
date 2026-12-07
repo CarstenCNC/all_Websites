@@ -4,6 +4,7 @@ const { escape, layout, previewIcon, text } = require('../templates/layout');
 const { home } = require('../templates/home');
 const { inquiry } = require('../templates/inquiry');
 const { generic } = require('../templates/page');
+const { keepWords } = require('../../scripts/keep-words.cjs');
 const { filePreviewLinks } = require('./file-preview-links');
 const pages = [...require('../templates/site-pages'), ...require('../data/pages')];
 
@@ -181,7 +182,7 @@ function render(config, production, netlify = false) {
       const noindex = !origin || !!page.noindex;
       const ctx = { byId, routes, label, route, url, entries, cards, config, production, page, lang, breadcrumbs, noindex };
       const renderer = { home, inquiry }[id] || generic;
-      files.set(filename(href), layout(ctx, renderer(ctx)));
+      files.set(filename(href), keepWords(layout(ctx, renderer(ctx))));
       if (!noindex) {
         const alternates = languages.map(code => `<xhtml:link rel="alternate" hreflang="${code}" href="${url(routes[code].get(id))}"/>`);
         alternates.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${url(routes.de.get(id))}"/>`);

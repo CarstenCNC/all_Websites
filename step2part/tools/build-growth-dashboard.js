@@ -171,7 +171,7 @@ function render(report) {
     .share{margin:0 0 1rem}.share meter{width:min(100%,24rem);height:1.125rem;accent-color:#477537}
     .table-wrap{overflow:auto}.table-wrap:focus-visible{outline:2px solid #477537;outline-offset:3px}
     table{width:100%;border-collapse:collapse;text-align:left}caption{text-align:left;font-weight:bold;margin-bottom:.3rem}
-    td,th{padding:.5rem .65rem;border-bottom:1px solid #e0e5df;overflow-wrap:anywhere}thead th{background:#edf1eb}
+    td,th{padding:.5rem .65rem;border-bottom:1px solid #e0e5df}thead th{background:#edf1eb}
   </style>
 </head>
 <body>

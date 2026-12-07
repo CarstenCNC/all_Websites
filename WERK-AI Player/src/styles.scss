@@ -1,6 +1,8 @@
 @import '@fontsource-variable/manrope/wght.css';
 
 :root {
+  hyphens: none;
+  --card-tint: #f5f8fd;
   color-scheme: light;
   --ink: #172334;
   --navy: #101e2e;
@@ -20,6 +22,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+.keep-word { white-space: nowrap; }
 body, figure { margin: 0; }
 body { min-width: 280px; }
 img { display: block; max-width: 100%; }
@@ -27,7 +30,7 @@ button, select, input, textarea { font: inherit; }
 button, select { cursor: pointer; }
 a { color: inherit; }
 p { margin: 0; color: var(--body); }
-h1, h2, h3 { margin: 0; line-height: 1.14; letter-spacing: -.035em; font-weight: 780; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.035em; font-weight: 780; }
 h1 { font-size: clamp(2.65rem, 5.2vw, 4.65rem); letter-spacing: -.067em; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.85rem); }
 h3 { font-size: 1.21rem; letter-spacing: -.018em; }
@@ -88,7 +91,7 @@ werk-icon svg { display: block; }
 .footer-layout { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 30px; }
 .site-footer p { color: #c4d2e0; margin-top: .8rem; }
 .site-footer nav { display: grid; align-content: start; gap: .65rem; }
-.site-footer nav a { width: fit-content; max-width: 100%; overflow-wrap: anywhere; color: #e9f1fb; text-decoration: none; font-size: .89rem; }
+.site-footer nav a { width: fit-content; max-width: 100%; color: #e9f1fb; text-decoration: none; font-size: .89rem; }
 .site-footer nav a:hover { text-decoration: underline; }
 
 .hero { padding: clamp(42px, 6vw, 92px) 0 clamp(44px, 6vw, 82px); background: #f8fafc; border-bottom: 1px solid var(--line); }
@@ -165,7 +168,7 @@ werk-icon svg { display: block; }
 }
 .connection i { width: 5px; height: 5px; background: #397c49; border-radius: 50%; }
 .chat-thread { padding: 14px 12px 9px; display: flex; flex-direction: column; gap: 11px; }
-.bubble { border-radius: 8px; padding: 9px 10px; overflow-wrap: anywhere; }
+.bubble { border-radius: 8px; padding: 9px 10px; }
 .user-bubble { align-self: flex-end; background: #e7f0ff; color: #173c76; font-weight: 700; border-bottom-right-radius: 2px; }
 .chat-response { display: flex; align-items: flex-start; gap: 7px; }
 .chat-response img { flex: 0 0 auto; margin-top: 2px; }
@@ -207,6 +210,7 @@ werk-icon svg { display: block; }
 .environment-visual { display: grid; place-items: center; min-height: 6rem; color: var(--blue); background: var(--blue-soft); border-bottom: 1px solid var(--line); }
 .environment-visual svg { display: block; width: 38px; height: 38px; }
 .environment-copy { padding: clamp(1rem, 2vw, 1.4rem); }
+.steps-grid li, .environment-grid article { background-color: var(--card-tint); }
 .company-section { background: var(--navy); color: white; }
 .company-layout { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: min(7vw, 64px); }
 .company-layout h2 { max-width: 18ch; }
@@ -240,17 +244,17 @@ werk-icon svg { display: block; }
 .content-panel > p { max-width: 75ch; margin-block: 10px 0; }
 .article-panel { border-top: 1px solid var(--line); padding-top: 21px; }
 .content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 17px; }
-.content-grid article { padding: clamp(14px, 2vw, 22px); border-radius: var(--radius); border: 1px solid var(--line); background: #f8fafc; }
-.content-grid h3, .download-entry a { overflow-wrap: anywhere; }
+.content-grid article { padding: clamp(14px, 2vw, 22px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--card-tint); }
 .content-grid p { margin-top: .5rem; }
 .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .facts { margin: 14px 0 0; font-size: .89rem; }
-.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; border-top: 1px solid var(--line); padding-block: 7px; }
+.facts > div { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 2fr); gap: 8px; border-top: 1px solid var(--line); padding-block: 7px; }
 .facts dt { font-weight: 820; }
 .facts dd { margin: 0; color: var(--body); }
 .release-facts { max-width: 75ch; margin-bottom: 16px; }
 .download-entry { margin-bottom: 17px; }
-.download-entry p { margin-top: 6px; overflow-wrap: anywhere; }
+.download-entry p { margin-top: 6px; }
+.download-entry code { display: block; max-width: 100%; overflow-x: auto; }
 .timeline { padding: 0; margin-top: 16px; list-style: none; counter-reset: step; max-width: 75ch; }
 .timeline li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0; counter-increment: step; }
 .timeline li::before {
@@ -333,7 +337,7 @@ werk-icon svg { display: block; }
   .workspace-sidebar select { grid-column: 1; margin: 0; }
   .workspace-mode { grid-column: 2; grid-row: 1 / 3; }
   .workspace-mode .switch { margin-top: 3px; }
-  .workspace-tabs { grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 3px 0 0; gap: 2px; }
+  .workspace-tabs { grid-column: 1 / -1; grid-row: 3; grid-template-columns: auto auto minmax(max-content, 1fr); margin: 3px 0 0; gap: 2px; }
   .workspace-tabs button { font-size: .65rem; gap: 3px; padding-inline: 3px; }
   .workspace-tabs svg { width: 13px; height: 13px; }
   .workspace-main { min-height: 232px; }
@@ -342,6 +346,13 @@ werk-icon svg { display: block; }
   .steps-grid li { display: grid; grid-template-columns: 64px 1fr; align-items: start; gap: 2px 12px; }
   .step-top { grid-row: span 2; margin: 0; align-self: start; }
   .steps-grid p { margin-top: 2px; }
+  .page-hero h1 { font-size: clamp(1.63rem, 8vw, 2.3rem); }
+  .footer-layout { grid-template-columns: 1fr; }
+  .facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (min-width: 501px) and (max-width: 920px) {
+  .environment-grid, .steps-grid { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .facts-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

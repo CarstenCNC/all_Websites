@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { keepWords } from '../../scripts/keep-words.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mode = process.argv[2];
@@ -37,7 +38,10 @@ function legalText(text) {
   return escape(text).replace(/https:\/\/[^\s<>()]+|[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, match => {
     const url = match.replace(/[.,]+$/, '');
     const href = url.startsWith('https://') ? url : 'mailto:' + url;
-    return `<a href="${href}">${url}</a>${match.slice(url.length)}`;
+    const label = url.startsWith('https://')
+      ? url.replace(/https:\/\/[^/]+|\/[^/]*/g, part => `<span class="url-part">${part}</span>`)
+      : url;
+    return `<a href="${href}">${label}</a>${match.slice(url.length)}`;
   }).replaceAll('\n', '<br>');
 }
 
@@ -53,11 +57,11 @@ function renderLegal(lang, page) {
 
 function materialImage(lang) {
   const img = home.heroImage;
-  return `<img src="${img.src}" srcset="${img.small} 650w, ${img.src} 1300w" sizes="(max-width: 720px) 100vw, 53vw" width="${img.width}" height="${img.height}" fetchpriority="high" alt="${escape(home[lang].imageAlt)}">`;
+  return `<img src="${img.src}" srcset="${img.small} 650w, ${img.src} 1300w" sizes="(max-width: 50rem) 100vw, 53vw" width="${img.width}" height="${img.height}" fetchpriority="high" alt="${escape(home[lang].imageAlt)}">`;
 }
 
 function button(href, text) {
-  return `<a class="button" href="${escape(href)}">${escape(text)}<span aria-hidden="true">↗</span></a>`;
+  return `<a class="button" href="${escape(href)}"><span>${escape(text)}</span><span aria-hidden="true">↗</span></a>`;
 }
 
 function renderHome(lang) {
@@ -72,7 +76,7 @@ function renderHome(lang) {
     <h2>${escape(t.processHeading)}</h2><p>${escape(t.processIntro)}</p></div>
     <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}" aria-labelledby="process-${s.page} link-${s.page}">
       <div class="process-media">${s.page === 'anodising'
-        ? `<img src="${home.heroImage.small}" srcset="${home.heroImage.small} 650w, ${home.heroImage.src} 1300w" sizes="(max-width: 33rem) 90vw, 46vw" width="${home.heroImage.width}" height="${home.heroImage.height}" loading="lazy" decoding="async" alt="">`
+        ? `<img src="${home.heroImage.small}" srcset="${home.heroImage.small} 650w, ${home.heroImage.src} 1300w" sizes="(max-width: 43rem) 90vw, 46vw" width="${home.heroImage.width}" height="${home.heroImage.height}" loading="lazy" decoding="async" alt="">`
         : `<img src="${home.finishImage.src}" width="${home.finishImage.width}" height="${home.finishImage.height}" loading="lazy" decoding="async" alt="${escape(t.materialAlt)}">`}</div>
       <div class="process-details"><h3 id="process-${s.page}">${escape(s.name)}</h3><p>${escape(s.summary)}</p>
       <span class="read-link" id="link-${s.page}">${escape(s.link)}<span aria-hidden="true">→</span></span></div></a>`).join('')}</div></section>
@@ -150,7 +154,7 @@ const pages = [];
 for (const [lang, links] of Object.entries(routes)) {
   for (const [page, route] of Object.entries(links)) {
     const file = (route.endsWith('/') ? route + 'index.html' : route).slice(1);
-    pages.push({ file, html: render(lang, page) });
+    pages.push({ file, html: keepWords(render(lang, page)) });
   }
 }
 

@@ -1,13 +1,13 @@
 <section class="page-hero">
   <div class="shell">
     <nav class="crumbs" [attr.aria-label]="t('Brotkrumennavigation', 'Breadcrumb')">
-      <a [href]="url()">{{ name('home') }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ name(key) }}</span>
+      <a [href]="url()" [werkText]="name('home')"></a><span aria-hidden="true">/</span><span aria-current="page" [werkText]="name(key)"></span>
     </nav>
     <div class="page-hero-layout">
       <div>
-        <h1>{{ title }}</h1>
-        <p>{{ t('Welche Aufgabe soll deine Fach-KI übernehmen? Halte Ziel, Einsatzbereich und bevorzugten Betriebsmodus in einem Entwurf fest.',
-          'What should your specialized AI do? Outline its purpose, use case, and preferred deployment mode in a draft.') }}</p>
+        <h1 [werkText]="title"></h1>
+        <p [werkText]="t('Welche Aufgabe soll deine Fach-KI übernehmen? Halte Ziel, Einsatzbereich und bevorzugten Betriebsmodus in einem Entwurf fest.',
+          'What should your specialized AI do? Outline its purpose, use case, and preferred deployment mode in a draft.')"></p>
       </div>
       <span class="page-icon"><werk-icon name="chat" /></span>
     </div>
@@ -19,7 +19,7 @@
     <h2>{{ t('Anfrageentwurf', 'Inquiry draft') }}</h2>
     <div class="form-pair">
       <label>{{ t('Dein Name', 'Your name') }}<input required name="name" data-testid="inquiry-name" autocomplete="name" maxlength="100"></label>
-      <label>{{ t('E-Mail-Adresse', 'Email address') }}<input required name="email" data-testid="inquiry-email" autocomplete="email" type="email" maxlength="254"></label>
+      <label><span [werkText]="t('E-Mail-Adresse', 'Email address')"></span><input required name="email" data-testid="inquiry-email" autocomplete="email" type="email" maxlength="254"></label>
     </div>
     <label>{{ t('Dein Vorhaben', 'Your project') }}
       <textarea required name="message" data-testid="inquiry-message" rows="6" maxlength="1200"></textarea>
@@ -28,25 +28,25 @@
       'All fields are required. Describe your project without including confidential information.') }}</p>
     <button class="button primary" type="submit" data-testid="inquiry-submit">
       <werk-icon [name]="site.contactEmail ? 'external' : 'download'" />
-      {{ site.contactEmail ? t('E-Mail-Entwurf erstellen', 'Prepare email draft') : t('Entwurf herunterladen', 'Download draft') }}
+      <span [werkText]="site.contactEmail ? t('E-Mail-Entwurf erstellen', 'Prepare email draft') : t('Entwurf herunterladen', 'Download draft')"></span>
     </button>
-    <p class="form-status" role="status">{{ status() }}</p>
+    <p class="form-status" role="status" [werkText]="status()"></p>
     @if (emailDraft(); as draft) {
-      <a class="text-link" [href]="draft">{{ t('Entwurf im E-Mail-Programm öffnen', 'Open draft in email app') }}<werk-icon name="arrow" /></a>
+      <a class="text-link" [href]="draft"><span [werkText]="t('Entwurf im E-Mail-Programm öffnen', 'Open draft in email app')"></span><werk-icon name="arrow" /></a>
     }
   </form>
   <aside class="notice"><werk-icon name="info" />
     <div>
       <strong>{{ t('So funktioniert die Anfrage', 'How inquiries work') }}</strong>
-      <p>{{ site.contactEmail
+      <p [werkText]="site.contactEmail
         ? t('Der Browser erstellt den Entwurf auf deinem Gerät. Du öffnest und versendest ihn selbst im E-Mail-Programm.',
           'Your browser prepares the draft on your device. You open and send it yourself in your email app.')
         : t('Eine bestätigte Kontaktadresse steht noch aus. Dein Entwurf bleibt als Textdatei auf deinem Gerät.',
-          'A confirmed contact address is pending. Your draft stays on your device as a text file.') }}</p>
+          'A confirmed contact address is pending. Your draft stays on your device as a text file.')"></p>
       @if (site.contactEmail) {
         <p>{{ t('Projektkontakt', 'Project contact') }} Carsten Glaesener<br><a [href]="'mailto:' + site.contactEmail">{{ site.contactEmail }}</a></p>
       }
-      <a class="text-link" [href]="url('privacyPolicy')">{{ name('privacyPolicy') }}<werk-icon name="arrow" /></a>
+      <a class="text-link" [href]="url('privacyPolicy')"><span [werkText]="name('privacyPolicy')"></span><werk-icon name="arrow" /></a>
     </div>
   </aside>
 </div>
