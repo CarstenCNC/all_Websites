@@ -9,6 +9,8 @@
 
 Entwicklung → lokale Tests → Commit im Themenbranch → PR und Merge nach den geltenden Branch-Regeln → Netlify-GitHub-Build auf `main` → Veröffentlichung des erfolgreichen Deploys. GitHub Actions sind in diesem Stand nicht eingerichtet. Ein künftiger Workflow kann QA übernehmen. Produktivdeploys laufen über Netlify.
 
+Für step2elox ist der Veröffentlichungsort die eigene Netlify-Adresse. Die Anbindung von `step2elox.de` und die Aktivierung von Canonicals, hreflang, Sitemap und Indexierung gehören zu einer späteren, separat zu beauftragenden Domainumschaltung.
+
 ## Wann Netlify baut
 
 `[build].ignore` ruft vor dem Build einen JavaScript-Befehl ohne externe Pakete auf. Er vergleicht `CACHED_COMMIT_REF` mit `COMMIT_REF` und liefert `0` zum Überspringen oder `1` zum Bauen. Verglichen wird der kumulative Git-Diff zwischen den beiden Commits einschließlich Löschungen und beider Pfade bei Umbenennungen.
