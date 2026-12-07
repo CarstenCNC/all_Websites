@@ -929,10 +929,9 @@ h1,h2,h3{overflow-wrap:anywhere}
 .growth-hero h1{max-width:18ch; margin:0 0 20px; font-size:clamp(2rem,4.35vw,4.15rem); line-height:1.05; letter-spacing:-.05em; hyphens:auto}
 .growth-slogan{margin:0 0 14px; color:var(--brand-green-strong); font-weight:700}
 .growth-hero .lead{max-width:55ch; font-size:clamp(1rem,1.36vw,1.15rem); line-height:1.65}
-.growth-diagram{position:relative; isolation:isolate; display:grid; align-items:end; min-width:0; aspect-ratio:1.17; overflow:hidden; margin:0; background:var(--industrial-dark); border:1px solid var(--border)}
-.growth-diagram .hero-cad{width:93%; inset:2% 2% auto; opacity:1}
-.growth-diagram .hero-cad__path--primary{animation:none}
-.growth-diagram figcaption{z-index:3; padding:10px 14px; color:#e4e9e1; background:var(--industrial-dark); font-size:.8rem}
+.growth-hero__photo{position:relative; min-width:0; width:100%; aspect-ratio:1.17; overflow:hidden; margin:0; background:var(--industrial-dark)}
+.growth-hero__photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:55% 52%}
+.growth-hero__photo figcaption{position:absolute; bottom:0; left:0; padding:5px 10px; color:#fff; background:rgba(13,20,25,.82); font-size:.72rem; line-height:1.4}
 .growth-card-grid{margin-top:24px}
 .growth-card{display:block; text-decoration:none; border-top:3px solid var(--brand-green)}
 .growth-card h3{margin-bottom:10px}
@@ -946,6 +945,5 @@ h1,h2,h3{overflow-wrap:anywhere}
 .company-address{margin-top:12px; font:inherit}
 @media(max-width:767px){
   .growth-hero__grid,.growth-aside{grid-template-columns:1fr}
-  .growth-diagram{max-height:300px; aspect-ratio:1.55}
-  .growth-diagram .hero-cad{width:80%; inset:-9% 9% auto}
+  .growth-hero__photo{max-height:360px; aspect-ratio:1.5}
 }

@@ -14,9 +14,15 @@ const legalSource = 'content/legal.json';
 const base = 'https://elox-build.invalid';
 const pages = [
   ['/', 'de'],
+  ['/eloxieren/', 'de'],
+  ['/hartcoatieren/', 'de'],
+  ['/anfrage/', 'de'],
   ['/impressum/', 'de'],
   ['/datenschutzerklaerung/', 'de'],
   ['/en/', 'en'],
+  ['/en/anodising/', 'en'],
+  ['/en/hard-anodising/', 'en'],
+  ['/en/enquiry/', 'en'],
   ['/en/legal-notice/', 'en'],
   ['/en/privacy/', 'en'],
   ['/404.html', 'de'],
@@ -188,7 +194,7 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
 
   await writeFile(legalPath, original);
   const home = JSON.parse(await readFile(join(fixture, 'content/home.json'), 'utf8'));
-  assert.match(home.heroImage.src, /^\/assets\/[\w-]+\.(?:png|jpg)$/);
+  assert.match(home.heroImage.src, /^\/assets\/[\w-]+\.(?:png|jpg|webp)$/);
   await rm(join(fixture, 'public', home.heroImage.src.slice(1)));
   const failedAsset = run('production');
   assert.equal(failedAsset.status, 1, failedAsset.stderr);

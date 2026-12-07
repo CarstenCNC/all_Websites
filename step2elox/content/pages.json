@@ -1,0 +1,206 @@
+{
+  "de": {
+    "anodising": {
+      "title": "Eloxieren in Natur und Schwarz | step2elox",
+      "description": "Eloxal für Aluminiumbauteile in Natur und Schwarz. So stimmen Sie Legierung, Sichtflächen und Oberflächenstruktur für Ihre Anfrage ab.",
+      "heading": "Eloxal in Natur und Schwarz",
+      "intro": "Beim Eloxieren wächst auf dem Aluminium eine schützende Oxidschicht. Die Struktur des Metalls bleibt sichtbar. Gerade bei Gehäusen, Blenden oder Griffen lohnt es sich deshalb, Farbton und Bearbeitungsspuren gemeinsam festzulegen.",
+      "variants": [
+        {
+          "title": "Eloxal Natur",
+          "text": "Die Oxidschicht bleibt ungefärbt. Legierung und Ausgangsoberfläche prägen den metallischen Farbton. Sollen mehrere Teile im montierten Zustand zusammenpassen, geben Sie an, welche Flächen nebeneinanderliegen."
+        },
+        {
+          "title": "Eloxal Schwarz",
+          "text": "Die Eloxalschicht wird schwarz eingefärbt. Eine gedrehte Fläche reflektiert das Licht auch nach dem Färben anders als eine geschliffene. Für einen bestimmten Glanzgrad hilft ein Muster aus vergleichbarem Material."
+        }
+      ],
+      "planningHeading": "Was das Erscheinungsbild bestimmt",
+      "planning": [
+        {
+          "title": "Legierung und Materialzustand",
+          "text": "Nennen Sie die genaue Werkstoffbezeichnung und, falls bekannt, den Lieferzustand. Zwei Aluminiumlegierungen können nach derselben Behandlung unterschiedlich aussehen."
+        },
+        {
+          "title": "Sichtseiten und Schliffbild",
+          "text": "Markieren Sie die später sichtbaren Flächen. Bei gebürsteten oder geschliffenen Teilen gehört auch die gewünschte Strichrichtung in die Zeichnung."
+        },
+        {
+          "title": "Kontaktstellen und blanke Flächen",
+          "text": "Für das Eloxieren braucht das Bauteil elektrischen Kontakt zum Gestell. Kennzeichnen Sie eine geeignete Kontaktstelle sowie Flächen, die im fertigen Zustand elektrisch leitfähig bleiben müssen."
+        }
+      ]
+    },
+    "hard": {
+      "title": "Harteloxieren von Aluminium | step2elox",
+      "description": "Harteloxal für mechanisch beanspruchte Aluminiumteile. Hinweise zu Natur und Schwarz, Schichtaufbau, Gewinden und Passungen.",
+      "heading": "Harteloxal für beanspruchte Flächen",
+      "intro": "Beim Harteloxieren, auch Hartcoatieren genannt, entsteht auf Aluminium eine harte, verschleißbeständige Oxidschicht. Für die Auslegung zählen die tatsächlichen Kontaktflächen. Bei einer Führung ist etwa wichtig, wo die Teile aufeinandergleiten und welches Spiel sie nach der Behandlung brauchen.",
+      "variants": [
+        {
+          "title": "Harteloxal Natur",
+          "text": "Die Schicht behält ihre verfahrensbedingte Eigenfarbe. Der Farbton kann je nach Legierung und Schichtdicke variieren. Diese Variante bietet sich an, wenn vor allem die Funktion der Oberfläche zählt."
+        },
+        {
+          "title": "Harteloxal Schwarz",
+          "text": "Diese Ausführung verbindet Harteloxal mit einer schwarzen Oberfläche. Ist die Funktionsfläche zugleich sichtbar, stimmen wir sowohl die geforderte Schichtdicke als auch das gewünschte Erscheinungsbild mit Ihnen ab."
+        }
+      ],
+      "planningHeading": "Passungen vor der Bearbeitung klären",
+      "planning": [
+        {
+          "title": "Schichtaufbau und Endmaß",
+          "text": "Ein Teil der Oxidschicht wächst über die ursprüngliche Metalloberfläche hinaus. Dadurch kann eine beschichtete Bohrung enger und ein Außendurchmesser größer werden. Vermerken Sie, welche Maße und Toleranzen am fertig behandelten Teil gelten."
+        },
+        {
+          "title": "Gewinde, Sitze und Maskierung",
+          "text": "Kennzeichnen Sie Lagersitze, Gewinde und Dichtflächen einzeln. Geben Sie je Fläche an, ob sie harteloxiert werden soll oder blank bleiben muss."
+        },
+        {
+          "title": "Belastung und Gegenstück",
+          "text": "Beschreiben Sie bei Gleitflächen das Gegenstück, die Bewegung und gegebenenfalls das Schmiermittel. Nennen Sie vorhandene Schichtvorgaben oder eine Prüfstelle, an der die Dicke gemessen werden soll."
+        }
+      ]
+    },
+    "inquiry": {
+      "title": "Bauteil für Eloxal oder Harteloxal anfragen | step2elox",
+      "description": "Eloxal und Harteloxal bei step2elox in Varel anfragen. Welche Angaben zu Werkstoff, Ausführung, Stückzahl und Termin bei der Abstimmung helfen.",
+      "heading": "Ihr Bauteil anfragen",
+      "intro": "Schicken Sie uns die Zeichnung Ihres Aluminiumteils und sagen Sie uns, was die Oberfläche im Einsatz leisten soll. Wenn das Verfahren noch offen ist, reichen für den ersten Austausch eine kurze Beschreibung und Ihre Kontaktdaten.",
+      "checklistHeading": "Das gehört in Ihre Anfrage",
+      "checklist": [
+        {
+          "title": "Bauteil und Werkstoff",
+          "text": "Fügen Sie eine Zeichnung mit Revisionsstand bei und nennen Sie Legierung, Abmessungen sowie den Zustand der angelieferten Oberfläche."
+        },
+        {
+          "title": "Gewünschte Ausführung",
+          "text": "Geben Sie Eloxal oder Harteloxal sowie Natur oder Schwarz an. Markieren Sie Sichtflächen, Passungen, zulässige Kontaktstellen und Bereiche, die blank bleiben sollen."
+        },
+        {
+          "title": "Stückzahl und Termin",
+          "text": "Nennen Sie die Stückzahl je Bauteil, den gewünschten Fertigstellungstermin sowie einen Ansprechpartner für technische Rückfragen."
+        }
+      ],
+      "faqHeading": "Fragen vor dem Versand",
+      "faq": [
+        {
+          "title": "Kann ich anfragen, wenn die Oberfläche noch offen ist?",
+          "text": "Ja. Beschreiben Sie, was am Bauteil wichtig ist, zum Beispiel ein einheitlicher Farbton neben einer Blende oder eine verschleißbeanspruchte Führung. Das gibt uns einen Ausgangspunkt für die Abstimmung."
+        },
+        {
+          "title": "Wie sende ich Zeichnungen und Muster mit?",
+          "text": "Der E-Mail-Link öffnet einen Entwurf in Ihrem Mailprogramm. Hängen Sie Zeichnungen und Fotos dort selbst an. Für vertrauliche Unterlagen oder ein physisches Muster stimmen Sie den Versandweg bitte vorab mit uns ab."
+        },
+        {
+          "title": "Ist eine beschleunigte Bearbeitung möglich?",
+          "text": "Fastlane ist nach Absprache möglich. Schreiben Sie den benötigten Termin in die Anfrage. Wir klären die Machbarkeit anhand von Bauteil, Verfahren und Stückzahl."
+        }
+      ],
+      "emailSubject": "Bauteilanfrage für step2elox",
+      "emailBody": "Guten Tag,\n\nich möchte eine Oberflächenbehandlung anfragen.\n\nBauteil und Zeichnungsstand – \nAluminiumlegierung – \nVerfahren und Farbton – \nStückzahl – \nGewünschter Termin – \nBesondere Flächen oder Toleranzen – \n\nFür Rückfragen erreichen Sie mich unter – \n\nFreundliche Grüße"
+    }
+  },
+  "en": {
+    "anodising": {
+      "title": "Clear and black anodising | step2elox",
+      "description": "Clear and black anodising for aluminium parts. Specify the alloy, visible faces and surface texture when preparing your enquiry.",
+      "heading": "Clear and black anodising",
+      "intro": "Anodising grows a protective oxide layer on aluminium. The underlying metal texture remains visible. For a housing, front panel or handle, it helps to specify the colour and the machining marks that will be visible on the finished part.",
+      "variants": [
+        {
+          "title": "Clear anodising",
+          "text": "The oxide layer is left undyed. The alloy and the original surface finish both influence the metallic shade. If several components need to match, indicate which faces sit next to each other in the assembly."
+        },
+        {
+          "title": "Black anodising",
+          "text": "The anodic layer is dyed black. A turned face will still catch the light differently from a ground face after dyeing. A sample made from comparable material helps define the gloss you have in mind."
+        }
+      ],
+      "planningHeading": "What determines the finished appearance?",
+      "planning": [
+        {
+          "title": "Alloy and temper",
+          "text": "Give the exact alloy designation and the temper if known. Two aluminium alloys can take on different shades after the same treatment."
+        },
+        {
+          "title": "Visible faces and grain direction",
+          "text": "Mark the faces that will be visible in service. For brushed or ground surfaces, show the required grain direction on the drawing."
+        },
+        {
+          "title": "Racking points and bare areas",
+          "text": "The part needs electrical contact with the rack during anodising. Identify a suitable contact point and any areas that must remain electrically conductive in the finished assembly."
+        }
+      ]
+    },
+    "hard": {
+      "title": "Hard anodising for aluminium | step2elox",
+      "description": "Hard anodising for aluminium components exposed to wear. Choose a natural or black finish and plan for coating growth, threads and fits.",
+      "heading": "Hard anodising for wear surfaces",
+      "intro": "Hard anodising, also called hardcoating, forms a hard, wear-resistant oxide layer on aluminium. Start with the surfaces that take the load. For a sliding guide, for example, show where the parts meet and how much clearance they need after treatment.",
+      "variants": [
+        {
+          "title": "Natural hard anodising",
+          "text": "The coating retains the colour produced by the process. Its shade varies with the alloy and coating thickness. This finish suits components where the surface has a primarily functional role."
+        },
+        {
+          "title": "Black hard anodising",
+          "text": "This option gives the hard-anodised surface a black finish. Where a working face will also be on show, we discuss both the coating thickness and the appearance you need."
+        }
+      ],
+      "planningHeading": "Plan for the fit before machining",
+      "planning": [
+        {
+          "title": "Coating growth and final dimensions",
+          "text": "Part of the oxide layer builds up above the original metal surface. A coated bore can become smaller and an outside diameter larger. State which dimensions and tolerances apply after treatment."
+        },
+        {
+          "title": "Threads, bearing seats and masking",
+          "text": "Mark bearing seats, threads and sealing faces individually. Indicate which surfaces require hard anodising and which must remain bare."
+        },
+        {
+          "title": "Load and mating parts",
+          "text": "For a sliding surface, describe the mating part, the movement and any lubricant in use. Include any coating specification or a location where coating thickness must be measured."
+        }
+      ]
+    },
+    "inquiry": {
+      "title": "Request anodising or hard anodising for a part | step2elox",
+      "description": "Contact step2elox in Varel about anodising and hard anodising. Prepare your drawing, alloy, finish, quantity and required date.",
+      "heading": "Tell us about your part",
+      "intro": "Send us the drawing for your aluminium component and tell us what the surface needs to do in service. If you are still selecting a finish, a short description and your contact details are enough to start the conversation.",
+      "checklistHeading": "What to include in your enquiry",
+      "checklist": [
+        {
+          "title": "Component and material",
+          "text": "Include a drawing with its revision, the alloy designation, the overall dimensions and the surface condition in which the parts will arrive."
+        },
+        {
+          "title": "Required finish",
+          "text": "Specify anodising or hard anodising and whether the finish should be undyed or black. Mark visible faces, fits, acceptable racking points and areas to be left bare."
+        },
+        {
+          "title": "Quantity and timing",
+          "text": "Give the quantity for each part, the date you need the finishing work completed and a contact for technical questions."
+        }
+      ],
+      "faqHeading": "Before you send your enquiry",
+      "faq": [
+        {
+          "title": "Can I enquire before choosing a finish?",
+          "text": "Yes. Describe what matters in the assembly, such as a colour match alongside a front panel or wear on a sliding guide. This gives us a basis for discussing the finish with you."
+        },
+        {
+          "title": "How do I send drawings or a sample?",
+          "text": "The email link opens a draft in your email application. Attach your drawings and photographs there. For confidential documents or a physical sample, please agree a suitable delivery method with us first."
+        },
+        {
+          "title": "Can you accommodate an urgent job?",
+          "text": "Expedited processing is available by arrangement. Include your deadline so we can check what is feasible for your component, finish and quantity."
+        }
+      ],
+      "emailSubject": "Component finishing enquiry for step2elox",
+      "emailBody": "Hello,\n\nI would like to enquire about surface finishing for a component.\n\nPart and drawing revision – \nAluminium alloy – \nProcess and colour – \nQuantity – \nRequired date – \nSpecial surfaces or tolerances – \n\nMy contact details – \n\nKind regards"
+    }
+  }
+}
