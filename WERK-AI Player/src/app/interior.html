@@ -59,6 +59,13 @@
       <section class="content-panel" [class.article-panel]="!section.items">
         <h2>{{ section.title }}</h2>
         @if (section.text) { <p>{{ section.text }}</p> }
+        @if (section.links; as resources) {
+          <ul>
+            @for (resource of resources; track resource.href) {
+              <li><a [href]="resource.href">{{ resource.label }}</a></li>
+            }
+          </ul>
+        }
         @if (section.items; as items) {
           @if (section.steps) {
             <ol class="timeline">

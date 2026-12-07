@@ -1,6 +1,12 @@
 # WERK-AI Studio betreiben
 
-Dieses Projekt liefert einen statischen zweisprachigen Webauftritt und einen schlanken Node-Server mit Health-Endpoint und optionaler Produktanfrage. Das Produktionsimage benötigt keine npm-Laufzeitpakete. Die Rollout-Anleitung setzt auf einem Netcup-Server Docker Compose und einen Caddy-Reverse-Proxy auf dem Host voraus.
+Der öffentliche zweisprachige Webauftritt wird statisch auf Netlify bereitgestellt. Der optionale Node-Server mit Health-Endpoint und Kontakt-Dienst ist ein separater Betriebsweg. Das Docker-Image benötigt keine npm-Laufzeitpakete.
+
+## Öffentliche Website auf Netlify
+
+Im Git-verknüpften Netlify-Projekt `werk-ai-studio` als Package Directory `WERK-AI Studio` und als Production Branch `main` verwenden. Das Base Directory bleibt leer und verweist dadurch auf den Repository-Root.
+
+Solange die Unternehmensdomain aussteht, bleibt `SITE_ORIGIN` in Netlify leer. Der Produktionsbuild enthält Impressum, Datenschutz und den E-Mail-Projektkontakt sowie eine Indexierungssperre. Der statische Build betreibt keinen Kontakt-Endpunkt. Erst nach Freigabe und Einrichtung der Unternehmensdomain `SITE_ORIGIN` im Produktions-Build setzen und Canonicals, Sprachalternativen und Sitemap prüfen. Die frühere Domain-Idee `werk-ai.de` verweist auf einen anderen Anbieter. [Betreiberinformationen der fremden Domain](https://www.werk-ai.de/agb)
 
 ## Lokal starten
 
@@ -47,7 +53,7 @@ Der Health-Endpoint antwortet mit `{"ok":true}`. Die Kontaktabfrage liefert bei 
 
 ## Rollout auf Netcup
 
-1. Verfügbarkeit und Freigabe der vorgesehenen Domain prüfen. Die Adresse `studio.werk-ai.de` steht im Projektbrief als Vorschlag. DNS-Einträge erst nach Freigabe auf den Server setzen. Für Caddys automatische HTTPS-Ausstellung müssen DNS und die öffentlichen Ports 80 und 443 erreichbar sein.
+1. Verfügbarkeit und Freigabe der vorgesehenen Domain prüfen. DNS-Einträge erst nach Freigabe auf den Server setzen. Für Caddys automatische HTTPS-Ausstellung müssen DNS und die öffentlichen Ports 80 und 443 erreichbar sein.
 2. Rechtliche Pflichtdaten und tatsächlich freigegebene Produktinformationen ergänzen. Falls Anfragen aktiviert werden, vorher Zuständigkeit, Datenschutzhinweise, Zugriff und Aufbewahrung festlegen.
 3. Die geprüfte Projektversion ins Deployment-Verzeichnis übernehmen. `SITE_ORIGIN` auf die exakte freigegebene HTTPS-Origin setzen. Bei aktivem Caddy `TRUST_PROXY=1` verwenden und sicherstellen, dass der Produktionscontainer ausschließlich über seinen Loopback-Port erreichbar ist.
 4. Die loopback-gebundene Anwendung mit `docker compose up -d --build --wait` bereitstellen. Health-Check, deutsche und englische URLs, direkte Unterseiten und HTTP-404 testen. `SITE_INDEXABLE=false` ist für die Vorschau vorgesehen. Für eine private Vorschau den Loopback-Port über einen SSH-Tunnel öffnen oder den Zugriff am Reverse-Proxy beschränken.

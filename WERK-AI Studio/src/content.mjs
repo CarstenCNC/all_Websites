@@ -518,3 +518,93 @@ export const pages = {
   imprint,
   privacy,
 };
+
+const publicOperator = 'step2part GmbH, Gewerbestraße 9, 26316 Varel';
+const projectEmail = 'carsten@step2part.de';
+const privacyEmail = 'office@step2part.de';
+const projectLink = link(pair(projectEmail, projectEmail), 'mailto:' + projectEmail);
+const privacyLink = link(pair(privacyEmail, privacyEmail), 'mailto:' + privacyEmail);
+
+export const publicPages = {
+  contact: page(
+    pair('Kontakt', 'Contact'),
+    pair('Sprich mit uns über deinen Anwendungsfall.', 'Tell us about your use case.'),
+    pair('Beschreibe, welche Aufgabe du mit eigenen Modellen lösen möchtest und wo die Verarbeitung stattfinden soll.', 'Describe the task you want to solve with your own models and where processing should take place.'),
+    [section('request', pair('Produktanfrage per E-Mail', 'Product inquiry by email'), {
+      body: pair(
+        'Dein Projektkontakt ist Carsten Glaesener. Für die erste Einordnung reichen allgemeine Angaben zu den Anforderungen, Datenarten und zur Infrastruktur. Vertrauliche Unterlagen kannst du nach Absprache über einen geeigneten Weg austauschen. Eine Anfrage erteilt keinen Auftrag.',
+        'Your project contact is Carsten Glaesener. For an initial review, describe your requirements, data types and infrastructure in general terms. Agree a suitable transfer method before sharing confidential material. An inquiry does not place an order.'),
+      links: [projectLink, link(pair('Datenschutzerklärung', 'Privacy notice'), '../privacy/')],
+    })],
+  ),
+  imprint: page(
+    pair('Impressum', 'Legal notice'),
+    pair('Impressum', 'Legal notice'),
+    pair('Anbieterkennzeichnung für WERK-AI Studio.', 'Website operator for the WERK-AI Studio website.'),
+    [
+      section('operator', pair('Anbieterin gemäß § 5 DDG', 'Website operator under section 5 DDG'), {
+        body: pair(`${publicOperator}, Deutschland. Vertreten durch Geschäftsführerin Melanie Maiolo.`, `${publicOperator}, Germany. Represented by managing director Melanie Maiolo.`),
+      }),
+      section('contact', pair('Kontakt', 'Contact'), {
+        body: pair('Projektkontakt Carsten Glaesener.', 'Project contact Carsten Glaesener.'),
+        links: [projectLink, link(pair('+49 4451 973 18 10', '+49 4451 973 18 10'), 'tel:+4944519731810')],
+      }),
+      section('register', pair('Register und Umsatzsteuer', 'Commercial register and VAT'), {
+        body: pair(
+          'Amtsgericht Oldenburg (Oldenburg), HRB 221163. Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG DE369833166.',
+          'Local Court of Oldenburg (Oldenburg), HRB 221163. VAT identification number under section 27a UStG DE369833166.'),
+      }),
+    ],
+  ),
+  privacy: page(
+    pair('Datenschutzerklärung', 'Privacy notice'),
+    pair('Datenschutzerklärung', 'Privacy notice'),
+    pair('Diese Hinweise gelten für den öffentlichen Webauftritt von WERK-AI Studio und für Produktanfragen.', 'This notice covers the public WERK-AI Studio website and product inquiries.'),
+    [
+      section('controller', pair('Verantwortliche Stelle', 'Data controller'), {
+        body: pair(`${publicOperator}, Deutschland. Für Datenschutzanliegen erreichen Sie uns unter dieser E-Mail-Adresse.`, `${publicOperator}, Germany. Contact us at this email address for privacy matters.`),
+        links: [privacyLink],
+      }),
+      section('hosting', pair('Hosting und Auslieferung', 'Hosting and delivery'), {
+        body: pair(
+          'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, betreibt das Hosting und Auslieferungsnetz. Bei einem Aufruf verarbeitet Netlify Daten wie IP-Adresse, Zeitpunkt, angeforderte Ressource und Antwortstatus sowie vom Browser mitgesendete Angaben wie Browserkennung und verweisende Adresse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der zuverlässigen Bereitstellung, Fehlerdiagnose und Abwehr von Missbrauch.',
+          'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, provides hosting and content delivery. When serving requests, Netlify processes data such as the IP address, request time, requested resource and response status, as well as browser information and the referring address when supplied. Our legitimate interests under Article 6(1)(f) GDPR are reliable delivery, fault diagnosis and protection against misuse.'),
+      }),
+      section('transfers', pair('Protokolle und Drittlandübermittlung', 'Logs and international transfers'), {
+        body: pair(
+          ['Netlifys veröffentlichte Bedingungen sehen für CDN-Verkehrs- und Zugriffsprotokolle 30 Tage Online-Speicherung und bis zu 13 Monate Archivierung vor. Für Sicherheits- und Missbrauchsprotokolle nennen sie 365 Tage online und bis zu sechs Jahre im Archiv.',
+            'Netlify und seine Hosting-Unterauftragsverarbeiter können Zugriffsdaten auch außerhalb des EWR, unter anderem in den USA, verarbeiten. Netlifys Bedingungen beschreiben das EU–US Data Privacy Framework, soweit anwendbar, und die EU-Standardvertragsklauseln für davon erfasste Übermittlungen. Informationen und eine Kopie der einschlägigen Garantien können Sie über unseren Datenschutzkontakt anfragen.'],
+          ['Netlify’s published terms specify 30 days online and up to 13 months in archives for CDN traffic and access logs. For security and abuse logs they specify 365 days online and up to six years in archives.',
+            'Netlify and its hosting subprocessors can process request data outside the EEA, including in the United States. Netlify’s terms describe the EU–US Data Privacy Framework where it applies and the EU Standard Contractual Clauses for transfers covered by those clauses. You can ask our privacy contact for information and a copy of the applicable safeguards.']),
+        links: [
+          link(pair('Netlify-Auftragsverarbeitung und Protokollfristen', 'Netlify data processing and log retention'), 'https://www.netlify.com/pdf/netlify-dpa.pdf#page=17'),
+          link(pair('Netlify-Unterauftragsverarbeiter', 'Netlify subprocessors'), 'https://www.netlify.com/trust-center/'),
+        ],
+      }),
+      section('widgets', pair('Interaktive Vorschauen und externe Links', 'Interactive previews and external links'), {
+        body: pair(
+          'Trainingskonfiguration und Hardware-Rechner berechnen ihre Beispiele im Browser. Dabei werden keine Eingaben an den Website-Server oder einen KI-Dienst gesendet. Der Webauftritt verwendet keine Analyse- oder Werbecookies und lädt keine Tracking-Skripte oder eingebetteten Fremddienste. Wenn Sie einem externen Link folgen, gelten die Datenschutzhinweise des jeweiligen Anbieters.',
+          'The training configurator and hardware calculator run their examples in your browser. They send no input to the website server or an AI service. The website uses no analytics or advertising cookies, tracking scripts or embedded external services. If you follow an external link, that provider’s privacy notice applies.'),
+      }),
+      section('requests', pair('Produktanfragen per E-Mail', 'Product inquiries by email'), {
+        body: pair(
+          ['Sie können uns per E-Mail kontaktieren. Die statische Website nimmt keine Kontaktformular-Daten oder Dateien entgegen. Wenn Sie uns schreiben, verarbeiten wir Ihre Absenderadresse und die für Ihr Anliegen mitgeteilten Angaben, um Ihnen zu antworten und mögliche Projekte zu klären. Geben Sie die für eine Antwort notwendigen Daten an und stimmen Sie einen sicheren Übertragungsweg für vertrauliche Unterlagen vorab ab.',
+            'Bei vorvertraglichen Maßnahmen auf Ihre Anfrage oder zur Erfüllung eines Vertrags mit Ihnen stützen wir uns auf Art. 6 Abs. 1 lit. b DSGVO. Sonstige Anfragen, etwa im Namen eines Unternehmens, bearbeiten wir aufgrund unseres berechtigten Interesses an geschäftlicher Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Die zuständigen Beschäftigten und die für die E-Mail-Übermittlung und -Verwaltung eingesetzten Dienstleister können die Angaben erhalten. Die Speicherdauer richtet sich nach der Anfrage und einer daraus entstehenden Geschäftsbeziehung. Gesetzliche Aufbewahrungspflichten nach Art. 6 Abs. 1 lit. c DSGVO oder die Durchsetzung von Rechtsansprüchen können eine weitere Aufbewahrung erfordern.'],
+          ['You can contact us by email. This static website does not accept form submissions or files. If you email us, we process your email address and the information you provide to respond and clarify possible projects. Provide the information necessary for a reply and agree a secure transfer method in advance for confidential material.',
+            'Article 6(1)(b) GDPR applies when you request steps before entering a contract with us or we need the information to perform your contract. For other inquiries, including communications on behalf of an organisation, we rely on our legitimate interest in business communication under Article 6(1)(f) GDPR. The staff responsible for your inquiry and providers used to transmit and operate email may receive the data. We keep it as long as needed for your inquiry and any resulting business relationship. Legal retention duties under Article 6(1)(c) GDPR or the need to establish, exercise or defend legal claims can require longer retention.']),
+      }),
+      section('rights', pair('Ihre Rechte', 'Your rights'), {
+        body: pair(
+          'Sie können unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Sie können bei einer Datenschutzaufsichtsbehörde Beschwerde einlegen, etwa beim Landesbeauftragten für den Datenschutz Niedersachsen.',
+          'Subject to the applicable requirements, you can request access, rectification, erasure, restriction of processing and data portability. You can complain to a supervisory authority, such as the Lower Saxony data protection authority.'),
+        links: [link(pair('Beschwerdestelle Niedersachsen', 'Lower Saxony data protection complaints'), 'https://www.lfd.niedersachsen.de/beschwerde')],
+      }),
+      section('objection', pair('Ihr Widerspruchsrecht nach Art. 21 DSGVO', 'Your right to object under Article 21 GDPR'), {
+        body: pair(
+          'Verarbeiten wir Daten auf Grundlage unserer berechtigten Interessen, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen.',
+          'Where we process personal data on the basis of legitimate interests, you can object on grounds relating to your particular situation.'),
+        links: [privacyLink],
+      }),
+    ],
+  ),
+};

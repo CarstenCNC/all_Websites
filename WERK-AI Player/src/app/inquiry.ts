@@ -10,6 +10,7 @@ import { PageBase } from './page-base';
 })
 export class Inquiry extends PageBase {
   readonly status = signal('');
+  readonly emailDraft = signal('');
   readonly site = site;
   readonly title = this.t('Individuelle KI-Lösung anfragen', 'Request a custom AI solution');
 
@@ -19,8 +20,14 @@ export class Inquiry extends PageBase {
       'Describe your project and prepare an inquiry draft for WERK-AI Player.'));
   }
 
+  clearDraft() {
+    this.emailDraft.set('');
+    this.status.set('');
+  }
+
   prepare(event: SubmitEvent, form: HTMLFormElement) {
     event.preventDefault();
+    this.clearDraft();
     if (!form.reportValidity()) return;
 
     const fields = new FormData(form);
@@ -35,7 +42,7 @@ export class Inquiry extends PageBase {
     const body = [this.t('Name: ', 'Name: ') + name, this.t('E-Mail: ', 'Email: ') + email, '', message].join('\r\n');
 
     if (site.contactEmail) {
-      location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      this.emailDraft.set(`mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
       this.status.set(this.t('Der Entwurf ist für dein E-Mail-Programm vorbereitet.', 'The draft is ready for your email app.'));
       return;
     }

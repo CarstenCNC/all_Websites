@@ -87,7 +87,7 @@ test('navigation and footer links reach all public pages without browser errors'
       expect(anchor.href.trim(), `Empty link on ${route}`).toBeTruthy();
       const link = new URL(anchor.url);
       if (link.origin !== origin) {
-        expect(['https:', 'mailto:'], `${route}: ${link.href}`).toContain(link.protocol);
+        expect(['https:', 'mailto:', 'tel:'], `${route}: ${link.href}`).toContain(link.protocol);
         continue;
       }
 
@@ -121,9 +121,11 @@ test('language switching keeps the equivalent page in both directions', async ({
   for (const [de, en] of routePairs) {
     await page.goto(de);
     const switchLanguage = page.getByTestId('language-switch');
+    await expect(switchLanguage).toHaveAccessibleName('EN English');
     await switchLanguage.click();
     await expect(page).toHaveURL(new RegExp(`${en}/?$`));
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(switchLanguage).toHaveAccessibleName('DE Deutsch');
     await switchLanguage.click();
     await expect(page).toHaveURL(new RegExp(`${de}/?$`));
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');

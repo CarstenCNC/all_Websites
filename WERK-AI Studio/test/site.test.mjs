@@ -49,6 +49,7 @@ test('each route has matching localized content, SEO and one H1', async () => {
       assert.ok(html.includes(`<html lang="${lang}">`), path);
       assert.ok(html.includes(`rel="canonical" href="${settings.siteOrigin}${path}"`), path);
       assert.ok(html.includes(`href="${href(alternate, slug)}" hreflang="${alternate}"`), path);
+      assert.match(html, lang === 'de' ? /aria-label="EN English"[^>]*>.*<\/svg>EN<\/a>/ : /aria-label="DE Deutsch"[^>]*>.*<\/svg>DE<\/a>/, path);
       assert.equal(html.match(/<h1(?:\s|>)/g)?.length, 1, path);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
       assert.equal(new Set(ids).size, ids.length, path);
@@ -98,6 +99,30 @@ test('localized 404, health, crawl controls and security headers', async () => {
   assert.match(await (await fetch(preview + '/robots.txt')).text(), /Sitemap: https:\/\/studio\.example\.com\/sitemap\.xml/);
   assert.throws(() => readSettings({ SITE_INDEXABLE: 'true', SITE_ORIGIN: 'http://127.0.0.1:4173' }), /HTTPS/);
   assert.throws(() => readSettings({ SITE_ORIGIN: 'https://studio.example.com/preview/' }), /without a path/);
+});
+
+test('Netlify interim release publishes legal notices and email contact without indexing', async () => {
+  const output = join(temp, 'netlify');
+  await build({ output: pathToFileURL(output + sep), netlify: true, production: true });
+  for (const prefix of ['', 'en/']) {
+    const contact = await readFile(join(output, prefix, 'contact/index.html'), 'utf8');
+    const notice = await readFile(join(output, prefix, 'privacy/index.html'), 'utf8');
+    const imprint = await readFile(join(output, prefix, 'imprint/index.html'), 'utf8');
+    assert.match(contact, /mailto:carsten@step2part\.de/);
+    assert.match(contact, /Carsten Glaesener/);
+    assert.doesNotMatch(contact, /<form|\/api\/contact/);
+    assert.match(notice, /mailto:office@step2part\.de/);
+    assert.match(notice, /Widerspruchsrecht nach Art\. 21|right to object under Article 21/);
+    assert.match(imprint, /step2part GmbH, Gewerbestraße 9/);
+    assert.match(imprint, /HRB 221163/);
+    for (const html of [contact, notice, imprint]) {
+      assert.match(html, /noindex, nofollow/);
+      assert.doesNotMatch(html, /rel="canonical"|rel="alternate"|property="og:(?:url|image)"/);
+    }
+  }
+  assert.match(await readFile(join(output, '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
+  assert.equal(await readFile(join(output, 'robots.txt'), 'utf8'), 'User-agent: *\nDisallow: /\n');
+  await assert.rejects(readFile(join(output, 'sitemap.xml')), { code: 'ENOENT' });
 });
 
 test('contact checks origin, form fields and size, then persists a valid request', async () => {

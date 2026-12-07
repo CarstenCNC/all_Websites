@@ -1,6 +1,6 @@
 # WERK-AI Player bereitstellen
 
-Die Website wird als statischer Angular-Build ausgeliefert. Das Docker-Image verwendet einen Node.js-Buildschritt und einen unprivilegierten nginx-Laufzeitcontainer. Auf Netcup übernimmt ein separater nginx auf dem Host HTTPS und leitet Anfragen an den lokal gebundenen Container weiter.
+Der öffentliche Webauftritt ist ein statischer Angular-Build für Netlify. Das vorhandene Docker-Image verwendet einen Node.js-Buildschritt und einen unprivilegierten nginx-Laufzeitcontainer für lokale Prüfungen.
 
 Der Build enthält die Lizenzhinweise für den gebündelten Code und die Schrift als `/3rdpartylicenses.txt` und `/manrope-license.txt`.
 
@@ -16,7 +16,13 @@ Der Build enthält die Lizenzhinweise für den gebündelten Code und die Schrift
 | `modelDownloads` | Veröffentlichte Beispielmodelle und Modellpakete. | Leere Liste |
 | `licenseTiers` | Zentrale Daten für eine spätere Lizenzübersicht. | Ohne freigegebene Preise oder Bedingungen |
 
-`SITE_URL` erwartet einen vollständigen Ursprung wie `https://player.werk-ai.de`. Der Hostname ist ein Vorschlag. Bei einer geänderten Basis-URL den Build und das Image erneut erzeugen und den Hostnamen im TLS-Proxy anpassen. Einstellungen in `src/app/site-config.json` gelangen in die öffentlichen Webdateien.
+`SITE_URL` erwartet eine freigegebene HTTPS-Origin ohne Pfad. Für lokale Prüfungen verwendet der Build standardmäßig `http://127.0.0.1:4174`. Einstellungen in `src/app/site-config.json` gelangen in die öffentlichen Webdateien.
+
+## Öffentliche Website auf Netlify
+
+Im Git-verknüpften Netlify-Projekt `werk-ai-player` als Package Directory `WERK-AI Player` und als Production Branch `main` verwenden. Das Base Directory bleibt leer und verweist dadurch auf den Repository-Root. Der Produktionsbefehl aus `netlify.toml` baut mit der in diesem Projekt gesperrten npm-Abhängigkeitsliste.
+
+Solange die Unternehmensdomain aussteht, bleibt `SITE_URL` in Netlify leer. Der Produktionsbuild enthält Impressum, Datenschutz und den E-Mail-Projektkontakt sowie eine Indexierungssperre. Erst nach Freigabe und Einrichtung der Unternehmensdomain `SITE_URL` im Produktions-Build setzen, neu bauen und Canonicals, Sprachalternativen und Sitemap prüfen. Die frühere Domain-Idee `werk-ai.de` verweist auf einen anderen Anbieter. [Betreiberinformationen der fremden Domain](https://www.werk-ai.de/agb)
 
 ## Container lokal prüfen
 
@@ -53,7 +59,7 @@ Der Container setzt unter anderem Content Security Policy, Referrer Policy, MIME
 
 ## Vor der öffentlichen Freigabe
 
-- Anbieterangaben, Datenschutzinformationen, zuständigen Kontakt und gegebenenfalls Nutzungs- und Lizenztexte mit den tatsächlichen Angaben vervollständigen und fachlich prüfen lassen.
+- Anbieterkennzeichnung, Datenschutzinformationen und Projektkontakt in der gebauten Website gegen die freigegebenen Angaben zur step2part GmbH prüfen.
 - Den Studio-Link und die Produktkontaktadresse verifizieren. Mit konfigurierter Adresse die Übergabe einer Testanfrage an ein E-Mail-Programm prüfen.
 - `release` erst mit freigegebenen Windows-Dateien befüllen. Die Versionsnummer, das Veröffentlichungsdatum, unterstützte Windows-Versionen, Dateigröße, Systemanforderungen, Änderungen und Installationshinweise aus dem geprüften Release übernehmen.
 - Software- und Modellpakete unter `public/downloads/` bereitstellen. Ein Download-Eintrag hat die Felder `name`, `url` und `sha256`. Der Pfad folgt dem Muster `/downloads/Dateiname`. Der Build prüft die tatsächliche Datei und ihre SHA-256-Prüfsumme. Die Prüfsumme lässt sich mit `Get-FileHash -Algorithm SHA256` unter Windows oder `sha256sum` unter Linux bestimmen.

@@ -13,14 +13,14 @@ const labels: Record<Language, Record<RouteKey, string>> = {
     home: 'Startseite', features: 'Funktionen', models: 'KI-Modelle', packages: 'Modellpakete',
     useCases: 'Anwendungsbereiche', privacy: 'Datenschutz', gettingStarted: 'Erste Schritte',
     download: 'Download', help: 'Hilfe', inquiry: 'Anfrage', legal: 'Impressum',
-    privacyPolicy: 'Datenschutzerklärung', licensing: 'Lizenzinformationen', terms: 'Nutzungsbedingungen',
+    privacyPolicy: 'Datenschutzerklärung', licensing: 'Lizenzinformationen', terms: 'Website- und Angebotsinformationen',
     notFound: 'Seite nicht gefunden'
   },
   en: {
     home: 'Home', features: 'Features', models: 'AI models', packages: 'Model packages', useCases: 'Use cases',
     privacy: 'Data control', gettingStarted: 'Getting started', download: 'Download', help: 'Help',
     inquiry: 'Inquiry', legal: 'Legal notice', privacyPolicy: 'Privacy policy', licensing: 'Licensing',
-    terms: 'Terms of use', notFound: 'Page not found'
+    terms: 'Website and offer information', notFound: 'Page not found'
   }
 };
 
