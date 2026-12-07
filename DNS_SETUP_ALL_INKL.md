@@ -1,23 +1,25 @@
 # DNS für die Netlify-Websites bei ALL-INKL
 
-Stand 6. Dezember 2026. Die Domains und ihre DNS-Zonen bleiben bei ALL-INKL. Die Erhebung bestand aus öffentlichen, lesenden DNS- und HTTPS-Abfragen. DNS-Zielwerte für die Monorepo-Projekte werden nach Einrichtung des jeweiligen Netlify-Projekts aus dessen Domainverwaltung übernommen. Den Projektstatus führt [NETLIFY_PROJECTS.md](NETLIFY_PROJECTS.md).
+Stand 7. Dezember 2026. Die Domains und ihre DNS-Zonen liegen bei ALL-INKL. Die Zuordnung zu den einzelnen Netlify-Projekten steht in der [Projektübersicht](NETLIFY_PROJECTS.md).
 
 ## Beobachteter Stand
 
-Nachtrag vom 7. Dezember 2026. Das Monorepo-Projekt für step2part ist unter [step2part-web.netlify.app](https://step2part-web.netlify.app/) erreichbar. Die Unternehmensdomain ist dem neuen Projekt noch nicht zugeordnet. Für einen späteren Cutover die projektbezogenen DNS-Vorgaben erst nach Hinzufügen der Domain im Netlify-Dashboard erfassen.
+Für step2automation, STEP2 Calc, WERK-CORE, WERK-AI Player und WERK-AI Studio bestätigen beide autoritativen Nameserver von ALL-INKL die Webziele in der Tabelle. HTTPS-Aufrufe der fünf www-Adressen über Cloudflare-DNS erreichten nach den jeweiligen Weiterleitungen die Projektseite mit HTTP 200.
 
-Alle acht Monorepo-Projekte sind über ihre eigenen Netlify-Adressen erreichbar. Das Projekt [step2elox-web](https://step2elox-web.netlify.app/) ist ohne eigene Unternehmensdomain konfiguriert. Die zugewiesenen Projektadressen stehen in der [Projektübersicht](NETLIFY_PROJECTS.md).
+Für step2part und step2elox sind die Hauptdomains bei Netlify zugeordnet. Ihre Web-DNS-Einträge zeigen noch auf die bisherigen Websites. Für die Umschaltung fehlt der Zugriff auf die jeweiligen DNS-Zonen.
 
-Für die auflösbaren Stammdomains lieferte Google Public DNS die ALL-INKL-Nameserver `ns5.kasserver.com` und `ns6.kasserver.com`. Bei den aufgeführten Website-Hosts gab es keine IPv6-Adresse.
+Die autoritativen Nameserver heißen `ns5.kasserver.com` und `ns6.kasserver.com`.
 
 | Website | Stammdomain und öffentlicher DNS-Stand | `www` und HTTPS | Primärdomain für Netlify |
 | --- | --- | --- | --- |
-| step2part | `step2part.de`, A `85.13.144.217` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 | `step2part.de` gemäß Website-Canonicals |
-| step2automation | `step2automation.de` ist die vorgesehene Unternehmensdomain. Am 7. Dezember 2026 meldete DENIC-RDAP „No such domain“. Public DNS antwortete für Stammdomain und `www` mit NXDOMAIN. | [Öffentliche Projektadresse](https://step2automation.netlify.app/) mit HTTPS. Die Netlify-Projektkonfiguration enthält keine Custom Domain. | Vor einer beauftragten Umschaltung Inhaberschaft und Bereitstellung über ALL-INKL klären. Projektspezifische DNS-Zielwerte sind noch offen. [DENIC-Abfrage](https://rdap.denic.de/domain/step2automation.de) |
-| STEP2 Calc | `step2calc.de`, A `85.13.152.95` | `www` CNAME `w021bb1b.kasserver.com.`, beide HTTPS 200 | Bestätigung für die Marketingwebsite steht aus. `site.config.json` enthält noch keine Produktions-URL. |
+| step2part | `step2part.de`, A `85.13.144.217` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 beim Bestandsauftritt | `step2part.de` ist im Projekt `step2part-web` zugeordnet. |
+| step2automation | `step2automation.de`, A `75.2.60.5` | `www` CNAME `step2automation.netlify.app.`, Weiterleitung zur Stammdomain | `step2automation.de` |
+| STEP2 Calc | `step2calc.de`, A `75.2.60.5` (vorher `85.13.152.95`) | `www` CNAME `step2calc-web.netlify.app.` (vorher `w021bb1b.kasserver.com.`), HTTPS 200 | `www.step2calc.de` |
 | STEP2 Industries | `step2industries.de`, A `75.2.60.5` (vorher `85.13.152.95`). Beide autoritativen ALL-INKL-Nameserver bestätigen die neuen Webziele. | `www` hat einen eigenen CNAME auf `step2industries.netlify.app.` (vorher über den Wildcard-CNAME). Am Netlify-Ziel antwortete die Hauptdomain per HTTPS mit 200. Das Zertifikat gilt für beide Namen. HTTP auf der Hauptdomain und HTTPS auf `www` leiteten per 301 auf die HTTPS-Hauptdomain weiter. Bei `www` blieben Pfad und Query-Parameter erhalten. | `step2industries.de` ist im Netlify-Projekt `step2industries` als Hauptdomain eingetragen. |
-| step2elox | `step2elox.de`, A `85.13.144.217`, MX `10 w01e2562.kasserver.com.` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 | `step2elox.de` nach gesondert beauftragter Umschaltung. Der WordPress-Auftritt bleibt bis dahin auf den bestehenden Webzielen erreichbar. |
-| WERK-CORE | `werk-core.de`, A `85.13.152.95` | `www` A `62.83.129.49`, Stammdomain HTTPS 301 auf `www`, dort 200 | `www.werk-core.de` gemäß bestehendem Auftritt und Website-Canonicals |
+| step2elox | `step2elox.de`, A `85.13.144.217`, MX `10 w01e2562.kasserver.com.` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 beim WordPress-Auftritt | `step2elox.de` ist im Projekt `step2elox-web` zugeordnet. |
+| WERK-CORE | `werk-core.de`, A `75.2.60.5` (vorher `85.13.152.95`) | `www` CNAME `werk-core-web.netlify.app.` (vorher A `62.83.129.49`), HTTPS 200 | `www.werk-core.de` |
+| WERK-AI Player | `werk-ai-player.de`, A `75.2.60.5` | `www` CNAME `werk-ai-player.netlify.app.`, Weiterleitung zur Stammdomain und von dort zur deutschen Startseite `/de/` | `werk-ai-player.de` |
+| WERK-AI Studio | `werk-ai-studio.de`, A `75.2.60.5` | `www` CNAME `werk-ai-studio.netlify.app.`, Weiterleitung zur Stammdomain | `werk-ai-studio.de` |
 
 Die öffentlichen DNS- und HTTPS-Werte für step2elox wurden am 7. Dezember 2026 erneut geprüft. Der Kontakt `office@step2part.de` verwendet die bereits vorhandene Mailroute der step2part-Domain. Für den Netlify-Start sind keine Änderungen an den E-Mail-Zonen vorgesehen.
 
@@ -35,5 +37,4 @@ Die Bestandsprojekte [step2part-vorschau](https://step2part-vorschau.netlify.app
 
 - `app.step2calc.de` und `beta.step2calc.de` lösten beide auf `91.99.214.249` auf. Sie gehören zum separaten Calc-Anwendungsbetrieb. [STEP2-Calc-Anwendungszuordnung](step2calc/DEPLOYMENT.md)
 - `www.app.werk-core.de` löste auf `62.83.129.49` auf und antwortete per HTTPS mit 200. `app.werk-core.de` verwies per CNAME auf `w021bb1b.kasserver.com.` und lieferte einen abweichenden TLS-Zertifikatsnamen. Für den Website-Umzug zählen ausschließlich `werk-core.de` und `www.werk-core.de`. [WERK-CORE-Anwendungszuordnung](WERK-core/DEPLOYMENT.md)
-- Für WERK-AI Player und Studio ist keine eigene Unternehmensdomain freigegeben. Die früher in den Unterlagen vorgeschlagenen Hosts `player.werk-ai.de` und `studio.werk-ai.de` antworteten mit NXDOMAIN. Unter der übergeordneten Domain nennt das bestehende Angebot einen anderen Betreiber. Für beide Projekte ist eine vom Betreiber kontrollierte Domain gesondert festzulegen. [Anbieterangaben des bestehenden Angebots](https://www.werk-ai.de/agb)
 - `staging.step2part.de` ist in der bestehenden Dokumentation als eigene Vorschau bei ALL-INKL erfasst. [step2part-Staging](step2part/docs/DEPLOYMENT.md)
