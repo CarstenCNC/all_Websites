@@ -132,6 +132,45 @@ test('language switching keeps the equivalent page in both directions', async ({
   }
 });
 
+test('English initial load and client-side history navigation keep the document language in sync', async ({ page, request }) => {
+  const english = await request.get('/en/inquiry/');
+  expect(english.ok()).toBe(true);
+  expect(await english.text()).toMatch(/<html[^>]*\blang="en"/);
+  const german = await request.get('/de/anfrage/');
+  expect(german.ok()).toBe(true);
+  expect(await german.text()).toMatch(/<html[^>]*\blang="de"/);
+
+  const transientGerman: string[] = [];
+  await page.exposeFunction('reportWrongDocumentLanguage', (language: string) => transientGerman.push(language));
+  await page.addInitScript(() => {
+    const report = (window as Window & { reportWrongDocumentLanguage?: (language: string) => void }).reportWrongDocumentLanguage;
+    new MutationObserver(records => {
+      if (window.location.pathname.startsWith('/en/')) {
+        for (const record of records) {
+          if (record.target === document.documentElement && record.oldValue === 'de') report?.('de');
+        }
+        if (document.documentElement?.lang === 'de') report?.('de');
+      }
+    }).observe(document, { attributes: true, attributeOldValue: true, attributeFilter: ['lang'], subtree: true });
+  });
+  await page.goto('/en/inquiry/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a custom AI solution');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  expect(transientGerman).toEqual([]);
+  await page.evaluate(() => {
+    document.body.dataset['clientNavigation'] = 'true';
+    history.pushState(null, '', '/de/anfrage/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Individuelle KI-Lösung anfragen');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('body')).toHaveAttribute('data-client-navigation', 'true');
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a custom AI solution');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('body')).toHaveAttribute('data-client-navigation', 'true');
+});
+
 test('health, discovery files, and localized error pages return appropriate responses', async ({ page, request }) => {
   expect((await request.get('/')).ok()).toBe(true);
   expect((await request.get('/healthz')).status()).toBe(200);

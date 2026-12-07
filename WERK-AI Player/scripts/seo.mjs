@@ -104,7 +104,8 @@ for (const language of languages) {
         }</url>`);
       }
     }
-    const html = await readFile(htmlFile, 'utf8');
+    const rawHtml = await readFile(htmlFile, 'utf8');
+    const html = rawHtml.replace(/(<html\b[^>]*\slang=")[^"]+"/i, `$1${language}"`);
     await writeFile(htmlFile, html.replace('</head>', tags.join('\n') + '\n</head>'));
   }
 }

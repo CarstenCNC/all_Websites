@@ -335,7 +335,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
   align-items: start;
 }
 
-.article { max-width: 68ch; }
+.article { max-width: 68ch; overflow-wrap: anywhere; }
 .article :is(p, ul, ol, dl, figure) + :is(p, ul, ol, dl, figure) { margin-block-start: 1rem; }
 .article :is(h2,h3) + :is(p, ul, ol, dl) { margin-block-start: .85rem; }
 .article :is(section + section, h2:not(:first-child)) { margin-block-start: clamp(2.4rem, 5vw, 4rem); }
@@ -377,6 +377,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
 .site-footer { border-block-start: .2rem solid var(--brand-accent); }
 .footer-grid { display: grid; grid-template-columns: 1.35fr repeat(2, minmax(0, 1fr)); gap: 2rem; padding-block: 3.4rem; }
 .footer-grid nav { display: grid; align-content: start; justify-items: start; gap: .35rem; }
+.footer-grid nav a { hyphens: auto; overflow-wrap: anywhere; }
 .footer-grid p { max-width: 36ch; margin-block-start: .5rem; }
 .footer-grid a, .footer-bottom a { color: #d2dadb; }
 .footer-grid a:hover, .footer-bottom a:hover, .site-footer .brand:hover { color: var(--brand-accent); }
