@@ -5,7 +5,7 @@ Für alle Einträge gilt [CarstenCNC/all_Websites](https://github.com/CarstenCNC
 | Website / Betreiberstand | Package Directory | Framework | Produktionsbefehl | Publish Directory | Netlify-Projekt / URL | Unternehmensdomain |
 | --- | --- | --- | --- | --- | --- | --- |
 | step2part GmbH | `step2part` | HTML, CSS, JS, Node-Generator | `npm run build:step2part` | `step2part/release/netlify` | [step2part-web](https://step2part-web.netlify.app/) im Team step2part. Die älteren Projekte `step2part` und `step2part-vorschau` verwenden das frühere Repository. | `https://step2part.de` bei ALL-INKL. Die Netlify-Projektadresse ist öffentlich. |
-| step2automation, laut Projekt Betreiber step2part GmbH | `step2automation` | HTML, CSS, JS, Node-Generator | `npm run build:step2automation` | `step2automation/dist` | Vorschlag `step2automation`. URL offen. | `https://step2automation.de` konfiguriert. Öffentliche DNS-Delegation offen. |
+| step2automation · step2part GmbH | `step2automation` | HTML, CSS, JS, Node-Generator | `npm run build:step2automation` | `step2automation/dist` | [step2automation](https://step2automation.netlify.app/) im Team step2part. Das historische Projekt `step2robot` verwendet sein bisheriges Repository. | `step2automation.de` als Ziel vorgesehen. Derzeit ohne öffentlichen Registereintrag oder Domainzuordnung im Netlify-Projekt. |
 | STEP2 Calc, Betreiberfreigabe offen | `step2calc` | HTML, CSS, JS, Node-Generator | `npm run build:step2calc` | `step2calc/dist` | Historisch [step2calc](https://step2calc.netlify.app/) aus separater Quellverbindung. Wiederverwendung oder neuer Name nach Kontoprüfung. | Cutover-Kandidat `https://www.step2calc.de`. Im Release offen. |
 | STEP2 Industries, Betreiberfreigabe offen | `step2industrie` | HTML, CSS, JS, Node-Generator | `npm run build:step2industrie` | `step2industrie/dist` | Vorschlag `step2industries`. URL offen. | Offen |
 | WERK-CORE, Rechtstextfreigabe offen | `WERK-core` | HTML, CSS, JS, Node-Generator | `npm run build:werk-core` | `WERK-core/dist` | Vorschlag `werk-core`. URL offen. | `https://www.werk-core.de` |
@@ -26,4 +26,6 @@ Für alle Einträge gilt [CarstenCNC/all_Websites](https://github.com/CarstenCNC
 
 **Status** · Am 7. Dezember 2026 hat Netlify `step2part-web` aus `main` veröffentlicht. Package Directory, GitHub-Verbindung, Deploy-Commit und öffentliche HTTPS-Antworten wurden geprüft. [Produktionsdeploy](https://app.netlify.com/projects/step2part-web/deploys/6b16bb48fe08c45c85b8e423)
 
-Die übrigen sechs Websites warten auf ihren Monorepo-Anschluss. Weitere Ergebnisse und offene Schritte stehen im [Testbericht](TEST_REPORT.md), unter [Offene Punkte](OPEN_ITEMS.md) und im [DNS-Plan](DNS_SETUP_ALL_INKL.md).
+Auch step2automation ist über das eigene Projekt im Monorepo angebunden. GitHub-Integration, Produktionsbranch, Package Directory und Publish-Pfad wurden am 7. Dezember 2026 im Netlify-Konto geprüft. [Deploy-Verlauf](https://app.netlify.com/projects/step2automation/deploys)
+
+Die übrigen fünf vorhandenen Websites warten auf ihren Monorepo-Anschluss. Weitere Ergebnisse und offene Schritte stehen im [Testbericht](TEST_REPORT.md), unter [Offene Punkte](OPEN_ITEMS.md) und im [DNS-Plan](DNS_SETUP_ALL_INKL.md).
