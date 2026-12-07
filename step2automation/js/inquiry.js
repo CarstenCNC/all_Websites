@@ -1,4 +1,17 @@
 (() => {
+  const layoutSummary = () => window.CellPlanner?.summary() || '';
+  const emailLink = document.querySelector('[data-inquiry-email]');
+  if (emailLink) {
+    const recipient = emailLink.href;
+    const updateEmail = () => {
+      const summary = layoutSummary();
+      emailLink.href = summary
+        ? recipient + '?subject=' + encodeURIComponent(emailLink.dataset.subject) + '&body=' + encodeURIComponent(summary.replace(/\r?\n/g, '\r\n'))
+        : recipient;
+    };
+    document.addEventListener('cellplannerchange', updateEmail);
+    updateEmail();
+  }
   const request = document.querySelector('#project-request');
   if (request) {
     const status = document.querySelector('#request-status');
@@ -35,9 +48,14 @@
       return valid;
     };
 
-    request.addEventListener('input', ({ target }) => {
+    function draftChanged() {
       reference = undefined;
       window.addEventListener('beforeunload', guardDraft);
+    }
+
+    document.addEventListener('cellplannerchange', draftChanged);
+    request.addEventListener('input', ({ target }) => {
+      draftChanged();
       if (target === markedField) clearFieldError();
       if (target === attachments) fieldIsValid();
     });
@@ -57,10 +75,14 @@
         return;
       }
       const payload = new FormData(request);
+      const summary = layoutSummary();
+      if (summary) payload.set('cellLayout', summary);
       if (!attachments.files.length) payload.delete('attachments');
       reference ??= crypto.randomUUID();
       payload.set('requestId', reference);
       const controls = [...request.querySelectorAll('fieldset')];
+      const planner = document.querySelector('#cell-planner');
+      planner.inert = true;
       clearFieldError();
       button.disabled = true;
       controls.forEach(group => { group.disabled = true; });
@@ -91,6 +113,7 @@
       } catch {
         status.textContent = messages.failed;
       } finally {
+        planner.inert = false;
         controls.forEach(group => { group.disabled = false; });
         button.disabled = false;
         const errorContainer = invalidField?.closest('.field');

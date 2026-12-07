@@ -46,7 +46,8 @@ test("accepts and privately stores a bilingual project, retries once, and expire
   const status = await fetch(url);
   assert.deepEqual(await status.json(), { available: true });
   assert.equal(status.headers.get("cache-control"), "no-store");
-  const form = details({ language: "en", weight: "12 kg", timeline: "Q2 2027" });
+  const cellLayout = "Automation cell (8 × 6 m)\r\nRobot 1 at X 1 m / Z 2 m, 90°";
+  const form = details({ language: "en", weight: "12 kg", timeline: "Q2 2027", cellLayout });
   form.append("attachments", new Blob([png], { type: "image/png" }), "original-client-name.png");
   const reference = form.get("requestId");
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -60,6 +61,7 @@ test("accepts and privately stores a bilingual project, retries once, and expire
   const record = JSON.parse(await fs.readFile(path.join(directory, "request.json"), "utf8"));
   assert.equal(record.language, "en");
   assert.equal(record.weight, "12 kg");
+  assert.equal(record.cellLayout, cellLayout);
   assert.equal(record.attachments[0].mediaType, "image/png");
   assert.equal(record.attachments[0].byteLength, png.length);
   assert.match(record.attachments[0].sha256, /^[0-9a-f]{64}$/);

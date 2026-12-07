@@ -1,4 +1,5 @@
 const { escape } = require('./layout');
+const { cellPlanner } = require('./cell-planner');
 
 const words = {
   de: {
@@ -107,12 +108,15 @@ function inquiry({ lang, route, config, production }) {
   }
   const enabled = config.projectIntake && (production ? config.intakeApproved : true);
   const directContact = config.contactConfirmed && config.contactEmail
-    ? `<p><a class="text-link" href="mailto:${escape(config.contactEmail)}">${t.email}</a></p>`
+    ? `<p><a class="btn" data-inquiry-email data-subject="${escape(t.title)}" href="mailto:${escape(config.contactEmail)}">${t.email}</a></p>`
     : '';
   const statuses = ['unavailable', 'ready', 'pending', 'success', 'synthetic', 'invalid', 'files', 'conflict', 'failed'];
   return `<div class="container form-layout">
-  <header class="page-heading"><h1>${t.title}</h1><p class="lead">${enabled ? t.intro : t.emailIntro}</p></header>
-  <p>${t.offer}</p>
+  <header class="page-heading"><h1>${t.title}</h1><p class="lead">${lang === 'de' ? 'Skizzieren Sie Ihre Automatisierungszelle oder beschreiben Sie uns direkt, welche Maschine und welchen Prozess Sie automatisieren möchten.' : 'Sketch your automation cell or tell us directly about the machine and process you would like to automate.'}</p>
+    <a class="text-link" href="#inquiry-contact">${lang === 'de' ? 'Direkt zur Anfrage' : 'Go to inquiry'}</a></header>
+  ${cellPlanner(lang, Boolean(enabled || directContact))}
+  <section id="inquiry-contact"><h2>${lang === 'de' ? 'Ihr Projekt anfragen' : 'Inquire about your project'}</h2>
+  <p>${enabled ? t.intro : t.emailIntro}</p><p>${t.offer}</p>
   ${!production && enabled ? `<p class="notice">${t.preview}</p>` : ''}
   ${enabled ? `<form id="project-request" method="post" action="/api/project-request" enctype="multipart/form-data" autocomplete="off" ${statuses.map(key => `data-${key}="${escape(t[key])}"`).join(' ')}>
     <input type="hidden" name="language" value="${lang}">
@@ -126,7 +130,7 @@ function inquiry({ lang, route, config, production }) {
     <button class="btn" type="submit" disabled>${t.send}</button>
     <p class="form-status" role="status" id="request-status">${t.wait}</p>
     <noscript><p>${t.noscript}</p></noscript>
-  </form>${directContact}` : directContact || `<p class="notice">${t.disabled}</p>`}
+  </form>${directContact}` : directContact || `<p class="notice">${t.disabled}</p>`}</section>
   <details class="economics" id="economics" open>
     <summary>${t.economics}</summary>
     <p>${t.economyIntro}</p>

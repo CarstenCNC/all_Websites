@@ -8,7 +8,7 @@ const fields = Object.freeze({
   language: 2, requestId: 36, projectType: 160, machines: 1500, manufacturers: 400,
   dimensions: 160, weight: 80, quantity: 120, cycleTime: 120, functions: 1200,
   space: 600, timeline: 240, budget: 120, description: 4000, name: 120,
-  company: 160, email: 254, phone: 60, privacy: 3
+  company: 160, email: 254, phone: 60, privacy: 3, cellLayout: 6000
 });
 const required = new Set(["language", "requestId", "projectType", "description", "name", "company", "email", "privacy"]);
 const formats = new Map([
@@ -35,6 +35,8 @@ function readFields(form) {
   const input = {};
   for (const [field, length] of Object.entries(fields)) {
     const values = form.getAll(field);
+    // Keep retries of existing requests identical when no layout was included.
+    if (field === "cellLayout" && values.length === 0) continue;
     if (values.length > 1 || (required.has(field) && values.length !== 1)) throw badField(field);
     const value = values[0] ?? "";
     if (typeof value !== "string" || value.length > length || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/.test(value)) throw badField(field);
