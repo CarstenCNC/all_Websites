@@ -1,17 +1,22 @@
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, readFile, stat, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, rm, stat, writeFile } from 'node:fs/promises';
 
 const file = path => new URL(path, import.meta.url);
 const output = file('../dist/werk-ai-player/browser/');
 const routes = JSON.parse(await readFile(file('../src/app/routes.json'), 'utf8'));
 const config = JSON.parse(await readFile(file('../src/app/site-config.json'), 'utf8'));
-const origin = new URL(process.env.SITE_URL || config.siteUrl);
-const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname);
+const netlify = process.argv.includes('--netlify');
+const preview = netlify && process.argv.includes('--preview');
+const origin = preview ? null : new URL(process.env.SITE_URL || config.siteUrl);
+const isLoopback = origin && ['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname);
 
-if ((origin.protocol !== 'https:' && !(isLoopback && origin.protocol === 'http:'))
-    || origin.pathname !== '/' || origin.search || origin.hash || origin.username || origin.password) {
+if (origin && ((origin.protocol !== 'https:' && !(isLoopback && origin.protocol === 'http:'))
+    || origin.pathname !== '/' || origin.search || origin.hash || origin.username || origin.password)) {
   throw new Error('SITE_URL must be an HTTPS origin without a path. HTTP is allowed for loopback testing.');
+}
+if (netlify && !preview && (!process.env.SITE_URL || isLoopback || /(?:^|\.)netlify\.app\.?$/i.test(origin.hostname))) {
+  throw new Error('Netlify production requires SITE_URL with the approved public HTTPS domain.');
 }
 if (config.studioUrl !== null) {
   const studio = new URL(config.studioUrl);
@@ -72,36 +77,54 @@ for (const language of languages) {
   for (const key of Object.keys(routes[language])) {
     const path = routePath(language, key);
     const htmlFile = new URL(path + 'index.html', output);
-    const url = absolute(path);
     const errorPage = key === 'notFound';
-    const alternates = languages.map(code => ({
-      code, url: absolute(routePath(code, key))
-    })).concat({ code: 'x-default', url: absolute(routePath('de', key)) });
     const tags = [
-      `<link rel="canonical" href="${url}">`,
-      ...alternates.map(alternate => `<link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}">`),
-      `<meta property="og:url" content="${url}">`,
-      `<meta property="og:image" content="${absolute('assets/social.png')}">`,
       '<meta property="og:image:width" content="1200">',
       '<meta property="og:image:height" content="630">',
       '<meta property="og:image:alt" content="WERK-AI Player">',
       `<meta property="og:locale:alternate" content="${language === 'de' ? 'en_US' : 'de_DE'}">`,
-      `<meta name="twitter:image" content="${absolute('assets/social.png')}">`,
-      ...(errorPage ? ['<meta name="robots" content="noindex, follow">'] : [])
     ];
+    if (preview || errorPage) tags.push(`<meta name="robots" content="noindex, ${preview ? 'nofollow' : 'follow'}">`);
+    if (origin) {
+      const url = absolute(path);
+      const alternates = languages.map(code => ({
+        code, url: absolute(routePath(code, key))
+      })).concat({ code: 'x-default', url: absolute(routePath('de', key)) });
+      tags.push(
+        `<link rel="canonical" href="${url}">`,
+        ...alternates.map(alternate => `<link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}">`),
+        `<meta property="og:url" content="${url}">`,
+        `<meta property="og:image" content="${absolute('assets/social.png')}">`,
+        `<meta name="twitter:image" content="${absolute('assets/social.png')}">`,
+      );
+      if (!errorPage) {
+        entries.push(`  <url><loc>${url}</loc>${
+          alternates.map(alternate => `<xhtml:link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}"/>`).join('')
+        }</url>`);
+      }
+    }
     const html = await readFile(htmlFile, 'utf8');
     await writeFile(htmlFile, html.replace('</head>', tags.join('\n') + '\n</head>'));
-    if (!errorPage) {
-      entries.push(`  <url><loc>${url}</loc>${
-        alternates.map(alternate => `<xhtml:link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}"/>`).join('')
-      }</url>`);
-    }
   }
 }
 
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
-  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-  + entries.join('\n') + '\n</urlset>\n';
-await writeFile(new URL('sitemap.xml', output), xml);
-await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', origin).href}\n`);
-console.log(`SEO metadata and sitemap generated for ${entries.length} indexable pages.`);
+if (netlify) {
+  const headers = preview ? 'X-Robots-Tag: noindex, nofollow' : 'Strict-Transport-Security: max-age=31536000';
+  await Promise.all([
+    copyFile(new URL(routePath('de', 'notFound') + 'index.html', output), new URL('404.html', output)),
+    copyFile(new URL(routePath('en', 'notFound') + 'index.html', output), new URL('en/404.html', output)),
+    rm(new URL('index.csr.html', output), { force: true }),
+    writeFile(new URL('_headers', output), `/*\n  ${headers}\n`),
+  ]);
+}
+if (origin) {
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + entries.join('\n') + '\n</urlset>\n';
+  await writeFile(new URL('sitemap.xml', output), xml);
+  await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', origin).href}\n`);
+  console.log(`SEO metadata and sitemap generated for ${entries.length} indexable pages.`);
+} else {
+  await writeFile(new URL('robots.txt', output), 'User-agent: *\nDisallow: /\n');
+  console.log('Generated a preview with noindex metadata.');
+}

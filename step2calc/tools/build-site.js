@@ -10,6 +10,7 @@ const args = new Set(process.argv.slice(2));
 const check = args.has('--check');
 const pack = args.has('--package');
 const staging = args.has('--staging');
+const netlify = args.has('--netlify');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 
 function originFor(value) {
@@ -139,7 +140,8 @@ if (pack || staging) {
     const webroot = staging ? path.join(stage, 'webroot') : stage;
     for (const [file, content] of outputs) {
       if (file === 'impressum.html' || file === 'datenschutz.html') continue;
-      if (staging && file === '_redirects') continue;
+      if (staging && file === '_redirects' && !netlify) continue;
+      if (netlify && file === '.htaccess') continue;
       writeOutput(path.join(webroot, file), content);
     }
     for (const file of publicFiles) {
@@ -147,7 +149,7 @@ if (pack || staging) {
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(root, file), destination);
     }
-    if (staging) {
+    if (staging && !netlify) {
       const vhost = fs.readFileSync(path.join(root, 'deployment/nginx-staging-vhost.conf.template'), 'utf8');
       writeOutput(path.join(stage, 'nginx-staging-vhost.conf.template'), vhost);
     }

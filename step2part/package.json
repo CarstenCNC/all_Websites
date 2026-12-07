@@ -14,6 +14,8 @@
     "test:browser": "node tools/test-growth-browser.js",
     "test:contact": "node tools/test-browser.js",
     "test:security": "node tools/test-security.js",
-    "package:production": "node tools/release.js --package"
+    "package:production": "node tools/release.js --package",
+    "package:netlify": "npm run build:all-pages && node tools/release.js --package --netlify",
+    "package:netlify:preview": "node tools/build-netlify-preview.js"
   }
 }

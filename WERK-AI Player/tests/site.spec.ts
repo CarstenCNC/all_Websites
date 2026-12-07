@@ -19,8 +19,9 @@ const routePairs = [
 
 const routes = routePairs.flat();
 const normalizePath = (path: string) => path.replace(/\/$/, '');
+const netlifyPreview = process.env.PLAYWRIGHT_NETLIFY_PREVIEW === '1';
 
-test('public pages are prerendered with localized metadata and alternates', async ({ request }) => {
+test('public pages are prerendered with localized metadata and the expected indexing controls', async ({ request }) => {
   const knownTitles = new Set<string>();
   for (const [de, en] of routePairs) {
     for (const [language, route] of [['de', de], ['en', en]] as const) {
@@ -39,11 +40,17 @@ test('public pages are prerendered with localized metadata and alternates', asyn
       expect(html).toMatch(/<meta[^>]*name="description"[^>]*content="[^"]+"/);
       expect(html).toMatch(/<meta[^>]*property="og:title"[^>]*content="[^"]+"/);
       const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
+      const alternates = html.match(/<link[^>]*rel="alternate"[^>]*>/g) ?? [];
+      if (netlifyPreview) {
+        expect(canonical, route).toBeUndefined();
+        expect(alternates, route).toEqual([]);
+        expect(html, route).toMatch(/<meta[^>]*name="robots"[^>]*content="noindex, nofollow"/);
+        continue;
+      }
       expect(canonical, route).toBeTruthy();
       expect(normalizePath(new URL(canonical!).pathname)).toBe(route);
 
       for (const [alternateLanguage, alternateRoute] of [['de', de], ['en', en]] as const) {
-        const alternates = html.match(/<link[^>]*rel="alternate"[^>]*>/g) ?? [];
         const link = alternates.find((item) => item.includes(`hreflang="${alternateLanguage}"`));
         const href = link?.match(/href="([^"]+)"/)?.[1];
         expect(href, `${route} has an alternate for ${alternateLanguage}`).toBeTruthy();
@@ -127,21 +134,32 @@ test('health, discovery files, and localized error pages return appropriate resp
   expect((await request.get('/')).ok()).toBe(true);
   expect((await request.get('/healthz')).status()).toBe(200);
   const sitemap = await request.get('/sitemap.xml');
-  expect(sitemap.status()).toBe(200);
-  const sitemapPaths = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)]
-    .map((match) => normalizePath(new URL(match[1]).pathname));
-  for (const route of routePairs.slice(0, 9).flat()) {
-    expect(sitemapPaths).toContain(route);
-  }
-  expect(sitemapPaths.some((path) => path.endsWith('/404'))).toBe(false);
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toMatch(/Sitemap:\s+https?:\/\/[^\s]+\/sitemap\.xml/i);
+  const robotsText = await robots.text();
+  if (netlifyPreview) {
+    expect(sitemap.status()).toBe(404);
+    expect(robotsText).toMatch(/^Disallow:\s+\/$/m);
+    expect(robotsText).not.toMatch(/^Sitemap:/mi);
+  } else {
+    expect(sitemap.status()).toBe(200);
+    const sitemapPaths = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)]
+      .map((match) => normalizePath(new URL(match[1]).pathname));
+    for (const route of routePairs.slice(0, 9).flat()) {
+      expect(sitemapPaths).toContain(route);
+    }
+    expect(sitemapPaths.some((path) => path.endsWith('/404'))).toBe(false);
+    expect(robotsText).toMatch(/Sitemap:\s+https?:\/\/[^\s]+\/sitemap\.xml/i);
+  }
 
   const home = await request.get('/de/');
   const socialImage = (await home.text()).match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1];
-  expect(socialImage).toBeTruthy();
-  const preview = await request.get(new URL(socialImage!).pathname);
+  if (netlifyPreview) {
+    expect(socialImage).toBeUndefined();
+  } else {
+    expect(socialImage).toBeTruthy();
+  }
+  const preview = await request.get(socialImage ? new URL(socialImage).pathname : '/assets/social.png');
   expect(preview.status()).toBe(200);
   expect(preview.headers()['content-type']).toMatch(/^image\//);
 

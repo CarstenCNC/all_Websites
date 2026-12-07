@@ -1,0 +1,14 @@
+[build]
+  command = "npm run preview:step2part"
+  publish = "step2part/release/netlify-git-preview/public"
+  ignore = "node ./scripts/netlify-ignore.mjs 'step2part'"
+
+[build.environment]
+  NODE_VERSION = "24.22.1"
+
+[build.processing.html]
+  pretty_urls = false
+
+[context.production]
+  command = "npm run build:step2part"
+  publish = "step2part/release/netlify"

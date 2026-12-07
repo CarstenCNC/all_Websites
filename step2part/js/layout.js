@@ -93,7 +93,7 @@
       colServices: "Leistungen", colCompany: "Unternehmen", colContact: "Kontakt",
       groupLabel: "Software und Oberflächentechnik",
       groupKicker: "Software und Oberflächentechnik",
-      impressum: "Impressum", datenschutz: "Datenschutz", agb: "AGB",
+      impressum: "Impressum", datenschutz: "Datenschutz", agb: "Vertragsinformationen",
       rights: "Alle Rechte vorbehalten.", location: "Standort & Anfahrt", email: "E-Mail schreiben",
       home: "step2part GmbH – Startseite", nav: "Hauptnavigation"
     },
@@ -103,7 +103,7 @@
       colServices: "Services", colCompany: "Company", colContact: "Contact",
       groupLabel: "Software and surface technology",
       groupKicker: "Software and surface technology",
-      impressum: "Imprint", datenschutz: "Privacy", agb: "Terms",
+      impressum: "Legal notice", datenschutz: "Privacy", agb: "Contract information",
       rights: "All rights reserved.", location: "Location & directions", email: "Write email",
       home: "step2part GmbH – Home", nav: "Main navigation"
     }

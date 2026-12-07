@@ -10,6 +10,7 @@ fs.mkdirSync(enDir, { recursive: true });
 
 const ROOT_GENERATED = new Set([
   "impressum.html",
+  "agb.html",
   "datenschutz.html",
   "cnc-fraesen.html",
   "cnc-drehen.html",
@@ -1423,58 +1424,56 @@ const legalPages = [
   {
     file: "impressum.html",
     parent: parents.legal,
-    de: { title: "Impressum", meta: "Impressum der step2part.", eyebrow: "Rechtliches", lead: "Angaben gemäß § 5 TMG." },
+    de: {
+      title: "Impressum",
+      meta: "Anbieterkennzeichnung, Kontaktdaten und Registerangaben der step2part GmbH.",
+      eyebrow: "Rechtliches",
+      lead: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)."
+    },
     en: {
-      title: "Legal Notice",
-      meta: "Legal notice for step2part. Placeholder content to be replaced before go-live.",
+      title: "Legal notice",
+      meta: "Provider information, contact details and commercial registration for step2part GmbH.",
       eyebrow: "Legal",
-      lead: "Provider identification and responsibility information for this website.",
-      prose: [
-        ["Provider", "step2part [legal form]<br>[street and number]<br>[postal code and city]<br>Germany"],
-        ["Represented by", "[Managing director: first name last name]"],
-        ["Contact", 'Email: <a href="mailto:office@step2part.de">office@step2part.de</a><br>Phone: [to be added]'],
-        ["Register", "Commercial register: [court]<br>Registration number: [placeholder]"],
-        ["VAT ID", "VAT identification number according to § 27a German VAT Act: [placeholder]"],
-        ["Content responsibility", "[name], [street and number], [postal code and city]"],
-        ["Liability", "This placeholder legal notice must be reviewed and replaced with binding company data before publication."]
-      ]
+      lead: "Provider information pursuant to section 5 of the German Digital Services Act (DDG)."
     }
   },
   {
     file: "datenschutz.html",
     parent: parents.legal,
     de: {
-      title: "Datenschutzinformationen zur Staging-Vorschau",
-      meta: "Interner Entwurf zur Verarbeitung von Daten in der Staging-Vorschau von step2part.",
-      eyebrow: "Interner Entwurf",
-      lead: "Diese Fassung beschreibt den aktuellen Vorschauumfang. Die Angaben zum vorgesehenen Hosting und zur Bearbeitung von Anfragen werden vor dem Relaunch ergänzt und geprüft.",
-      legalDraft: true
+      title: "Datenschutzerklärung",
+      meta: "Datenschutzhinweise der step2part GmbH zum Besuch des Webauftritts und zur Bearbeitung von Anfragen.",
+      eyebrow: "Rechtliches",
+      lead: "Hier erfahren Sie, wie die step2part GmbH personenbezogene Daten beim Besuch dieses Webauftritts und bei Kontaktanfragen verarbeitet."
     },
     en: {
-      title: "Privacy information for the staging preview",
-      meta: "Internal draft on data handling in the step2part staging preview.",
-      eyebrow: "Internal draft",
-      lead: "This draft describes the current preview. Information about the intended hosting and handling of enquiries will be completed and reviewed before launch.",
-      legalDraft: true
+      title: "Privacy Notice",
+      meta: "How step2part GmbH handles personal data when you visit this website or contact us.",
+      eyebrow: "Legal",
+      lead: "This notice explains how step2part GmbH processes personal data when you visit this website or contact us."
     }
   },
   {
     file: "agb.html",
     parent: parents.legal,
-    de: { title: "AGB", meta: "Allgemeine Geschäftsbedingungen der step2part.", eyebrow: "Rechtliches", lead: "Bedingungen für Lohnfertigung und CNC-Zerspanung." },
-    en: {
-      title: "Terms and Conditions",
-      meta: "Terms and conditions for step2part. Placeholder content to be replaced before go-live.",
-      eyebrow: "Legal",
-      lead: "Terms for contract manufacturing and CNC machining services.",
+    de: {
+      title: "Vertragsinformationen",
+      meta: "Informationen der step2part GmbH zu Projektanfragen, Angeboten und den zugehörigen Vertragsunterlagen.",
+      eyebrow: "Rechtliches",
+      lead: "Hinweise zu Projektanfragen und Vertragsunterlagen für CNC-Fertigung.",
       prose: [
-        ["Scope", "These terms are placeholders for business-to-business manufacturing services and must be legally reviewed."],
-        ["Offers", "Offers are non-binding unless expressly marked as binding in written form."],
-        ["Customer data", "Drawings, 3D models and specifications provided by the customer remain the customer's property and are treated confidentially."],
-        ["Delivery", "Delivery dates depend on complete technical data, material availability and confirmed production capacity."],
-        ["Inspection", "Parts are manufactured to drawing and agreed tolerances. Inspection scope must be defined in the order."],
-        ["Liability", "Liability rules must be reviewed and finalized by legal counsel before publication."],
-        ["Placeholder status", "This text is not legally binding and must be replaced before go-live."]
+        ["Projekt anfragen", 'Über die <a href="kontakt.html">Kontaktseite</a> können Sie ein Angebot für Ihr Vorhaben anfragen. Die Website bietet keine Online-Bestellung an.'],
+        ["Bedingungen zum Angebot", 'Wenn Sie die Vertragsbedingungen zu einem konkreten Angebot einsehen oder besprechen möchten, wenden Sie sich bitte an die <a href="impressum.html">step2part GmbH</a>.']
+      ]
+    },
+    en: {
+      title: "Contract information",
+      meta: "Information from step2part GmbH on project enquiries, quotes and related contract documents.",
+      eyebrow: "Legal",
+      lead: "Information on project enquiries and contract documents for CNC machining.",
+      prose: [
+        ["Request a quote", 'Use the <a href="kontakt.html">contact page</a> to request a quote for your project. The website has no online ordering facility.'],
+        ["Terms for your quote", 'Contact <a href="impressum.html">step2part GmbH</a> if you would like to review or discuss the contract terms for a specific quote.']
       ]
     }
   }
@@ -1484,8 +1483,6 @@ const notice = legalPages.find(page => page.file === "impressum.html");
 const privacy = legalPages.find(page => page.file === "datenschutz.html");
 for (const lang of ["de", "en"]) {
   const en = lang === "en";
-  notice[lang].meta = en ? "Provider identification for step2part GmbH." : "Anbieterkennzeichnung der step2part GmbH.";
-  notice[lang].lead = en ? "Provider identification for this website." : "Anbieterkennzeichnung dieser Website.";
   const mailLink = `<a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>`;
   const phoneLink = site.contactPhone
     ? `<br><a href="tel:${site.contactPhone.replace(/[^+0-9]/g, "")}">${esc(site.contactPhone)}</a>`
@@ -1493,21 +1490,27 @@ for (const lang of ["de", "en"]) {
   const provider = `${esc(site.companyName)}<br>${esc(site.street)}<br>${esc(site.postalCode)} ${esc(site.city)}<br>${en ? "Germany" : "Deutschland"}`;
   notice[lang].prose = [
     [en ? "Provider" : "Anbieter", provider],
-    [en ? "Managing director" : "Geschäftsführung", site.managingDirector],
+    [en ? "Managing director" : "Geschäftsführung", esc(site.managingDirector)],
     [en ? "Contact" : "Kontakt", mailLink + phoneLink],
-    [en ? "Commercial register" : "Handelsregister", site.registerCourt + ", " + site.registerNumber],
-    [en ? "VAT identification number" : "Umsatzsteuer-Identifikationsnummer", site.vatId]
+    [en ? "Commercial register" : "Handelsregister", esc(site.registerCourt + ", " + site.registerNumber)],
+    [en ? "VAT identification number under section 27a UStG" : "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG", esc(site.vatId)]
   ];
   privacy[lang].prose = en ? [
-    ["Provider and contact", `${provider}<br>${mailLink}`],
-    ["Email enquiry", "The form prepares an email draft. The user sends the message from their email application. Use synthetic information for preview tests."],
-    ["Files and analytics", "The staging preview disables online file submission. The application currently loads no analytics libraries or embedded maps."],
-    ["Hosting and handling of requests", "The operator will document hosting, the scope and retention of access logs, processing and deletion of messages, and the relevant contacts before launch."]
+    ["Controller and contact", `${provider}<br>${mailLink}${phoneLink}<br>Please use these contact details for questions about personal data or to exercise your rights.`],
+    ["Website delivery and security", "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, provides the hosting and content delivery network. When a page or file is requested, Netlify processes technical data such as the IP address, request time, requested address and response status. Browser information and the referring address may also be transmitted if the browser supplies them. We rely on Article 6(1)(f) GDPR for our legitimate interests in delivering the website, diagnosing faults and protecting the service against misuse. Netlify’s published terms specify 30 days of online retention and up to 13 months of archiving for CDN traffic and access logs. For security and abuse logs they specify 365 days online and up to six years in archival storage."],
+    ["Recipients and international transfers", `Netlify and its hosting subprocessors can process request data outside the European Economic Area, including in the United States. Netlify’s <a href="https://www.netlify.com/pdf/netlify-dpa.pdf">data processing terms</a> describe the transfer safeguards, including the EU–US Data Privacy Framework where it applies and the European Commission’s Standard Contractual Clauses for transfers covered by those clauses. Netlify lists its <a href="https://www.netlify.com/trust-center/">subprocessors and their locations</a>. You can use ${mailLink} to request information about the applicable safeguards and a copy of them.`],
+    ["Cookies, fonts and external links", "The static website uses no analytics or advertising cookies, visitor tracking scripts or embedded maps and social media widgets. Fonts are served with the website. Your browser may cache files to display the website efficiently. If you follow a link to a third-party website, that provider processes the visit under its own privacy terms."],
+    ["Enquiries by email or phone", "The enquiry form opens a draft in your email application. We receive the form details when you send that email. The Netlify website has no online upload service. When you contact us, we process the contact details and information you provide, including the subject, message and any attachments you send, to handle your enquiry and follow-up. Please provide the contact details and information needed for a reply. Arrange a suitable transfer method with us before sharing confidential drawings or models."],
+    ["Legal basis, recipients and retention for enquiries", "Article 6(1)(b) GDPR applies when you request steps before entering a contract with us or when processing is necessary to perform your contract. For other enquiries, including communications on behalf of an organisation, we rely on our legitimate interest in responding and maintaining business communications under Article 6(1)(f) GDPR. The staff responsible for your enquiry and the service providers used to transmit and operate email may receive the data. We keep it as long as needed for the enquiry and any resulting business relationship. Legal retention duties under Article 6(1)(c) GDPR or the need to establish, exercise or defend legal claims can require longer retention."],
+    ["Your rights", "Under the GDPR, you may request access to your personal data, rectification, erasure or restriction of processing and, where applicable, data portability. You may object to processing based on Article 6(1)(f) GDPR on grounds relating to your particular situation (Article 21 GDPR). You may also complain to a data protection supervisory authority. One option is the <a href=\"https://www.lfd.niedersachsen.de/beschwerde\">Lower Saxony data protection authority</a>."]
   ] : [
-    ["Anbieter und Kontakt", `${provider}<br>${mailLink}`],
-    ["Anfrage per E-Mail", "Das Formular bereitet einen E-Mail-Entwurf vor. Der Versand erfolgt durch den Nutzer im eigenen E-Mail-Programm. Verwenden Sie für Vorschautests synthetische Angaben."],
-    ["Dateien und Analyse", "Die Staging-Vorschau deaktiviert die Online-Dateiannahme. Die Anwendung lädt derzeit keine Analysebibliotheken und bindet keine Karten ein."],
-    ["Betrieb und Anfragebearbeitung", "Der Betreiber dokumentiert vor der Veröffentlichung das Hosting, Umfang und Aufbewahrung der Zugriffsprotokolle, Verarbeitung und Löschung von Nachrichten sowie die zuständigen Kontakte."]
+    ["Verantwortliche Stelle und Kontakt", `${provider}<br>${mailLink}${phoneLink}<br>Über diese Kontaktdaten erreichen Sie uns bei Fragen zum Datenschutz und zur Ausübung Ihrer Rechte.`],
+    ["Bereitstellung und Sicherheit der Website", "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, stellt das Hosting und das Auslieferungsnetz bereit. Beim Abruf einer Seite oder Datei verarbeitet Netlify technische Daten wie IP-Adresse, Zeitpunkt, angeforderte Adresse und Antwortstatus. Je nach Browser können auch dessen Kennung und die Adresse der verweisenden Seite übermittelt werden. Grundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unsere berechtigten Interessen sind die Auslieferung der Website, die Fehlerdiagnose und der Schutz vor Missbrauch. Netlifys veröffentlichte Bedingungen sehen für CDN-Verkehrs- und Zugriffsprotokolle 30 Tage Online-Speicherung und eine Archivierung bis zu 13 Monaten vor. Für Sicherheits- und Missbrauchsprotokolle nennen sie 365 Tage online und bis zu sechs Jahre im Archiv."],
+    ["Empfänger und Übermittlungen in Drittländer", `Netlify und seine Hosting-Unterauftragsverarbeiter können Zugriffsdaten auch außerhalb des Europäischen Wirtschaftsraums verarbeiten, unter anderem in den USA. Netlify beschreibt in seinen <a href="https://www.netlify.com/pdf/netlify-dpa.pdf">Bedingungen zur Auftragsverarbeitung</a> die Garantien für diese Übermittlungen, darunter das EU–US Data Privacy Framework, soweit es anwendbar ist, und die Standardvertragsklauseln der Europäischen Kommission für davon erfasste Übermittlungen. Netlify veröffentlicht eine Liste seiner <a href="https://www.netlify.com/trust-center/">Unterauftragsverarbeiter und ihrer Standorte</a>. Informationen zu den einschlägigen Garantien und eine Kopie können Sie über ${mailLink} anfragen.`],
+    ["Cookies, Schriften und externe Links", "Der statische Webauftritt setzt keine Analyse- oder Werbecookies und lädt keine Skripte zur Besucherverfolgung, eingebetteten Karten oder Social-Media-Plugins. Schriften werden mit der Website ausgeliefert. Ihr Browser kann Dateien zwischenspeichern, um die Website schneller anzuzeigen. Wenn Sie einem externen Link folgen, verarbeitet der jeweilige Anbieter den Besuch nach seinen eigenen Datenschutzhinweisen."],
+    ["Anfragen per E-Mail oder Telefon", "Das Anfrageformular öffnet einen Entwurf in Ihrem E-Mail-Programm. Die Angaben erreichen uns mit dem Versand der E-Mail. Die Netlify-Website bietet keinen Online-Dateiupload an. Wenn Sie uns kontaktieren, verarbeiten wir die von Ihnen mitgeteilten Kontaktdaten und Angaben, einschließlich Thema, Nachricht und etwaiger Anhänge, um Ihre Anfrage und Rückfragen zu bearbeiten. Bitte geben Sie die für eine Antwort erforderlichen Kontaktdaten und Informationen an. Stimmen Sie bei vertraulichen Zeichnungen oder Modellen vorab einen geeigneten Übertragungsweg mit uns ab."],
+    ["Rechtsgrundlage, Empfänger und Speicherdauer bei Anfragen", "Art. 6 Abs. 1 lit. b DSGVO gilt, wenn Sie vorvertragliche Maßnahmen anfragen oder die Verarbeitung zur Erfüllung Ihres Vertrags erforderlich ist. Bei sonstigen Anfragen, etwa wenn Sie für ein Unternehmen handeln, stützen wir die Verarbeitung auf unser berechtigtes Interesse an der Beantwortung und geschäftlichen Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Empfänger können die zuständigen Beschäftigten und die für die Übermittlung und den Betrieb von E-Mail eingesetzten Dienstleister sein. Wir speichern die Daten so lange, wie sie zur Bearbeitung der Anfrage und für eine daraus entstehende Geschäftsbeziehung erforderlich sind. Gesetzliche Aufbewahrungspflichten nach Art. 6 Abs. 1 lit. c DSGVO oder die Geltendmachung, Ausübung und Verteidigung von Rechtsansprüchen können eine längere Speicherung erfordern."],
+    ["Ihre Rechte", "Nach der DSGVO können Sie Auskunft über Ihre personenbezogenen Daten, deren Berichtigung, Löschung oder Einschränkung der Verarbeitung sowie gegebenenfalls Datenübertragbarkeit verlangen. Einer Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO können Sie aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO). Sie haben außerdem das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde, etwa beim <a href=\"https://www.lfd.niedersachsen.de/beschwerde\">Landesbeauftragten für den Datenschutz Niedersachsen</a>."]
   ];
 }
 pages.push(...legalPages);
@@ -1690,7 +1693,7 @@ function renderProse(data, lang) {
   return `<section class="section">
     <div class="container-narrow">
       <div class="prose reveal">
-        ${data.title === "Impressum" || data.title === "Legal Notice" ? "" : `<div class="form-note">${esc(t.noteLegal)}</div>`}
+        ${data.legalDraft ? `<div class="form-note">${esc(t.noteLegal)}</div>` : ""}
         ${sections}
       </div>
     </div>

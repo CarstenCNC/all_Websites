@@ -110,7 +110,7 @@ function aliasRoutes(routes) {
   return Object.entries(aliases).map(([source, id]) => [source, routes[source.startsWith('/en/') ? 'en' : 'de'].get(id)]);
 }
 
-function deploymentFiles(production, redirects) {
+function deploymentFiles(production, redirects, netlify) {
   const values = Object.entries(headers(production));
   const cache = 'public, max-age=3600, must-revalidate';
   const apacheRedirects = redirects.map(([source, target]) =>
@@ -118,7 +118,7 @@ function deploymentFiles(production, redirects) {
   return {
     _headers: '/*\n' + values.map(([key, value]) => `  ${key}: ${value}\n`).join('') +
       ['assets', 'css', 'js'].map(directory => `/${directory}/*\n  Cache-Control: ${cache}\n`).join(''),
-    _redirects: redirects.map(([source, target]) => `${source} ${target} 301`).join('\n') + '\n',
+    _redirects: redirects.map(([source, target]) => `${source} ${target} ${netlify ? '301!' : '301'}`).join('\n') + '\n',
     '.htaccess': 'Options -Indexes\nDirectoryIndex index.html\nErrorDocument 404 /404.html\n' +
       `<IfModule mod_alias.c>\n${apacheRedirects}\n</IfModule>\n<IfModule mod_headers.c>\n` +
       values.map(([key, value]) => `Header always set ${key} "${value}"\n`).join('') +
@@ -142,7 +142,11 @@ function notFound(lang) {
 </html>\n`;
 }
 
-function render(config, production) {
+function render(config, production, netlify = false) {
+  if (netlify && config.projectIntake) {
+    if (production) throw new Error('Netlify static hosting requires projectIntake to be disabled.');
+    config = { ...config, projectIntake: false };
+  }
   const origin = validateConfig(config, production);
   const { byId, routes } = createRoutes();
   const url = href => origin ? origin + href : '';
@@ -191,7 +195,7 @@ function render(config, production) {
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     sitemap.join('\n') + '\n</urlset>\n');
-  for (const [target, content] of Object.entries(deploymentFiles(production, aliasRoutes(routes)))) files.set(target, content);
+  for (const [target, content] of Object.entries(deploymentFiles(production, aliasRoutes(routes), netlify))) files.set(target, content);
   return files;
 }
 
@@ -224,13 +228,14 @@ function pack(files, target) {
 
 function main() {
   const production = process.argv.includes('--production');
+  const netlify = process.argv.includes('--netlify');
   const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
-  const files = render(config, production);
+  const files = render(config, production, netlify);
   if (!process.argv.includes('--check')) {
     const target = production ? 'dist' : 'dist-staging';
     pack(files, target);
     console.log(`Generated ${files.size} files plus assets in ${target}`);
-    if (!production) {
+    if (!production && !netlify) {
       const local = config.projectIntake ? render({ ...config, projectIntake: false }, false) : files;
       const preview = new Map();
       for (const [file, html] of local) {

@@ -2,7 +2,10 @@ const fs = require("fs");
 const path = require("path");
 const site = require("../site.config.json");
 const root = path.resolve(__dirname, "..");
+const netlify = process.argv.includes("--netlify");
+const preview = process.argv.includes("--preview");
 const errors = [];
+if (netlify && (preview || !process.argv.includes("--package"))) errors.push("Netlify release requires a production package.");
 for (const key of ["siteUrl", "companyName", "contactEmail", "street", "postalCode", "city", "managingDirector", "registerCourt", "registerNumber", "vatId"]) {
   if (!site[key] || /placeholder|example|\[|\]/i.test(site[key])) errors.push(`Missing confirmed configuration: ${key}`);
 }
@@ -11,7 +14,7 @@ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contactEmail)) errors.push("Invalid 
 for (const file of ["index.html", "en/index.html", "maschinenpark/index.html", "en/maschinenpark/index.html"]) {
   if (!fs.existsSync(path.join(root, file))) errors.push(`Missing deployment route: ${file}`);
 }
-if (!process.argv.includes("--preview")) {
+if (!preview) {
   if (!site.contactPhone || !/^\+[\d -]+$/.test(site.contactPhone)) errors.push("Missing confirmed configuration: contactPhone");
   if (!site.addressVerifiedOn || !site.addressSource) errors.push("Missing address confirmation");
   for (const key of ["companyDataApproved", "legalApproved", "privacyApproved", "hostingApproved"]) if (site[key] !== true) errors.push(`Production approval missing: ${key}`);
@@ -22,9 +25,9 @@ if (!process.argv.includes("--preview")) {
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 if (process.argv.includes("--package")) {
   const { isPublic } = require("./routes");
-  const preview = process.argv.includes("--preview");
-  const parent = path.join(root, "release");
+  const parent = path.join(fs.realpathSync(root), "release");
   fs.mkdirSync(parent, { recursive: true });
+  if (netlify && fs.realpathSync(parent) !== parent) throw new Error("Release directory must be inside the project.");
   const out = fs.mkdtempSync(path.join(parent, "site-"));
   function copy(source, target) {
     if (!isPublic(path.relative(root, source).split(path.sep).join("/"))) return;
@@ -39,5 +42,6 @@ if (process.argv.includes("--package")) {
     if (isPublic(name)) copy(path.join(root, name), path.join(out, name));
   }
   // Source data, tools, Git and legal approval config never enter the webroot.
-  console.log(`Complete DE/EN static package: ${out}`);
+  const destination = netlify ? require("./prepare-netlify-release").prepare(out) : out;
+  console.log(`Complete DE/EN static package: ${destination}`);
 } else console.log("Release configuration checks passed.");

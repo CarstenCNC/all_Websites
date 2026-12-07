@@ -1,10 +1,10 @@
 # Unternehmensdaten und Veröffentlichungsfreigaben
 
-Stand 6. Dezember 2026.
+Stand 7. Dezember 2026.
 
 ## Identität und Kontakt
 
-`site.config.json` enthält die Unternehmensstammdaten des Website-Projekts und das Freigabesignal für Produktion. Der vorhandene Datenstand trägt den Prüfvermerk 8. Oktober 2026.
+`site.config.json` enthält die Unternehmensstammdaten. Der Auftraggeber hat sie am 7. Dezember 2026 zur Veröffentlichung bestätigt.
 
 | Datenpunkt | Abgleich | Veröffentlichungsstatus |
 | --- | --- | --- |
@@ -41,5 +41,5 @@ Die Vorschau speist Kontakt, Standort, Impressum, Datenschutzentwurf, Footer und
 - Für Werkstoff-, Branchen- und Leistungsangaben prüft die technische Redaktion jede konkrete Aussage. Belege für Toleranzen, Liefermengen, branchenspezifische Zulassungen und Zertifikate gehören in den internen Datenbestand.
 - Partnerlogos aus der alten Website belegen die Darstellung auf dieser Website. Medienrechte, aktuelle Partnerbeziehung, Kundenzuordnung und Nennung einzelner Projekte sind je Verwendung freizugeben.
 - `assets/brand/` enthält das vorhandene Logo und Favicon. Originale Produktionsbilder brauchen erfasste Nutzungsrechte, Motivzuordnung und Alt-Texte in beiden Sprachen. Die generische Grafik `assets/hero-machining.png` besitzt im Repository keinen Beleg als Betriebsaufnahme.
-- `companyDataApproved`, `legalApproved`, `privacyApproved` und `hostingApproved` stehen in `site.config.json` auf `false`. Für die Produktion prüft das Projekt diese Werte im Release-Skript.
+- Der Auftraggeber hat die Veröffentlichung der statischen Website auf einer Netlify-Projektadresse beauftragt. Die vier Freigabewerte dokumentieren die betriebliche Freigabe dieser Fassung. Betriebskontakt ist Carsten Glaesener. Für Vertragsanfragen beschreibt die Website den individuellen Angebotsprozess. Die Datenschutzerklärung beschreibt die statische Netlify-Auslieferung und den E-Mail-Entwurf. [Netlify-Datenverarbeitungsbedingungen](https://www.netlify.com/pdf/netlify-dpa.pdf)
 - Die statische Pflege über Git bewahrt den Änderungsnachweis. Für Wissensartikel ist ein lokaler Editor verfügbar. Ein zentrales CMS mit Rollen, Freigaben, Medienrechten und Vorschau bleibt offen.

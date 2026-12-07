@@ -1,0 +1,37 @@
+[build]
+  command = "npm run preview:werk-core"
+  publish = "WERK-core/dist"
+  ignore = "node ./scripts/netlify-ignore.mjs 'WERK-core'"
+
+[build.environment]
+  NODE_VERSION = "24.22.1"
+
+[context.production]
+  command = "npm run build:werk-core"
+
+[[redirects]]
+  from = "/impressum.html"
+  to = "/impressum/"
+  status = 301
+
+[[redirects]]
+  from = "/datenschutz.html"
+  to = "/datenschutz/"
+  status = 301
+
+[[redirects]]
+  from = "/api"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

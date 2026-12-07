@@ -22,7 +22,11 @@ const evidence = { base, testedAt: new Date().toISOString(), contacts: [], onlin
     await page.locator("#email").fill("qa@example.invalid");
     await page.locator("#company").fill("QA Test");
     await page.locator("#message").fill("Aluminium & Stahl\nSTEP: 5 Stück");
-    await emailForm.locator('input[type="checkbox"]').check();
+    const privacyLink = emailForm.getByRole("link", {
+      name: prefix === "/" ? "Datenschutzhinweise zur Anfrage" : "Privacy information for your request"
+    });
+    assert.equal(await privacyLink.isVisible(), true);
+    assert.equal(await privacyLink.getAttribute("href"), "datenschutz.html");
     // Prevent opening an external mail client; no test data is sent.
     await page.evaluate(() => document.addEventListener("click", event => {
       if (event.target.closest('a[href^="mailto:"]')) event.preventDefault();

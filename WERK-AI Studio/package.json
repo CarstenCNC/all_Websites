@@ -6,6 +6,8 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "netlify:production": "node scripts/build.mjs --netlify --production",
+    "netlify:preview": "node scripts/build.mjs --netlify",
     "preview:file": "npm run build && node scripts/file-preview.mjs",
     "dev": "node scripts/dev.mjs",
     "start": "node server.mjs",

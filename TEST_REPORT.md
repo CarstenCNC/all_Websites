@@ -1,0 +1,40 @@
+# Lokaler Testbericht
+
+Durchgeführt am 6. Dezember 2026 unter Windows mit Node.js 24.22.1, npm 11.19.1 und Git. Sämtliche nachfolgenden Deploy- und Produktionsprüfungen sind **lokale Simulationen**. Die öffentliche DNS- und HTTPS-Bestandsaufnahme steht separat unter [ALL-INKL](DNS_SETUP_ALL_INKL.md).
+
+## Builds und Website-Tests
+
+Nachtrag vom 7. Dezember 2026 für step2part. Mit den bestätigten Unternehmensdaten, den neuen DE/EN-Rechtstexten und der betrieblichen Freigabe bestanden `npm run build:step2part`, `npm --prefix step2part test` und `npm --prefix step2part run validate:production`. Die Tabelle unten dokumentiert den vorherigen Testlauf vom 6. Dezember.
+
+`npm run check` endete mit Exit-Code 0. Alle sieben Vorschau-Builds und die Website-Tests liefen durch. Die Playwright-Suite von WERK-AI Player bestand 14 Tests mit der Netlify-Vorschau. Der bestehende Testmodus für das Produktionsartefakt bestand ebenfalls 14 Tests mit Testdaten. Die Studio-Suite prüfte zusätzlich den weiterhin separat betriebenen Node-Kontakt-Endpunkt.
+
+`npm run build` versuchte in einer isolierten Kopie jeden konfigurierten Produktionsbuild einzeln und endete erwartungsgemäß mit Exit-Code 1. In der Spalte **Testartefakt** steht die separate Prüfung mit lokalen Testdaten, die die jeweiligen Release-Bedingungen erfüllen.
+
+| Website | Vorschau / Tests | Produktion mit aktuellem Stand | Testartefakt |
+| --- | --- | --- | --- |
+| step2part | 66 HTML-Dateien im Netlify-Paket. Bestehende Maschinenpark-, Release-, HTTP- und Dashboard-Tests grün. | Freigaben für Unternehmensdaten, Recht, Datenschutz und Hosting fehlen. DE/EN Datenschutz und AGB im Entwurfsstatus. | 70 HTML-Dateien, 60 Sitemap-URLs auf `step2part.de`, Canonicals, hreflang, Organisationsdaten und wiederholter Paketaustausch geprüft. |
+| step2automation | Vorschau-Build grün. 78 Seitenvarianten, 2.508 Link-/Asset-Vorkommen, 7 Redirects, 6 Node-Tests. | Logo, Rechtstexte für DE/EN und Marken-, Rechts- und Datenschutzfreigaben fehlen. | 68 Sitemap-URLs mit Fixture-Domain. Erzwungene Netlify-Redirects und getrennte Intake-API geprüft. |
+| STEP2 Calc | 70 Sprachseiten, Metadaten, lokale Links, Vorschau- und Paketprüfung grün. | Origin, Kontakt, Betreiber, Vertretung, Rechtstexte und die erforderlichen Freigaben fehlen. | 70 Seiten mit Fixture-Domain, Sitemap, Canonicals, hreflang, JSON-LD und CSP geprüft. |
+| STEP2 Industries | 58 Vorschauseiten und 3 Node-Tests grün. | Origin, Kontakt, Betreiber, Vertretung, Rechtstexte und die erforderlichen Freigaben fehlen. | Den isolierten Produktionsbuild einschließlich aller erzeugten Seiten und Metadaten geprüft. |
+| WERK-CORE | 84 gerenderte Seiten und Release-/Routen-Suite grün. | Freigegebene Rechtstexte fehlen. | 84 Sitemap-URLs auf `www.werk-core.de` mit isolierten Rechtstext-Testdaten. |
+| WERK-AI Player | 30 vorgerenderte Routen und 14 Playwright-Tests gegen die Netlify-Vorschau grün. | Produktionsvariable `SITE_URL` fehlt. | 28 indexierbare URLs auf synthetischer Origin. Canonicals, hreflang und lokale Browsertests geprüft. |
+| WERK-AI Studio | 30 Sprachseiten, 2 Fehlerseiten und 4 Node-Tests grün. | Produktionsvariable `SITE_ORIGIN` fehlt. | 30 Sitemap-URLs auf synthetischer Origin. Lokalisierte SEO-Daten und statischer Kontaktstatus geprüft. |
+
+Der offizielle Netlify-Resolver `@netlify/config@25.8.1` löste offline sieben Package Directories in den Kontexten `production`, `deploy-preview` und `branch-deploy` auf. In allen 21 Fällen entsprachen Konfigurationsdatei, Build-Verzeichnis, Build- und Ignore-Befehle, Node-Version und Publish-Pfad der Matrix. Die sieben Vorschau-Webroots wurden zusätzlich auf Markenidentität, `noindex` in HTML und `_headers` sowie Ausschluss von Paketmanifest, Website-Freigabedatei, Tools und API-Quellen geprüft. step2part behält im Vorschauartefakt die eigene bestätigte Domain in der Sitemap und bewirbt die Sitemap nicht in `robots.txt`.
+
+## Git-Änderungserkennung
+
+`node --test scripts/netlify-ignore.test.mjs` verwendet temporäre Git-Commits und prüft die Netlify-Exit-Codes für jede Website.
+
+| Szenario | Lokal verifiziert |
+| --- | --- |
+| A/B · Änderung nur in step2part bzw. STEP2 Calc | Jeweils nur die zugehörige Website baut. |
+| C · Mehrere Website-Verzeichnisse zwischen zwei Commits geändert | Die zwei betroffenen Websites bauen. |
+| D · Änderung einer gemeinsamen Komponente | In der Git-Fixture bauen genau die zwei eingetragenen Verbraucher. |
+| E · Zentrales Build-Skript, Root-Lockfile, lokales Player-Lockfile | Die ersten beiden betreffen alle. Das lokale Lockfile betrifft den Player. |
+| F · Reine Dokumentation bzw. nicht ausgelieferte QA-Dateien | Alle überspringen. |
+| G · Erstdeploy-Simulation, cacheloser Retry, fehlende/ungültige Referenzen, umgeschriebener Verlauf | Alle bauen vorsorglich. |
+| Umbenennung zwischen Website-Verzeichnissen | Quell- und Zielprojekt bauen. |
+| Produktionsbuild stoppt mit fehlender Freigabe | Root-Befehl meldet Exit-Code 1 und prüft trotzdem die weiteren Websites. |
+
+Die kontoseitige GitHub-Verknüpfung, Netlify-CDN-Auslieferung, echte Build- und Skip-Ereignisse, Rollbacks sowie benutzerdefinierte Domains und TLS werden beim Einrichten der Netlify-Projekte abgenommen. [Deployment-Schritte](DEPLOYMENT.md)

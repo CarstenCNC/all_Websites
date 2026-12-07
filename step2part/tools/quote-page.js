@@ -78,8 +78,7 @@ function renderContact(lang) {
           </div>
           <div class="field"><label for="topic">${t("Thema", "Topic")}</label><select id="topic" name="topic"><option value="cnc">${t("CNC-Bauteil / Angebot", "CNC part / quote")}</option><option value="automation">${t("Automatisierungsprojekt", "Automation project")}</option><option value="aerospace">${t("Luftfahrt / Inspektion", "Aerospace / inspection")}</option><option value="software">${t("Software / Digitalisierung", "Software / digital process")}</option></select></div>
           <div class="field"><label for="message">${t("Nachricht", "Message")} <span class="req">*</span></label><textarea id="message" name="message" required placeholder="${t("Bauteil, Werkstoff, Stückzahl, Zieltermin und Qualitätsanforderungen", "Part, material, quantity, target date and quality requirements")}"></textarea></div>
-          <label class="checkbox"><input type="checkbox" required> <span>${t("Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.", "I agree that my data may be used to process this request.")}</span></label>
-          <p class="field-hint"><a href="datenschutz.html">${t("Datenschutzhinweise", "Privacy information")}</a></p>
+          <p class="field-hint"><a href="datenschutz.html">${t("Datenschutzhinweise zur Anfrage", "Privacy information for your request")}</a></p>
           <div class="actions"><button class="btn" type="submit">${t("Anfrage per E-Mail öffnen", "Open email request")} <span class="arw">→</span></button></div>
           <p class="small">${t("Ihr E-Mail-Programm öffnet einen Entwurf. Vereinbaren Sie für vertrauliche Bauteildaten vorab einen geeigneten Übertragungsweg.", "Your email app opens a draft. Arrange a suitable transfer method before sharing confidential part data.")}</p>
         </form>

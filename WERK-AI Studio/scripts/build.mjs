@@ -23,7 +23,7 @@ export function readSettings(env = process.env) {
   return { siteOrigin, indexable };
 }
 
-export async function build({ output = projectOutput, ...settings } = readSettings()) {
+export async function build({ output = projectOutput, netlify = false, ...settings } = readSettings()) {
   if (output.href === projectOutput.href) {
     const expected = join(await realpath(root), 'dist');
     let existing;
@@ -56,13 +56,30 @@ export async function build({ output = projectOutput, ...settings } = readSettin
     <xhtml:link rel="alternate" hreflang="en" href="${mapOrigin}${href('en', slug)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${mapOrigin}${href('de', slug)}"/>
   </url>`)).join('\n');
-  await Promise.all([
-    writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`),
-    writeFile(new URL('robots.txt', output), settings.indexable
-      ? `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${mapOrigin}/sitemap.xml\n`
-      : 'User-agent: *\nDisallow: /\n'),
-  ]);
+  if (!netlify || settings.indexable) {
+    await writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`);
+  }
+  await writeFile(new URL('robots.txt', output), settings.indexable
+    ? `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${mapOrigin}/sitemap.xml\n`
+    : 'User-agent: *\nDisallow: /\n');
+  if (netlify) {
+    const header = settings.indexable ? 'Strict-Transport-Security: max-age=31536000' : 'X-Robots-Tag: noindex, nofollow';
+    await writeFile(new URL('_headers', output), `/*\n  ${header}\n`);
+  }
   console.log(`Built ${routes.length * 2} localized pages and 2 error pages in ${fileURLToPath(output)}`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await build();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const netlify = process.argv.includes('--netlify');
+  if (netlify) {
+    const production = process.argv.includes('--production');
+    const siteOrigin = production ? process.env.SITE_ORIGIN : undefined;
+    if (production && (!siteOrigin || /(?:^|\.)netlify\.app\.?$/i.test(new URL(siteOrigin).hostname))) {
+      throw new Error('Netlify production requires SITE_ORIGIN with the approved public HTTPS domain.');
+    }
+    const settings = readSettings({ SITE_ORIGIN: siteOrigin, SITE_INDEXABLE: String(production) });
+    await build({ ...settings, netlify, contactAvailable: false });
+  } else {
+    await build();
+  }
+}
