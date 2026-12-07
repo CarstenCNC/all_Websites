@@ -243,7 +243,7 @@ figure { margin: 0; }
 }
 
 .card-grid:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.brand-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.brand-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; background: transparent; padding: 0; }
 .brand-grid + .content-grid { margin-block-start: clamp(2.4rem, 5vw, 4rem); }
 
 .card, .brand-card {
@@ -268,9 +268,10 @@ a.card:hover :is(h2,h3), a.brand-card:hover :is(h2,h3) { text-decoration: underl
 .card-more { margin-block-start: auto; padding-block-start: .35rem; color: var(--brand-accent-strong); font-size: .875rem; font-weight: 650; }
 a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22em; }
 .brand-card {
-  min-height: 12.25rem;
-  padding: clamp(1rem, 1.8vw, 1.65rem);
-  border-block-start: .2rem solid var(--portfolio-accent, var(--brand-primary));
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--border);
 }
 
 .brand-step2part { --portfolio-accent: #96dd55; }
@@ -278,10 +279,22 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
 .brand-step2calc { --portfolio-accent: #2347d7; }
 .brand-step2elox { --portfolio-accent: #c55a11; }
 .brand-werk-core { --portfolio-accent: #0e7490; }
-.brand-logo { align-self: flex-start; width: 8rem; max-width: 100%; height: 2.25rem; object-fit: contain; object-position: left center; }
-.brand-card h3:first-child { margin-block-start: 3.1rem; }
+.brand-media {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  padding: .8rem;
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--portfolio-accent);
+}
+.brand-media span { white-space: nowrap; letter-spacing: -.055em; }
+.brand-logo { width: 8rem; height: 2.7rem; object-fit: contain; }
+.brand-with-icon { display: flex; align-items: center; gap: .4rem; }
+.brand-details { flex: 1; display: flex; flex-direction: column; gap: .65rem; padding: clamp(.85rem, 1.55vw, 1.4rem); }
+.brand-arrow { align-self: end; margin-top: auto; font-size: 1.2rem; line-height: 1; color: var(--brand-accent-strong); }
+.brand-card:is(:hover, :focus-visible) .brand-status { text-decoration: underline; text-underline-offset: .2em; }
 .brand-card p { font-size: .92rem; }
-.brand-status { margin-block-start: auto; color: var(--text-primary); font-size: .875rem; font-weight: 630; }
+.brand-status { color: var(--text-primary); font-weight: 650; }
 .value-chain {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -468,7 +481,6 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
   .hero-actions .button { width: 100%; }
   .card-grid, .card-grid:has(> :last-child:nth-child(2)), .brand-grid, .value-chain { grid-template-columns: minmax(0, 1fr); }
   .card, .brand-card { min-height: auto; }
-  .brand-card h3:first-child { margin-block-start: 0; }
   .footer-grid { gap: 1.25rem; }
 }
 

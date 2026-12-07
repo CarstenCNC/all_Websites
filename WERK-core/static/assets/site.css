@@ -93,6 +93,13 @@ figcaption { margin-top: .65rem; font-size: .8rem; color: var(--muted); }
 .card p { overflow-wrap: anywhere; }
 .card:hover { border-color: var(--teal); color: var(--teal-dark); }
 .card:hover h3 { text-decoration: underline; }
+.department-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); text-decoration: none; }
+.department-visual { display: grid; place-items: center; min-height: 6rem; color: var(--teal); background: #e3f0ec; border-bottom: 1px solid var(--line); }
+.department-copy { padding: clamp(1rem, 2vw, 1.4rem); }
+.department-copy h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .55rem; }
+.department-copy h3 span { color: var(--teal); }
+.department-copy p { margin-top: .55rem; color: var(--muted); font-size: .94rem; }
+.department-card:is(:hover, :focus-visible) { border-color: var(--teal); color: var(--teal-dark); box-shadow: 0 3px 12px #163b3710; }
 .arrow { color: var(--teal); font-size: 1.3em; font-weight: 650; line-height: 1; }
 .button .arrow { color: currentColor; }
 .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }

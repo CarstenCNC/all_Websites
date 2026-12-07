@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
   <title id="title">Automation robot cell visual</title>
   <desc id="desc">A schematic industrial robot cell with CNC machine, robot arm, vision camera and data links.</desc>
+  <view id="robotics" viewBox="800 0 280 150"/>
+  <view id="special-machines" viewBox="1120 0 280 150"/>
+  <view id="engineering" viewBox="1440 0 280 150"/>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#101315"/>
@@ -26,6 +29,7 @@
   </g>
 
   <g transform="translate(110 122)" stroke-linecap="square" stroke-linejoin="miter">
+    <g id="arm">
     <circle cx="130" cy="218" r="27" fill="#252d31" stroke="#96dd55" stroke-width="4"/>
     <path d="M130 192v-76" stroke="#d46d21" stroke-width="18"/>
     <circle cx="130" cy="112" r="22" fill="#252d31" stroke="#d46d21" stroke-width="4"/>
@@ -34,6 +38,7 @@
     <path d="M239 58l70 48" stroke="#d46d21" stroke-width="14"/>
     <path d="M311 107l34 2" stroke="#96dd55" stroke-width="7"/>
     <path d="M88 244h92" stroke="#d8dee1" stroke-width="12"/>
+    </g>
     <text x="56" y="292" fill="#d4dcdf" font-family="IBM Plex Mono, Consolas, monospace" font-size="13">INDUSTRIAL ROBOT</text>
   </g>
 
@@ -50,5 +55,36 @@
     <text x="80" y="382">GRIPPER / PART FLOW</text>
     <text x="300" y="382">PLC / SAFETY</text>
     <text x="492" y="382">CNC / SOFTWARE DATA</text>
+  </g>
+  <!-- Detail views for the service cards. The unfragmented image remains the full cell. -->
+  <g transform="translate(800 0)">
+    <path d="M43 125h194" stroke="#b4bfc0" stroke-width="2"/>
+    <path d="M85 65q35-40 95-30" fill="none" stroke="#9eaaa9" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <use href="#arm" transform="translate(50 13) scale(.45)"/>
+  </g>
+  <g transform="translate(1120 0)" stroke="#4b595c" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M38 125h204" stroke="#b4bfc0" stroke-width="2"/>
+    <path d="M58 120V34h163v86h-11V47H69v73Z" fill="#d5dddc"/>
+    <path d="M69 51h141" stroke="#939fa0"/>
+    <path d="M58 116h163v9H58z" fill="#849495"/>
+    <path d="M118 36h27v24h-27z" fill="#e1a26d"/>
+    <path d="M126 60h11v18h-11z" fill="#939fa0"/>
+    <path d="M125 78v8l4 4m9-12v8l-4 4" fill="none"/>
+    <path d="M86 109h107v7H86z" fill="#b5bfbe"/>
+    <path d="M114 109v-9h35v9" fill="#839c7b"/>
+    <path d="M195 57h22v27h-22z" fill="#d5dddc"/>
+    <path d="M200 63h12v10h-12z" fill="#4b595c"/>
+  </g>
+  <g transform="translate(1440 0)" stroke="#4b595c" stroke-width="2.5" fill="none" stroke-linejoin="round">
+    <path d="M75 63v38h37m59 0h35V63" stroke="#a45b28" stroke-dasharray="4 4"/>
+    <rect x="49" y="33" width="51" height="28" rx="3" fill="#d5dddc"/>
+    <circle cx="87" cy="47" r="6" fill="#839c7b"/>
+    <path d="M56 42h15m-15 7h15" stroke="#869394"/>
+    <rect x="184" y="32" width="42" height="30" rx="2" fill="#d5dddc"/>
+    <path d="M190 38h30v14h-30z" fill="#4b595c"/>
+    <path d="M195 46h5l3-4 4 6 3-3h5" stroke="#a5cb91" stroke-width="1.5"/>
+    <rect x="109" y="81" width="64" height="39" rx="2" fill="#d5dddc"/>
+    <path d="M117 88h13v23h-13z" fill="#e1a26d"/>
+    <path d="M137 88v22m7-22v22m7-22v22m7-22v22m7-22v22" stroke="#869394"/>
   </g>
 </svg>

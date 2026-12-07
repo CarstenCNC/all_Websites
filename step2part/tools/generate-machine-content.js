@@ -144,9 +144,9 @@ const copy = {
     roboticsTitle: "Robotik",
     roboticsLead: "Für Automatisierungsaufgaben prüfen wir Reichweite, Bauteilgewicht, Greifer und Einbindung in den Prozess.",
     position: "Bestand",
-    graphicLabel: "Grafische Bestandsdarstellung – kein Maschinenfoto",
-    verified: "Bestätigte Angabe",
-    inquiryManufacturing: "Bauteil für diese Maschine anfragen",
+    graphicLabel: "Bauartillustration",
+    details: "Hinweise zum Einsatz",
+    inquiryManufacturing: "Bauteil anfragen",
     inquiryAutomation: "Automatisierungsprojekt anfragen",
     permalink: "Direktlink zu diesem Bestandseintrag",
     serviceHeading: "Verbindung zu unseren Leistungen",
@@ -203,9 +203,9 @@ const copy = {
     roboticsTitle: "Robotics",
     roboticsLead: "For automation projects, we assess reach, part weight, grippers and integration into the production process.",
     position: "Inventory",
-    graphicLabel: "Graphic inventory representation – not a machine photo",
-    verified: "Confirmed detail",
-    inquiryManufacturing: "Request a part for this machine",
+    graphicLabel: "Machine type illustration",
+    details: "Application notes",
+    inquiryManufacturing: "Enquire about a part",
     inquiryAutomation: "Request an automation project",
     permalink: "Direct link to this inventory entry",
     serviceHeading: "Connected to our services",
@@ -225,29 +225,38 @@ const copy = {
   }
 };
 
-function renderVisual(machine, t, total, compact) {
+const illustrations = {
+  milling: { file: "mill", de: "Bauart einer CNC-Fräsmaschine", en: "Typical CNC milling machine" },
+  turning: { file: "lathe", de: "Bauart einer CNC-Drehmaschine", en: "Typical CNC lathe" },
+  "industrial-robotics": { file: "robot", de: "Bauart eines Industrieroboters", en: "Typical industrial robot" }
+};
+
+function renderVisual(machine, t, compact) {
   if (machine.image.src && machine.image.rightsStatus === "cleared") {
     const alt = machine.image.alt?.[t.lang] || machine.publicName;
     const srcset = machine.image.srcset ? ` srcset="${esc(machine.image.srcset)}"` : "";
-    return `<figure class="machine-photo${compact ? " machine-photo--compact" : ""}"><img src="${esc(machine.image.src)}"${srcset} sizes="${compact ? "(min-width: 960px) 25vw, 92vw" : "(min-width: 760px) 50vw, 92vw"}" loading="lazy" decoding="async" alt="${esc(alt)}"><figcaption>${esc(machine.image.credit || "step2part")}</figcaption></figure>`;
+    return `<figure class="machine-photo${compact ? " machine-photo--compact" : ""}"><img src="${esc(machine.image.src)}"${srcset} sizes="${compact ? "(min-width: 680px) 33vw, 94vw" : "(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 94vw"}" loading="lazy" decoding="async" alt="${esc(alt)}"><figcaption>${esc(machine.image.credit || "step2part")}</figcaption></figure>`;
   }
-  const shortModel = machine.model.replace(/^KUKA\s+/, "");
-  return `<div class="machine-visual${compact ? " machine-visual--compact" : ""}" role="img" aria-label="${esc(t.graphicLabel)}: ${esc(displayName(machine, t.lang))}">
-    <span class="machine-visual__type">${machine.category === "robotics" ? "ROBOTICS" : "CNC"}</span>
-    <span class="machine-visual__model">${esc(shortModel)}</span>
-    <span class="machine-visual__index">${String(machine.position).padStart(2, "0")} / ${total}</span>
-    <span class="machine-visual__caption">${esc(t.graphicLabel)}</span>
-  </div>`;
+  const illustration = illustrations[machine.processes[0]];
+  if (!illustration) return "";
+  const assetBase = t.lang === "en" ? "../assets/" : "assets/";
+  return `<figure class="machine-illustration">
+    <img src="${assetBase}machine-types/${illustration.file}.webp" width="840" height="560" loading="lazy" decoding="async" alt="${esc(illustration[t.lang])}">
+    <figcaption>${esc(t.graphicLabel)}</figcaption>
+  </figure>`;
 }
 
 function renderVerified(machine, t, compact) {
   const en = t.lang === "en";
   const config = publicConfiguration(machine);
   const dimensions = (value, positions) => value && positions.map((position) => value[position]).join(" × ") + " mm";
-  const facts = compact ? [] : [
+  const facts = [
     [en ? "Manufacturer" : "Hersteller", machine.manufacturer],
-    [t.process, machine.processes.map((process) => processes[process][t.lang]).join(", ") || null],
-    [t.axisCount, config.axes],
+    [en ? "Process" : "Verfahren", machine.processes.map((process) => processes[process][t.lang]).join(", ") || null],
+    [t.axisCount, config.axes]
+  ];
+  if (!compact) facts.push(
+    [t.statusLabel, statuses[machine.inventoryStatus][t.lang]],
     [en ? "Control" : "Steuerung", config.control?.[t.lang]],
     [en ? "Travel X/Y/Z" : "Verfahrwege X/Y/Z", dimensions(config.travelMm, axes)],
     [en ? "Table X/Y" : "Tisch X/Y", dimensions(config.tableMm, ["x", "y"])],
@@ -257,7 +266,7 @@ function renderVerified(machine, t, compact) {
     [en ? "Tool magazine slots" : "Werkzeugmagazinplätze", config.toolMagazineSlots],
     [en ? "Automation" : "Automatisierung", config.automation?.[t.lang]],
     [en ? "Availability" : "Verfügbarkeit", config.availability?.[t.lang]]
-  ];
+  );
   machine.verifiedTechnicalData.forEach((fact) => facts.push([fact.label[t.lang], fact.value[t.lang]]));
   const confirmedFacts = facts.filter(([, value]) => value != null);
   if (!confirmedFacts.length) return "";
@@ -266,23 +275,24 @@ function renderVerified(machine, t, compact) {
   </dl>`;
 }
 
-function renderMachine(machine, t, total, compact = false) {
+function renderMachine(machine, t, compact = false) {
   const inquiryLabel = machine.inquiryType === "automation" ? t.inquiryAutomation : t.inquiryManufacturing;
   const topic = machine.inquiryType === "automation" ? "automation" : "manufacturing";
   const config = publicConfiguration(machine);
   const dimensions = config.workingEnvelopeMm ? axes.map((axis) => ` data-size-${axis}="${config.workingEnvelopeMm[axis]}"`).join("") : "";
   const constraints = compact ? "" : ` data-processes="${esc(machine.processes.join(" "))}"${config.axes ? ` data-axes="${config.axes}"` : ""}${dimensions}`;
+  const name = esc(displayName(machine, t.lang));
+  const detailUrl = `maschinenpark/#${esc(machine.id)}`;
   return `<article class="machine-card${compact ? " machine-card--compact" : ""}" id="${esc(machine.id)}" data-machine-card data-category="${esc(machine.category)}"${constraints}>
-    ${renderVisual(machine, t, total, compact)}
+    ${renderVisual(machine, t, compact)}
     <div class="machine-card__body">
-      <div class="machine-card__meta"><span>${esc(t.position)} ${String(machine.position).padStart(2, "0")}</span><a href="maschinenpark/#${esc(machine.id)}" aria-label="${esc(t.permalink)}">#</a></div>
-      <h3>${esc(displayName(machine, t.lang))}</h3>${compact ? "" : `
-      <p class="machine-card__status"><strong>${esc(t.statusLabel)}:</strong> ${esc(statuses[machine.inventoryStatus][t.lang])}</p>`}
-      <p>${esc(machine.description[t.lang])}</p>
-${renderVerified(machine, t, compact)}
-${compact
-        ? `<a class="link" href="maschinenpark/#${esc(machine.id)}">${t.lang === "de" ? "Bestandseintrag ansehen" : "View inventory entry"} <span class="arw">→</span></a>`
-        : `<a class="btn btn-secondary btn-sm" href="kontakt.html?maschine=${encodeURIComponent(machine.id)}&amp;thema=${topic}#anfrageformular">${esc(inquiryLabel)} <span class="arw">→</span></a>`}
+      <div class="machine-card__meta">${esc(t.position)} ${String(machine.position).padStart(2, "0")}</div>
+      <h3>${compact ? name : `<a href="${detailUrl}" aria-label="${esc(t.permalink)} · ${name}">${name}</a>`}</h3>
+      ${renderVerified(machine, t, compact)}${compact ? "" : `
+      <details class="machine-notes"><summary>${esc(t.details)}</summary><p>${esc(machine.description[t.lang])}</p></details>`}
+      <div class="machine-card__action">${compact
+        ? `<a class="machine-card__link" href="${detailUrl}" aria-label="${t.lang === "de" ? "Im Maschinenpark ansehen" : "View in machine park"} · ${name}">${t.lang === "de" ? "Im Maschinenpark ansehen" : "View in machine park"} <span aria-hidden="true">→</span></a>`
+        : `<a class="machine-card__link" href="kontakt.html?maschine=${encodeURIComponent(machine.id)}&amp;thema=${topic}#anfrageformular" aria-label="${esc(inquiryLabel)} · ${name}">${esc(inquiryLabel)} <span aria-hidden="true">→</span></a>`}</div>
     </div>
   </article>`;
 }
@@ -400,12 +410,12 @@ ${renderSchema([...manufacturing, ...robotics], t)}
 
       <section class="machine-group" data-machine-group="manufacturing" aria-labelledby="fertigungsmaschinen-heading"${manufacturing.length ? "" : " hidden"}>
         <div class="section-head reveal"><h2 id="fertigungsmaschinen-heading">${esc(t.manufacturingTitle)}</h2><p class="lead">${esc(t.manufacturingLead)}</p></div>
-        <div class="machine-grid">${manufacturing.map((machine) => renderMachine(machine, t, total)).join("\n")}</div>
+        <div class="machine-grid">${manufacturing.map((machine) => renderMachine(machine, t)).join("\n")}</div>
       </section>
 
       <section class="machine-group" data-machine-group="robotics" aria-labelledby="robotik-heading"${robotics.length ? "" : " hidden"}>
         <div class="section-head reveal"><h2 id="robotik-heading">${esc(t.roboticsTitle)}</h2><p class="lead">${esc(t.roboticsLead)}</p></div>
-        <div class="machine-grid">${robotics.map((machine) => renderMachine(machine, t, total)).join("\n")}</div>
+        <div class="machine-grid">${robotics.map((machine) => renderMachine(machine, t)).join("\n")}</div>
       </section>
     </div>
   </section>
@@ -449,7 +459,7 @@ function replaceMarked(source, marker, content, fallbackPattern) {
 
 function renderHomePreview(data, lang) {
   const t = copy[lang];
-  const featured = ["cnc-dmu-75-monoblock-01", "cnc-hermle-c800u-01", "cnc-spinner-pd-400-loader-01", "robot-kuka-kr210-ultra-01"];
+  const featured = ["cnc-dmu-75-monoblock-01", "cnc-spinner-pd-400-loader-01", "robot-kuka-kr210-ultra-01"];
   const selected = featured.map((id) => data.machines.find((machine) => machine.id === id)).filter(Boolean);
   const title = lang === "de" ? "Einblick in unseren Maschinenpark" : "A look inside our machine park";
   const lead = lang === "de"
@@ -457,10 +467,10 @@ function renderHomePreview(data, lang) {
     : "Selected equipment for CNC production and industrial robotics. Browse the full machine park for individual listings and enquiry links.";
   const label = lang === "de" ? "Ausstattung" : "Equipment";
   const button = lang === "de" ? "Gesamten Maschinenpark ansehen" : "View the complete machine park";
-  return `<section class="section machine-preview">
+  return `<section class="section machine-preview" id="maschinenpark">
     <div class="container">
       <div class="machine-preview__head reveal"><div class="section-head"><span class="eyebrow">${esc(label)}</span><h2>${esc(title)}</h2><p class="lead">${esc(lead)}</p></div><a class="btn btn-secondary" href="maschinenpark/">${esc(button)} <span class="arw">→</span></a></div>
-      <div class="machine-preview-grid">${selected.map((machine) => renderMachine(machine, t, data.machines.length, true)).join("\n")}</div>
+      <div class="machine-preview-grid">${selected.map((machine) => renderMachine(machine, t, true)).join("\n")}</div>
     </div>
   </section>`;
 }

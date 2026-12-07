@@ -123,8 +123,10 @@
     </div>
     <div class="environment-grid">
       @for (option of environments; track option.icon) {
-        <article><span class="icon-tile"><werk-icon [name]="option.icon" /></span>
-          <h3>{{ copy(option.title) }}</h3><p>{{ copy(option.text) }}</p></article>
+        <article>
+          <div class="environment-visual"><werk-icon [name]="option.icon" /></div>
+          <div class="environment-copy"><h3>{{ copy(option.title) }}</h3><p>{{ copy(option.text) }}</p></div>
+        </article>
       }
     </div>
     <a class="text-link" [href]="url('privacy')">{{ t('Wie Daten verarbeitet werden', 'See how data is processed') }}<werk-icon name="arrow" /></a>
