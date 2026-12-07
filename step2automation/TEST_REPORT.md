@@ -1,6 +1,6 @@
 # Testbericht
 
-Abnahme am 6. Dezember 2026 auf dem lokalen Staging unter http://127.0.0.1:4176/. Der Produktionsbuild wurde mit isolierten synthetischen Freigabedaten geprüft. Die echte Produktionskonfiguration bleibt gesperrt.
+Die folgenden Ergebnisse stammen vom 6. Dezember 2026 aus dem lokalen Staging unter http://127.0.0.1:4176/ und einem Produktionsbuild mit synthetischen Freigabedaten. Die Ergebnisse für die Netlify-Veröffentlichung werden im [zentralen Testbericht](../TEST_REPORT.md) geführt.
 
 ## Automatisierte Ergebnisse
 

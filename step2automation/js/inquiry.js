@@ -112,7 +112,6 @@
   const locale = document.documentElement.lang === 'de' ? 'de-DE' : 'en-GB';
   const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
-  economy.querySelector('button').disabled = false;
   economy.addEventListener('input', () => { output.textContent = ''; });
   economy.addEventListener('submit', event => {
     event.preventDefault();
@@ -124,4 +123,5 @@
       : economy.dataset.unprofitable;
     output.textContent = economy.dataset.annual + ': ' + euro.format(annual) + '. ' + payoff;
   });
+  economy.querySelectorAll('input, button').forEach(control => { control.disabled = false; });
 })();

@@ -9,6 +9,7 @@ const words = {
     preview: 'Lokale Testvorschau. Verwenden Sie ausschließlich erfundene Testdaten und Testdateien.',
     disabled: 'Die Online-Anfrage ist derzeit nicht freigeschaltet.',
     email: 'Automatisierungsprojekt per E-Mail anfragen',
+    offer: 'Sobald die Anforderungen gemeinsam geklärt sind, erstellen wir ein individuelles Angebot. Mit Ihrer Anfrage erteilen Sie keinen Auftrag.',
     wait: 'Anfragedienst wird geprüft …',
     unavailable: 'Der Anfragedienst ist derzeit nicht erreichbar. Laden Sie die Seite später erneut.',
     ready: 'Anfragedienst verfügbar.',
@@ -30,6 +31,7 @@ const words = {
     noscript: 'Die Online-Anfrage benötigt JavaScript für Upload und Übertragungsstatus.',
     economics: 'Wirtschaftlichkeit abschätzen',
     economyIntro: 'Vergleichen Sie ein volles Betriebsjahr mit Ihren eigenen Annahmen. Das Modell liefert eine einfache, undiskontierte Amortisationsschätzung. Es berücksichtigt keine Anlaufkurve, Finanzierung oder Steuern.',
+    economyNoScript: 'Aktivieren Sie JavaScript, um die Schätzung im Browser zu berechnen.',
     economyFields: ['Einmalige Investition (€)', 'Betriebstage pro Jahr', 'Schichten pro Tag', 'Eingesparte Personalstunden pro Schicht', 'Personalkosten pro Stunde (€)', 'Zusätzliche produktive Maschinenstunden pro Schicht', 'Deckungsbeitrag je zusätzlicher Maschinenstunde (€)', 'Zusätzliche laufende Kosten pro Jahr (€)'],
     formula: 'Der jährliche Nettoeffekt ergibt sich aus dem Personal- und Maschinenbeitrag pro Schicht, multipliziert mit den Jahresschichten, abzüglich zusätzlicher Betriebskosten. Setzen Sie einen Beitrag auf null, wenn er bereits im anderen enthalten ist.',
     calculate: 'Schätzung berechnen',
@@ -46,6 +48,7 @@ const words = {
     preview: 'Local test preview. Use fictional contact information and test files only.',
     disabled: 'The online inquiry service is currently disabled.',
     email: 'Email us about your automation project',
+    offer: 'Once we have clarified the project requirements with you, we prepare an individual quote. Sending an inquiry does not place an order.',
     wait: 'Checking the inquiry service …',
     unavailable: 'The inquiry service is unavailable. Try reloading this page later.',
     ready: 'Inquiry service available.',
@@ -67,6 +70,7 @@ const words = {
     noscript: 'Online inquiries require JavaScript to upload files and display submission status.',
     economics: 'Estimate project economics',
     economyIntro: 'Compare a full operating year using your own assumptions. This is a simple, undiscounted payback estimate. It excludes ramp-up, financing and taxes.',
+    economyNoScript: 'Enable JavaScript to calculate the estimate in your browser.',
     economyFields: ['Up-front investment (€)', 'Operating days per year', 'Shifts per day', 'Labour hours saved per shift', 'Labour cost per hour (€)', 'Additional productive machine hours per shift', 'Contribution per additional machine hour (€)', 'Additional operating costs per year (€)'],
     formula: 'Annual net benefit equals the per-shift labour and machine contribution times annual shifts, less additional operating costs. Set either contribution to zero if the other already includes it.',
     calculate: 'Calculate estimate',
@@ -108,6 +112,7 @@ function inquiry({ lang, route, config, production }) {
   const statuses = ['unavailable', 'ready', 'pending', 'success', 'synthetic', 'invalid', 'files', 'conflict', 'failed'];
   return `<div class="container form-layout">
   <header class="page-heading"><h1>${t.title}</h1><p class="lead">${enabled ? t.intro : t.emailIntro}</p></header>
+  <p>${t.offer}</p>
   ${!production && enabled ? `<p class="notice">${t.preview}</p>` : ''}
   ${enabled ? `<form id="project-request" method="post" action="/api/project-request" enctype="multipart/form-data" autocomplete="off" ${statuses.map(key => `data-${key}="${escape(t[key])}"`).join(' ')}>
     <input type="hidden" name="language" value="${lang}">
@@ -126,8 +131,9 @@ function inquiry({ lang, route, config, production }) {
     <summary>${t.economics}</summary>
     <p>${t.economyIntro}</p>
     <p>${t.formula}</p>
+    <noscript><p class="notice">${t.economyNoScript}</p></noscript>
     <form id="economy-form" data-annual="${t.annual}" data-payback="${t.payback}" data-years="${t.years}" data-unprofitable="${t.unprofitable}">
-      <div class="field-grid">${numbers.map(([id,min,max,step], i) => `<div class="field"><label for="eco-${id}">${t.economyFields[i]}</label><input type="number" id="eco-${id}" name="${id}" min="${min}" max="${max}" step="${step}" required${min === 0 ? ' value="0"' : ''}></div>`).join('')}</div>
+      <div class="field-grid">${numbers.map(([id,min,max,step], i) => `<div class="field"><label for="eco-${id}">${t.economyFields[i]}</label><input type="number" id="eco-${id}" name="${id}" min="${min}" max="${max}" step="${step}" required disabled${min === 0 ? ' value="0"' : ''}></div>`).join('')}</div>
       <button class="btn btn-secondary" type="submit" disabled>${t.calculate}</button>
       <output for="${numbers.map(([id]) => 'eco-' + id).join(' ')}" aria-live="polite"></output>
     </form>

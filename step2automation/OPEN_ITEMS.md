@@ -1,15 +1,14 @@
-# Offene Punkte zum Livegang
+# Offene Punkte für den Betrieb
 
 Für den Erststart sind die **step2part GmbH** als Betreiberin, `step2automation.de` als Domain und `carsten@step2part.de` als Anfrageadresse bestätigt. Die Website ist für E-Mail-Anfragen konfiguriert.
 
-## Für den ersten Livegang
+## Unternehmensdomain und Betreiberangaben
 
 | Entscheidung oder Freigabe | Benötigt |
 | --- | --- |
-| Hosting | Hostingprodukt und zuständige Person für Bereitstellung, Domainzuordnung, DNS und TLS übernehmen, sobald die Hostingdaten vorliegen. |
-| Marke und Leistungsangebot | Verbindliche Schreibweise bestätigen, freigegebenes Original-Logo als SVG oder hochauflösendes transparentes PNG bereitstellen und die elf Leistungen im Content-Plan gesammelt bestätigen oder korrigieren. Wünsche für geografische Aussagen mit tatsächlichem Einsatzgebiet angeben. [Content-Plan](CONTENT_PLAN.md) |
-| Impressum und Datenschutz | Datenschutzkontakt und gegebenenfalls erteilte Wirtschafts-Identifikationsnummer ergänzen. Host-, Mail- und gegebenenfalls Proxyanbieter, Zugriffe und Speicherfristen aus der tatsächlichen Umgebung übernehmen. Beide Sprachfassungen vor dem Livegang freigeben. [Arbeitsfassungen](LEGAL_RELEASE_DRAFT.md) |
-| Veröffentlichung | Finale Freigabe des freigegebenen Stands und gewünschtes Startfenster bestätigen. Bei Nutzung einer bestehenden Website den alten Stand und den Umschaltweg mit dem Hoster sichern. |
+| Domain | Für die spätere Umschaltung Verfügbarkeit bzw. Inhaberschaft von `step2automation.de` bei ALL-INKL klären. Öffentliche DNS-Abfragen ergaben NXDOMAIN und DENIC-RDAP lieferte am 7. Dezember 2026 „No such domain“. [DNS-Plan](../DNS_SETUP_ALL_INKL.md) |
+| Suchmaschinen | Nach gesondert beauftragter Domainanbindung und erfolgreichem HTTPS-Test `domainReady` in der Projektkonfiguration aktivieren und Sitemap, Canonicals und beide Sprachverweise auf der Unternehmensdomain prüfen. |
+| Betreiberangaben | Gegebenenfalls zugeteilte W-IdNr., benannte Datenschutzbeauftragte, anwendbare redaktionelle Pflichtangaben und abweichende Mail- oder Hostingverträge beim Betreiber prüfen und ergänzen. [Rechtstexte](site.config.json) |
 
 ## Für spätere Ergänzungen
 
@@ -19,7 +18,7 @@ Für den Erststart sind die **step2part GmbH** als Betreiberin, `step2automation
 - Optionaler Analytics-Betrieb nach Festlegung von Messzweck, tatsächlicher Verarbeitung und Freigabe.
 - Optionales Upload-Formular nach separater Freigabe und Betriebsabnahme von Node-Dienst, Scanner, Proxy, Ablage und Warteschlange.
 
-## Sobald der Host bereitsteht
+## Bei einer späteren Umschaltung
 
 1. Vor dem öffentlich sichtbaren Wechsel Zugriffsschutz für Staging, HTTPS, Weiterleitungen, HTTP 404, Header und statische Routen am gewählten Host prüfen.
 2. Den E-Mail-Kontakt auf beiden Sprachfassungen und den betreuten Eingang prüfen.

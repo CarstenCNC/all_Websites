@@ -1,5 +1,46 @@
 const { escape, sections, showInNavigation } = require('./layout');
 
+const legalLink = /https:\/\/[^\s<>"']+|(?<![\w.%+])(?:mailto:)?[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}|\+\d{1,3}(?: \d{1,5}){2,5}/gi;
+
+function legalHref(label) {
+  if (/^https:\/\//i.test(label)) {
+    const url = URL.parse(label);
+    return url && !url.username && !url.password ? url.href : null;
+  }
+  if (/^\+[\d ]+$/.test(label)) return 'tel:' + label.replace(/ /g, '');
+  return 'mailto:' + label.replace(/^mailto:/i, '');
+}
+
+function linkLegalText(value) {
+  let html = '';
+  let cursor = 0;
+  for (const match of value.matchAll(legalLink)) {
+    const [token] = match;
+    const label = token.replace(/[.,;:!?)}\]]+$/, '');
+    const href = legalHref(label);
+    html += escape(value.slice(cursor, match.index));
+    html += href
+      ? `<a href="${escape(href)}">${escape(label)}</a>${escape(token.slice(label.length))}`
+      : escape(token);
+    cursor = match.index + token.length;
+  }
+  return html + escape(value.slice(cursor));
+}
+
+function renderLegalText(value) {
+  const groups = [{ title: '', paragraphs: [] }];
+  for (const block of value.trim().split(/\r?\n[ \t]*\r?\n/)) {
+    // A heading occupies the first line of a block, followed by its first paragraph.
+    const [title, ...lines] = block.trim().split(/\r?\n/);
+    if (lines.length) groups.push({ title, paragraphs: [lines.join('\n')] });
+    else if (title) groups.at(-1).paragraphs.push(title);
+  }
+  return groups.map(({ title, paragraphs }) => {
+    const body = paragraphs.map(paragraph => `<p class="legal-text">${linkLegalText(paragraph)}</p>`).join('\n');
+    return title ? `<section class="article-section"><h2>${escape(title)}</h2>${body}</section>` : body;
+  }).join('\n');
+}
+
 const examples = {
   de: [
     { title: 'CNC-Beladung aus einem Teilepuffer', paragraphs: ['Ein Roboter setzt Rohteile aus einem Magazin in eine Spannvorrichtung und entnimmt die bearbeiteten Teile. Zu klären sind Spänereinigung, Spannzustand, Teilewechselzeit und die Pufferreichweite pro Schicht.'] },
@@ -14,7 +55,7 @@ const examples = {
 };
 
 function generic(ctx) {
-  const { config, lang, page, entries, cards, label, route, production } = ctx;
+  const { config, lang, page, entries, cards, label, route } = ctx;
   const data = page[lang];
   const german = lang === 'de';
   const heading = `<header class="page-heading"><h1>${escape(data.title)}</h1>${page.group === 'legal' ? '' : `<p class="lead">${escape(data.lead)}</p>`}</header>`;
@@ -24,17 +65,25 @@ function generic(ctx) {
     if (config.address) {
       content += `<p><strong>${german ? 'Standort' : 'Location'}</strong><br>${escape(config.address)}</p>`;
     }
-    content += config.contactConfirmed && config.contactEmail
-      ? `<p><a class="text-link" href="mailto:${escape(config.contactEmail)}">${escape(config.contactEmail)}</a></p>`
-      : `<p class="notice">${german ? 'Direkte Kontaktdaten sind noch nicht veröffentlicht.' : 'Direct contact details have yet to be published.'}</p>`;
+    if (config.contactConfirmed && config.contactEmail) {
+      if (config.projectContactName) {
+        content += `<h2>${german ? 'Ansprechpartner für Projekte' : 'Project contact'}</h2><p>${escape(config.projectContactName)}</p>`;
+      }
+      content += `<p><a class="text-link" href="mailto:${escape(config.contactEmail)}">${escape(config.contactEmail)}</a></p>`;
+    } else {
+      content += `<p class="notice">${german ? 'Direkte Kontaktdaten sind noch nicht veröffentlicht.' : 'Direct contact details have yet to be published.'}</p>`;
+    }
     if (config.contactConfirmed && config.contactPhone) {
       content += `<p><a class="text-link" href="tel:${config.contactPhone.replace(/[^+\d]/g, '')}">${escape(config.contactPhone)}</a></p>`;
     }
   }
   if (page.group === 'legal') {
-    const field = page.id === 'imprint' ? 'imprintText' : 'privacyText';
+    const imprint = page.id === 'imprint';
+    const field = imprint ? 'imprintText' : 'privacyText';
+    const approved = imprint ? config.legalApproved : config.privacyApproved;
     const legal = config[field + (german ? '' : 'En')];
-    content += production ? `<p class="legal-text">${escape(legal)}</p>`
+    content += approved === true && typeof legal === 'string' && legal.trim() && !/\[\[/.test(legal)
+      ? renderLegalText(legal)
       : `<p class="notice">${german ? 'Für diese Vorschau stehen veröffentlichte Rechtstexte noch aus.' : 'Published legal text is pending for this preview.'}</p>`;
   }
   const hub = ['automation', 'engineering', 'company', 'knowledge'].includes(page.id);
