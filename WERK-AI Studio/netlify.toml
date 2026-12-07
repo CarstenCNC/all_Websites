@@ -9,6 +9,9 @@
 [context.production]
   command = "npm run build:werk-ai-studio"
 
+[context.production.environment]
+  SITE_ORIGIN = "https://werk-ai-studio.de"
+
 [[headers]]
   for = "/*"
   [headers.values]
