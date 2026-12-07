@@ -59,7 +59,7 @@
       {
         "title": "Schriftarten, Endgeräte und externe Links",
         "paragraphs": [
-          "Die Darstellung verwendet die Systemschriften Ihres Endgeräts. Bilder werden mit der Website ausgeliefert. Die Website setzt keine eigenen Cookies und nutzt keinen Browser-Speicher für Tracking. Sie lädt keine externen Schriften, Analyse- oder Werbeskripte und enthält kein aktives Kontaktformular. Wenn Sie einem externen Link folgen, gelten die Datenschutzhinweise des jeweiligen Ziels."
+          "Bilder und die Schrift für Überschriften werden mit der Website ausgeliefert. Für Fließtext verwendet die Website die Systemschriften Ihres Endgeräts. Die Website setzt keine eigenen Cookies und nutzt keinen Browser-Speicher für Tracking. Sie lädt keine externen Schriften, Analyse- oder Werbeskripte und enthält kein aktives Kontaktformular. Wenn Sie einem externen Link folgen, gelten die Datenschutzhinweise des jeweiligen Ziels."
         ]
       },
       {
@@ -138,7 +138,7 @@
       {
         "title": "Fonts, devices and external links",
         "paragraphs": [
-          "The site uses your device’s system fonts. Images are served with the website. The site sets no cookies of its own and uses no browser storage for tracking. It loads no external fonts, analytics or advertising scripts and has no active contact form. If you follow an external link, the destination’s privacy information applies."
+          "Images and the typeface for headings are served with the website. Body text uses your device’s system fonts. The site sets no cookies of its own and uses no browser storage for tracking. It loads no external fonts, analytics or advertising scripts and has no active contact form. If you follow an external link, the destination’s privacy information applies."
         ]
       },
       {
