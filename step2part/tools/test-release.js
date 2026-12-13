@@ -94,8 +94,15 @@ fs.copyFileSync(path.join(root, "js/layout.js"), path.join(input, "js/layout.js"
 const previewPackage = path.join(fixture, "netlify-preview");
 require("./prepare-netlify-preview").prepare(input, previewPackage);
 const productionPackage = require("./prepare-netlify-release").prepare(input);
+const expectedHostRules = ["http", "https"].map(scheme =>
+  `${scheme}://step2part-web.netlify.app/* https://www.step2part.de/:splat 301!`);
 for (const output of [previewPackage, productionPackage]) {
   const redirects = fs.readFileSync(path.join(output, "_redirects"), "utf8").split("\n");
+  if (output === productionPackage) {
+    assert.deepStrictEqual(redirects.slice(0, 2), expectedHostRules);
+  } else {
+    assert(!redirects.some(rule => rule.includes("step2part-web.netlify.app")));
+  }
   for (const locale of ["", "en/"]) {
     assert(!fs.existsSync(path.join(output, locale, "maschinenpark.html")));
     assert(fs.existsSync(path.join(output, locale, "maschinenpark/index.html")));
