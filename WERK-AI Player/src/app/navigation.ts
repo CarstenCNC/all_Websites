@@ -49,6 +49,7 @@ interface Release {
 
 interface SiteConfig {
   siteUrl: string;
+  groupUrl: Record<Language, string>;
   studioUrl: string | null;
   contactEmail: string | null;
   release: Release | null;

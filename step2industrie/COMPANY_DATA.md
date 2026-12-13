@@ -1,6 +1,6 @@
 # Unternehmens-, Marken- und Mediendaten
 
-Stand 6. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zweisprachige Portfolio als gemeinsamen Datenbestand. Stabile IDs verknüpfen die Firmen- und Markenprofile mit dem Kompetenzmodell. Die Felder `legalName`, `operator`, `status`, `website`, `contact`, `color`, `logo`, `images`, `approval` und `relationship` halten belegte Angaben und offene Punkte im gleichen Datensatz. Leere Felder lassen sich nach Quellenprüfung und Freigabe ergänzen.
+Stand 13. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zweisprachige Portfolio als gemeinsamen Datenbestand. Stabile IDs verknüpfen die Firmen- und Markenprofile mit dem Kompetenzmodell. Die Felder `legalName`, `operator`, `status`, `website`, `contact`, `color`, `logo`, `images`, `approval` und `relationship` halten belegte Angaben und offene Punkte im gleichen Datensatz. Leere Felder lassen sich nach Quellenprüfung und Freigabe ergänzen.
 
 ## Angaben für Betreiber und Kontakt
 
@@ -12,12 +12,14 @@ Stand 6. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zw
 | step2automation | Die Projektkonfiguration bestätigt step2part GmbH als Betreiberin. | Das Profil beschreibt Automatisierung und Robotik im Kompetenzmodell. [Projektkonfiguration](../step2automation/site.config.json) |
 | step2calc | STEP2 Calc stellt ein Softwareprojekt zur Kalkulation vor. Betreiberin der Website ist step2part GmbH. | Die Freigabe des Marketingauftritts behandelt den vorgesehenen Übergangsstand. Die Kundenversion der Software hat eine separate Freigabe. [Projektkonfiguration](../step2calc/site.config.json) |
 | WERK-CORE | Die offizielle Produktseite beschreibt Aufgaben, Dokumente, Freigaben und KI-Fachagenten für den industriellen Einsatz. | Das Profil verweist auf die öffentliche Produktseite. |
+| WERK-AI Player | Windows-Anwendung für die Nutzung spezialisierter KI-Modelle und betrieblichen Fachwissens. | [Produktbeschreibung](../WERK-AI%20Player/README.md) · [Deutsch](https://www.werk-ai-player.de/de/) · [Englisch](https://www.werk-ai-player.de/en/) |
+| WERK-AI Studio | Entwicklungsplattform zum Verwalten, Spezialisieren und Bereitstellen eigener Sprachmodelle. | [Produktbeschreibung](../WERK-AI%20Studio/README.md) · [Deutsch](https://www.werk-ai-studio.de/) · [Englisch](https://www.werk-ai-studio.de/en/) |
 
 [step2part](https://step2part.de/) · [step2part Impressum](https://step2part.de/impressum/) · [step2elox](https://step2elox.de/) · [step2elox Impressum](https://step2elox.de/impressum/) · [Eloxal-Anbieterprofil](https://www.wlw.de/de/firma/step2elox-22276725/produkte/eloxal-35824058) · [WERK-CORE](https://www.werk-core.de/)
 
 ## Linkprüfung
 
-Die fünf Firmenlinks in der Unternehmensübersicht, auf der Startseite und in den Profilen verwenden die Adressen aus `src/companies.mjs`. Deutsch führt zur Startseite, Englisch zu `/en/`. Für step2elox ist der neue Netlify-Auftritt eingetragen, bis die eigene Domain umgeschaltet wird. [step2part](https://www.step2part.de/) · [step2automation](https://www.step2automation.de/) · [step2calc](https://www.step2calc.de/) · [step2elox](https://step2elox-web.netlify.app/) · [WERK-CORE](https://www.werk-core.de/)
+Die sieben Website-Links in der Unternehmensübersicht, auf der Startseite und in den Profilen verwenden die Adressen aus `src/companies.mjs`. Die deutschen Links führen beim Player zu `/de/` und bei den übrigen Websites zu `/`. Die englischen Links führen zu `/en/`. Beide Sprachfassungen von WERK-AI Player und WERK-AI Studio antworteten am 13. Dezember 2026 mit HTTP 200. Für step2part und step2elox sind die neuen Netlify-Auftritte eingetragen, solange die eigenen Domains auf die früheren Websites zeigen. Beide Sprachfassungen der bisherigen fünf Ziele waren am 7. Dezember 2026 über HTTPS erreichbar. [step2part](https://www.step2part.de/) · [step2automation](https://www.step2automation.de/) · [step2calc](https://www.step2calc.de/) · [step2elox](https://step2elox-web.netlify.app/) · [WERK-CORE](https://www.werk-core.de/)
 
 ## Lokale Ressourcen und Rechte
 

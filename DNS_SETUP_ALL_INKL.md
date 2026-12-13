@@ -1,29 +1,42 @@
 # DNS für die Netlify-Websites bei ALL-INKL
 
-Stand 7. Dezember 2026. Die Domains und ihre DNS-Zonen liegen bei ALL-INKL. Die Zuordnung zu den einzelnen Netlify-Projekten steht in der [Projektübersicht](NETLIFY_PROJECTS.md).
+Stand 13. Dezember 2026. Die Domains und ihre DNS-Zonen liegen bei ALL-INKL. Die Zuordnung zu den einzelnen Netlify-Projekten steht in der [Projektübersicht](NETLIFY_PROJECTS.md).
 
 ## Beobachteter Stand
 
-Für step2automation, STEP2 Calc, WERK-CORE, WERK-AI Player und WERK-AI Studio bestätigen beide autoritativen Nameserver von ALL-INKL die Webziele in der Tabelle. HTTPS-Aufrufe der fünf www-Adressen über Cloudflare-DNS erreichten nach den jeweiligen Weiterleitungen die Projektseite mit HTTP 200.
+Am 13. Dezember lieferten step2automation, WERK-AI Player und WERK-AI Studio ihre Websites über HTTPS unter `www` aus. Aufrufe über HTTP sowie über die Stammdomain erreichten dieselbe Website mit Status 200. Bei STEP2 Industries führen beide Schreibweisen zu `https://step2industries.de/`.
 
-Für step2part und step2elox sind die Hauptdomains bei Netlify zugeordnet. Ihre Web-DNS-Einträge zeigen noch auf die bisherigen Websites. Für die Umschaltung fehlt der Zugriff auf die jeweiligen DNS-Zonen.
+Die Domains von step2part und step2elox zeigen weiterhin auf die bisherigen WordPress-Websites. Für step2part fehlt im verfügbaren KAS-Konto der Zugriff auf die bestehende DNS-Zone. Die Umschaltung von step2elox ist zurückgestellt. Beide neuen Websites sind auf ihren Netlify-Adressen öffentlich erreichbar. [STEP2part](https://step2part-web.netlify.app/) · [STEP2elox](https://step2elox-web.netlify.app/)
 
 Die autoritativen Nameserver heißen `ns5.kasserver.com` und `ns6.kasserver.com`.
 
 | Website | Stammdomain und öffentlicher DNS-Stand | `www` und HTTPS | Primärdomain für Netlify |
 | --- | --- | --- | --- |
 | step2part | `step2part.de`, A `85.13.144.217` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 beim Bestandsauftritt | `step2part.de` ist im Projekt `step2part-web` zugeordnet. |
-| step2automation | `step2automation.de`, A `75.2.60.5` | `www` CNAME `step2automation.netlify.app.`, Weiterleitung zur Stammdomain | `step2automation.de` |
+| step2automation | `step2automation.de`, A `75.2.60.5` | `www` CNAME `step2automation.netlify.app.`, HTTPS 200 | `www.step2automation.de` |
 | STEP2 Calc | `step2calc.de`, A `75.2.60.5` (vorher `85.13.152.95`) | `www` CNAME `step2calc-web.netlify.app.` (vorher `w021bb1b.kasserver.com.`), HTTPS 200 | `www.step2calc.de` |
 | STEP2 Industries | `step2industries.de`, A `75.2.60.5` (vorher `85.13.152.95`). Beide autoritativen ALL-INKL-Nameserver bestätigen die neuen Webziele. | `www` hat einen eigenen CNAME auf `step2industries.netlify.app.` (vorher über den Wildcard-CNAME). Am Netlify-Ziel antwortete die Hauptdomain per HTTPS mit 200. Das Zertifikat gilt für beide Namen. HTTP auf der Hauptdomain und HTTPS auf `www` leiteten per 301 auf die HTTPS-Hauptdomain weiter. Bei `www` blieben Pfad und Query-Parameter erhalten. | `step2industries.de` ist im Netlify-Projekt `step2industries` als Hauptdomain eingetragen. |
 | step2elox | `step2elox.de`, A `85.13.144.217`, MX `10 w01e2562.kasserver.com.` | `www` A `85.13.144.217`, HTTPS 301 auf die Stammdomain, dort 200 beim WordPress-Auftritt | `step2elox.de` ist im Projekt `step2elox-web` zugeordnet. |
 | WERK-CORE | `werk-core.de`, A `75.2.60.5` (vorher `85.13.152.95`) | `www` CNAME `werk-core-web.netlify.app.` (vorher A `62.83.129.49`), HTTPS 200 | `www.werk-core.de` |
-| WERK-AI Player | `werk-ai-player.de`, A `75.2.60.5` | `www` CNAME `werk-ai-player.netlify.app.`, Weiterleitung zur Stammdomain und von dort zur deutschen Startseite `/de/` | `werk-ai-player.de` |
-| WERK-AI Studio | `werk-ai-studio.de`, A `75.2.60.5` | `www` CNAME `werk-ai-studio.netlify.app.`, Weiterleitung zur Stammdomain | `werk-ai-studio.de` |
+| WERK-AI Player | `werk-ai-player.de`, A `75.2.60.5` | `www` CNAME `werk-ai-player.netlify.app.`, HTTPS 200 auf `/de/` | `www.werk-ai-player.de` |
+| WERK-AI Studio | `werk-ai-studio.de`, A `75.2.60.5` | `www` CNAME `werk-ai-studio.netlify.app.`, HTTPS 200 | `www.werk-ai-studio.de` |
 
-Die öffentlichen DNS- und HTTPS-Werte für step2elox wurden am 7. Dezember 2026 erneut geprüft. Der Kontakt `office@step2part.de` verwendet die bereits vorhandene Mailroute der step2part-Domain. Für den Netlify-Start sind keine Änderungen an den E-Mail-Zonen vorgesehen.
+Die öffentlichen DNS- und HTTPS-Werte für step2elox wurden am 13. Dezember 2026 erneut geprüft. Der Kontakt `office@step2part.de` verwendet die bereits vorhandene Mailroute der step2part-Domain. Für den Netlify-Start sind keine Änderungen an den E-Mail-Zonen vorgesehen.
 
 Die Bestandsprojekte [step2part-vorschau](https://step2part-vorschau.netlify.app/) und [step2calc](https://step2calc.netlify.app/) antworteten mit HTTP 200 über Netlify. Die Projektunterlagen ordnen diese Adressen früheren Repository-Verknüpfungen zu. Für die spätere DNS-Zuordnung gilt ausschließlich die im vorgesehenen Monorepo-Projekt bestätigte `.netlify.app`-Adresse. [step2part-Bestand](step2part/docs/DEPLOYMENT.md), [STEP2-Calc-Bestand](step2calc/DEPLOYMENT.md)
+
+## DNS-Einträge für die noch offenen Firmenadressen
+
+Im ALL-INKL-KAS unter **Tools → DNS-Einstellungen** die bestehende Zone öffnen. Für die Stammdomain den A-Eintrag mit leerem Namen bearbeiten. Einen bestehenden A-Eintrag mit dem exakten Namen `www` durch den CNAME ersetzen. Falls `www` bisher den Wildcard-Eintrag verwendet, einen eigenen CNAME anlegen. Die Wildcard und die E-Mail-Einträge behalten ihre Werte.
+
+| Zone | Name im KAS | Typ | Data | Prio |
+| --- | --- | --- | --- | --- |
+| `step2part.de` | *(leer)* | A | `75.2.60.5` | 0 |
+| `step2part.de` | `www` | CNAME | `step2part-web.netlify.app.` | 0 |
+| `step2elox.de` (später) | *(leer)* | A | `75.2.60.5` | 0 |
+| `step2elox.de` (später) | `www` | CNAME | `step2elox-web.netlify.app.` | 0 |
+
+Die Netlify-Zielnamen gehören nur ins DNS. Bei den sechs bereits umgezogenen Websites leiten die Produktionsadressen unter `netlify.app` auf die Firmenadressen weiter. Für STEP2part und STEP2elox die Weiterleitung erst nach der Prüfung der neuen Website mit gültigem HTTPS aktivieren.
 
 ## Spätere Umschaltung durch den Betreiber
 

@@ -111,6 +111,50 @@ export const companies = [
     approval: { de: 'Plattformauftritt öffentlich belegt, Betreiber und Profilfreigabe offen', en: 'Platform website publicly documented, operator and profile approval pending' },
     relationship: null,
   },
+  {
+    id: 'werk-ai-player',
+    name: 'WERK-AI Player',
+    legalName: null,
+    operator: 'step2part GmbH',
+    status: { de: 'KI-Anwendung für Windows', en: 'AI application for Windows' },
+    description: {
+      de: 'WERK-AI Player bringt spezialisierte KI-Modelle an den Windows-Arbeitsplatz. Die interaktive Produktvorschau zeigt, wie Beschäftigte Fragen zu ihrem Fachgebiet stellen und die Quellen einer Antwort einsehen können.',
+      en: 'WERK-AI Player brings specialist AI models to the Windows desktop. Its interactive preview shows how employees can ask questions about their work and view the sources behind an answer.',
+    },
+    competencies: {
+      de: ['KI-Modelle am Arbeitsplatz', 'Modellpakete', 'Zugriff auf betriebliches Fachwissen'],
+      en: ['AI models in the workplace', 'Model packages', 'Access to in-house expertise'],
+    },
+    website: 'https://www.werk-ai-player.de/de/',
+    contact: { email: 'carsten@step2part.de', phone: null, address: null },
+    color: '#1e50a2',
+    logo: null,
+    images: [],
+    approval: { de: 'Produktauftritt und Website-Betreiber belegt', en: 'Product website and operator documented' },
+    relationship: null,
+  },
+  {
+    id: 'werk-ai-studio',
+    name: 'WERK-AI Studio',
+    legalName: null,
+    operator: 'step2part GmbH',
+    status: { de: 'Entwicklungsplattform für Sprachmodelle', en: 'Development platform for language models' },
+    description: {
+      de: 'WERK-AI Studio zeigt, wie Teams Sprachmodelle mit eigenem Fachwissen trainieren, ihre Antworten prüfen und Modelle für den Einsatz im Betrieb bereitstellen können.',
+      en: 'WERK-AI Studio shows how teams can train language models using in-house expertise, evaluate their answers and deploy the models for use at work.',
+    },
+    competencies: {
+      de: ['Training von Sprachmodellen', 'Modellbewertung', 'Modellbereitstellung'],
+      en: ['Language model training', 'Model evaluation', 'Model deployment'],
+    },
+    website: 'https://www.werk-ai-studio.de/',
+    contact: { email: 'carsten@step2part.de', phone: null, address: null },
+    color: '#d9f99f',
+    logo: null,
+    images: [],
+    approval: { de: 'Produktauftritt und Website-Betreiber belegt', en: 'Product website and operator documented' },
+    relationship: null,
+  },
 ];
 
 export const companyById = Object.fromEntries(companies.map(company => [company.id, company]));

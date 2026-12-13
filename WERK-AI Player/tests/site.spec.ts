@@ -79,6 +79,15 @@ test('navigation and footer links reach all public pages without browser errors'
     await page.goto(route);
     const heading = page.getByRole('heading', { level: 1 });
     await expect(heading, route).toBeVisible();
+    const german = route.startsWith('/de');
+    const groupLink = page.getByRole('contentinfo').getByRole('link', {
+      name: german ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group',
+      exact: true,
+    });
+    await expect(groupLink).toBeVisible();
+    await expect(groupLink).toHaveAttribute('href', german
+      ? 'https://step2industries.de/unternehmensgruppe/'
+      : 'https://step2industries.de/en/group/');
     const anchors = await page.locator('a[href]').evaluateAll((links) => links.map((link) => {
       const anchor = link as HTMLAnchorElement;
       return { href: anchor.getAttribute('href')!, url: anchor.href };

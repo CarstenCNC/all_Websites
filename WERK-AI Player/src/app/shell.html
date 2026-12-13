@@ -34,6 +34,7 @@
         <img src="/assets/brand-dark.svg" alt="" width="196" height="44">
       </a>
       <p>{{ t('Deine KI. Einfach nutzen.', 'Your AI. Ready to work.') }}</p>
+      <p><a [href]="site.groupUrl[language()]">{{ t('STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group') }}</a></p>
     </div>
     <nav [attr.aria-label]="t('Produktinformationen', 'Product information')">
       <a [href]="actionUrl()" [werkText]="actionLabel()"></a>
