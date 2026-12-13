@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-13T20:56:32.313Z",
+  "browser": "159.0.8154.59",
+  "rule": "label-content-name-mismatch",
+  "width": 1440,
+  "results": {
+    "step2industries": {
+      "pages": 62,
+      "passes": 90,
+      "violations": []
+    },
+    "step2part": {
+      "pages": 66,
+      "passes": 66,
+      "violations": []
+    },
+    "step2calc": {
+      "pages": 70,
+      "passes": 70,
+      "violations": []
+    },
+    "step2elox": {
+      "pages": 12,
+      "passes": 12,
+      "violations": []
+    },
+    "step2automation": {
+      "pages": 78,
+      "passes": 22,
+      "violations": []
+    },
+    "werk-core": {
+      "pages": 84,
+      "passes": 0,
+      "violations": []
+    },
+    "werk-ai-player": {
+      "pages": 28,
+      "passes": 30,
+      "violations": []
+    },
+    "werk-ai-studio": {
+      "pages": 30,
+      "passes": 30,
+      "violations": []
+    }
+  },
+  "axeVersion": "4.14.1"
+}

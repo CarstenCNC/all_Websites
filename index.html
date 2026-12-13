@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Website-Vorschau</title>
+  <title>STEP2-Websites</title>
   <style>
     :root {
       color-scheme: light;
@@ -43,6 +43,9 @@
     a { color: var(--blue); text-underline-offset: .2em; }
     a:hover { color: var(--ink); }
     a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    li span { display: block; color: var(--muted); font-size: .9rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+    .links a { padding-block: .4rem; }
     .project { font-size: 1.15rem; font-weight: 650; }
     section { margin-block-start: 1.75rem; }
     h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
@@ -59,27 +62,55 @@
 <body>
   <main>
     <header>
-      <h1>Website-Vorschau</h1>
-      <p>Wähle ein Projekt, um seine Vorschau zu öffnen. Für step2elox führt der Link zur öffentlichen Website. Den Projektstand findest du jeweils daneben.</p>
+      <h1>STEP2-Websites</h1>
+      <p>Der Markenname öffnet die öffentliche Website. Die Vorschau zeigt den lokalen Build. Für step2elox steht hier die veröffentlichte Website zur Verfügung.</p>
     </header>
     <ul>
-      <li><a class="project" href="step2automation/index.html">step2automation</a><a href="step2automation/PROJECT_STATUS.md" aria-label="Projektstatus für step2automation">Projektstatus</a></li>
-      <li><a class="project" href="step2calc/index.html">step2calc</a><a href="step2calc/CHANGELOG.md" aria-label="Änderungen an step2calc">Änderungen</a></li>
-      <li><a class="project" href="https://www.step2elox.de/">step2elox</a><a href="step2elox/README.md" aria-label="Projektdokumentation für step2elox">Projektdokumentation</a></li>
-      <li><a class="project" href="step2industrie/index.html">step2industrie</a><a href="step2industrie/PROJECT_STATUS.md" aria-label="Projektstatus für step2industrie">Projektstatus</a></li>
-      <li><a class="project" href="step2part/index.html">step2part</a><a href="step2part/docs/PROJECT_STATUS.md" aria-label="Projektstatus für step2part">Projektstatus</a></li>
-      <li><a class="project" href="WERK-core/index.html">WERK-core</a><a href="WERK-core/PROJECT_STATUS.md" aria-label="Projektstatus für WERK-core">Projektstatus</a></li>
-      <li><a class="project" href="WERK-AI%20Player/index.html">WERK-AI Player</a><a href="WERK-AI%20Player/CHANGELOG.md" aria-label="Änderungen an WERK-AI Player">Änderungen</a></li>
-      <li><a class="project" href="WERK-AI%20Studio/index.html">WERK-AI Studio</a><a href="WERK-AI%20Studio/CHANGELOG.md" aria-label="Änderungen an WERK-AI Studio">Änderungen</a></li>
+      <li>
+        <div><a class="project" href="https://step2industries.de/">step2industries</a><span>STEP2-Netzwerk</span></div>
+        <div class="links"><a href="step2industrie/index.html" aria-label="Vorschau für step2industries">Vorschau</a><a href="step2industrie/PROJECT_STATUS.md" aria-label="Dokumentation für step2industries">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.step2part.de/">step2part</a><span>CNC-Fertigung</span></div>
+        <div class="links"><a href="step2part/index.html" aria-label="Vorschau für step2part">Vorschau</a><a href="step2part/docs/PROJECT_STATUS.md" aria-label="Dokumentation für step2part">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.step2calc.de/">step2calc</a><span>CNC-Kalkulationssoftware</span></div>
+        <div class="links"><a href="step2calc/index.html" aria-label="Vorschau für step2calc">Vorschau</a><a href="step2calc/CHANGELOG.md" aria-label="Dokumentation für step2calc">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.step2elox.de/">step2elox</a><span>Oberflächentechnik</span></div>
+        <div class="links"><a href="step2elox/README.md" aria-label="Dokumentation für step2elox">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.step2automation.de/">step2automation</a><span>Robotik und Sondermaschinenbau</span></div>
+        <div class="links"><a href="step2automation/index.html" aria-label="Vorschau für step2automation">Vorschau</a><a href="step2automation/PROJECT_STATUS.md" aria-label="Dokumentation für step2automation">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.werk-core.de/">WERK-CORE</a><span>Industrielle Digitalisierung</span></div>
+        <div class="links"><a href="WERK-core/index.html" aria-label="Vorschau für WERK-CORE">Vorschau</a><a href="WERK-core/PROJECT_STATUS.md" aria-label="Dokumentation für WERK-CORE">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.werk-ai-player.de/de/">WERK-AI Player</a><span>KI am Arbeitsplatz</span></div>
+        <div class="links"><a href="WERK-AI%20Player/index.html" aria-label="Vorschau für WERK-AI Player">Vorschau</a><a href="WERK-AI%20Player/CHANGELOG.md" aria-label="Dokumentation für WERK-AI Player">Dokumentation</a></div>
+      </li>
+      <li>
+        <div><a class="project" href="https://www.werk-ai-studio.de/">WERK-AI Studio</a><span>Modellentwicklung</span></div>
+        <div class="links"><a href="WERK-AI%20Studio/index.html" aria-label="Vorschau für WERK-AI Studio">Vorschau</a><a href="WERK-AI%20Studio/CHANGELOG.md" aria-label="Dokumentation für WERK-AI Studio">Dokumentation</a></div>
+      </li>
     </ul>
     <section>
       <h2>Qualitätssicherung</h2>
       <p><a href="STEP2_WEBSITE_QA/index.html">Screenshots und Prüfberichte</a></p>
     </section>
+    <section aria-labelledby="abnahme">
+      <h2 id="abnahme">Netzwerk und Abnahme</h2>
+      <p class="links"><a href="STEP2_GROUP_INTEGRATION_REPORT.md">Integrationsbericht</a><a href="STEP2_WEB_ECOSYSTEM.md">Markenübersicht</a><a href="STEP2_WEBSITE_RELEASE_GATES.md">Freigaben</a></p>
+    </section>
     <details>
       <summary>Vorschau nach einer Änderung aktualisieren</summary>
       <p>Bei step2part drückst du im Browser F5. Wenn du eine Vorlage oder Daten geändert hast, findest du den passenden Build-Befehl in der <a href="step2part/README.md">Projektanleitung</a>.</p>
-      <p>Für step2automation, step2calc, step2industrie und WERK-core führst du im jeweiligen Projektordner <code>npm.cmd run build</code> aus und lädst danach die Seite neu.</p>
+      <p>Für step2automation, step2calc, step2industries und WERK-CORE führst du im jeweiligen Projektordner <code>npm.cmd run build</code> aus und lädst danach die Seite neu.</p>
       <p>Für WERK-AI Player und WERK-AI Studio führst du im jeweiligen Projektordner <code>npm.cmd run preview:file</code> aus und lädst danach die Seite neu. Die jeweilige Startseite verlinkt auf den lokalen Webserver für die vollständige interaktive Vorschau.</p>
     </details>
   </main>

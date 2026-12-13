@@ -1,4 +1,8 @@
-# Lokaler Testbericht
+# Prüfberichte der STEP2-Websites
+
+Der [Integrationsbericht vom 13. Dezember 2026](STEP2_GROUP_INTEGRATION_REPORT.md) enthält den aktuellen Stand aller acht Websites mit 430 geprüften Live-Inhaltsseiten, Staging, Lighthouse und Rückkehrpunkten. Die folgenden Abschnitte halten die vorherigen Prüfläufe fest.
+
+## Lokaler Testbericht vom 6. Dezember 2026
 
 Durchgeführt am 6. Dezember 2026 unter Windows mit Node.js 24.22.1, npm 11.19.1 und Git. Sämtliche nachfolgenden Deploy- und Produktionsprüfungen sind **lokale Simulationen**. Die öffentliche DNS- und HTTPS-Bestandsaufnahme steht separat unter [ALL-INKL](DNS_SETUP_ALL_INKL.md).
 

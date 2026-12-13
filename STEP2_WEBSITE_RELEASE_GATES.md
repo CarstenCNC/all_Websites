@@ -31,6 +31,10 @@ Vor der Integration war `c70f93a069db993586281c0ed1d98320829791902b4a2cd0f4e3358
 
 Die unterschiedlichen Quellstände ergeben sich aus der projektbezogenen Änderungserkennung. Bei einem späteren Release die aktuell veröffentlichte Version jedes Projekts neu ermitteln. Die Rückkehr zu den genannten Versionen ist vorbereitet. Eine probeweise Umschaltung auf dem produktiven Host würde den laufenden Auftritt ändern.
 
+## Nachweis der Veröffentlichung
+
+Am 13. Dezember 2026 wurde [PR 30](https://github.com/CarstenCNC/all_Websites/pull/30) auf allen acht Websites veröffentlicht. Vor der separaten Nachbesserung der Linknamen bei Calc wurde der Stand `4bf6ecb` als vollständiges Git-Bundle verifiziert. SHA-256 ist `83A0C7EA7A2D166E11A83D0AA6F6E778C2EB34A06800E0AEE6ED2D26EB1F65C7`. Für die Rücknahme **allein dieser Calc-Korrektur** ist [Deploy 6b1f031bd452b6387c63af9b](https://app.netlify.com/projects/step2calc-web/deploys/6b1f031bd452b6387c63af9b) der unmittelbare Vorgänger. Bei [PR 31](https://github.com/CarstenCNC/all_Websites/pull/31) übersprangen die sieben übrigen Projekte den Build gemäß Änderungserkennung. Die endgültigen Referenzen stehen im [Deploymentprotokoll](STEP2_WEBSITE_QA/group-deployments.json).
+
 ## Grenzen der aktuellen Freigabe
 
 - step2industries steht für die Dachmarke. Zusätzliche gesellschaftsrechtliche Angaben oder Bildmarken benötigen gesonderte Belege. [Holding-Freigaben](step2industrie/OPEN_ITEMS.md)
