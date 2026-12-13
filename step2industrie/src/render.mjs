@@ -7,7 +7,7 @@ const groupRoutes = ['strategie', 'vision', 'werte', 'unternehmensentwicklung', 
 const capabilityRoutes = ['industrielle-fertigung', 'automatisierung', 'softwareentwicklung',
   'kuenstliche-intelligenz', 'industrielle-digitalisierung', 'oberflaechenveredelung'];
 const developmentRoutes = ['partnerschaften', 'beteiligungen', 'innovation', 'technologieentwicklung'];
-const valueChain = ['step2calc', 'step2part', 'step2automation', 'step2elox', 'werk-core'];
+const valueChain = ['step2calc', 'step2part', 'step2automation', 'step2elox', 'werk-core', 'werk-ai-studio', 'werk-ai-player'];
 const mainNav = ['unternehmensgruppe', 'unternehmen', 'kompetenzen', 'news'];
 const sections = {
   unternehmensgruppe: groupRoutes,
@@ -97,7 +97,7 @@ function card(key, lang) {
 }
 
 function websiteUrl(company, lang) {
-  return new URL(lang === 'en' ? 'en/' : '', company.website).href;
+  return lang === 'en' ? new URL('/en/', company.website).href : company.website;
 }
 
 function brandGrid(lang, config) {
