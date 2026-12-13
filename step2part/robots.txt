@@ -7,4 +7,4 @@ Allow: /
 User-agent: GPTBot
 Disallow: /
 
-Sitemap: https://step2part.de/sitemap.xml
+Sitemap: https://www.step2part.de/sitemap.xml

@@ -10,7 +10,7 @@
   command = "npm run build:werk-ai-player"
 
 [context.production.environment]
-  SITE_URL = "https://werk-ai-player.de"
+  SITE_URL = "https://www.werk-ai-player.de"
 
 [[headers]]
   for = "/*"

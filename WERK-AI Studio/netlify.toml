@@ -10,7 +10,7 @@
   command = "npm run build:werk-ai-studio"
 
 [context.production.environment]
-  SITE_ORIGIN = "https://werk-ai-studio.de"
+  SITE_ORIGIN = "https://www.werk-ai-studio.de"
 
 [[headers]]
   for = "/*"
