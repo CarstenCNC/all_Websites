@@ -1,12 +1,12 @@
 # SEO-Audit
 
-Richtlinien und erzeugtes Staging-Paket geprüft am 6. Dezember 2026. Produktionsprüfung erst nach Freigabe der Betreiberangaben und der öffentlichen HTTPS-Domain.
+Stand 13. Dezember 2026. Das Produktionspaket verwendet die bestätigte Hauptadresse [www.step2automation.de](https://www.step2automation.de/). Die [Projektkonfiguration](site.config.json) aktiviert Canonicals, Sprachalternativen und die Sitemap mit 68 indexierbaren Seiten. [Build- und Freigabelogik](tools/build-site.js)
 
-## Ausgangsstand
+## Netzwerk und Betreiberin
 
-Das Bestandsprojekt startete mit einer statischen deutschen Startseite. Für die Produktion ist `https://step2automation.de` hinterlegt. Die öffentliche Indexierung setzt die Einrichtung der Domain und die noch ausstehenden Freigaben voraus. [Projektkonfiguration](site.config.json), [Build- und Freigabelogik](tools/build-site.js)
+Das JSON-LD-Modell verwendet `Brand` für step2automation und `Organization` für die Betreiberin step2part GmbH. Die Website referenziert die Herausgeberin über `https://www.step2part.de/#organization`. Auf Leistungsseiten verweisen `Service`-Einträge auf Marke und Anbieterin. Die [Gruppenregistrierung](../STEP2_GROUP_REGISTRY.json) liefert die sprachspezifischen Verweise auf die übrigen Websites.
 
-## Prüfergebnisse des Builds
+## Prüfergebnisse des Builds vom 6. Dezember 2026
 
 | Prüfung | Ergebnis |
 | --- | --- |

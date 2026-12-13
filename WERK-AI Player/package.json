@@ -7,6 +7,8 @@
     "node": "^22.22.3 || ^24.15.0"
   },
   "scripts": {
+    "prestart": "node scripts/group-template.mjs",
+    "prebuild": "node scripts/group-template.mjs",
     "start": "ng serve --host 127.0.0.1",
     "dev": "npm run start",
     "build": "ng build && node scripts/seo.mjs",

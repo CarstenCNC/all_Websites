@@ -163,10 +163,8 @@
             <li><werk-icon name="check" /><span [werkText]="item"></span></li>
           }
         </ul>
-        @if (site.studioUrl) {
-          <a class="text-link" [href]="site.studioUrl"><span [werkText]="t('Zur Studio-Website', 'Visit the Studio website')"></span><werk-icon name="external" /></a>
-        } @else {
-          <p class="muted" [werkText]="t('Die Adresse der Studio-Website ist noch nicht bestätigt.', 'The address of the Studio website is pending confirmation.')"></p>
+        @if (studioLink) {
+          <a class="text-link" [href]="studioLink"><span [werkText]="t('Zur Studio-Website', 'Visit the Studio website')"></span><werk-icon name="external" /></a>
         }
       </article>
       <article>

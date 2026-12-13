@@ -1,26 +1,22 @@
-# Unternehmensstruktur und Freigabe
+# Unternehmensstruktur und Verantwortlichkeiten
 
-Stand 6. Dezember 2026. **step2industries** bezeichnet in der Vorschau ein strategisches Markenkonzept für industrielle Fertigung, Automatisierung und Software. Die Zuordnung im Portfolio beschreibt den Beitrag zum Kompetenzmodell. Der aktuelle rechtliche Stand des Websitebetreibers ist separat zu klären.
+Stand 13. Dezember 2026. **step2industries** ist die Dachmarke des STEP2-Industrienetzwerks. Die **step2part GmbH** mit Sitz in Varel betreibt die acht Webauftritte. Maßgeblich sind die Betreiberangaben der einzelnen Seiten und die bestätigte Projektzuordnung. [Projektübersicht](../NETLIFY_PROJECTS.md) · [Konfiguration der Dachmarke](site.config.json) · [Zentrale Registry](../STEP2_GROUP_REGISTRY.json)
 
-| Bezeichnung | Quellenbefund | Darstellung in der Vorschau |
+| Auftritt | Fachliche Rolle | Beleg |
 | --- | --- | --- |
-| step2industries | Im Bestandsrepository ist eine Projektmarke mit lokalem Icon und Farbwerten hinterlegt. Betreiber, Firmierung, Rechtsform, Anschrift, Vertretung, Registerdaten und Produktionsdomain sind offen. | Strategisches Markenkonzept |
-| step2part | Im eigenen Impressum und dem Projektbestand steht **step2part GmbH**, Varel, Amtsgericht Oldenburg HRB 221163, Geschäftsführerin Melanie Maiolo. Der Projektbestand dokumentiert Gewerbestraße 9, 26316 Varel. Die Telefonnummer weicht zwischen den Quellen ab. | Eigenständige Gesellschaft im Kompetenzportfolio |
-| step2automation | Separates Websiteprojekt mit fachlicher Ausrichtung auf Robotik, Sondermaschinenbau und Maschinenbeschickung. Projektmarke und Betreiber warten auf Freigabe. | Markenkonzept |
-| step2calc | Separates Websiteprojekt mit vorhandener Projektmarke. Das step2part-Repository beschreibt das Vorhaben als Software zur Bauteilkalkulation. | Softwareprojekt |
-| step2elox | Eigener öffentlicher Markenauftritt im Aufbau. Das dortige Impressum führt step2part GmbH als Anbieterin. Die step2part-Startseite führt step2elox im Partnerabschnitt. | Markenauftritt im Aufbau |
-| WERK-CORE | Öffentliche deutschsprachige Plattformseite mit Produktdarstellung und Kontakt. Firmenname und Betreiber blieben anhand der sichtbaren Anbieterinformationen offen. | Plattformprojekt |
+| step2industries | Überblick, Technologiefelder und Kontakt zur Zusammenarbeit | [Projektkonfiguration](site.config.json) |
+| step2part | CNC-Fertigung und Präzisionszerspanung der step2part GmbH | [Unternehmensdaten](../step2part/site.config.json) |
+| step2calc | CNC-Kalkulationssoftware und 3D-Bauteilanalyse | [Produktumfang](../step2calc/PRODUCT_CAPABILITIES.md) |
+| step2elox | Eloxieren und Harteloxal für technische Aluminiumbauteile | [Projekt und Quellen](../step2elox/README.md) |
+| step2automation | Robotik, Maschinenbeschickung und Sondermaschinenbau | [Freigegebene Wortmarke](../step2automation/site.config.json) |
+| WERK-CORE | Industrielle Plattform für Aufgaben, Dokumente und Freigaben | [Produktumfang](../WERK-core/PRODUCT_CAPABILITIES.md) |
+| WERK-AI Studio | Sprachmodelle entwickeln und bewerten | [Produktseite](../WERK-AI%20Studio/README.md) |
+| WERK-AI Player | KI-Modelle am Windows-Arbeitsplatz nutzen | [Produktseite](../WERK-AI%20Player/README.md) |
 
-[step2part](https://step2part.de/) · [step2part Impressum](https://step2part.de/impressum/) · [step2elox](https://step2elox.de/) · [step2elox Impressum](https://step2elox.de/impressum/) · [WERK-CORE](https://www.werk-core.de/) · [Daten- und Medienbelege](COMPANY_DATA.md)
+## Grenzen der Zuordnung
 
-## Beteiligungen und Zuständigkeiten
+Die Übersicht illustriert an einem Bauteil, wie Konstruktion, Bearbeitung, Oberfläche, Robotik und Digitalisierung zusammenhängen können. Welche Schritte sinnvoll sind, hängt vom jeweiligen Vorhaben ab. Die sieben Profile ordnen Marken und Produkte fachlich ein. Die Angaben zum Standort in Varel beziehen sich auf die Websitebetreiberin.
 
-Im Portfolio ist bei jedem Eintrag `relationship` offen. Eine Anbieterangabe, eine sichtbare Markenverwendung, gemeinsam genutzte Kontakte oder dieselbe GitHub-Organisation belegen jeweils ihren eigenen Sachverhalt. Für Beteiligungen, Eigentumsverhältnisse und Konzernzuordnungen sind gesellschaftsrechtliche Unterlagen erforderlich. Firmen-, Karriere-, Beteiligungs- und Managementinhalte brauchen bestätigte Ansprechpartner und Freigaben. Der Freigabestand ist in der Projektkonfiguration und im Portfolio dokumentiert. [Unternehmensdaten](COMPANY_DATA.md) · [Registerportal der Länder](https://www.handelsregister.de/)
+Die Unterlagen belegen die Firmierung der step2part GmbH. Für eine eigenständige Holdinggesellschaft, Beteiligungsquoten, weitere Tochtergesellschaften und Markeninhaberschaft fehlen gesellschaftsrechtliche Nachweise. Die Registry hält `parentOrganization` offen. Der Produktionsgraph unterscheidet `Organization`, `Brand` und `SoftwareApplication`. Er enthält für die Portfoliobeziehungen keine Eigentumsaussagen.
 
-## Unterlagen zur Publikation
-
-1. Entscheidung zum Auftritt als strategische Projektmarke oder als Website eines konkreten Rechtsträgers dokumentieren. Tatsächlichen Websitebetreiber, Impressum und Datenschutzgrundlagen in beiden Sprachfassungen bestätigen.
-2. Dokumente des Registerportals für den Betreiber und alle beanspruchten gesellschaftsrechtlichen Beziehungen prüfen. Die Quellenprüfung dieser Vorschau umfasst öffentliche Selbstauskünfte und Projektunterlagen. Ein aktueller amtlicher Auszug und Beteiligungsnachweise liegen im Projektbestand nicht vor.
-3. Portfoliozuordnungen, Markenabbildungen, Rechte, verwendete Kontakte und gegebenenfalls Organisationsbeziehungen freigeben. Leistungs- und Projektbelege bei den jeweiligen Verantwortlichen hinterlegen.
-
-[Unternehmensregister](https://www.unternehmensregister.de/de/suche/registerinformationen) · [Unternehmensdaten und Medien](COMPANY_DATA.md)
+Vor zusätzlichen gesellschaftsrechtlichen Angaben sind die betroffenen Rechtsträger und die jeweilige Beziehung einzeln zu belegen. [Unternehmensdaten](COMPANY_DATA.md) · [Registerportal](https://www.handelsregister.de/) · [Unternehmensregister](https://www.unternehmensregister.de/de/suche/registerinformationen)

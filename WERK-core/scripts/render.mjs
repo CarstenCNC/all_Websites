@@ -1,3 +1,4 @@
+import group from '../../scripts/group-ui.cjs';
 import { relative } from 'node:path/posix';
 import { keepWords } from '../../scripts/keep-words.cjs';
 import { contacts } from '../content/pages.mjs';
@@ -88,7 +89,7 @@ export function createRenderer(pages, options) {
     const button = (id, title = label(id), secondary = false) => link(id, title, `button${secondary ? ' button-secondary' : ''}`);
     const cards = (ids, icons) => `<div class="card-grid">${ids.map((id) => {
       const item = index.get(id)[language];
-      if (icons) return `<a class="department-card" href="${href(id)}" aria-labelledby="department-${id}">
+      if (icons) return `<a class="department-card" href="${href(id)}">
         <div class="department-visual" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[id]}"/></svg></div>
         <div class="department-copy"><h3 id="department-${id}">${escape(item.title)} <span aria-hidden="true">→</span></h3><p>${escape(item.description)}</p></div>
       </a>`;
@@ -113,10 +114,10 @@ export function createRenderer(pages, options) {
 
     const topLinks = ['platform', 'departments', 'solutions', 'technology', 'insights'];
     const actions = () => `<div class="nav-actions">${page.id === 'missing' ? '' : `<a class="language" href="${pageLink(page, other)}" hreflang="${other}" lang="${other}">${english ? 'Deutsch' : 'English'}</a>`}${link('login')}${button('demo')}</div>`;
-    const navigation = () => `<header class="top" id="top"><div class="container header-inner"><a class="brand" href="${href('home')}"><span class="brand-mark">${logoMark}</span> WERK-CORE</a><nav class="desktop-nav" aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}</nav><div class="desktop-actions">${actions()}</div><details class="mobile-nav"><summary>${t('Menü', 'Menu')}</summary><nav aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}${actions()}</nav></details></div></header>`;
+    const navigation = () => `<header class="top" id="top"><div class="container s2g-bar">${group.switcher('werk-core', language)}</div><div class="container header-inner"><a class="brand" href="${href('home')}"><span class="brand-mark">${logoMark}</span> WERK-CORE</a><nav class="desktop-nav" aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}</nav><div class="desktop-actions">${actions()}</div><details class="mobile-nav" name="s2g-header"><summary>${t('Menü', 'Menu')}</summary><nav aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}${actions()}</nav></details></div></header>`;
     const footer = () => `<footer class="footer"><div class="container footer-inner"><div><a class="brand" href="${href('home')}"><span class="brand-mark">${logoMark}</span> WERK-CORE</a><p>${t('Die digitale Zukunftsfabrik', 'The digital future factory')}</p>
-        <p><a href="${t('https://step2industries.de/unternehmensgruppe/', 'https://step2industries.de/en/group/')}">${t('STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group')}</a></p>
-        ${mail(contacts.inquiries, contacts.inquiries)}</div><nav aria-label="${t('Weitere Seiten', 'More pages')}"><div>${['features', 'integrations', 'security', 'roadmap', 'faq', 'changelog'].map((id) => link(id)).join('')}</div><div>${['demo', 'contact', 'company', 'imprint', 'privacy', 'login'].map((id) => link(id)).join('')}</div></nav></div></footer>`;
+        <p>${group.overviewLink(language)}</p>
+        ${mail(contacts.inquiries, contacts.inquiries)}</div><nav aria-label="${t('Weitere Seiten', 'More pages')}"><div>${['features', 'integrations', 'security', 'roadmap', 'faq', 'changelog'].map((id) => link(id)).join('')}</div><div>${['demo', 'contact', 'company', 'imprint', 'privacy', 'login'].map((id) => link(id)).join('')}</div></nav></div><div class="container s2g-bottom">${group.footer('werk-core', language)}</div></footer>`;
 
     const closing = () => `<section class="closing" id="kontakt"><div class="container closing-inner"><div><h2>${t('Welchen Prozess möchten Sie verbessern?', 'Which process would you like to improve?')}</h2><p>${t('Bringen Sie einen konkreten Vorgang in die Demo mit. Wir zeigen Ihnen, welche Schritte sich in WERK-CORE abbilden lassen.', 'Bring a real workflow to the demo. We’ll show which steps can be represented in WERK-CORE.')}</p></div>${page.id === 'demo' ? demoButton() : button('demo')}</div></section>`;
 
@@ -133,6 +134,10 @@ export function createRenderer(pages, options) {
     for (let current = index.get(page.parent); current; current = index.get(current.parent)) ancestors.unshift(current);
     const breadcrumbs = () => `<nav class="breadcrumbs" aria-label="${t('Brotkrumennavigation', 'Breadcrumbs')}"><ol>${ancestors.map((item) => `<li>${link(item.id)}</li>`).join('')}<li aria-current="page">${escape(label(page.id))}</li></ol></nav>`;
     const special = {
+      integrations: () => {
+        const calc = group.website('step2calc', language);
+        return calc ? `<div class="container slim article"><a href="${escape(calc)}">${t('CNC-Kalkulation mit step2calc', 'CNC cost estimation with step2calc')}</a></div>` : '';
+      },
       demo: () => `${demo()}${closing()}`,
       login: () => `<section class="container slim access">${options.appUrl ? `<a class="button" href="${escape(options.appUrl)}" rel="noreferrer">${t('Zur WERK-CORE-Anwendung', 'Open the WERK-CORE application')} ${arrow}</a>` : mail(contacts.inquiries, t('Zugang per E-Mail klären', 'Ask about access by email'), 'button')}</section>`,
       contact: () => `<section class="container section"><h2>${t('Kontakt per E-Mail', 'Contact by email')}</h2><div class="card-grid">${mail(contacts.inquiries, t('Anfragen und Demos', 'Inquiries and demos'), 'card')}${mail(contacts.privacy, t('Datenschutz', 'Privacy'), 'card')}</div></section>`,
@@ -159,11 +164,11 @@ export function createRenderer(pages, options) {
     const [imageFile, imageAlt, imageWidth, imageHeight] = options.showScreenshots
       ? ['werk-core-dashboard.png', dashboardCaption, 1366, 900]
       : illustration;
-    const organisationId = `${options.siteUrl}/#organization`;
+    const organisationId = group.publisher['@id'];
     const websiteId = `${options.siteUrl}/#website`;
     const applicationId = `${options.siteUrl}/#software`;
     const graph = [
-      { '@type': 'Organization', '@id': organisationId, name: 'step2part GmbH', url: options.siteUrl, logo: `${options.siteUrl}/assets/mark.svg`, email: contacts.inquiries },
+      group.publisher,
       { '@type': 'WebSite', '@id': websiteId, name: 'WERK-CORE', url: options.siteUrl, inLanguage: ['de', 'en'], publisher: { '@id': organisationId } },
       { '@type': 'WebPage', '@id': `${canonical}#page`, name: info.title, description: info.description, url: canonical, inLanguage: language, isPartOf: { '@id': websiteId } },
     ];
@@ -184,7 +189,7 @@ ${indexable ? `<link rel="canonical" href="${escape(canonical)}">${['de', 'en'].
 <link rel="icon" href="${asset('mark.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset('site.css')}">
 ${indexable ? `<script type="application/ld+json">${json}</script>` : ''}</head><body>
 <a href="#main" class="skip">${t('Zum Inhalt', 'Skip to content')}</a>${navigation()}
-<main id="main">${page.id === 'home' ? home() : page.id === 'missing' ? `<section class="container section"><h1>${escape(info.title)}</h1><p>${escape(info.description)}</p>${button('home')}</section>` : article()}</main>
+<main id="main">${page.id === 'home' ? home() + group.section('werk-core', language) : page.id === 'missing' ? `<section class="container section"><h1>${escape(info.title)}</h1><p>${escape(info.description)}</p>${button('home')}</section>` : article()}</main>
 ${footer()}</body></html>\n`);
   };
 }

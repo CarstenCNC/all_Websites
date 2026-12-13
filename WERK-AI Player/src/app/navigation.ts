@@ -1,5 +1,6 @@
 import routeSlugs from './routes.json';
 import siteConfig from './site-config.json';
+import groupLinks from './group-links.generated.json';
 import type { Language } from './content';
 
 export const slugs = routeSlugs;
@@ -49,7 +50,6 @@ interface Release {
 
 interface SiteConfig {
   siteUrl: string;
-  groupUrl: Record<Language, string>;
   studioUrl: string | null;
   contactEmail: string | null;
   release: Release | null;
@@ -58,3 +58,5 @@ interface SiteConfig {
 }
 
 export const site: SiteConfig = siteConfig;
+export const overviewUrl = groupLinks.overview;
+export const studioUrl = (language: Language) => site.studioUrl || groupLinks.studio[language];

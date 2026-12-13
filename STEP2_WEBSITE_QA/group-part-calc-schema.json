@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-13T20:24:45.693Z",
+  "mode": "Netlify production packages, source-level checks against STEP2_GROUP_REGISTRY.json",
+  "sites": [
+    {
+      "site": "step2part",
+      "sitemap": 60,
+      "pages": 66,
+      "langs": {
+        "de": 33,
+        "en": 33
+      },
+      "noindex": 6,
+      "groupLinksPerArea": 7,
+      "organization": "https://www.step2part.de/#organization",
+      "entities": {
+        "Organization": 66,
+        "WebSite": 66,
+        "WebPage": 58,
+        "BreadcrumbList": 64,
+        "Service": 10,
+        "CollectionPage": 8
+      },
+      "crossLinks": {
+        "index.html": [
+          "step2industries",
+          "step2calc",
+          "step2elox",
+          "step2automation"
+        ],
+        "weitere-verfahren.html": [
+          "step2elox"
+        ],
+        "en/index.html": [
+          "step2industries",
+          "step2calc",
+          "step2elox",
+          "step2automation"
+        ],
+        "en/weitere-verfahren.html": [
+          "step2elox"
+        ],
+        "step2calc/index.html": [
+          "step2calc"
+        ],
+        "technologien/index.html": [
+          "step2automation"
+        ],
+        "en/step2calc/index.html": [
+          "step2calc"
+        ],
+        "en/technologien/index.html": [
+          "step2automation"
+        ]
+      },
+      "errorPages": [
+        "404.html",
+        "en/404.html"
+      ]
+    },
+    {
+      "site": "step2calc",
+      "sitemap": 70,
+      "pages": 70,
+      "langs": {
+        "de": 35,
+        "en": 35
+      },
+      "noindex": 0,
+      "groupLinksPerArea": 7,
+      "organization": "https://www.step2part.de/#organization",
+      "entities": {
+        "Organization": 70,
+        "WebSite": 70,
+        "WebPage": 68,
+        "SoftwareApplication": 4,
+        "BreadcrumbList": 68,
+        "AboutPage": 2,
+        "Article": 20
+      },
+      "crossLinks": {
+        "index.html": [
+          "step2industries",
+          "step2part",
+          "step2elox",
+          "step2automation"
+        ],
+        "en/index.html": [
+          "step2industries",
+          "step2part",
+          "step2elox",
+          "step2automation"
+        ],
+        "unternehmen/index.html": [
+          "step2part"
+        ],
+        "en/company/index.html": [
+          "step2part"
+        ]
+      },
+      "errorPages": []
+    }
+  ]
+}

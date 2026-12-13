@@ -1,0 +1,415 @@
+{
+  "group": {
+    "brand": "step2industries",
+    "website": "https://step2industries.de/",
+    "alias": "https://www.step2industries.de/",
+    "scope": "Operatives Kompetenzportfolio. Die Betreiberangabe belegt die Verantwortlichkeit für den jeweiligen Webauftritt. Beteiligungsverhältnisse sind unbelegt.",
+    "websiteOperatorId": "step2part",
+    "overview": {
+      "de": "https://step2industries.de/unternehmensgruppe/",
+      "en": "https://step2industries.de/en/group/"
+    }
+  },
+  "companies": [
+    {
+      "id": "step2industries",
+      "brand": "step2industries",
+      "role": "umbrella",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "STEP2-Netzwerk",
+        "en": "STEP2 network"
+      },
+      "description": {
+        "de": "Industrielle Kompetenzen von der Bauteilzeichnung bis zur vernetzten Fertigung.",
+        "en": "Industrial capabilities from the part drawing through to connected manufacturing."
+      },
+      "detail": {
+        "de": "Die Dachmarke führt zu den zuständigen Ansprechpartnern für Fertigung, Oberflächen, Software und Automatisierung.",
+        "en": "The umbrella brand connects visitors with specialists in machining, surface finishing, software and automation."
+      },
+      "website": "https://step2industries.de/",
+      "websiteEn": "https://step2industries.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "step2industrie/assets/brand/step2industries-icon.svg",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "step2industries entdecken",
+        "en": "Explore step2industries"
+      },
+      "seoPositioning": "Unternehmensnetzwerk, Industrietechnologie",
+      "geo": {
+        "entityType": "Brand",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "STEP2-Netzwerk"
+      },
+      "evidence": [
+        "step2industrie/site.config.json",
+        "NETLIFY_PROJECTS.md"
+      ]
+    },
+    {
+      "id": "step2part",
+      "brand": "step2part",
+      "role": "specialist",
+      "legalName": "step2part GmbH",
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "CNC-Fertigung",
+        "en": "CNC machining"
+      },
+      "description": {
+        "de": "Fräs- und Drehteile nach Zeichnung, vom Prototyp bis zur Serie.",
+        "en": "Milled and turned parts made to drawing, from prototypes to production runs."
+      },
+      "detail": {
+        "de": "step2part GmbH fertigt Präzisionsbauteile für industrielle Anwendungen. Zeichnungen, 3D-Daten und Stückzahlen bilden die Grundlage einer Bauteilanfrage.",
+        "en": "step2part GmbH machines precision components for industrial applications. Drawings, 3D data and quantities form the basis of a parts enquiry."
+      },
+      "website": "https://www.step2part.de/",
+      "websiteEn": "https://www.step2part.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "step2part/assets/brand/step2part-logo.png",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "office@step2part.de",
+        "phone": "+49 4451 973 18 10"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "step2part entdecken",
+        "en": "Explore step2part"
+      },
+      "seoPositioning": "CNC-Fräsen, CNC-Drehen, Präzisionsfertigung",
+      "geo": {
+        "entityType": "Organization",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "CNC-Fertigung"
+      },
+      "evidence": [
+        "step2part/site.config.json",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Wie verändert Eloxieren eine Passung? Was kostet eine weitere Bearbeitung? Im STEP2-Netzwerk finden Sie Fachwissen zu Oberflächen, Kalkulation und automatisierter Fertigung.",
+        "en": "How does anodising affect a fit? What does another machining operation cost? The STEP2 network brings together expertise in finishing, costing and automation."
+      }
+    },
+    {
+      "id": "step2calc",
+      "brand": "step2calc",
+      "role": "specialist",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "CNC-Kalkulationssoftware",
+        "en": "CNC costing software"
+      },
+      "description": {
+        "de": "3D-Bauteildaten für die CNC-Angebotskalkulation aufbereiten.",
+        "en": "Turn 3D part data into inputs for CNC quotations."
+      },
+      "detail": {
+        "de": "Die step2part GmbH entwickelt step2calc für die automatisierte Kalkulation von CNC-Bauteilen. Die Software soll aus STEP-Modellen Bearbeitungsmerkmale ableiten und Fertigungszeiten und Kosten nachvollziehbar machen.",
+        "en": "step2part GmbH is developing step2calc to automate CNC part costing. The software is designed to identify machining features in STEP models and explain time and cost estimates."
+      },
+      "website": "https://www.step2calc.de/",
+      "websiteEn": "https://www.step2calc.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "step2calc/assets/brand/step2calc-icon.svg",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "step2calc entdecken",
+        "en": "Explore step2calc"
+      },
+      "seoPositioning": "CNC-Kalkulationssoftware, Fertigungskalkulation, 3D-Bauteilanalyse",
+      "geo": {
+        "entityType": "SoftwareApplication",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "CNC-Kalkulationssoftware"
+      },
+      "evidence": [
+        "step2calc/site.config.json",
+        "NETLIFY_PROJECTS.md",
+        "step2calc/content/topics.mjs"
+      ],
+      "networkIntro": {
+        "de": "Die step2part GmbH entwickelt step2calc aus der CNC-Praxis. Im Netzwerk finden Sie auch Ansprechpartner für Fertigung, Oberflächen und die Automatisierung Ihrer Prozesse.",
+        "en": "step2part GmbH draws on its CNC machining experience to develop step2calc. The network also connects you with machining, finishing and automation specialists."
+      }
+    },
+    {
+      "id": "step2elox",
+      "brand": "step2elox",
+      "role": "specialist",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "Oberflächentechnik",
+        "en": "Surface finishing"
+      },
+      "description": {
+        "de": "Eloxal und Harteloxal für technische Aluminiumbauteile.",
+        "en": "Anodising and hard anodising for aluminium components."
+      },
+      "detail": {
+        "de": "step2elox befasst sich mit Eloxieren und Harteloxal für technische Aluminiumteile. Legierung, Passungen und Funktionsflächen bestimmen, welche Oberfläche das Bauteil schützt und wie es aussieht.",
+        "en": "step2elox focuses on anodising and hard anodising for aluminium components. Alloy, fits and functional surfaces guide the choice of finish for protection and appearance."
+      },
+      "website": "https://www.step2elox.de/",
+      "websiteEn": "https://www.step2elox.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "step2elox/public/assets/step2elox-logo.png",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "office@step2part.de",
+        "phone": "+49 4451 973 18 10"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "step2elox entdecken",
+        "en": "Explore step2elox"
+      },
+      "seoPositioning": "Aluminium eloxieren, Harteloxal, Oberflächentechnik",
+      "geo": {
+        "entityType": "Brand",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "Oberflächentechnik"
+      },
+      "evidence": [
+        "step2elox/content/legal.json",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Beim Eloxieren zählen auch die Maße vor der Beschichtung. Im STEP2-Netzwerk finden Sie die passende Fertigung für Ihr Aluminiumteil und Werkzeuge für die Kalkulation.",
+        "en": "Dimensions before coating matter when anodising. The STEP2 network connects you with machining specialists for your aluminium part and tools for estimating cost."
+      }
+    },
+    {
+      "id": "step2automation",
+      "brand": "step2automation",
+      "role": "specialist",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "Robotik und Sondermaschinenbau",
+        "en": "Robotics and special-purpose machinery"
+      },
+      "description": {
+        "de": "Maschinenbeschickung, Werkstückhandhabung und Anlagensteuerung.",
+        "en": "Machine tending, workpiece handling and cell controls."
+      },
+      "detail": {
+        "de": "step2automation verbindet Robotik und Sondermaschinenbau. Bei der Planung einer Zelle geht es darum, wie Roboter, Sensorik und Steuerung das Werkstück zwischen Ablage und Maschine bewegen.",
+        "en": "step2automation combines robotics and special-purpose machinery. Cell planning covers how robots, sensors and controls work together to move parts between storage and the machine."
+      },
+      "website": "https://www.step2automation.de/",
+      "websiteEn": "https://www.step2automation.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": null,
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "step2automation entdecken",
+        "en": "Explore step2automation"
+      },
+      "seoPositioning": "Robotik, Automatisierungstechnik, Sondermaschinenbau",
+      "geo": {
+        "entityType": "Brand",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "Robotik und Sondermaschinenbau"
+      },
+      "evidence": [
+        "step2automation/site.config.json",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Werkstückgeometrie, Oberfläche und Stückzahl beeinflussen die Auslegung einer Roboterzelle. Das STEP2-Netzwerk verbindet diese Fertigungsfragen mit der Kalkulation.",
+        "en": "Part geometry, surface finish and batch size influence the design of a robotic cell. The STEP2 network connects these machining decisions with cost estimation."
+      }
+    },
+    {
+      "id": "werk-core",
+      "brand": "WERK-CORE",
+      "role": "product",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "Industrielle Digitalisierung",
+        "en": "Industrial digitalisation"
+      },
+      "description": {
+        "de": "Aufgaben, Dokumente und Freigaben im Industriebetrieb verbinden.",
+        "en": "Connect tasks, documents and approvals in industrial operations."
+      },
+      "detail": {
+        "de": "Die Plattform stellt digitale Arbeitsabläufe und KI-Fachagenten für den Einsatz im Unternehmen vor.",
+        "en": "The platform presents digital workflows and specialist AI agents for industrial businesses."
+      },
+      "website": "https://www.werk-core.de/",
+      "websiteEn": "https://www.werk-core.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "WERK-core/static/assets/mark.svg",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "WERK-CORE entdecken",
+        "en": "Explore WERK-CORE"
+      },
+      "seoPositioning": "Industrielle Arbeitsabläufe und KI-Fachagenten",
+      "geo": {
+        "entityType": "SoftwareApplication",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "Industrielle Digitalisierung"
+      },
+      "evidence": [
+        "WERK-core/content/legal.json",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Von der Angebotskalkulation bis zur Maschinenbeschickung entstehen Daten für die Produktionsplanung. Diese STEP2-Bereiche beschäftigen sich mit den einzelnen Arbeitsschritten.",
+        "en": "Quoting and machine tending both generate data for production planning. Explore the STEP2 specialists behind these operations."
+      }
+    },
+    {
+      "id": "werk-ai-player",
+      "brand": "WERK-AI Player",
+      "role": "product",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "KI am Arbeitsplatz",
+        "en": "Workplace AI"
+      },
+      "description": {
+        "de": "Spezialisierte KI-Modelle am Windows-Arbeitsplatz nutzen.",
+        "en": "Use specialist AI models on a Windows workstation."
+      },
+      "detail": {
+        "de": "Der Player zeigt, wie Beschäftigte Fachwissen aus bereitgestellten Modellpaketen an ihrem Arbeitsplatz nutzen können.",
+        "en": "Player shows how employees can use specialist knowledge from model packages at their workstation."
+      },
+      "website": "https://www.werk-ai-player.de/de/",
+      "websiteEn": "https://www.werk-ai-player.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "WERK-AI Player/public/assets/brand.svg",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "WERK-AI Player entdecken",
+        "en": "Explore WERK-AI Player"
+      },
+      "seoPositioning": "Windows KI-Anwendung und Modellpakete",
+      "geo": {
+        "entityType": "SoftwareApplication",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "KI am Arbeitsplatz",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows"
+      },
+      "evidence": [
+        "WERK-AI Player/src/app/site-config.json",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Ob Schichtübergabe an der CNC-Maschine oder Rückfrage zur Oberfläche – hier findest du die passenden Fachbereiche im STEP2-Netzwerk.",
+        "en": "From a shift handover at a CNC machine to a question about a surface finish, find the relevant specialists in the STEP2 network."
+      }
+    },
+    {
+      "id": "werk-ai-studio",
+      "brand": "WERK-AI Studio",
+      "role": "product",
+      "legalName": null,
+      "operator": "step2part GmbH",
+      "category": {
+        "de": "Modellentwicklung",
+        "en": "Model development"
+      },
+      "description": {
+        "de": "Sprachmodelle mit eigenem Fachwissen spezialisieren.",
+        "en": "Specialise language models with in-house expertise."
+      },
+      "detail": {
+        "de": "Studio stellt Werkzeuge zum Trainieren, Bewerten und Bereitstellen von Sprachmodellen für betriebliche Aufgaben vor.",
+        "en": "Studio presents tools to train, evaluate and deploy language models for workplace tasks."
+      },
+      "website": "https://www.werk-ai-studio.de/",
+      "websiteEn": "https://www.werk-ai-studio.de/en/",
+      "englishTargetLanguage": "en",
+      "logo": "WERK-AI Studio/public/assets/brand.svg",
+      "networkLogoMode": "wordmark",
+      "contact": {
+        "email": "carsten@step2part.de",
+        "name": "Carsten Glaesener"
+      },
+      "operatorLocation": "Gewerbestraße 9, 26316 Varel",
+      "relationship": "operational-portfolio",
+      "parentOrganization": null,
+      "publicationStatus": "public-website",
+      "cta": {
+        "de": "WERK-AI Studio entdecken",
+        "en": "Explore WERK-AI Studio"
+      },
+      "seoPositioning": "Training und Bereitstellung von Sprachmodellen",
+      "geo": {
+        "entityType": "SoftwareApplication",
+        "publisher": "step2part GmbH",
+        "areaOfExpertise": "Modellentwicklung",
+        "applicationCategory": "DeveloperApplication"
+      },
+      "evidence": [
+        "WERK-AI Studio/src/content.mjs",
+        "NETLIFY_PROJECTS.md"
+      ],
+      "networkIntro": {
+        "de": "Wo entsteht das Fachwissen für industrielle KI? Im STEP2-Netzwerk lernst du die Arbeit mit Bauteildaten, CNC-Maschinen und Roboterzellen kennen.",
+        "en": "Where does industrial AI expertise come from? Explore how STEP2 specialists work with part data, CNC machines and robotic cells."
+      }
+    }
+  ]
+}

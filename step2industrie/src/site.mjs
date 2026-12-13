@@ -84,6 +84,8 @@ export function securedHeaders(production, indexable = production) {
       "style-src 'self'",
       "img-src 'self'",
       "font-src 'self'",
+      // Allow browser-side checks of the public robots.txt on the same origin.
+      ...(indexable ? ["connect-src 'self'"] : []),
       "base-uri 'none'",
       "frame-ancestors 'none'",
       "form-action 'none'",

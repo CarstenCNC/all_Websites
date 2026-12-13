@@ -1,0 +1,220 @@
+{
+  "browser": "159.0.8154.59",
+  "viewports": [
+    {
+      "lang": "de",
+      "width": 320,
+      "scrollWidth": 320,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "scrollWidth": 320,
+      "scriptBytes": 17736,
+      "lcpMs": 100,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 375,
+      "scrollWidth": 375,
+      "scriptBytes": 17736,
+      "lcpMs": 124,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "scrollWidth": 375,
+      "scriptBytes": 17736,
+      "lcpMs": 84,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "scrollWidth": 390,
+      "scriptBytes": 17736,
+      "lcpMs": 128,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "scrollWidth": 390,
+      "scriptBytes": 17736,
+      "lcpMs": 80,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 430,
+      "scrollWidth": 430,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "scrollWidth": 430,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 768,
+      "scrollWidth": 768,
+      "scriptBytes": 17736,
+      "lcpMs": 128,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "scrollWidth": 768,
+      "scriptBytes": 17736,
+      "lcpMs": 144,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "scriptBytes": 17736,
+      "lcpMs": 128,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 1200,
+      "scrollWidth": 1200,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 1200,
+      "scrollWidth": 1200,
+      "scriptBytes": 17736,
+      "lcpMs": 88,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "scriptBytes": 17736,
+      "lcpMs": null,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "scriptBytes": 17736,
+      "lcpMs": 176,
+      "cls": 0
+    },
+    {
+      "lang": "de",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "scriptBytes": 17736,
+      "lcpMs": 92,
+      "cls": 0
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "scriptBytes": 17736,
+      "lcpMs": 84,
+      "cls": 0
+    }
+  ],
+  "machineParks": [
+    {
+      "route": "/maschinenpark/",
+      "total": 15,
+      "robotics": 5,
+      "processes": 9,
+      "axisFilterShown": false,
+      "sizeFilterShown": false
+    },
+    {
+      "route": "/en/maschinenpark/",
+      "total": 15,
+      "robotics": 5,
+      "processes": 9,
+      "axisFilterShown": false,
+      "sizeFilterShown": false
+    }
+  ],
+  "staticRoutes": 60,
+  "accessibility": [
+    {
+      "route": "/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "/en/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "/maschinenpark/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "/en/maschinenpark/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "/anfrage/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "/en/anfrage/",
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "errors": [],
+  "technicalFilterFixture": true
+}

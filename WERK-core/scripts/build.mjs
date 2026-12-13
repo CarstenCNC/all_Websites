@@ -1,4 +1,5 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import group from '../../scripts/group-ui.cjs';
+import { appendFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { articles } from '../content/articles.mjs';
@@ -131,6 +132,7 @@ async function build() {
     recursive: true,
     filter: (source) => (showScreenshots || !screenshots.has(source)) && (!netlify || source !== join(root, 'static', '.htaccess')),
   });
+  await appendFile(join(output, 'assets', 'site.css'), group.css);
   if (netlify) {
     const headers = await readFile(join(output, '_headers'), 'utf8');
     const contextHeaders = [

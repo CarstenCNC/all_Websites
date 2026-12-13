@@ -21,6 +21,9 @@ test('Preview isolation, approved release and every published language route', a
   context.after(() => rm(workspace, { recursive: true, force: true }));
   await mkdir(join(workspace, 'scripts'));
   await cp(join(root, '..', 'scripts', 'keep-words.cjs'), join(workspace, 'scripts', 'keep-words.cjs'));
+  for (const input of ['STEP2_GROUP_REGISTRY.json', 'scripts/group-ui.cjs', 'scripts/group-ui.css']) {
+    await cp(join(root, '..', input), join(workspace, input));
+  }
   for (const dir of ['content', 'scripts', 'static']) await cp(join(root, dir), join(project, dir), { recursive: true });
   const checkedInCopy = join(project, 'content', 'legal.json');
   const originalCopy = await readFile(checkedInCopy, 'utf8');
@@ -115,7 +118,7 @@ test('Preview isolation, approved release and every published language route', a
   assert.match(await read('impressum/index.html'), /&lt;script&gt;/);
   assert.match(await read('en/privacy/index.html'), /Test fixture/);
   assert.match(await read('login/index.html'), /href="https:\/\/www\.app\.werk-core\.de\/"/);
-  assert.equal(opening(await read('demo/index.html'), 'details'), 13); // Mobile menu, three examples and nine steps.
+  assert.equal(opening(await read('demo/index.html'), 'details'), 14); // Company switcher, mobile menu, three examples and nine steps.
 
   await rm(releaseFolder, { recursive: true });
   await writeFile(checkedInCopy, originalCopy);

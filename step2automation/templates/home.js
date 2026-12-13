@@ -102,7 +102,7 @@ function home(ctx) {
       <div class="section-heading"><h2>${t.services}</h2><p>${t.servicesIntro}</p></div>
       <div class="service-grid">${services.map((id, i) => `<a class="service-card" href="${route(id)}">
         <div class="service-media">${id === 'cnc'
-          ? '<img class="service-photo" src="/assets/visuals/cnc-tending-640.jpg" width="640" height="480" loading="lazy" decoding="async" alt="" aria-describedby="tending-photo-credit">'
+          ? '<img class="service-photo" src="/assets/visuals/cnc-tending-640.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">'
           : `<img src="/assets/visuals/automation-cell.svg#${id}" width="280" height="150" loading="lazy" decoding="async" alt="">`}</div>
         <div class="service-body"><h3 id="service-${id}">${escape(label(id))}</h3>
         <p>${t.tiles[i]}</p><span class="service-arrow" aria-hidden="true">↗</span></div></a>`).join('')}</div>

@@ -1,0 +1,356 @@
+{
+  "werk-core": {
+    "lighthouse": [
+      {
+        "lang": "de",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:29:28.456Z",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 2032,
+        "CLS": 0.04006037757710049,
+        "issues": []
+      },
+      {
+        "lang": "de",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:29:40.087Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 447,
+        "CLS": 0.004382346734508591,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:29:53.200Z",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 2033,
+        "CLS": 0.003523972327941992,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:30:04.700Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 447,
+        "CLS": 0.002788582044900843,
+        "issues": []
+      }
+    ],
+    "axe": [
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      }
+    ]
+  },
+  "werk-ai-studio": {
+    "lighthouse": [
+      {
+        "lang": "de",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:30:17.714Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 1057,
+        "CLS": 0,
+        "issues": []
+      },
+      {
+        "lang": "de",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:30:29.423Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 286,
+        "CLS": 0,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:30:44.405Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 1058,
+        "CLS": 0,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:30:56.573Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 286,
+        "CLS": 0,
+        "issues": []
+      }
+    ],
+    "axe": [
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      }
+    ]
+  },
+  "werk-ai-player": {
+    "lighthouse": [
+      {
+        "lang": "de",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:31:10.288Z",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 909,
+        "CLS": 0.0008753863037504813,
+        "issues": []
+      },
+      {
+        "lang": "de",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:31:23.378Z",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 97
+        },
+        "LCPms": 266,
+        "CLS": 0.0789329144360847,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "mobile",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:31:36.492Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 941,
+        "CLS": 0.0003924068385576257,
+        "issues": []
+      },
+      {
+        "lang": "en",
+        "preset": "desktop",
+        "version": "13.7.0",
+        "fetchTime": "2026-12-13T20:31:47.940Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "LCPms": 249,
+        "CLS": 0.0004248863462716787,
+        "issues": []
+      }
+    ],
+    "axe": [
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "de",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "closed",
+        "violations": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "panel": "open",
+        "violations": []
+      }
+    ]
+  }
+}

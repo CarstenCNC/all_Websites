@@ -41,13 +41,18 @@ figure { margin: 0; }
 button, input, select, textarea { font: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 [aria-invalid="true"] { border-color: var(--error); }
-.container { width: min(var(--width), 92%); margin-inline: auto; }
-.skip-link { position: absolute; z-index: 4; left: 1rem; top: .75rem; background: var(--white); padding: .65rem 1rem; transform: translateY(-180%); }
+.container, .s2g-section .s2g-inner { width: min(var(--width), 92%); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 30; left: 1rem; top: .75rem; background: var(--white); padding: .65rem 1rem; transform: translateY(-180%); }
 .skip-link:focus { transform: none; }
 .lead { font-size: clamp(1.1rem, 1.7vw, 1.37rem); line-height: 1.55; }
 .text-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: 660; }
-.site-header { border-bottom: 1px solid var(--rule); }
-.header-inner { min-height: 76px; display: flex; align-items: center; gap: clamp(.6rem, 1.2vw, 1.25rem); }
+.site-header { position: relative; border-bottom: 1px solid var(--rule); }
+.network-bar { border-bottom: 1px solid var(--rule); background: var(--surface-tint); }
+.network-bar > .container { display: flex; justify-content: flex-end; }
+.s2g-section[data-site="step2automation"] { background: var(--surface-tint); }
+.s2g-section[data-site="step2automation"] .s2g-card a { color: var(--green-deep); }
+.footer-grid > .s2g-footer { display: block; }
+.header-inner { position: relative; min-height: 76px; display: flex; align-items: center; gap: clamp(.6rem, 1.2vw, 1.25rem); }
 .wordmark { min-width: 0; display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-weight: 780; letter-spacing: -.04em; color: var(--ink); }
 .wordmark img { flex: 0 0 auto; }
 .wordmark .brand-logo { object-fit: contain; width: min(160px, 30vw); height: 42px; }
@@ -142,10 +147,10 @@ legend { color: var(--ink); padding: 0 .3rem; font-weight: 720; font-size: 1.12r
 .economics button { margin-top: 1rem; }
 .economics output { display: block; margin-top: .55rem; font-weight: 690; font-variant-numeric: tabular-nums; }
 .site-footer { padding-block: 2.5rem; background: var(--page); border-top: 1px solid var(--rule); }
-.footer-grid { display: grid; grid-template-columns: 1.2fr 1fr .65fr; gap: 1.35rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr .85fr 1.4fr; gap: 1.35rem; }
 .footer-grid p { margin: .4rem 0; }
-.footer-grid nav, .footer-grid > div:last-child { display: flex; align-content: start; flex-wrap: wrap; gap: 0 1rem; }
-.footer-grid > div:last-child p { flex-basis: 100%; }
+.footer-grid address { font-style: normal; }
+.footer-grid nav { display: flex; align-content: start; flex-wrap: wrap; gap: 0 1rem; }
 .footer-grid a:not(.wordmark) { min-height: 40px; display: inline-flex; align-items: center; }
 
 @media (max-width: 1050px) {

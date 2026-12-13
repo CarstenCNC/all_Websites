@@ -20,3 +20,19 @@ STEP2 Calc und STEP2 Industries bieten zusätzlich ein Netlify-Paket an. Netlify
 Der step2part-Generator aktualisiert eingecheckte HTML-Dateien, wenn sich seine Quellen geändert haben. Für eine Prüfung unveröffentlichter Generatoränderungen einen separaten Worktree verwenden und den resultierenden Diff kontrollieren.
 
 Die Projektbefehle in den Unterverzeichnissen bleiben gültig. Für eine einzelne Testsuite beispielsweise `npm --prefix step2calc test` verwenden. Bei step2automation zuerst die Vorschau bauen, deren Dateien die Suite prüft. Für Chromium auf einem frischen Rechner nach dem ersten Player-Build aus `WERK-AI Player` einmal `npx playwright install chromium` ausführen.
+
+## Das Netzwerk vollständig prüfen
+
+Im separaten Git-Export die folgenden Aufrufe nacheinander ausführen. Die Sammelbefehle isolieren `SITE_URL` und `SITE_ORIGIN` je Projekt und gleichen die Produktionsadressen von Studio und Player mit ihrer Netlify-Konfiguration ab. Der einzelne Netlify-Build verwendet weiterhin die eigene Projektumgebung.
+
+```sh
+npm run check
+npm run build
+npm --prefix step2industrie run package:netlify
+npm --prefix step2calc run package:netlify
+npm --prefix step2calc test
+npm --prefix "WERK-AI Player" test
+npm run check:network
+```
+
+`npm run check` prüft auch den Freigabestatus der Verweise und die Zuordnung der gemeinsamen Dateien. `npm run check:network` wertet die HTML-Pakete inklusive Sprachverweisen, Ankern und strukturierten Daten aus und öffnet die Startseiten in Playwright. Die Antworten kommen aus den lokalen Produktionsordnern. Berichte stehen in [group-pages.json](STEP2_WEBSITE_QA/group-pages.json) und [group-browser.json](STEP2_WEBSITE_QA/group-browser.json). Für eine einzelne Website lässt sich beispielsweise `node STEP2_WEBSITE_QA/group-browser.mjs step2industries` ausführen. Für Live- und Staging-Prüfungen gilt der [Freigabeablauf](STEP2_WEBSITE_RELEASE_GATES.md).

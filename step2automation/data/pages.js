@@ -1,3 +1,10 @@
+const { website } = require('../../scripts/group-ui.cjs');
+
+function networkLink(id, lang, label) {
+  const url = website(id, lang);
+  return url ? [{ label, url }] : [];
+}
+
 const machineTendingSource = {
   label: 'KUKA – Machine Tending',
   url: 'https://www.kuka.com/en-us/applications/handling-automation/machine-tending-automation',
@@ -389,9 +396,9 @@ const engineeringPages = [
       description: 'step2automation verbindet industrielle Robotik, CNC-Automatisierung und Engineering. Der technische Ansatz folgt dem Werkstück und dem Produktionsablauf.',
       lead: 'step2automation verbindet Robotik, CNC-Beschickung und Engineering für individuelle Fertigungsaufgaben. Ausgangspunkt sind reale Werkstücke, vorhandene Maschinen und erreichbare Produktionsziele.',
       sections: [
-        { title: 'Fertigungswissen als Ausgangspunkt', paragraphs: ['Die Zusammenarbeit zwischen Fertigung und Automatisierung hilft, Werkstücktoleranzen, Aufspannung, Rüsten und Qualität früh in die Planung einzubeziehen. Die Website von step2part zeigt, welche CNC-Fertigungsaufgaben und Werkstoffe diesen Anwendungskontext prägen.'], links: [{ label: 'step2part – CNC-Fertigung', url: 'https://step2part.de/' }] },
+        { title: 'Fertigungswissen als Ausgangspunkt', paragraphs: ['Die Zusammenarbeit zwischen Fertigung und Automatisierung hilft, Werkstücktoleranzen, Aufspannung, Rüsten und Qualität früh in die Planung einzubeziehen. Die Website von step2part zeigt, welche CNC-Fertigungsaufgaben und Werkstoffe diesen Anwendungskontext prägen.'], links: networkLink('step2part', 'de', 'step2part – CNC-Fertigung') },
         { title: 'Technischer Austausch zum Projekt', paragraphs: ['Für das erste Gespräch reichen eine kurze Beschreibung des heutigen Ablaufs und die gewünschte Veränderung. Angaben zu Maschine, Werkstückfamilie und Ziel-Taktzeit helfen bei der Eingrenzung der technischen Fragen.'] },
-        { title: 'Digitale Betriebsabläufe', paragraphs: ['Dokumentation, Aufgaben und Freigaben begleiten die technische Integration. WERK-CORE adressiert diese organisatorischen Abläufe im Industriebetrieb.'], links: [{ label: 'WERK-CORE – Betriebssoftware', url: 'https://www.werk-core.de/' }] },
+        { title: 'Digitale Betriebsabläufe', paragraphs: ['Dokumentation, Aufgaben und Freigaben begleiten die technische Integration. WERK-CORE adressiert diese organisatorischen Abläufe im Industriebetrieb.'], links: networkLink('werk-core', 'de', 'WERK-CORE – Betriebssoftware') },
       ],
     },
     en: {
@@ -399,9 +406,9 @@ const engineeringPages = [
       description: 'step2automation brings industrial robotics, CNC machine tending and engineering together around the workpiece and manufacturing workflow.',
       lead: 'step2automation combines robotics, CNC machine tending and engineering for individual production tasks. We start with the actual workpieces, installed machines and achievable production objectives.',
       sections: [
-        { title: 'Start from manufacturing knowledge', paragraphs: ['Collaboration between machining and automation helps account for tolerances, workholding, changeovers and quality requirements early. The step2part website describes the CNC machining tasks and materials that shape this application context.'], links: [{ label: 'step2part – CNC machining', url: 'https://step2part.de/' }] },
+        { title: 'Start from manufacturing knowledge', paragraphs: ['Collaboration between machining and automation helps account for tolerances, workholding, changeovers and quality requirements early. The step2part website describes the CNC machining tasks and materials that shape this application context.'], links: networkLink('step2part', 'en', 'step2part – CNC machining') },
         { title: 'Discuss the engineering requirements', paragraphs: ['A short description of the current workflow and the change you want to make is enough for an initial discussion. Machine details, part family and target cycle time help narrow down the engineering questions.'] },
-        { title: 'Digital workflows in industrial operations', paragraphs: ['Documentation, tasks and approvals accompany technical integration. WERK-CORE addresses these organisational workflows in industrial operations.'], links: [{ label: 'WERK-CORE – industrial operations software', url: 'https://www.werk-core.de/' }] },
+        { title: 'Digital workflows in industrial operations', paragraphs: ['Documentation, tasks and approvals accompany technical integration. WERK-CORE addresses these organisational workflows in industrial operations.'], links: networkLink('werk-core', 'en', 'WERK-CORE – industrial operations software') },
       ],
     },
   },

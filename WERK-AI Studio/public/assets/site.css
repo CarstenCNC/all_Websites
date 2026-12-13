@@ -229,6 +229,7 @@
   .missing .button { margin-top: 1.3rem; }
 
   .site-footer { color: #e4edf7; background: var(--navy); }
+  .site-footer .s2g-footer { padding-block: 1.25rem 1.6rem; border-top: 1px solid #314055; }
   .footer-main { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2.75rem; }
   .footer-brand p { color: #b7c7da; font-size: .85rem; margin-top: .42rem; max-width: 30ch; }
   .footer-main nav h2 { color: #f4f7fa; font-size: .9rem; letter-spacing: 0; margin: .48rem 0 .65rem; }

@@ -226,6 +226,7 @@ test('health, discovery files, and localized error pages return appropriate resp
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('link[rel="canonical"], link[hreflang]')).toHaveCount(0);
     await expect(page.locator(`main a[href="/${language}"], main a[href="/${language}/"]`).first()).toBeVisible();
   }
 });

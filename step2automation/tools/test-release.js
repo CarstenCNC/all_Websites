@@ -124,10 +124,12 @@ const wordmark = render(wordmarkRelease, true, true);
 for (const file of ['index.html', 'en/index.html']) {
   const html = wordmark.get(file);
   assert.equal(html.split('<span translate="no">Isolated release fixture</span>').length, 3);
-  assert.doesNotMatch(html, /rel="icon"|step2automation-icon\.svg|class="brand-logo"/);
+  assert.ok(html.includes('<link rel="icon" href="/assets/visuals/automation-cell.svg#robotics">'));
+  assert.doesNotMatch(html, /step2automation-icon\.svg|class="brand-logo"/);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
   const organization = graph.find(item => item['@type'] === 'Organization');
-  assert.equal(organization.name, wordmarkRelease.companyName);
+  assert.equal(organization.name, wordmarkRelease.legalEntity);
+  assert.equal(graph.find(item => item['@type'] === 'Brand').name, wordmarkRelease.companyName);
   assert.ok(!Object.hasOwn(organization, 'logo'));
 }
 
@@ -137,7 +139,9 @@ const fixture = path.join(workspace, 'step2automation');
 try {
   fs.mkdirSync(fixture);
   fs.mkdirSync(path.join(workspace, 'scripts'));
-  fs.copyFileSync(path.join(project, '../scripts/keep-words.cjs'), path.join(workspace, 'scripts/keep-words.cjs'));
+  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
+    fs.copyFileSync(path.join(project, '..', file), path.join(workspace, file));
+  }
   for (const entry of ['tools', 'templates', 'data', 'assets', 'css', 'js', 'LICENSE']) fs.cpSync(path.join(project, entry), path.join(fixture, entry), { recursive: true });
   fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify(released));
   const result = spawnSync(process.execPath, ['tools/build-site.js', '--production'], { cwd: fixture, encoding: 'utf8' });

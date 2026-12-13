@@ -2,11 +2,11 @@
 
 ## Unabhängige Auslieferung über Netlify
 
-Für den öffentlichen Marketingauftritt ist ein eigenes Projekt `werk-core-web` vorgesehen. Die native GitHub-Integration verwendet das Monorepo, den Production Branch `main`, ein leeres Base Directory und `WERK-core` als Package Directory. Die projektbezogene [netlify.toml](netlify.toml) veröffentlicht ausschließlich `WERK-core/dist`. Bestehende Anwendungs- und Netlify-Projekte behalten ihren eigenen Betrieb. [Netlify-Projektübersicht](../NETLIFY_PROJECTS.md)
+Netlify baut den öffentlichen Marketingauftritt im Projekt `werk-core-web` aus dem Produktionsbranch `main`. Das Base Directory bleibt leer, das Package Directory ist `WERK-core`. Die [netlify.toml](netlify.toml) veröffentlicht ausschließlich `WERK-core/dist`. [Netlify-Projektübersicht](../NETLIFY_PROJECTS.md)
 
 Der vorliegende Produktionsstand verwendet die zweisprachigen Anbieter- und Datenschutzangaben in [content/legal.json](content/legal.json). `approved` muss für jedes veröffentlichte Rechtstextpaket `true` sein. Netlify kann die Fassung bei Bedarf über `WERK_CORE_LEGAL_JSON` ersetzen. Die lokale Datei `release/legal.json` wird ebenfalls als freigabepflichtige Überschreibung unterstützt.
 
-`domainReady: false` hält den bereitgestellten Stand bis zur bestätigten Umschaltung auf `www.werk-core.de` aus der Indexierung. Beide Sprachfassungen liefern die Produktionsinhalte mit `noindex`, Crawlersperre und leerer Sitemap. Erst nach geprüfter Domain- und TLS-Zuordnung `domainReady` auf `true` setzen. Der nächste Produktionsbuild erzeugt die Canonicals, Sprachalternativen und die vollständige Sitemap für die Unternehmensdomain.
+Die Domain `www.werk-core.de` ist freigegeben. `domainReady: true` aktiviert im Produktionsbuild Canonicals, Sprachalternativen und Sitemap. Vorschau und nicht freigegebene Konfigurationen bleiben für Suchmaschinen gesperrt.
 
 Die öffentlichen Kontaktlinks führen zu `carsten@step2part.de` für Anfragen und Demos sowie zu `office@step2part.de` für Datenschutz. Der Zugang der Firmenkunden bleibt eine direkte Verlinkung auf `www.app.werk-core.de`. Die Website enthält eine statische Demo mit Beispieldaten. `screenshotsApproved` bleibt bis zur gesonderten Medienfreigabe auf `false`. In diesem Zustand zeigt die Startseite die mit ImageGen erstellte vernetzte Fabrik. Die Lösungsseite verwendet die CNC-Illustration.
 

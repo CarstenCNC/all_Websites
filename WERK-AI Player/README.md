@@ -55,12 +55,12 @@ Die Tests starten bei Bedarf die lokale Produktionsvorschau. Mit `PLAYWRIGHT_BAS
 | --- | --- |
 | Zweisprachige Unterseiten, Schritte und FAQ | `src/app/content.ts` |
 | Lokalisierte URL-Pfade für Navigation, Vorab-Rendering und Sitemap | `src/app/routes.json` |
-| Öffentliche Domain, Studio-Link, Kontakt, Downloads und spätere Lizenzen | `src/app/site-config.json` |
+| Öffentliche Domain, optionales Studio-Ziel, Kontakt, Downloads und spätere Lizenzen | `src/app/site-config.json`, [Registry](../STEP2_GROUP_REGISTRY.json) und `netlify.toml` |
 | Statische Dateien und später freizugebende Artefakte | `public/` |
 | Container und Webserver-Einstellungen | `Dockerfile`, `compose.yaml`, `deploy/` |
 
 Die Website verwendet Angular 22, TypeScript und SCSS. Deutsch liegt unter `/de/`, Englisch unter `/en/`. Die Produktinformationen sind nach Funktionen, KI-Modellen, Modellpaketen, Anwendungsbereichen, Datenkontrolle, Einstieg, Download und Hilfe gegliedert.
 
-Der Downloadbereich zeigt den Produktstatus, solange `release` leer ist. Die Demo arbeitet mit fest hinterlegten Beispielen im Browser. Bei fehlender Kontaktadresse erstellt das Anfrageformular einen lokalen Entwurf. Eine verifizierte Adresse kann zentral für die Übergabe an das E-Mail-Programm hinterlegt werden. Die Vergleichssektion auf der Startseite erklärt das Zusammenspiel mit WERK-AI Studio. Sobald eine bestätigte Adresse in `studioUrl` eingetragen ist, führt der Link zur Studio-Website.
+Der Downloadbereich zeigt den Produktstatus, solange `release` leer ist. Die Demo arbeitet mit fest hinterlegten Beispielen im Browser. Anfragen werden lokal für das E-Mail-Programm vorbereitet. Die Vergleichssektion verlinkt auf die deutsche bzw. englische Studio-Website aus der [Registry](../STEP2_GROUP_REGISTRY.json). `studioUrl` kann ein gesondert bestätigtes Ziel vorgeben. Die nötigen Vorlagen werden vor `npm start` und `npm run build` aus dem Monorepo erzeugt.
 
 Die Anleitung für den Containerbetrieb, Netcup und spätere Freigaben steht in [DEPLOYMENT.md](DEPLOYMENT.md). Änderungen an der Website stehen in [CHANGELOG.md](CHANGELOG.md).

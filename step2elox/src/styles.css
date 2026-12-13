@@ -40,11 +40,18 @@ h2 { font-size: clamp(1.95rem, 4vw, 4.1rem); letter-spacing: -.025em; }
 h3 { font-size: clamp(1.85rem, 2.8vw, 2.7rem); letter-spacing: -.015em; }
 p, dd { max-width: 68ch; }
 img { display: block; max-width: 100%; }
-.shell { width: min(80rem, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.shell, .s2g-section .s2g-inner { width: min(80rem, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
 .section { padding-block: clamp(3.1rem, 6vw, 6.5rem); }
-.skip-link { position: absolute; z-index: 4; left: 1rem; top: .6rem; padding: .6rem 1rem; background: white; transform: translateY(-160%); }
+.skip-link { position: absolute; z-index: 30; left: 1rem; top: .6rem; padding: .6rem 1rem; background: white; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 .site-header { background: white; border-bottom: 1px solid #e6e5df; }
+.network-bar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.network-bar > .shell { display: flex; justify-content: flex-end; }
+.s2g-section[data-site="step2elox"] { background: var(--mist); }
+.s2g-section[data-site="step2elox"] h2 { font-family: var(--display); }
+.s2g-section[data-site="step2elox"] .s2g-card { background: var(--card); border-radius: 0; }
+.s2g-section[data-site="step2elox"] .s2g-card a { color: var(--copper); }
+.site-footer .s2g-footer { border-top: 1px solid #56605d; padding-block: 1.25rem; }
 .header-inner { min-height: 5.2rem; display: flex; align-items: center; gap: clamp(1rem, 3.2vw, 3.5rem); }
 .wordmark { margin-right: auto; }
 .wordmark img { width: clamp(7.7rem, 12vw, 10.1rem); height: auto; }

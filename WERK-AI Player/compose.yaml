@@ -3,6 +3,8 @@ services:
     image: werk-ai-player:local
     build:
       context: .
+      additional_contexts:
+        group: ..
       args:
         SITE_URL: ${SITE_URL:-}
     ports:

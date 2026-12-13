@@ -15,25 +15,25 @@ Die Vorschau liegt unter [Deutsch](http://127.0.0.1:4174/) und [Englisch](http:/
 
 ## Produktionspaket erstellen
 
-1. Betreiberin, Projektkontakt und freigegebene deutsche und englische Rechtstexte stehen in `site.config.json`. Für den freigegebenen Übergangsstand `domainReady: false` verwenden. Sobald die Unternehmensdomain zugeordnet und per HTTPS geprüft ist, die bestätigte Basisadresse in `siteUrl` eintragen und `domainReady` aktivieren.
-2. Der freigegebene Umfang beschreibt das Kompetenzmodell und die Markenprofile in Textform. Für den Erststand bleibt `projectIntake` deaktiviert, Anfragen laufen über die bestätigte E-Mail-Adresse. Details stehen in [OPEN_ITEMS.md](OPEN_ITEMS.md).
+1. Betreiberin, Projektkontakt und freigegebene deutsche und englische Rechtstexte stehen in `site.config.json`. Mit `domainReady: true` ist `https://step2industries.de` als kanonische HTTPS-Adresse konfiguriert. Für den Build muss das Monorepo einschließlich [Registry](../STEP2_GROUP_REGISTRY.json) und [Build-Modulen](../scripts/) vorliegen.
+2. Der Auftritt verwendet Wortmarken und dokumentierte [Medien](COMPANY_DATA.md). `showBrandAssets` und `projectIntake` sind deaktiviert. Anfragen laufen über die bestätigte E-Mail-Adresse. Details stehen in [OPEN_ITEMS.md](OPEN_ITEMS.md).
 3. Tests, Freigabeprüfung und Paketierung für denselben Quellstand ausführen.
 
 ```powershell
 npm.cmd test
 npm.cmd run validate:production
-npm.cmd run package:production
+npm.cmd run package:netlify
 ```
 
-Die Paketierung erzeugt `dist` mit den Seiten und öffentlichen Assets. Im Übergangsstand bleibt die Sitemap leer. Er sendet `noindex` als HTTP-Header und Meta-Angabe. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Produktionspakets. Die Datei `.step2-build-output` kennzeichnet das verwaltete Ausgabeverzeichnis.
+Die Paketierung erzeugt `dist` mit den Seiten, öffentlichen Assets und einer Sitemap mit 62 Einträgen. Der Preview-Build setzt `noindex` im HTTP-Header und im HTML. Die Preview-Sitemap bleibt leer. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Produktionspakets. Die Datei `.step2-build-output` kennzeichnet das verwaltete Ausgabeverzeichnis.
 
 ## Zielhost konfigurieren und abnehmen
 
 | Thema | Umsetzung am Zielhost |
 | --- | --- |
-| Hosting | Eigenen statischen Host oder eigenen DocumentRoot für step2industries verwenden. Domain, Hostinganbieter und Zugriffsrechte sind noch festzulegen. |
-| Apache | `.htaccess` liefert Header, Legacy-Weiterleitungen und die Fehlerseite. Erforderliche Module und Override-Berechtigungen in der Zielumgebung prüfen. |
-| Statische Plattform | Falls der Anbieter `_headers` und `_redirects` unterstützt, deren Anwendung anhand der tatsächlichen Antworten prüfen. Für andere Anbieter die Regeln in der jeweiligen Hostkonfiguration umsetzen. |
+| Hosting | Netlify-Projekt `step2industries`, Hauptdomain `step2industries.de`, Alias `www.step2industries.de`. |
+| Apache-Variante | `npm.cmd run package:production` baut für diesen alternativen Hostingpfad eine `.htaccess` mit Headern, Legacy-Weiterleitungen und Fehlerseite. |
+| Netlify | `_headers` und `_redirects` sowie die Regeln der `netlify.toml` anhand der tatsächlichen Antworten prüfen. |
 | Cache und Kompression | HTML, `robots.txt` und Sitemap revalidieren. Assets werden mit kurzer Cache-Dauer ausgeliefert. Kompression von HTML, CSS, JS und XML am Host prüfen. |
 | Liveprüfung | HTTPS-Zertifikat, HTTP-Weiterleitung, Canonicals, Sprachalternativen, Sitemap und Crawlerzugriff prüfen. Rechtstexte, Kontaktweg, Markenlinks, Fehlerseiten und Header in beiden Sprachen kontrollieren. |
 | Rollback | Den zuletzt freigegebenen Stand separat aufbewahren. Den neuen Build als eigenes Release veröffentlichen und bei Fehlern auf den vorigen Stand umschalten. |

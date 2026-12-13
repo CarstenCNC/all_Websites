@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import group from '../../scripts/group-ui.cjs';
 import { keepWords } from '../../scripts/keep-words.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -11,6 +12,10 @@ const data = name => JSON.parse(readFileSync(path.join(root, 'content', name + '
 const home = data('home');
 const legal = data('legal');
 const editorial = data('pages');
+const site = group.website('step2elox', 'de');
+if (home.contact.name !== home.brand + ' · ' + group.publisher.name) {
+  throw new Error('Review the step2elox website operator before publishing');
+}
 
 const routePairs = {
   home: ['/', '/en/'],
@@ -74,7 +79,7 @@ function renderHome(lang) {
     <figcaption>${escape(t.imageCaption)}</figcaption></figure></div></section>
     <section class="shell processes section" id="verfahren"><div class="section-intro">
     <h2>${escape(t.processHeading)}</h2><p>${escape(t.processIntro)}</p></div>
-    <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}" aria-labelledby="process-${s.page} link-${s.page}">
+    <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}">
       <div class="process-media">${s.page === 'anodising'
         ? `<img src="${home.heroImage.small}" srcset="${home.heroImage.small} 650w, ${home.heroImage.src} 1300w" sizes="(max-width: 43rem) 90vw, 46vw" width="${home.heroImage.width}" height="${home.heroImage.height}" loading="lazy" decoding="async" alt="">`
         : `<img src="${home.finishImage.src}" width="${home.finishImage.width}" height="${home.finishImage.height}" loading="lazy" decoding="async" alt="${escape(t.materialAlt)}">`}</div>
@@ -96,13 +101,16 @@ function breadcrumb(lang, current) {
 function renderProcess(lang, page) {
   const t = editorial[lang][page], l = labels[lang], links = routes[lang];
   const other = page === 'hard' ? 'anodising' : 'hard';
-  return `<article><header class="sub-hero"><div class="shell sub-intro">
-    ${breadcrumb(lang,l[page])}<h1>${escape(t.heading)}</h1><p class="lead">${escape(t.intro)}</p>
+  const machining = group.website('step2part', lang);
+  const machiningLabel = lang === 'de' ? 'CNC-Bauteil bei step2part fertigen lassen' : 'CNC part manufacturing at step2part';
+  return `<article itemprop="mainEntity" itemscope itemtype="https://schema.org/Service"><header class="sub-hero"><div class="shell sub-intro">
+    ${breadcrumb(lang,l[page])}<h1 itemprop="name">${escape(t.heading)}</h1><p class="lead" itemprop="description">${escape(t.intro)}</p>
     </div></header><div class="shell section"><h2>${l.variants}</h2>
     <div class="variant-grid">${t.variants.map((v,i)=>`<section class="variant"><div class="swatch ${i ? 'black' : 'natural'}" aria-hidden="true"></div>
       <h3>${escape(v.title)}</h3><p>${escape(v.text)}</p></section>`).join('')}</div></div>
     <section class="technical"><div class="shell technical-inner"><h2>${escape(t.planningHeading)}</h2>${listOfTopics(t.planning)}</div></section>
-    <div class="shell next-actions">${button(links.inquiry,l.inquiry)}<a class="text-link" href="${links[other]}">${l[other]}<span aria-hidden="true">→</span></a></div></article>`;
+    <div class="shell next-actions">${button(links.inquiry,l.inquiry)}<a class="text-link" href="${links[other]}">${l[other]}<span aria-hidden="true">→</span></a>
+    ${machining ? `<a class="text-link" href="${escape(machining)}">${machiningLabel}<span aria-hidden="true">↗</span></a>` : ''}</div></article>`;
 }
 
 function renderInquiry(lang) {
@@ -116,6 +124,23 @@ function renderInquiry(lang) {
     ${t.faq.map(q=>`<details><summary>${escape(q.title)}</summary><p>${escape(q.text)}</p></details>`).join('')}</div></div></section></article>`;
 }
 
+function pageMetadata(lang, page, title, description) {
+  if (mode !== 'production' || page === 'error' || !site) return '';
+  const url = language => escape(new URL(routes[language][page], site).href);
+  return `<link rel="canonical" href="${url(lang)}">
+<link rel="alternate" hreflang="de" href="${url('de')}">
+<link rel="alternate" hreflang="en" href="${url('en')}">
+<link rel="alternate" hreflang="x-default" href="${url('de')}">
+<meta property="og:url" content="${url(lang)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${escape(home.brand)}">
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_GB'}">
+${description ? `<meta property="og:description" content="${escape(description)}">` : ''}
+<meta property="og:image" content="${escape(new URL(home.heroImage.src, site).href)}">
+<meta property="og:image:alt" content="${escape(home[lang].imageAlt)}">`;
+}
+
 function render(lang, page) {
   const l = labels[lang];
   const other = lang === 'de' ? 'en' : 'de';
@@ -123,32 +148,35 @@ function render(lang, page) {
   const text = page === 'home' ? home[lang] : editorial[lang][page];
   const title = text?.title ?? l[page] + ' | ' + home.brand;
   let content;
-  if (page === 'home') content = renderHome(lang);
+  if (page === 'home') content = renderHome(lang) + group.section('step2elox', lang);
   else if (page === 'inquiry') content = renderInquiry(lang);
   else if (page === 'anodising' || page === 'hard') content = renderProcess(lang,page);
   else if (page === 'error') content = `<div class="shell legal-content"><h1>${l.error}</h1><p><a href="${links.home}">${l.back}</a></p></div>`;
   else content = renderLegal(lang,page);
   const c = home.contact;
-  const groupUrl = lang === 'de' ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
-  const groupLabel = lang === 'de' ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group';
   const alternate = routes[other][page === 'error' ? 'home' : page];
   const current = key => key === page ? ' aria-current="page"' : '';
   return `<!doctype html>
-<html lang="${lang}"><head>
+<html lang="${lang}" itemscope itemtype="https://schema.org/WebPage"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${escape(title)}</title>
+<meta itemprop="name" content="${escape(title)}">
+<meta itemprop="inLanguage" content="${lang}">
 ${text?.description ? '<meta name="description" content="' + escape(text.description) + '">' : ''}
+${pageMetadata(lang, page, title, text?.description)}
 <link rel="icon" href="${home.logo.src}" type="image/png"><link rel="stylesheet" href="/assets/site.css">
 </head><body><a class="skip-link" href="#main">${l.skip}</a>
-<header class="site-header"><div class="shell header-inner">
-  <a class="wordmark" href="${links.home}" aria-label="${home.brand} · ${l.home}"><img src="${home.logo.src}" alt="${home.brand}" width="${home.logo.width}" height="${home.logo.height}"></a>
+<header class="site-header" itemprop="isPartOf" itemscope itemtype="https://schema.org/WebSite"><div class="network-bar"><div class="shell">${group.switcher('step2elox', lang)}</div></div><div class="shell header-inner">
+  <meta itemprop="name" content="${escape(home.brand)}">
+  <a class="wordmark" itemprop="url" href="${links.home}" aria-label="${home.brand} · ${l.home}"><img src="${home.logo.src}" alt="${home.brand}" width="${home.logo.width}" height="${home.logo.height}"></a>
   <nav class="main-nav" aria-label="${l.nav}">${['anodising','hard','inquiry'].map(key=>`<a href="${links[key]}"${current(key)}>${l[key]}</a>`).join('')}</nav>
-  <a class="language" lang="${other}" hreflang="${other}" aria-label="${l.switch}" href="${alternate}">${other.toUpperCase()}</a>
+  <a class="language" lang="${other}" hreflang="${other}" aria-label="${other.toUpperCase()} · ${l.switch}" href="${alternate}">${other.toUpperCase()}</a>
 </div></header><main id="main">${content}</main>
-<footer class="site-footer"><div class="shell"><div class="footer-main">
-  <div><h2>${escape(home[lang].contactHeading)}</h2><address>${escape(c.name)}<br>${escape(c.street)}<br>${escape(c.postalCode)} ${escape(c.city)}</address></div>
-  <div class="footer-contact"><a href="mailto:${c.email}">${c.email}</a><a href="tel:${c.telephone}">${c.phone}</a></div>
-  </div><div class="footer-base"><span>step2part GmbH</span><a href="${groupUrl}">${groupLabel}</a><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a></nav></div></div></footer>
+<footer class="site-footer"><div class="shell"><div class="footer-main" itemprop="publisher" itemscope itemtype="https://schema.org/Organization" itemid="${escape(group.publisher['@id'])}">
+  <div><h2>${escape(home[lang].contactHeading)}</h2><address><span itemprop="brand" itemscope itemtype="https://schema.org/Brand"${site ? ` itemid="${escape(site)}#brand"` : ''}><span itemprop="name">${escape(home.brand)}</span></span> &middot; <span itemprop="name">${escape(group.publisher.name)}</span><br>
+    <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">${escape(c.street)}</span><br><span itemprop="postalCode">${escape(c.postalCode)}</span> <span itemprop="addressLocality">${escape(c.city)}</span></span></address></div>
+  <div class="footer-contact"><a href="mailto:${c.email}"><span itemprop="email">${c.email}</span></a><a href="tel:${c.telephone}"><span itemprop="telephone">${c.phone}</span></a></div>
+  </div>${group.footer('step2elox', lang)}<div class="footer-base"><a href="${links.home}">${l.back}</a><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a></nav></div></div></footer>
 </body></html>\n`;
 }
 
@@ -174,7 +202,8 @@ try {
     if (!/^\/assets\/[\w-]+\.(?:png|jpg|webp|woff2|txt)$/.test(asset)) throw new Error('Expected local asset');
     copyFileSync(path.join(root, 'public', asset.slice(1)), path.join(next, asset.slice(1)));
   }
-  copyFileSync(path.join(root, 'src/styles.css'), path.join(next, 'assets/site.css'));
+  const siteCss = readFileSync(path.join(root, 'src/styles.css'), 'utf8');
+  writeFileSync(path.join(next, 'assets/site.css'), siteCss + '\n' + group.css);
   copyFileSync(path.join(root, 'src/_headers'), path.join(next, '_headers'));
   writeFileSync(path.join(next, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   for (const { file, html } of pages) {

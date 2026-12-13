@@ -63,7 +63,7 @@ function assertLocalReference(files, reference, route, isNavigation) {
   }
 }
 
-function checkOutput(files) {
+function checkOutput(files, production) {
   const robots = files.get('robots.txt').toString('utf8');
   const headers = files.get('_headers').toString('utf8');
   assert.match(robots, /^Disallow:\s*\/$/m);
@@ -81,10 +81,31 @@ function checkOutput(files) {
     const html = file.toString('utf8');
     assert.match(html, new RegExp(`<html[^>]+lang=["']${lang}["']`, 'i'));
     assert.match(html, /<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex\b)[^>]*>/i);
-    assert.doesNotMatch(html, /rel=["']canonical["']|property=["']og:url["']/i);
+    if (production && !route.endsWith('404.html')) {
+      const domain = 'https://www.step2elox.de';
+      const alternate = html.match(/<a class="language"[^>]+href="([^"]+)"/)[1];
+      const german = domain + (lang === 'de' ? route : alternate);
+      const english = domain + (lang === 'en' ? route : alternate);
+      assert.ok(html.includes(`<link rel="canonical" href="${domain + route}">`), route);
+      assert.ok(html.includes(`<meta property="og:url" content="${domain + route}">`), route);
+      for (const [language, href] of [['de', german], ['en', english], ['x-default', german]]) {
+        assert.ok(html.includes(`<link rel="alternate" hreflang="${language}" href="${href}">`), route);
+      }
+    } else {
+      assert.doesNotMatch(html, /rel=["'](?:canonical|alternate)["']|property=["']og:url["']/i);
+    }
+    assert.ok(html.includes('itemtype="https://schema.org/Organization" itemid="https://www.step2part.de/#organization"'));
+    assert.ok(html.includes('itemtype="https://schema.org/Brand" itemid="https://www.step2elox.de/#brand"'));
+    assert.doesNotMatch(html, /parentOrganization|subOrganization/);
     assert.doesNotMatch(html, /<(?:script|form|iframe|embed|object)\b|\b(?:data-netlify|onclick)=/i);
     for (const [tag, name] of html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi)) {
       for (const [, attribute, value] of tag.matchAll(/\s(href|src|srcset|poster)=["']([^"']+)["']/gi)) {
+        if (name === 'link' && /rel="(?:canonical|alternate)"/.test(tag)) {
+          const target = new URL(value);
+          assert.equal(target.origin, 'https://www.step2elox.de');
+          assertLocalReference(files, target.pathname, route, false);
+          continue;
+        }
         if (attribute === 'srcset') {
           for (const candidate of value.split(',')) {
             assertLocalReference(files, candidate.trim().split(/\s+/)[0], route, false);
@@ -136,7 +157,9 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   const workspace = await mkdtemp(join(tmpdir(), 'step2elox-build-test-'));
   const fixture = join(workspace, 'step2elox');
   t.after(() => rm(workspace, { recursive: true, force: true }));
-  await cp(join(project, '../scripts/keep-words.cjs'), join(workspace, 'scripts/keep-words.cjs'));
+  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
+    await cp(join(project, '..', file), join(workspace, file));
+  }
   const excluded = new Set([published, preview, 'node_modules', '.git', '.netlify']);
   await cp(project, fixture, { recursive: true, filter: source =>
     !excluded.has(relative(project, source).split(sep)[0])
@@ -171,13 +194,13 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   const productionBuild = run('production');
   assert.equal(productionBuild.status, 0, productionBuild.stderr);
   const productionFiles = await fileTree(join(fixture, published));
-  checkOutput(productionFiles);
+  checkOutput(productionFiles, true);
   await assert.rejects(stat(join(fixture, preview)), { code: 'ENOENT' });
 
   const previewBuild = run('preview');
   assert.equal(previewBuild.status, 0, previewBuild.stderr);
   const previewFiles = await fileTree(join(fixture, preview));
-  checkOutput(previewFiles);
+  checkOutput(previewFiles, false);
   assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), fingerprints(productionFiles));
 
   const refresh = run('production');

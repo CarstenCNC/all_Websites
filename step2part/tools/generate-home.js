@@ -1,10 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const group = require("../../scripts/group-ui.cjs");
 
 const copy = {
   de: {
     title: "CNC-Zerspanung &amp; Lohnfertigung Varel | step2part GmbH",
-    description: "CNC-Lohnfertigung aus Niedersachsen: 3- und 5-Achs-Fräsen, CNC-Drehen, Präzisionsbauteile, Eloxieren und digitale Bauteilkalkulation.",
+    description: "step2part fertigt Präzisionsbauteile in Varel. Fragen Sie CNC-Fräs- und Drehteile nach Zeichnung an, vom Prototyp bis zur Kleinserie.",
     heading: "CNC-Zerspanung und Präzisionsfertigung aus Niedersachsen",
     slogan: "Präzision trifft Innovation.",
     lead: "Die step2part GmbH ist Ihr Fertigungspartner in Varel für 3- und 5-Achs-Fräsen, CNC-Drehen, Präzisionsbauteile und industrielle Sonderteile. Wir verbinden CNC-Lohnfertigung mit CAD/CAM, Robotik und eigener Kalkulationssoftware.",
@@ -43,7 +44,7 @@ const copy = {
   },
   en: {
     title: "CNC Contract Machining in Varel | step2part GmbH",
-    description: "CNC machining in Lower Saxony, Germany: 3- and 5-axis milling, CNC turning, precision parts, anodising and digital part cost estimation.",
+    description: "step2part machines precision components in Varel, Germany. Request CNC milled and turned parts made to drawing, from prototypes to small batches.",
     heading: "CNC machining and precision manufacturing in Lower Saxony",
     slogan: "Precision meets innovation.",
     lead: "step2part GmbH is a manufacturing partner in Varel, Germany, for 3- and 5-axis milling, CNC turning, precision components and custom industrial parts. We combine contract machining with CAD/CAM, robotics and in-house costing software.",
@@ -156,6 +157,7 @@ function render(lang) {
       </div>
     </div>
   </section>
+  ${group.section("step2part", lang)}
   <section class="cta">
     <div class="container">
       <h2>${t.cta}</h2>

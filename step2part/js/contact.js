@@ -199,7 +199,11 @@
       }
     });
     section.hidden = false;
-    document.getElementById("online-inquiry-link").hidden = false;
+    const jump = document.getElementById("online-inquiry-link");
+    const target = new URL(window.location.href);
+    target.hash = "online-inquiry";
+    jump.querySelector("a").href = target.href;
+    jump.hidden = false;
   }
 
   fetch(quote.action, { cache: "no-store", credentials: "omit", redirect: "error" })

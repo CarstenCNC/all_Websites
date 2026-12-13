@@ -10,6 +10,10 @@
     "werk-ai-studio": "WERK-AI Studio"
   },
   "sharedInputs": {
-    "scripts/keep-words.cjs": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-studio"]
+    "scripts/keep-words.cjs": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-studio"],
+    "STEP2_GROUP_REGISTRY.json": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-player", "werk-ai-studio"],
+    "scripts/group-ui.cjs": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-player", "werk-ai-studio"],
+    "scripts/group-ui.css": ["step2part", "step2automation", "step2calc", "step2industrie", "step2elox", "werk-core", "werk-ai-player", "werk-ai-studio"],
+    "scripts/product-schema.cjs": ["werk-ai-player", "werk-ai-studio"]
   }
 }

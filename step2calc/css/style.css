@@ -46,8 +46,11 @@ p:last-child, figure:last-child { margin-bottom: 0; }
 .section { padding-block: var(--space); }
 
 .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.group-header-row { display: flex; justify-content: flex-end; padding-inline: clamp(1rem, 4vw, 4.5rem); background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-footer .s2g-footer { width: min(var(--width), 100% - clamp(2rem, 8vw, 9rem)); margin: 1.25rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .header-inner { min-height: 74px; display: flex; align-items: center; gap: clamp(.85rem, 2.3vw, 2.1rem); }
 .wordmark { flex: none; display: inline-flex; min-height: 44px; align-items: center; color: inherit; font-weight: 750; text-decoration: none; }
+.wordmark span { font-size: clamp(1.05rem, 2.2vw, 1.4rem); letter-spacing: -.045em; color: var(--accent); }
 .wordmark img { width: 140px; }
 .main-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(.6rem, 1.95vw, 1.85rem); }
 .main-nav a, .language, .nav-toggle { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .9rem; font-weight: 620; text-decoration: none; }
@@ -123,8 +126,8 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; }
 .site-footer { padding-block: 2.6rem; background: var(--surface); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 1.1rem 2rem; justify-content: space-between; align-items: start; }
 .site-footer p { max-width: 42ch; color: var(--muted); }
-.site-footer nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
-.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-inner nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.footer-inner nav a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .machine-rate { margin-block: 2.5rem; border-top: 3px solid var(--accent); padding: clamp(1rem, 3vw, 1.75rem); background: var(--surface); }
 .machine-rate-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }

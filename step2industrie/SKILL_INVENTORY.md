@@ -1,5 +1,11 @@
 # Skill-Inventar
 
+## Gruppenintegration vom 13. Dezember 2026
+
+Der aktuelle Stand liegt im Monorepo `CarstenCNC/all_Websites`. Die Gestaltung folgt dem [Design-System](DESIGN_SYSTEM.md) und dem gemeinsamen Gruppenmenü. Die Prüfung umfasst Node-Tests, Playwright mit Chrome, axe-core, Lighthouse und visuelle Stichproben. [Testbericht](TEST_REPORT.md)
+
+## Vorarbeiten am eigenständigen Projekt
+
 | Skill oder Werkzeug | Verwendung |
 | --- | --- |
 | frontend-design | Industrieller, typografisch geführter Entwurf mit geteilter Startseite, vorhandenen Farben und ruhigen Inhaltsrastern. |

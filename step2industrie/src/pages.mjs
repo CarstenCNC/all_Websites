@@ -2,40 +2,28 @@ export const pages = {
   '': {
     de: {
       slug: '',
-      title: 'Industrielles Technologiekonzept für Fertigung und Automatisierung',
-      description: 'step2industries verbindet im strategischen Kompetenzmodell industrielle Fertigung, Automatisierung und Software. Lernen Sie die Ausrichtung und das Markenportfolio kennen.',
-      heading: 'Industrielle Technologien. Vernetzte Kompetenzen. Gemeinsame Zukunft.',
-      intro: 'Die Verbindung von Fertigung, Automatisierung und Digitalisierung.',
-      sections: [
-        {
-          heading: 'Technologien entlang der industriellen Wertschöpfung',
-          body: ['step2industries ist ein strategisches Unternehmensgruppenkonzept. Es verbindet Fertigung, Automatisierung und Software in einem Kompetenzmodell, das von der Bauteilanalyse bis zu digitalen Unternehmensprozessen reicht.'],
-          links: [{ slug: 'strategie', label: 'Strategie kennenlernen' }],
-        },
-      ],
+      title: 'Dachmarke für industrielle Technologie',
+      description: 'step2industries ist die Dachmarke des STEP2-Industrienetzwerks. Finden Sie die passende Marke für Fertigung, Oberflächentechnik, Software und Robotik.',
+      heading: 'Technologien für die vernetzte Fertigung',
+      intro: 'step2industries verbindet die Marken für Präzisionsfertigung, Oberflächentechnik, Software und Robotik in einem industriellen Netzwerk.',
+      sections: [],
     },
     en: {
       slug: '',
-      title: 'Industrial Technology Concept for Manufacturing and Automation',
-      description: 'Explore the step2industries strategy and brand portfolio, built around a capability model linking industrial manufacturing, automation and software.',
-      heading: 'Industrial technologies. Connected capabilities. A shared future.',
-      intro: 'Bringing manufacturing, automation and digitalisation together.',
-      sections: [
-        {
-          heading: 'Technology across the industrial value chain',
-          body: ['step2industries is a strategic group concept. Its capability model connects manufacturing, automation and software, from part analysis to digital business processes.'],
-          links: [{ slug: 'strategie', label: 'Explore the strategy' }],
-        },
-      ],
+      title: 'Industrial technology network',
+      description: 'step2industries is the umbrella brand for the STEP2 industrial network. Find the specialist for manufacturing, surface technology, software and robotics.',
+      heading: 'Technology for connected manufacturing',
+      intro: 'step2industries brings precision manufacturing, surface technology, software and robotics brands together in one industrial network.',
+      sections: [],
     },
   },
   unternehmensgruppe: {
     de: {
       slug: 'unternehmensgruppe',
-      title: 'Unternehmensgruppe und Kompetenzmodell',
-      description: 'Erfahren Sie, wie das Unternehmensgruppenkonzept von step2industries Fertigung, Automatisierung und Software entlang industrieller Aufgaben zusammenführt.',
-      heading: 'Unsere Gruppe',
-      intro: 'step2industries beschreibt ein strategisches Unternehmensgruppenkonzept für industrielle Fertigung, Automatisierung und digitale Technologien.',
+      title: 'Unternehmensgruppe und Kompetenzfelder',
+      description: 'Wie ergänzen sich die STEP2-Marken? Entdecken Sie das Netzwerk für Präzisionsfertigung, Aluminiumoberflächen, Automatisierung und industrielle Software.',
+      heading: 'Das STEP2-Netzwerk',
+      intro: 'step2industries ist die Dachmarke des STEP2-Industrienetzwerks. Die Markenübersicht führt zur fachlich zuständigen Website und zu deren Kontakt.',
       sections: [
         {
           heading: 'Vom Bauteil zum Unternehmensprozess',
@@ -43,7 +31,7 @@ export const pages = {
           links: [{ slug: 'kompetenzen', label: 'Kompetenzfelder ansehen' }],
         },
         {
-          heading: 'Marken im Kompetenzmodell',
+          heading: 'Die Aufgaben der Marken',
           body: ['step2part und step2elox stehen für Fertigung und Oberflächenveredelung, step2automation für Robotik. step2calc befasst sich mit der Bauteilkalkulation und WERK-CORE mit digitalen Arbeitsabläufen. WERK-AI Studio ergänzt die Gruppe um die Entwicklung spezialisierter KI-Modelle, WERK-AI Player um deren Einsatz am Arbeitsplatz.'],
           links: [{ slug: 'unternehmen', label: 'Marken und Unternehmen ansehen' }],
         },
@@ -52,10 +40,10 @@ export const pages = {
     },
     en: {
       slug: 'group',
-      title: 'Industrial Group Concept and Capability Model',
-      description: 'See how the step2industries group concept brings manufacturing, automation and software together around practical industrial needs.',
-      heading: 'Industrial group concept',
-      intro: 'step2industries is a strategic group concept for industrial manufacturing, automation and digital technologies.',
+      title: 'Our industrial network and capabilities',
+      description: 'See how STEP2 brands work across precision machining, aluminium finishing, industrial automation and manufacturing software.',
+      heading: 'The STEP2 industrial network',
+      intro: 'step2industries is the umbrella brand of the STEP2 industrial network. The portfolio directs you to each specialist website and its contact details.',
       sections: [
         {
           heading: 'From individual parts to business processes',
@@ -63,7 +51,7 @@ export const pages = {
           links: [{ slug: 'kompetenzen', label: 'Explore the capabilities' }],
         },
         {
-          heading: 'Brands in the capability model',
+          heading: 'What each brand covers',
           body: ['step2part and step2elox cover manufacturing and surface finishing, while step2automation focuses on robotics. step2calc addresses part costing and WERK-CORE focuses on digital workflows. WERK-AI Studio and WERK-AI Player extend the portfolio to developing specialist AI models and using them in the workplace.'],
           links: [{ slug: 'unternehmen', label: 'View brands and companies' }],
         },
@@ -77,7 +65,7 @@ export const pages = {
       title: 'Strategie für industrielle Wertschöpfung',
       description: 'Die Strategie von step2industries verbindet industrielle Fertigung, Automatisierung und Software über klar definierte technische Übergaben.',
       heading: 'Strategie',
-      intro: 'Wir verbinden industrielle Fertigung, Automatisierung und Software zu einer leistungsfähigen technologischen Wertschöpfungskette. Dieses Ziel gibt dem Kompetenzmodell seine Richtung.',
+      intro: 'Konstruktion, Fertigung und Software brauchen verlässliche Daten. Deshalb klären wir früh, wer welche Informationen in einem Projekt benötigt.',
       sections: [
         {
           heading: 'Die industrielle Aufgabe bestimmt die Lösung',
@@ -96,7 +84,7 @@ export const pages = {
       title: 'Strategy for Industrial Value Creation',
       description: 'The step2industries strategy connects industrial manufacturing, automation and software through clearly defined technical handovers.',
       heading: 'Strategy',
-      intro: 'We connect industrial manufacturing, automation and software in a technology-driven value chain. This ambition guides our capability model.',
+      intro: 'Engineering, manufacturing and software all rely on accurate data. We establish early on who needs which information for a project.',
       sections: [
         {
           heading: 'Start with the industrial need',
@@ -153,7 +141,7 @@ export const pages = {
     de: {
       slug: 'werte',
       title: 'Werte und technische Zusammenarbeit',
-      description: 'Präzision, nachvollziehbare Entscheidungen und klare Verantwortlichkeiten leiten die Zusammenarbeit im Konzept von step2industries.',
+      description: 'Präzision, nachvollziehbare Entscheidungen und klare Verantwortlichkeiten leiten die Zusammenarbeit im Netzwerk von step2industries.',
       heading: 'Werte',
       intro: 'Präzision, nachvollziehbare Entscheidungen und klare Verantwortlichkeiten prägen unser Verständnis industrieller Zusammenarbeit.',
       sections: [
@@ -245,7 +233,7 @@ export const pages = {
       title: 'Marken und Unternehmen im Portfolio',
       description: 'Websites und Profile im Portfolio von STEP2 Industries. Entdecken Sie step2part, step2automation, step2calc, step2elox, WERK-CORE, WERK-AI Player und WERK-AI Studio.',
       heading: 'Marken und Unternehmen',
-      intro: 'Entdecken Sie die Websites und Profile der Unternehmen und Softwaremarken im Portfolio von STEP2 Industries.',
+      intro: 'Wählen Sie die passende Fachmarke für Ihr Vorhaben. Die Profile erläutern Leistungen, Website-Betreiber und Kontaktwege.',
       sections: [],
       related: [{ slug: 'kompetenzen', label: 'Kompetenzfelder' }, { slug: 'unternehmensgruppe', label: 'Unternehmensgruppe' }],
     },
@@ -254,9 +242,9 @@ export const pages = {
       title: 'Brands and Companies in the Portfolio',
       description: 'Explore the STEP2 Industries portfolio with websites and profiles for step2part, step2automation, step2calc, step2elox, WERK-CORE, WERK-AI Player and WERK-AI Studio.',
       heading: 'Brands and companies',
-      intro: 'Explore the websites and profiles of the companies and software brands in the STEP2 Industries portfolio.',
+      intro: 'Find the specialist brand for your project. Each profile explains its capabilities, website operator and contact options.',
       sections: [],
-      related: [{ slug: 'kompetenzen', label: 'Capabilities' }, { slug: 'unternehmensgruppe', label: 'Industrial group concept' }],
+      related: [{ slug: 'kompetenzen', label: 'Capabilities' }, { slug: 'unternehmensgruppe', label: 'Industrial network' }],
     },
   },
   kompetenzen: {
@@ -573,7 +561,7 @@ export const pages = {
     de: {
       slug: 'beteiligungen',
       title: 'Beteiligungen und Gesellschaftsstruktur',
-      description: 'Aktueller Informationsstand zu bestätigten Beteiligungen und gesellschaftsrechtlichen Angaben bei step2industries.',
+      description: 'Kontakt für Fragen zu Beteiligungen, Zuständigkeiten und Kooperationsmöglichkeiten im STEP2-Netzwerk.',
       heading: 'Beteiligungen',
       intro: 'Die Portfolioprofile ordnen den Marken fachliche Rollen zu. Für Informationen zu konkreten Kooperationsmöglichkeiten und Zuständigkeiten wenden Sie sich an den Projektkontakt.',
       sections: [],
@@ -582,7 +570,7 @@ export const pages = {
     en: {
       slug: 'investments',
       title: 'Investments and Corporate Structure',
-      description: 'Current publication status of verified investment and legal structure information for step2industries.',
+      description: 'Who to contact about ownership, responsibilities and opportunities for collaboration in the STEP2 network.',
       heading: 'Investments',
       intro: 'The portfolio profiles describe each brand’s area of work. For specific collaboration opportunities and responsibilities, get in touch with the project contact.',
       sections: [],
@@ -747,18 +735,18 @@ export const pages = {
     de: {
       slug: 'kontakt',
       title: 'Kontakt und Partnerschaftsanfragen',
-      description: 'Kontaktinformationen für Fragen zum Unternehmensgruppenkonzept, zu Kompetenzfeldern und zur technologischen Zusammenarbeit.',
+      description: 'Projektkontakt für das STEP2-Industrienetzwerk in Varel. Hier erreichen Sie uns für Fragen zur Fertigung, Software und Zusammenarbeit.',
       heading: 'Kontakt',
-      intro: 'Hier finden Sie die Kontaktmöglichkeiten für Fragen zum Unternehmensgruppenkonzept und für Anfragen zur technologischen Zusammenarbeit.',
+      intro: 'Sie möchten ein Projekt besprechen, das mehrere Fachgebiete verbindet? Unser Projektkontakt vermittelt Ihnen den passenden Ansprechpartner.',
       sections: [],
       related: [{ slug: 'partnerschaften', label: 'Partnerschaften' }, { slug: 'unternehmen', label: 'Marken und Unternehmen' }],
     },
     en: {
       slug: 'contact',
       title: 'Contact and Partnership Enquiries',
-      description: 'Contact information for questions about the industrial group concept, its capabilities and opportunities for technology collaboration.',
+      description: 'Contact the STEP2 industrial network in Varel about manufacturing, software or industrial collaboration.',
       heading: 'Contact',
-      intro: 'Find contact information for questions about the industrial group concept and enquiries about technology collaboration.',
+      intro: 'Does your project span several disciplines? Our project contact can put you in touch with the right specialist.',
       sections: [],
       related: [{ slug: 'partnerschaften', label: 'Partnerships' }, { slug: 'unternehmen', label: 'Brands and companies' }],
     },

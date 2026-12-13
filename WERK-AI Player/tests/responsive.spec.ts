@@ -29,7 +29,7 @@ test('mobile menu opens and gives access to all eight primary destinations', asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/de');
   const menuToggle = page.getByTestId('menu-toggle');
-  const navigation = page.locator('header nav').first();
+  const navigation = page.locator('#primary-nav');
   await expect(menuToggle).toBeVisible();
 
   await menuToggle.click();

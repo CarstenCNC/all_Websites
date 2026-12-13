@@ -2,6 +2,7 @@ const { topics } = require('../content/topics.mjs');
 const { knowledge } = require('../content/knowledge.mjs');
 const { homeContent, homeBody } = require('../content/home.js');
 const { keepWords } = require('../../scripts/keep-words.cjs');
+const group = require('../../scripts/group-ui.cjs');
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -140,13 +141,14 @@ function renderPage(page, lang, all, config, origin) {
     ${localized.calculatorMarkup || ''}
     ${localized.legalText ? `<div class="legal-text">${legalCopy(localized.legalText)}</div>` : ''}
     ${page.id === 'contact' ? contactBody(config, lang) : ''}
+    ${page.id === 'company' ? manufacturingLink(lang) : ''}
     ${sourcesList}
     ${hub === page && relatedLinks.length ? linkList(relatedLinks, lang, 'topic-links') : ''}
     </div>
     ${ancestor && relatedLinks.length ? `<aside class="related"><h2>${ui.related}</h2>${linkList(relatedLinks.slice(0, 5), lang)}</aside>` : ''}
     </div>`;
   const header = `<a class="skip-link" href="#main-content">${ui.skip}</a>
-  <header class="site-header"><div class="container header-inner">
+  <header class="site-header"><div class="group-header-row">${group.switcher('step2calc', lang)}</div><div class="container header-inner">
     <a class="wordmark" href="${url('home')}" aria-label="${brand} · ${ui.home}">${mark}</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>${lang === 'de' ? 'Menü' : 'Menu'}</button>
     <nav id="main-nav" class="main-nav" aria-label="${ui.nav}">
@@ -154,13 +156,13 @@ function renderPage(page, lang, all, config, origin) {
     </nav>
     <a class="language" href="${canonical(page, otherLang)}" hreflang="${otherLang}" lang="${otherLang}">${ui.lang}</a>
   </div></header>`;
-  const groupUrl = lang === 'de' ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
   const footer = `<footer class="site-footer"><div class="container footer-inner">
     <div><a class="wordmark" href="${url('home')}">${mark}</a>
-      <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}
-      <p><a href="${groupUrl}">${lang === 'de' ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group'}</a></p></div>
+      <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>
+      ${config.address ? `<p>${config.legalEntity ? escape(config.legalEntity) + '<br>' : ''}${escape(config.address)}</p>` : ''}
+      </div>
     <nav aria-label="${ui.more}">${linkList(['company', 'contact', 'imprint', 'privacy'].map(byId), lang)}</nav>
-  </div></footer>`;
+  </div>${group.footer('step2calc', lang)}</footer>`;
   const title = escape(localized.metaTitle || localized.title) + ' | ' + brand;
   const description = escape(localized.description);
   const socialImage = origin + '/assets/visuals/feature-tree-light.png';
@@ -186,15 +188,16 @@ function renderPage(page, lang, all, config, origin) {
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1080">` : ''}
   <script type="application/ld+json">${schema}</script>` : '<meta name="robots" content="noindex, nofollow">'}
-  ${config.logoUrl ? '<link rel="icon" href="/assets/brand/step2calc-icon.svg" type="image/svg+xml">' : ''}
+  <link rel="icon" href="${config.logoUrl ? '/assets/brand/step2calc-icon.svg' : '/assets/icons/step-model.svg'}" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/group.css">
   <script src="/js/main.js" defer></script>
   ${localized.calculatorMarkup ? '<script src="/js/machine-rate.js" defer></script>' : ''}
 </head>
 <body>
   ${header}
-  <main id="main-content" tabindex="-1">${home ? homeBody(lang, url, escape, config) : articleBody}</main>
+  <main id="main-content" tabindex="-1">${home ? homeBody(lang, url, escape, config) + group.section('step2calc', lang) : articleBody}</main>
   ${footer}
 </body>
 </html>
@@ -202,20 +205,32 @@ function renderPage(page, lang, all, config, origin) {
   return { html: keepWords(html.replace(/^[ \t]+$/gm, '')), schema };
 }
 
+function manufacturingLink(lang) {
+  const url = group.website('step2part', lang);
+  if (!url) return '';
+  return `<p><a href="${escape(url)}">${lang === 'de' ? 'CNC-Fertigung bei step2part' : 'Explore CNC manufacturing at step2part'}</a></p>`;
+}
+
 function structuredData(page, lang, config, origin, trail) {
   const localized = page[lang];
   const url = origin + canonical(page, lang);
-  const organization = origin + '/#organization';
+  const publisher = config.legalEntity === group.publisher.name
+    ? group.publisher
+    : { '@type': 'Organization', '@id': origin + '/#organization', name: config.legalEntity };
+  const organization = publisher['@id'];
   const webSite = origin + '/#website';
+  const softwareId = origin + '/#software';
   const graph = [
-    { '@type': 'Organization', '@id': organization, name: config.companyName, legalName: config.legalEntity,
-      url: origin + '/', ...(config.logoUrl ? { logo: origin + config.logoUrl } : {}),
+    { ...publisher, legalName: config.legalEntity,
       ...(config.address ? { address: config.address } : {}) },
     { '@type': 'WebSite', '@id': webSite, name: config.companyName, url: origin + '/', inLanguage: ['de', 'en'],
-      publisher: { '@id': organization } }
+      publisher: { '@id': organization } },
+    { '@type': page.type === 'AboutPage' ? 'AboutPage' : 'WebPage', '@id': url + '#webpage', name: localized.title,
+      url, inLanguage: lang, description: localized.description, isPartOf: { '@id': webSite },
+      ...(page.id === 'software' || page.id === 'home' ? { mainEntity: { '@id': softwareId } } : {}) }
   ];
-  if (page.id === 'software') graph.push({
-    '@type': 'SoftwareApplication', '@id': origin + '/#software', name: 'step2calc', url, inLanguage: lang,
+  if (page.id === 'software' || page.id === 'home') graph.push({
+    '@type': 'SoftwareApplication', '@id': softwareId, name: 'step2calc', url: origin + '/',
     description: localized.description, applicationCategory: 'BusinessApplication', publisher: { '@id': organization }
   });
   if (page.type === 'Article') graph.push({
