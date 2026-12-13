@@ -36,7 +36,7 @@ export const companies = [
       de: ['Industrierobotik', 'Sondermaschinenbau', 'Automatisierung von Fertigungsabläufen'],
       en: ['Industrial robotics', 'Special-purpose machinery', 'Manufacturing process automation'],
     },
-    website: 'https://step2automation.de/',
+    website: 'https://www.step2automation.de/',
     contact: null,
     color: '#d46d21',
     logo: null,
