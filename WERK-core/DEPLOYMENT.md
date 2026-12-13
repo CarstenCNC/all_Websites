@@ -8,7 +8,7 @@ Der vorliegende Produktionsstand verwendet die zweisprachigen Anbieter- und Date
 
 `domainReady: false` hält den bereitgestellten Stand bis zur bestätigten Umschaltung auf `www.werk-core.de` aus der Indexierung. Beide Sprachfassungen liefern die Produktionsinhalte mit `noindex`, Crawlersperre und leerer Sitemap. Erst nach geprüfter Domain- und TLS-Zuordnung `domainReady` auf `true` setzen. Der nächste Produktionsbuild erzeugt die Canonicals, Sprachalternativen und die vollständige Sitemap für die Unternehmensdomain.
 
-Die öffentlichen Kontaktlinks führen zu `carsten@step2part.de` für Anfragen und Demos sowie zu `office@step2part.de` für Datenschutz. Der Zugang der Firmenkunden bleibt eine direkte Verlinkung auf `www.app.werk-core.de`. Die Website enthält eine statische Demo mit Beispieldaten. `screenshotsApproved` bleibt bis zur gesonderten Medienfreigabe auf `false`. Öffentliche Pakete enthalten in diesem Zustand ausschließlich die Industrieillustration aus der bestehenden Website und keine App-Aufnahmen.
+Die öffentlichen Kontaktlinks führen zu `carsten@step2part.de` für Anfragen und Demos sowie zu `office@step2part.de` für Datenschutz. Der Zugang der Firmenkunden bleibt eine direkte Verlinkung auf `www.app.werk-core.de`. Die Website enthält eine statische Demo mit Beispieldaten. `screenshotsApproved` bleibt bis zur gesonderten Medienfreigabe auf `false`. In diesem Zustand zeigt die Startseite die mit ImageGen erstellte vernetzte Fabrik. Die Lösungsseite verwendet die CNC-Illustration.
 
 ## Beobachteter Betrieb am 6. Dezember 2026
 

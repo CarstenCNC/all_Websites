@@ -137,7 +137,9 @@ test('Preview isolation, approved release and every published language route', a
   assert.match(await read('en/contact/index.html'), /mailto:carsten@step2part\.de[\s\S]+mailto:office@step2part\.de/);
   assert.match(await read('demo/index.html'), /mailto:carsten@step2part\.de/);
   assert.match(await read('login/index.html'), /href="https:\/\/www\.app\.werk-core\.de\/"/);
-  assert.match(await read('index.html'), /leitstand-cnc\.webp/);
+  for (const homepage of ['index.html', 'en/index.html']) {
+    assert.match(await read(homepage), /<img src="\/assets\/vernetzte-fabrik\.webp" width="1280" height="960"/);
+  }
   for (const file of await htmlFiles(dist)) {
     const html = await readFile(file, 'utf8');
     assert.match(html, /content="noindex, nofollow"/, file);
