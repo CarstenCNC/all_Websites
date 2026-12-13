@@ -1,0 +1,996 @@
+{
+  "pullRequest": "https://github.com/CarstenCNC/all_Websites/pull/30",
+  "preview": {
+    "commit": "a088154fa3df99942f1131bef9839810e6ee4325945dc23714fc08281d4fd7cc",
+    "time": "2026-12-13T20:45:32.971Z"
+  },
+  "production": {
+    "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+    "time": "2026-12-13T20:47:44.945Z",
+    "scope": "Initial integration on all eight sites"
+  },
+  "domainsCheckedAt": "2026-12-13T20:47:52.914500+00:00",
+  "dnsCheckedAt": "2026-12-13T20:47:46.580996+00:00",
+  "browser": "159.0.8154.59",
+  "conditions": [
+    "DE and EN, 390 px JS disabled, 1440 px JS enabled",
+    "Keyboard switcher, network cards, footer, robots.txt, unknown routes",
+    "Live canonical URLs, CSP, HSTS, nosniff, HTTP redirects, sitemap and network HTML via system DNS"
+  ],
+  "sites": {
+    "step2industries": {
+      "preview": {
+        "id": "6b1f025332ae15c4540fca46",
+        "url": "https://deploy-preview-30--step2industries.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404,
+          "/unternehmen/": 200,
+          "/en/companies/": 200,
+          "/unternehmensgruppe/": 200,
+          "/en/group/": 200
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031b797d3f9f762c06c9",
+        "url": "https://step2industries.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404,
+          "/unternehmen/": 200,
+          "/en/companies/": 200,
+          "/unternehmensgruppe/": 200,
+          "/en/group/": 200
+        },
+        "noindex": false,
+        "sitemapEntries": 62,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://step2industries.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/"
+          },
+          {
+            "url": "https://step2industries.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/en/"
+          },
+          {
+            "url": "https://www.step2industries.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://step2industries.de/"
+          },
+          {
+            "url": "http://step2industries.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://step2industries.de/"
+          },
+          {
+            "url": "http://www.step2industries.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://step2industries.de/"
+          },
+          {
+            "url": "https://step2industries.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/robots.txt"
+          },
+          {
+            "url": "https://step2industries.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/sitemap.xml"
+          },
+          {
+            "url": "https://step2industries.de/unternehmensgruppe/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/unternehmensgruppe/"
+          },
+          {
+            "url": "https://step2industries.de/en/group/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/en/group/"
+          },
+          {
+            "url": "https://step2industries.de/unternehmen/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/unternehmen/"
+          },
+          {
+            "url": "https://step2industries.de/en/companies/",
+            "chain": [
+              200
+            ],
+            "final": "https://step2industries.de/en/companies/"
+          }
+        ]
+      }
+    },
+    "step2part": {
+      "preview": {
+        "id": "6b1f02538e3e3d4a1985341a",
+        "url": "https://deploy-preview-30--step2part-web.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031b3aa7cd2f22d15270",
+        "url": "https://www.step2part.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 60,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.step2part.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2part.de/"
+          },
+          {
+            "url": "https://www.step2part.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2part.de/en/"
+          },
+          {
+            "url": "https://step2part.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2part.de/"
+          },
+          {
+            "url": "http://www.step2part.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2part.de/"
+          },
+          {
+            "url": "http://step2part.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.step2part.de/"
+          },
+          {
+            "url": "https://www.step2part.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2part.de/robots.txt"
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2part.de/sitemap.xml"
+          }
+        ]
+      }
+    },
+    "step2calc": {
+      "preview": {
+        "id": "6b1f0253ac311315ef918bf7",
+        "url": "https://deploy-preview-30--step2calc-web.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031bd452b6387c63af9b",
+        "url": "https://www.step2calc.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 70,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.step2calc.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2calc.de/"
+          },
+          {
+            "url": "https://www.step2calc.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2calc.de/en/"
+          },
+          {
+            "url": "https://step2calc.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2calc.de/"
+          },
+          {
+            "url": "http://www.step2calc.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2calc.de/"
+          },
+          {
+            "url": "http://step2calc.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.step2calc.de/"
+          },
+          {
+            "url": "https://www.step2calc.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2calc.de/robots.txt"
+          },
+          {
+            "url": "https://www.step2calc.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2calc.de/sitemap.xml"
+          }
+        ]
+      }
+    },
+    "step2elox": {
+      "preview": {
+        "id": "6b1f025335b850c504628932",
+        "url": "https://deploy-preview-30--step2elox-web.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031b8e3e3d4a19854c77",
+        "url": "https://www.step2elox.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true,
+        "sitemapEntries": 0,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.step2elox.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2elox.de/"
+          },
+          {
+            "url": "https://www.step2elox.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2elox.de/en/"
+          },
+          {
+            "url": "https://step2elox.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2elox.de/"
+          },
+          {
+            "url": "http://www.step2elox.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2elox.de/"
+          },
+          {
+            "url": "http://step2elox.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.step2elox.de/"
+          },
+          {
+            "url": "https://www.step2elox.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2elox.de/robots.txt"
+          },
+          {
+            "url": "https://www.step2elox.de/sitemap.xml",
+            "chain": [
+              404
+            ],
+            "final": "https://www.step2elox.de/sitemap.xml"
+          }
+        ]
+      }
+    },
+    "step2automation": {
+      "preview": {
+        "id": "6b1f02538e0688c4971c49ba",
+        "url": "https://deploy-preview-30--step2automation.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031bac311315ef9201de",
+        "url": "https://www.step2automation.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 68,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.step2automation.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2automation.de/"
+          },
+          {
+            "url": "https://www.step2automation.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2automation.de/en/"
+          },
+          {
+            "url": "https://step2automation.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2automation.de/"
+          },
+          {
+            "url": "http://www.step2automation.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.step2automation.de/"
+          },
+          {
+            "url": "http://step2automation.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.step2automation.de/"
+          },
+          {
+            "url": "https://www.step2automation.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2automation.de/robots.txt"
+          },
+          {
+            "url": "https://www.step2automation.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.step2automation.de/sitemap.xml"
+          }
+        ]
+      }
+    },
+    "werk-core": {
+      "preview": {
+        "id": "6b1f0253e42613be019eaf81",
+        "url": "https://deploy-preview-30--werk-core-web.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031beedc177adee78d4c",
+        "url": "https://www.werk-core.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 84,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.werk-core.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-core.de/"
+          },
+          {
+            "url": "https://www.werk-core.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-core.de/en/"
+          },
+          {
+            "url": "https://werk-core.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.werk-core.de/"
+          },
+          {
+            "url": "http://www.werk-core.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.werk-core.de/"
+          },
+          {
+            "url": "http://werk-core.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.werk-core.de/"
+          },
+          {
+            "url": "https://www.werk-core.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-core.de/robots.txt"
+          },
+          {
+            "url": "https://www.werk-core.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-core.de/sitemap.xml"
+          }
+        ]
+      }
+    },
+    "werk-ai-player": {
+      "preview": {
+        "id": "6b1f0253c0bc3061b8661239",
+        "url": "https://deploy-preview-30--werk-ai-player.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031b6ac7372e23326895",
+        "url": "https://www.werk-ai-player.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 28,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/de/"
+          },
+          {
+            "url": "https://www.werk-ai-player.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/en/"
+          },
+          {
+            "url": "https://werk-ai-player.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/de/"
+          },
+          {
+            "url": "http://www.werk-ai-player.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/de/"
+          },
+          {
+            "url": "http://werk-ai-player.de/",
+            "chain": [
+              301,
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/de/"
+          },
+          {
+            "url": "https://www.werk-ai-player.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/robots.txt"
+          },
+          {
+            "url": "https://www.werk-ai-player.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/sitemap.xml"
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-player.de/de/"
+          }
+        ]
+      }
+    },
+    "werk-ai-studio": {
+      "preview": {
+        "id": "6b1f0253a96761a0a5382aa3",
+        "url": "https://deploy-preview-30--werk-ai-studio.netlify.app",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": true
+      },
+      "production": {
+        "id": "6b1f031be812111e943392b8",
+        "url": "https://www.werk-ai-studio.de",
+        "cases": 4,
+        "http": {
+          "/robots.txt": 200,
+          "/step2-qa-missing-route/": 404,
+          "/en/step2-qa-missing-route/": 404
+        },
+        "noindex": false,
+        "sitemapEntries": 30,
+        "dnsNetlify": [
+          "Google",
+          "Cloudflare",
+          "system"
+        ],
+        "routes": [
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/"
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/en/",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/en/"
+          },
+          {
+            "url": "https://werk-ai-studio.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/"
+          },
+          {
+            "url": "http://www.werk-ai-studio.de/",
+            "chain": [
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/"
+          },
+          {
+            "url": "http://werk-ai-studio.de/",
+            "chain": [
+              301,
+              301,
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/"
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/robots.txt",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/robots.txt"
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/sitemap.xml",
+            "chain": [
+              200
+            ],
+            "final": "https://www.werk-ai-studio.de/sitemap.xml"
+          }
+        ]
+      }
+    }
+  },
+  "calcCorrection": {
+    "pullRequest": "https://github.com/CarstenCNC/all_Websites/pull/31",
+    "preview": {
+      "mode": "preview",
+      "commit": "eb2e442e6cc521799ca7c774ea7344f6175e04bb525b06593abf7edcc1e7d35e",
+      "checkedAt": "2026-12-13T20:57:55.518Z",
+      "results": {
+        "step2calc": {
+          "url": "https://deploy-preview-31--step2calc-web.netlify.app",
+          "deploy": "6b1f05c37535ed7ffb442f19",
+          "cases": [
+            {
+              "lang": "de",
+              "width": 390,
+              "js": false,
+              "status": 200,
+              "canonical": [],
+              "robots": "noindex, nofollow",
+              "headers": true
+            },
+            {
+              "lang": "en",
+              "width": 390,
+              "js": false,
+              "status": 200,
+              "canonical": [],
+              "robots": "noindex, nofollow",
+              "headers": true
+            },
+            {
+              "lang": "de",
+              "width": 1440,
+              "js": true,
+              "status": 200,
+              "canonical": [],
+              "robots": "noindex, nofollow",
+              "headers": true
+            },
+            {
+              "lang": "en",
+              "width": 1440,
+              "js": true,
+              "status": 200,
+              "canonical": [],
+              "robots": "noindex, nofollow",
+              "headers": true
+            }
+          ],
+          "errors": [],
+          "http": {
+            "/robots.txt": 200,
+            "/step2-qa-missing-route/": 404,
+            "/en/step2-qa-missing-route/": 404
+          }
+        }
+      },
+      "browser": "159.0.8154.59"
+    },
+    "production": {
+      "mode": "production",
+      "commit": "2fbb69cab9e1c1846e127ad7831f105323fd338318eddb739dbb7c4e1db8683c",
+      "checkedAt": "2026-12-13T20:59:17.568Z",
+      "results": {
+        "step2calc": {
+          "url": "https://www.step2calc.de",
+          "deploy": "6b1f0607b47ffe0a1a644931",
+          "cases": [
+            {
+              "lang": "de",
+              "width": 390,
+              "js": false,
+              "status": 200,
+              "canonical": [
+                "https://www.step2calc.de/"
+              ],
+              "robots": "",
+              "headers": true
+            },
+            {
+              "lang": "en",
+              "width": 390,
+              "js": false,
+              "status": 200,
+              "canonical": [
+                "https://www.step2calc.de/en/"
+              ],
+              "robots": "",
+              "headers": true
+            },
+            {
+              "lang": "de",
+              "width": 1440,
+              "js": true,
+              "status": 200,
+              "canonical": [
+                "https://www.step2calc.de/"
+              ],
+              "robots": "",
+              "headers": true
+            },
+            {
+              "lang": "en",
+              "width": 1440,
+              "js": true,
+              "status": 200,
+              "canonical": [
+                "https://www.step2calc.de/en/"
+              ],
+              "robots": "",
+              "headers": true
+            }
+          ],
+          "errors": [],
+          "http": {
+            "/robots.txt": 200,
+            "/step2-qa-missing-route/": 404,
+            "/en/step2-qa-missing-route/": 404
+          }
+        }
+      },
+      "browser": "159.0.8154.59"
+    },
+    "axeBefore": [
+      {
+        "url": "https://www.step2calc.de/",
+        "checkedAt": "2026-12-13T20:55:08.061Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": [
+          "a[href$=\"step-dateien/\"]",
+          "a[href$=\"feature-erkennung/\"]",
+          "a[href$=\"fertigungskosten/\"]",
+          "a[href$=\"angebotskalkulation/\"]"
+        ]
+      },
+      {
+        "url": "https://www.step2calc.de/en/",
+        "checkedAt": "2026-12-13T20:55:08.382Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": [
+          "a[href$=\"step-files/\"]",
+          "a[href$=\"feature-recognition/\"]",
+          "a[href$=\"manufacturing-costs/\"]",
+          "a[href$=\"cnc-quoting/\"]"
+        ]
+      }
+    ],
+    "axePreview": [
+      {
+        "url": "https://deploy-preview-31--step2calc-web.netlify.app/",
+        "checkedAt": "2026-12-13T20:57:57.072Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": []
+      },
+      {
+        "url": "https://deploy-preview-31--step2calc-web.netlify.app/en/",
+        "checkedAt": "2026-12-13T20:57:58.030Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": []
+      }
+    ],
+    "axeLive": [
+      {
+        "url": "https://www.step2calc.de/",
+        "checkedAt": "2026-12-13T20:59:18.463Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": []
+      },
+      {
+        "url": "https://www.step2calc.de/en/",
+        "checkedAt": "2026-12-13T20:59:18.817Z",
+        "version": "4.14.1",
+        "passes": 1,
+        "violations": []
+      }
+    ]
+  },
+  "publishedAfterCorrection": [
+    {
+      "name": "step2elox-web",
+      "domain": "www.step2elox.de",
+      "deploy": "6b1f031b8e3e3d4a19854c77",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "werk-ai-studio",
+      "domain": "www.werk-ai-studio.de",
+      "deploy": "6b1f031be812111e943392b8",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "werk-ai-player",
+      "domain": "www.werk-ai-player.de",
+      "deploy": "6b1f031b6ac7372e23326895",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "werk-core-web",
+      "domain": "www.werk-core.de",
+      "deploy": "6b1f031beedc177adee78d4c",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "step2industries",
+      "domain": "step2industries.de",
+      "deploy": "6b1f031b797d3f9f762c06c9",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "step2calc-web",
+      "domain": "www.step2calc.de",
+      "deploy": "6b1f0607b47ffe0a1a644931",
+      "commit": "2fbb69cab9e1c1846e127ad7831f105323fd338318eddb739dbb7c4e1db8683c",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "step2automation",
+      "domain": "www.step2automation.de",
+      "deploy": "6b1f031bac311315ef9201de",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    },
+    {
+      "name": "step2part-web",
+      "domain": "www.step2part.de",
+      "deploy": "6b1f031b3aa7cd2f22d15270",
+      "commit": "4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d",
+      "state": "ready",
+      "pass": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # STEP2-Netzwerk · Integrationsbericht
 
-**Stand 13. Dezember 2026** · Acht statisch ausgelieferte Websites, je zwei Sprachfassungen. Der geprüfte lokale Stand enthält 430 Inhaltsseiten, 16 Fehlerdokumente und 402 Sitemap-Einträge. Die Auslieferung wird über den vorhandenen GitHub- und Netlify-Prozess abgenommen.
+**Veröffentlicht am 13. Dezember 2026** · [Pull Request 30](https://github.com/CarstenCNC/all_Websites/pull/30) wurde in `main` integriert. Alle acht Netlify-Projekte lieferten zunächst den [geprüften Stand 4bf6ecb](https://github.com/CarstenCNC/all_Websites/commit/4bf6ecb49c8c1fb7b0893024567003fe9eb99cf2df201e6d31e6a447dde9900d) aus. Für step2calc folgte die [Korrektur 2fbb69c](https://github.com/CarstenCNC/all_Websites/commit/2fbb69cab9e1c1846e127ad7831f105323fd338318eddb739dbb7c4e1db8683c). Insgesamt wurden 430 Inhaltsseiten, 16 Fehlerdokumente und 402 Sitemap-Einträge geprüft. [Live- und Staging-Nachweise](STEP2_WEBSITE_QA/group-deployments.json)
 
 ## Unternehmen und Zuständigkeit
 
@@ -54,6 +54,27 @@ Die [SEO-Strategie](STEP2_SEO_STRATEGY.md) trennt Suchabsichten und sichert Cano
 
 ¹ Elox ist öffentlich erreichbar, die Indexierung ist gesperrt. Lighthouse meldet `is-crawlable` und den vom CSP blockierten Abruf von `robots.txt`. Der direkte HTTP-Abruf von `robots.txt` liefert 200. Die Sitemap fehlt absichtlich. Für diese Website gelten drei Lighthouse-Ziele, SEO ist bis zur Indexfreigabe N/A.
 
+## Live-Messungen nach der Veröffentlichung
+
+[32 Lighthouse-Läufe auf den acht Unternehmensdomains](STEP2_WEBSITE_QA/group-lighthouse-live.json) mit Version 13.7.0. Die Paare stehen für Mobil / Desktop. Der Test verwendete neue Chrome-Profile, normale DNS-Auflösung und die öffentlichen TLS-Verbindungen. Die Zahlen sind Einzelmessungen. Die Calc-Werte stammen aus der Nachprüfung nach PR 31.
+
+| Website | Performance DE | Performance EN | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| step2industries | 99 / 100 | 98 / 100 | 100 | 100 | 100 |
+| step2part | 99 / 100 | 99 / 99 | 100 | 100 | 100 |
+| step2calc | 100 / 100 | 99 / 100 | 100 | 100 | 100 |
+| step2elox | 100 / 100 | 100 / 99 | 100 | 100 | 61 |
+| step2automation | 98 / 99 | 98 / 100 | 100 | 100 | 100 |
+| WERK-CORE | 99 / 100 | 99 / 100 | 100 | 100 | 100 |
+| WERK-AI Player | 100 / 99 | 100 / 100 | 100 | 100 | 100 |
+| WERK-AI Studio | 100 / 100 | 100 / 100 | 100 | 100 | 100 |
+
+Die geprüften Ziele sind in allen 32 Fällen erfüllt. Bei Elox gilt die oben dokumentierte SEO-Ausnahme. Dort meldete Lighthouse zusätzlich die außerhalb der vier Zielkategorien liegenden Hinweise `llms-txt` und `ard-schema`. Die Crawlersperre bleibt wirksam. Beim Player lädt der Browser das kanonische Dokument unter `/de/` bzw. `/en/`. Nach dem Laden kann Angular den letzten Schrägstrich in der Adresszeile entfernen.
+
+## Nachprüfung der Linknamen
+
+Lighthouse wies bei den vier Prozesskarten von step2calc je Sprache auf eine verkürzte zugängliche Bezeichnung hin. Der Verweis auf die Überschrift allein wurde entfernt. Der sichtbare Text jeder Karte bildet nun den Linknamen. [PR 31](https://github.com/CarstenCNC/all_Websites/pull/31) enthält die Korrektur und einen Regressionstest. Die Calc-Browserprüfungen deckten beide Konfigurationen mit je 70 Routen ab. Vier weitere Staging- und vier Produktionsfälle bestanden. [axe-core 4.14.1](STEP2_WEBSITE_QA/group-labels.json) meldete im lokalen Produktionspaket auf 430 Seiten keine Verstöße gegen die geprüfte Regel zu WCAG 2.5.3. Beide veröffentlichten Startseiten bestanden auch die [erneute Onlineprüfung](STEP2_WEBSITE_QA/group-deployments.json).
+
 ## Abnahmematrix
 
 Die Kurzbezeichnungen entsprechen der Reihenfolge oben. Die Dachmarke ist auf ihrer eigenen Website der aktuelle Eintrag. Der Linktest umfasst alle internen und STEP2-Ziele. Fremde Fachquellen werden gesondert ausgewiesen.
@@ -67,18 +88,31 @@ Die Kurzbezeichnungen entsprechen der Reihenfolge oben. Die Dachmarke ist auf ih
 | Company Switcher | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | Footer mit Gruppenlinks | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | Interne und Netzwerklinks | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| Externe Quellen direkt abrufbar | PASS | PASS | BLOCKED² | PASS | BLOCKED² | PASS | PASS | PASS |
 | Mobile Navigation | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | SEO geprüft | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | GEO geprüft | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | Schema.org geprüft | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 | Lighthouse-Ziele | PASS | PASS | PASS | PASS¹ | PASS | PASS | PASS | PASS |
 | Browser-QA | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| Produktionsfreigabe | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
+| Produktionsfreigabe | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
 
-## Veröffentlichung und offene Punkte
+² Die externe ISO-Quelle bei Calc und die EtherCAT-Quelle bei Automation verweigerten automatisierte Direktaufrufe. Die Prüfung aller Verbindungen im Netzwerk ist davon unabhängig.
 
-Die technische Paketprüfung ist abgeschlossen. Die Produktionszeile bleibt bis zur Staging- und Liveabnahme gesperrt. Die [Wiederherstellungspunkte und Freigabegrenzen](STEP2_WEBSITE_RELEASE_GATES.md) sind geprüft. Die acht Websites werden als bestehendes Kompetenzportfolio mit den bisherigen Veröffentlichungsschaltern bereitgestellt.
+## Produktionsabnahme und offene Punkte
 
-Die Domainumstellungen von step2part und step2elox ergaben im Vorabtest teilweise zwischengespeicherte Altziele. Der technische Transfer der DNS-Zonen ist ein separater Vorgang. Eine Indexfreigabe für Elox, zusätzliche Bildzeichen, Beteiligungsverhältnisse und weitere Produkt- oder Formularfreigaben sind weiterhin offen.
+Vor dem Merge wurden der Hauptbranch gesichert und alle acht bisherigen Veröffentlichungen geprüft. Die [Wiederherstellungspunkte und Freigabegrenzen](STEP2_WEBSITE_RELEASE_GATES.md) stehen je Projekt bereit. Der geprüfte Branch und der Merge haben denselben Dateibaum. Die GitHub-Integration von Netlify veröffentlichte die acht statischen Pakete ohne manuelle Änderung an DNS, Hosting oder produktiven Kontaktwegen. Bei der Calc-Nachbesserung blieben die sieben anderen Deployments unverändert.
 
-Von 46 weiteren externen Links antworteten 43 bei einem direkten GET mit 200. [Beckhoff](https://www.beckhoff.com/en-en/products/automation/) war im Browser mit 200 erreichbar. Bei [ISO](https://www.iso.org/standard/63141.html) und [EtherCAT](https://www.ethercat.org/en/technology.html) waren die Fachquellen über die Websuche auffindbar, der direkte automatisierte Browserabruf wurde mit 403 abgewiesen. Beide bleiben als fachliche Quellen gekennzeichnet. Die Einschränkung betrifft keine Website des STEP2-Netzwerks.
+| Prüfung | Beobachtung |
+| --- | --- |
+| [Staging und Produktion](STEP2_WEBSITE_QA/group-deployments.json) | Acht Deploy Previews und acht Live-Domains. Je 32 Browserfälle mit Deutsch und Englisch, 390 px ohne und 1440 px mit JavaScript. Alle bestanden. Je Host lieferten unbekannte DE/EN-Pfade 404. step2part erlaubt in der Vorschau das Lesen der Sperrvermerke und liefert `noindex` in HTML und HTTP-Header. |
+| [Domainprüfung](STEP2_WEBSITE_QA/group-deployments.json) | 61 Abrufe über die normale DNS-Auflösung einschließlich www, ohne www, HTTP, HTTPS, Sprachseiten, Holding-Übersichten, Robots und Sitemaps. Die 16 Startseiten antworteten mit 200, korrektem Canonical, CSP, HSTS und `nosniff`. Alle Weiterleitungen endeten auf der bestätigten Hauptadresse. |
+| [430 öffentliche Inhaltsseiten](STEP2_WEBSITE_QA/group-live-pages.json) | Jede URL antwortete mit HTTP 200. Sprache, Titel, Canonical, Betreiber-ID, Links, Status der Indexierung, CSP und `nosniff` stimmen. 410 Dokumente entsprachen dem lokalen Build nach Vereinheitlichung der Zeilenenden. Bei 20 Player-Seiten variierten ausschließlich die Nummern der Angular-Vorlagen in `ng-state`. Die Prüfung hat jede Vorlagenreferenz konsistent umnummeriert und den gesamten Text verglichen. |
+| [56 echte Websitewechsel](STEP2_WEBSITE_QA/group-journeys.json) | Vier Durchläufe mit je 14 Wegen über Karten, Leistungsseiten, Firmenwechsel und Footer. Die Navigation per Klick oder Tastatur erreichte jeweils die registrierte URL, Sprache, aktuelle Marke und eine sichtbare Hauptüberschrift. Der englische Desktop-Durchlauf kam ohne JavaScript aus. |
+| Dateivorschau | Der lokale [Projektindex](index.html) enthält alle acht öffentlichen Adressen und sieben Dateivorschauen. Acht Breiten des Index und 390/1440 px pro lokaler Vorschau bestanden. Elox nutzt den öffentlichen Einstieg. |
+
+Die Produktionsfreigabe gilt für den bestehenden Umfang einschließlich der Indexierungssperre bei Elox. Der Freigabestatus umfasst keine zusätzlichen Rechtsträger, Anwendungsdeployments, Kundenuploads oder Softwaredownloads.
+
+Die Domainumstellungen von step2part und step2elox ergaben im Vorabtest teilweise zwischengespeicherte Altziele. Bei der Liveabnahme lieferten System-DNS, Google und Cloudflare die vorgesehenen Netlify-Ziele für beide Auftritte. Der technische Transfer der DNS-Zonen ist ein separater Vorgang. Eine Indexfreigabe für Elox, zusätzliche Bildzeichen, Beteiligungsverhältnisse und weitere Produkt- oder Formularfreigaben sind weiterhin offen.
+
+Von [46 weiteren externen Links](STEP2_WEBSITE_QA/group-external-links.json) antworteten 43 bei einem direkten GET mit 200. [Beckhoff](https://www.beckhoff.com/en-en/products/automation/) war im Browser mit 200 erreichbar. Bei [ISO](https://www.iso.org/standard/63141.html) und [EtherCAT](https://www.ethercat.org/en/technology.html) waren die Fachquellen über die Websuche auffindbar, der direkte automatisierte Browserabruf wurde mit 403 abgewiesen. Beide bleiben als fachliche Quellen gekennzeichnet. Die Einschränkung betrifft keine Website des STEP2-Netzwerks.

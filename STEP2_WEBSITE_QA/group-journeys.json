@@ -1,0 +1,454 @@
+{
+  "checkedAt": "2026-12-13T20:52:00.305Z",
+  "browser": "159.0.8154.59",
+  "cases": [
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://step2industries.de/unternehmen/",
+      "to": "https://www.step2part.de/",
+      "area": ".brand-card"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/weitere-verfahren.html",
+      "to": "https://www.step2elox.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/step2calc/",
+      "to": "https://www.step2calc.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/technologien/",
+      "to": "https://www.step2automation.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2calc.de/unternehmen/",
+      "to": "https://www.step2part.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2elox.de/eloxieren/",
+      "to": "https://www.step2part.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2elox.de/",
+      "to": "https://www.step2automation.de/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2automation.de/unternehmen/",
+      "to": "https://www.werk-core.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-core.de/integrationen/",
+      "to": "https://www.step2calc.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-core.de/",
+      "to": "https://www.werk-ai-studio.de/",
+      "area": ".s2g-footer"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/deployment/",
+      "to": "https://www.werk-ai-player.de/de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-player.de/de/",
+      "to": "https://www.werk-ai-studio.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/",
+      "to": "https://step2industries.de/",
+      "area": ".s2g-card"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "js": true,
+      "from": "https://step2industries.de/",
+      "to": "https://www.werk-ai-player.de/de/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://step2industries.de/en/companies/",
+      "to": "https://www.step2part.de/en/",
+      "area": ".brand-card"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2part.de/en/weitere-verfahren.html",
+      "to": "https://www.step2elox.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2part.de/en/step2calc/",
+      "to": "https://www.step2calc.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2part.de/en/technologien/",
+      "to": "https://www.step2automation.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2calc.de/en/company/",
+      "to": "https://www.step2part.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2elox.de/en/anodising/",
+      "to": "https://www.step2part.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2elox.de/en/",
+      "to": "https://www.step2automation.de/en/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.step2automation.de/en/company/",
+      "to": "https://www.werk-core.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.werk-core.de/en/integrations/",
+      "to": "https://www.step2calc.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.werk-core.de/en/",
+      "to": "https://www.werk-ai-studio.de/en/",
+      "area": ".s2g-footer"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.werk-ai-studio.de/en/deployment/",
+      "to": "https://www.werk-ai-player.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.werk-ai-player.de/en/",
+      "to": "https://www.werk-ai-studio.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://www.werk-ai-studio.de/en/",
+      "to": "https://step2industries.de/en/",
+      "area": ".s2g-card"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "js": false,
+      "from": "https://step2industries.de/en/",
+      "to": "https://www.werk-ai-player.de/en/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://step2industries.de/unternehmen/",
+      "to": "https://www.step2part.de/",
+      "area": ".brand-card"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2part.de/weitere-verfahren.html",
+      "to": "https://www.step2elox.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2part.de/step2calc/",
+      "to": "https://www.step2calc.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2part.de/technologien/",
+      "to": "https://www.step2automation.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2calc.de/unternehmen/",
+      "to": "https://www.step2part.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2elox.de/eloxieren/",
+      "to": "https://www.step2part.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2elox.de/",
+      "to": "https://www.step2automation.de/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.step2automation.de/unternehmen/",
+      "to": "https://www.werk-core.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.werk-core.de/integrationen/",
+      "to": "https://www.step2calc.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.werk-core.de/",
+      "to": "https://www.werk-ai-studio.de/",
+      "area": ".s2g-footer"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/deployment/",
+      "to": "https://www.werk-ai-player.de/de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.werk-ai-player.de/de/",
+      "to": "https://www.werk-ai-studio.de/",
+      "area": "main"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/",
+      "to": "https://step2industries.de/",
+      "area": ".s2g-card"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "js": true,
+      "from": "https://step2industries.de/",
+      "to": "https://www.werk-ai-player.de/de/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://step2industries.de/en/companies/",
+      "to": "https://www.step2part.de/en/",
+      "area": ".brand-card"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/en/weitere-verfahren.html",
+      "to": "https://www.step2elox.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/en/step2calc/",
+      "to": "https://www.step2calc.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2part.de/en/technologien/",
+      "to": "https://www.step2automation.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2calc.de/en/company/",
+      "to": "https://www.step2part.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2elox.de/en/anodising/",
+      "to": "https://www.step2part.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2elox.de/en/",
+      "to": "https://www.step2automation.de/en/",
+      "area": ".s2g-switch"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.step2automation.de/en/company/",
+      "to": "https://www.werk-core.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-core.de/en/integrations/",
+      "to": "https://www.step2calc.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-core.de/en/",
+      "to": "https://www.werk-ai-studio.de/en/",
+      "area": ".s2g-footer"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/en/deployment/",
+      "to": "https://www.werk-ai-player.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-player.de/en/",
+      "to": "https://www.werk-ai-studio.de/en/",
+      "area": "main"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://www.werk-ai-studio.de/en/",
+      "to": "https://step2industries.de/en/",
+      "area": ".s2g-card"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "js": true,
+      "from": "https://step2industries.de/en/",
+      "to": "https://www.werk-ai-player.de/en/",
+      "area": ".s2g-switch"
+    }
+  ]
+}
