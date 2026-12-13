@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-13T22:58:16.302Z",
+  "edition": "2026-12-13",
+  "target": "preview",
+  "widths": [
+    320,
+    1440
+  ],
+  "sites": {
+    "step2industries": {
+      "origin": "https://deploy-preview-33--step2industries.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2part": {
+      "origin": "https://deploy-preview-33--step2part-web.netlify.app",
+      "routes": [
+        "/agb.html",
+        "/en/agb.html"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2calc": {
+      "origin": "https://deploy-preview-33--step2calc-web.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2elox": {
+      "origin": "https://deploy-preview-33--step2elox-web.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2automation": {
+      "origin": "https://deploy-preview-33--step2automation.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-core": {
+      "origin": "https://deploy-preview-33--werk-core-web.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-ai-player": {
+      "origin": "https://deploy-preview-33--werk-ai-player.netlify.app",
+      "routes": [
+        "/de/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-ai-studio": {
+      "origin": "https://deploy-preview-33--werk-ai-studio.netlify.app",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    }
+  },
+  "chrome": "159.0.8154.59"
+}

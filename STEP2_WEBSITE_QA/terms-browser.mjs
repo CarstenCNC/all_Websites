@@ -7,6 +7,7 @@ import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import registry from '../STEP2_GROUP_REGISTRY.json' with { type: 'json' };
 import inputs from '../scripts/site-inputs.json' with { type: 'json' };
@@ -16,7 +17,9 @@ import terms from '../scripts/terms.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(new URL('../WERK-AI Player/package.json', import.meta.url));
-const { chromium } = require('playwright');
+const engine = process.env.TERMS_BROWSER || 'chromium';
+assert.ok(['chromium','webkit','firefox'].includes(engine));
+const runtime = require('playwright')[engine];
 const [target = 'local', output = 'STEP2_WEBSITE_QA/terms-browser.json', ...selected] = process.argv.slice(2);
 const local = target === 'local';
 const preview = local || target === 'live' ? null : JSON.parse(readFileSync(target, 'utf8'));
@@ -26,8 +29,8 @@ const channel = process.env.PLAYWRIGHT_CHANNEL ||
 const widths = local ? [320,375,390,430,768,1024,1440,1920] : [320,1440];
 const report = { checkedAt: new Date().toISOString(), edition: text.version,
   target: preview ? 'preview' : target, widths, sites: {} };
-const browser = await chromium.launch({channel});
-report.chrome = browser.version();
+const browser = await runtime.launch(engine === 'chromium' ? {channel} : {});
+report.browser = {engine, version: browser.version()};
 const clean = value => value.replace(/[\u00ad\u200b]/g, '').replace(/\s+/g,' ').trim();
 const routeFor = (id,lang) => id === 'step2part' ? (lang === 'de' ? '/agb.html' : '/en/agb.html') :
   lang === 'en' ? '/en/terms-and-conditions/' : id === 'werk-ai-player' ? '/de/agb/' : '/agb/';
@@ -83,7 +86,15 @@ async function check(company) {
         await footer.focus();
         await page.keyboard.press('Enter');
         await page.locator('.s2t-index').waitFor();
-        await page.evaluate(()=>document.fonts.ready);
+        // The text can be visible before step2part's deferred navigation has run.
+        await page.waitForLoadState('domcontentloaded');
+        // Firefox with scripts disabled does not resolve a page-side fonts.ready promise.
+        // Sample the layout from the test process and fail if the fonts do not settle.
+        const fontDeadline = Date.now()+12000;
+        while (await page.evaluate(()=>{ document.body.getBoundingClientRect(); return document.fonts.status; }) !== 'loaded') {
+          assert.ok(Date.now()<fontDeadline, 'web fonts did not settle');
+          await delay(50);
+        }
         assert.equal(page.url().replace(/\/$/,''),url.replace(/\/$/,''));
         assert.equal(await page.locator('html').getAttribute('lang').then(s=>s.slice(0,2)),lang);
         assert.equal(clean(await page.locator('main h1').textContent()),expected.title);
@@ -142,6 +153,13 @@ async function check(company) {
         assert.ok(await page.locator('.s2t-clause').last().isVisible());
         assert.ok(!await pdf.isVisible());
         await page.emulateMedia({media:'screen'});
+        const switchIndex = await page.locator('a[href]').evaluateAll((as,alt)=>as.findIndex(a=>
+          a.href===alt && a.getClientRects().length > 0),alt);
+        assert.ok(switchIndex>=0,'visible language switch');
+        await page.locator('a[href]').nth(switchIndex).click();
+        await page.waitForURL(u=>u.href.replace(/\/$/,'')===alt.replace(/\/$/, ''));
+        await page.locator('.s2t-index').waitFor();
+        assert.equal(clean(await page.locator('main h1').textContent()),text[lang==='de'?'en':'de'].title);
         if (javaScriptEnabled) result.routes.push(new URL(url).pathname);
       } catch (error) {
         result.errors.push(`${lang} js=${javaScriptEnabled} ${String(error.stack).slice(0,450)}`);

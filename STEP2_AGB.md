@@ -2,6 +2,8 @@
 
 Fassung vom 13. Dezember 2026 · [Deutsche Vertragsanlage](legal/terms/output/pdf/step2part-agb-b2b-2026-12-13-de.pdf) · [English attachment](legal/terms/output/pdf/step2part-agb-b2b-2026-12-13-en.pdf)
 
+**Auf allen acht Websites veröffentlicht.** Über den Footer sind die Texte als HTML und als PDF in Deutsch und Englisch erreichbar. Die [Produktionsprüfung](STEP2_WEBSITE_QA/terms-live.json) umfasst Downloads, SHA-256-Abgleich, Sprachwechsel, Tastaturbedienung und Druckansicht. Die [Veröffentlichungsnachweise](STEP2_WEBSITE_QA/terms-deployments.json) ordnen Projekt, Version und Rückkehrpunkt zu.
+
 Die step2part GmbH in Varel ist die bestätigte Betreiberin der acht Webauftritte. Diese AGB sind für eigene Lieferungen und Leistungen der GmbH gegenüber Unternehmern vorgesehen. Verbraucher sind ausdrücklich ausgenommen. Ein Markenname legt den Vertragspartner nicht fest. Für eine andere anbietende Gesellschaft, Einkaufsaufträge an eigene Lieferanten oder Verträge mit Verbrauchern ist diese Fassung ungeeignet.
 
 Die Texte sind eigenständig ausgearbeitet. **Eine anwaltliche Einzelfallprüfung ist nicht dokumentiert.** Vor dem ersten verbindlichen Einsatz die Regelungen und die tatsächlichen Angebotsabläufe fachanwaltlich prüfen lassen, insbesondere Haftung, Deckung der Betriebshaftpflicht, Eigentumsvorbehalt, Auslandsgeschäft und Angebote für dauerhaft bereitgestellte Software. Die Veröffentlichung dokumentiert weder eine anwaltliche Freigabe noch die Zustimmung eines Kunden.

@@ -10,6 +10,8 @@ Der Firmenwechsel verwendet `details` und `summary`. Eingabetaste oder Leertaste
 
 ## Maßsystem und Karten
 
+Der eigene Rechtsbereich im Footer enthält auf Deutsch „AGB“ und auf Englisch „Terms and conditions“. Die [gemeinsame Vorlage](scripts/terms.cjs) verwendet die jeweilige Schrift, einen gut sichtbaren PDF-Link und ein Inhaltsverzeichnis mit sechs Sprungzielen. Der Lesebereich ist höchstens 47 rem breit. Nummern bleiben in einer eigenen Spalte. Die Druckansicht blendet Navigation und Download aus und behält die Überschriften.
+
 | Element | Vorgabe für die gemeinsamen Komponenten |
 | --- | --- |
 | Schrift | Jeweilige lokal ausgelieferte Hausschrift mit Systemrückfall. Abschnittstitel 1,7–3 rem, Zeilenhöhe 1,12. Wortmarken 1,35 rem, Text 0,96 rem mit Zeilenhöhe 1,5. |

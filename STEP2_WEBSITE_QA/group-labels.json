@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-13T20:56:32.313Z",
+  "checkedAt": "2026-12-13T23:04:47.786Z",
   "browser": "159.0.8154.59",
   "rule": "label-content-name-mismatch",
   "width": 1440,
   "results": {
     "step2industries": {
-      "pages": 62,
-      "passes": 90,
+      "pages": 64,
+      "passes": 92,
       "violations": []
     },
     "step2part": {
@@ -15,33 +15,33 @@
       "violations": []
     },
     "step2calc": {
-      "pages": 70,
-      "passes": 70,
+      "pages": 72,
+      "passes": 72,
       "violations": []
     },
     "step2elox": {
-      "pages": 12,
-      "passes": 12,
+      "pages": 14,
+      "passes": 14,
       "violations": []
     },
     "step2automation": {
-      "pages": 78,
+      "pages": 80,
       "passes": 22,
       "violations": []
     },
     "werk-core": {
-      "pages": 84,
+      "pages": 86,
       "passes": 0,
       "violations": []
     },
     "werk-ai-player": {
-      "pages": 28,
-      "passes": 30,
+      "pages": 30,
+      "passes": 32,
       "violations": []
     },
     "werk-ai-studio": {
-      "pages": 30,
-      "passes": 30,
+      "pages": 32,
+      "passes": 32,
       "violations": []
     }
   },

@@ -40,9 +40,17 @@ npm run check:terms
 
 `npm run check:terms` ruft die beiden AGB-Seiten jeder Website über die Fußzeile auf, gleicht alle Klauseln mit der gemeinsamen Quelle ab und prüft die heruntergeladenen Dateien per SHA-256. Der Browser verwendet lokale HTTP-Server. Mit `AXE_PATH` auf eine vorhandene `axe-core/axe.min.js` werden zusätzlich WCAG-Regeln auf den AGB-Seiten ausgewertet. [Lokaler Prüfbericht](STEP2_WEBSITE_QA/terms-browser.json)
 
+Der Standardbrowser ist Chromium mit lokalem Chrome, sofern vorhanden. Für zusätzliche Läufe `TERMS_BROWSER` auf `firefox` oder `webkit` setzen und die jeweilige Playwright-Version des Browsers installieren. Die Ergebnisse pro Browser getrennt speichern. Beispiel für Firefox in PowerShell
+
+```powershell
+$env:TERMS_BROWSER = 'firefox'
+node STEP2_WEBSITE_QA/terms-browser.mjs local STEP2_WEBSITE_QA/terms-firefox.json
+Remove-Item Env:TERMS_BROWSER
+```
+
 ## Öffentliche Websites nach dem Release prüfen
 
-Die ersten drei Aufrufe laden öffentliche Seiten. Die letzte Prüfung verwendet die lokalen Pakete und die Liste der geprüften Live-Pfade. Sie melden keine Formulardaten und ändern keinen Serverzustand. Vorher den zu prüfenden Produktionsstand und die Netlify-Pakete wie oben herstellen. Playwright verwendet die Installation des Players. Für Lighthouse wird ein separater Installationspfad zur CLI benötigt.
+Alle Aufrufe außer dem vierten laden öffentliche Seiten. Der vierte verwendet die lokalen Pakete und die Liste der geprüften Live-Pfade. Die Tests versenden keine Formulardaten. Vorher den zu prüfenden Produktionsstand und die Netlify-Pakete wie oben herstellen. Playwright verwendet die Installation des Players. Für Lighthouse wird ein separater Installationspfad zur CLI benötigt.
 
 ```sh
 node STEP2_WEBSITE_QA/group-live-pages.mjs
@@ -53,4 +61,8 @@ node STEP2_WEBSITE_QA/terms-browser.mjs live STEP2_WEBSITE_QA/terms-live.json
 node STEP2_WEBSITE_QA/group-lighthouse-live.mjs /pfad/zu/node_modules/lighthouse/cli/index.js STEP2_WEBSITE_QA/terms-lighthouse-live.json --terms
 ```
 
-Der erste Lauf prüft die statischen Inhaltsseiten mit System-DNS und HTTPS. Der zweite öffnet ausgewählte Websitewechsel in Chrome. Der dritte misst nacheinander jede deutsche und englische Startseite mobil und am Desktop. Die vierte Prüfung untersucht WCAG 2.5.3 mit der axe-Regel `label-content-name-mismatch`. Die Prüfungen aktualisieren jeweils die gleichnamige JSON-Datei unter `STEP2_WEBSITE_QA`. Stattdessen kann als letztes Argument eine abweichende Ausgabedatei angegeben werden. Die [Abnahme](STEP2_GROUP_INTEGRATION_REPORT.md) weist die tatsächlich verwendeten Versionen aus.
+Der erste Lauf prüft die statischen Inhaltsseiten mit System-DNS und HTTPS. Der zweite öffnet ausgewählte Websitewechsel in Chrome. Der dritte misst nacheinander jede deutsche und englische Startseite mobil und am Desktop. Die vierte Prüfung untersucht WCAG 2.5.3 mit der axe-Regel `label-content-name-mismatch`. Der fünfte Lauf prüft die veröffentlichten AGB und die Downloads. Der sechste misst die AGB in beiden Sprachen und Geräteprofilen. Er benötigt den vollständigen lokalen Bericht `terms-browser.json` mit beiden Routen je Website.
+
+Die Prüfungen schreiben JSON-Berichte unter `STEP2_WEBSITE_QA`. Alternative Ausgabepfade stehen bei den Lighthouse-Aufrufen direkt hinter dem Pfad zur CLI, beim AGB-Browsertest hinter `live` und bei den übrigen Aufrufen am Ende. Die [Abnahme](STEP2_GROUP_INTEGRATION_REPORT.md) weist die tatsächlich verwendeten Versionen aus.
+
+Fehlt Lighthouse der Navigationsbeginn (`NO_NAVSTART`), wiederholt das Skript die betroffene Aufzeichnung höchstens zweimal mit einem neuen Browserprofil. Der Prüfbericht vermerkt diese Wiederholungen unter `traceFailures`. Ein vorhandenes Ergebnis bleibt auch bei Unterschreitung der Zielwerte bestehen. Andere Prozessfehler brechen den Lauf ab.
