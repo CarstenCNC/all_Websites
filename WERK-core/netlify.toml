@@ -10,6 +10,18 @@
   command = "npm run build:werk-core"
 
 [[redirects]]
+  from = "https://werk-core-web.netlify.app/*"
+  to = "https://www.werk-core.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://werk-core-web.netlify.app/*"
+  to = "https://www.werk-core.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/impressum.html"
   to = "/impressum/"
   status = 301

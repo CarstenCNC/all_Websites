@@ -12,6 +12,19 @@
   publish = "step2industrie/dist"
 
 # The build generates the context-specific _headers and _redirects.
+
+[[redirects]]
+  from = "https://step2industries.netlify.app/*"
+  to = "https://step2industries.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://step2industries.netlify.app/*"
+  to = "https://step2industries.de/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/en/*"
   to = "/en/404.html"

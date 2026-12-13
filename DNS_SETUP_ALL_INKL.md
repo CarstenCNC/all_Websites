@@ -25,6 +25,19 @@ Die öffentlichen DNS- und HTTPS-Werte für step2elox wurden am 13. Dezember 202
 
 Die Bestandsprojekte [step2part-vorschau](https://step2part-vorschau.netlify.app/) und [step2calc](https://step2calc.netlify.app/) antworteten mit HTTP 200 über Netlify. Die Projektunterlagen ordnen diese Adressen früheren Repository-Verknüpfungen zu. Für die spätere DNS-Zuordnung gilt ausschließlich die im vorgesehenen Monorepo-Projekt bestätigte `.netlify.app`-Adresse. [step2part-Bestand](step2part/docs/DEPLOYMENT.md), [STEP2-Calc-Bestand](step2calc/DEPLOYMENT.md)
 
+## DNS-Einträge für die noch offenen Firmenadressen
+
+Im ALL-INKL-KAS unter **Tools → DNS-Einstellungen** die bestehende Zone öffnen. Für die Stammdomain den A-Eintrag mit leerem Namen bearbeiten. Einen bestehenden A-Eintrag mit dem exakten Namen `www` durch den CNAME ersetzen. Falls `www` bisher den Wildcard-Eintrag verwendet, einen eigenen CNAME anlegen. Die Wildcard und die E-Mail-Einträge behalten ihre Werte.
+
+| Zone | Name im KAS | Typ | Data | Prio |
+| --- | --- | --- | --- | --- |
+| `step2part.de` | *(leer)* | A | `75.2.60.5` | 0 |
+| `step2part.de` | `www` | CNAME | `step2part-web.netlify.app.` | 0 |
+| `step2elox.de` (später) | *(leer)* | A | `75.2.60.5` | 0 |
+| `step2elox.de` (später) | `www` | CNAME | `step2elox-web.netlify.app.` | 0 |
+
+Die Netlify-Zielnamen gehören nur ins DNS. Bei den sechs bereits umgezogenen Websites leiten die Produktionsadressen unter `netlify.app` auf die Firmenadressen weiter. Für STEP2part und STEP2elox die Weiterleitung erst nach der Prüfung der neuen Website mit gültigem HTTPS aktivieren.
+
 ## Spätere Umschaltung durch den Betreiber
 
 1. Das jeweilige Projekt mit dem Monorepo verbinden und den Produktionsbuild samt Inhalt und Canonicals auf der Netlify-Projektadresse überprüfen. Unter **Domain management → Production domains** die bestätigte Unternehmensdomain hinzufügen und die zum Build passende Primärdomain einstellen. Netlify legt für Apex und `www` beide Namen an. Unter **Pending DNS verification** die für dieses Projekt angezeigten Zielwerte erfassen. [Externe DNS-Einrichtung bei Netlify](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)
