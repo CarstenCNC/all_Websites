@@ -1,0 +1,66 @@
+[
+  {
+    "url": "http://127.0.0.1:8474/",
+    "device": "mobile",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-13T20:23:23.739Z",
+    "categories": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 2337,
+    "CLS": 0.0003880712943747763,
+    "TBTms": 140.9027072826268,
+    "warnings": []
+  },
+  {
+    "url": "http://127.0.0.1:8474/",
+    "device": "desktop",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-13T20:23:32.045Z",
+    "categories": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 351,
+    "CLS": 0.00466972104183063,
+    "TBTms": 0,
+    "warnings": []
+  },
+  {
+    "url": "http://127.0.0.1:8474/en/",
+    "device": "mobile",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-13T20:23:40.153Z",
+    "categories": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 2333,
+    "CLS": 0.01793509274586799,
+    "TBTms": 5,
+    "warnings": []
+  },
+  {
+    "url": "http://127.0.0.1:8474/en/",
+    "device": "desktop",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-13T20:23:47.092Z",
+    "categories": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCPms": 348,
+    "CLS": 0.003776387711854922,
+    "TBTms": 0,
+    "warnings": []
+  }
+]

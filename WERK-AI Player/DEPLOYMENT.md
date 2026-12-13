@@ -10,8 +10,8 @@ Der Build enthält die Lizenzhinweise für den gebündelten Code und die Schrift
 | --- | --- | --- |
 | `SITE_URL` | Öffentliche Basis-URL für Canonicals, Sitemap und Open Graph. Wird beim Build gesetzt. | `siteUrl` in `src/app/site-config.json` |
 | `PLAYER_PORT` | Host-Port für den Container auf `127.0.0.1`. | `8080` |
-| `studioUrl` | Verifizierte Website von WERK-AI Studio. | Leer |
-| `contactEmail` | Verifizierte E-Mail-Adresse für Produktanfragen. | Leer |
+| `studioUrl` | Optionale Überschreibung des Studio-Links. | Bei `null` gilt das sprachspezifische Ziel der [Registry](../STEP2_GROUP_REGISTRY.json). |
+| `contactEmail` | E-Mail-Adresse für Produktanfragen. | `carsten@step2part.de` |
 | `release` | Angaben zur tatsächlich veröffentlichten Windows-Version. | Leer |
 | `modelDownloads` | Veröffentlichte Beispielmodelle und Modellpakete. | Leere Liste |
 | `licenseTiers` | Zentrale Daten für eine spätere Lizenzübersicht. | Ohne freigegebene Preise oder Bedingungen |
@@ -22,7 +22,7 @@ Der Build enthält die Lizenzhinweise für den gebündelten Code und die Schrift
 
 Im Git-verknüpften Netlify-Projekt `werk-ai-player` als Package Directory `WERK-AI Player` und als Production Branch `main` verwenden. Das Base Directory bleibt leer und verweist dadurch auf den Repository-Root. Der Produktionsbefehl aus `netlify.toml` baut mit der in diesem Projekt gesperrten npm-Abhängigkeitsliste.
 
-Solange die Unternehmensdomain aussteht, bleibt `SITE_URL` in Netlify leer. Der Produktionsbuild enthält Impressum, Datenschutz und den E-Mail-Projektkontakt sowie eine Indexierungssperre. Erst nach Freigabe und Einrichtung der Unternehmensdomain `SITE_URL` im Produktions-Build setzen, neu bauen und Canonicals, Sprachalternativen und Sitemap prüfen. Die frühere Domain-Idee `werk-ai.de` verweist auf einen anderen Anbieter. [Betreiberinformationen der fremden Domain](https://www.werk-ai.de/agb)
+In Produktion setzt die [netlify.toml](netlify.toml) `SITE_URL` auf `https://www.werk-ai-player.de`. Die Website verwendet `/de/` und `/en/`. Die Vorschau bleibt für die Indexierung gesperrt. Docker Compose übergibt den Monorepo-Root als zusätzlichen Build-Kontext `group`. Nur die für den Build benötigten Registry- und Skriptdateien werden daraus kopiert.
 
 ## Container lokal prüfen
 

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { copyFile, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { productSchema } from '../../scripts/product-schema.cjs';
 
 const file = path => new URL(path, import.meta.url);
 const output = file('../dist/werk-ai-player/browser/');
@@ -86,7 +87,7 @@ for (const language of languages) {
       `<meta property="og:locale:alternate" content="${language === 'de' ? 'en_US' : 'de_DE'}">`,
     ];
     if (!origin || errorPage) tags.push(`<meta name="robots" content="noindex, ${origin ? 'follow' : 'nofollow'}">`);
-    if (origin) {
+    if (origin && !errorPage) {
       const url = absolute(path);
       const alternates = languages.map(code => ({
         code, url: absolute(routePath(code, key))
@@ -98,13 +99,15 @@ for (const language of languages) {
         `<meta property="og:image" content="${absolute('assets/social.png')}">`,
         `<meta name="twitter:image" content="${absolute('assets/social.png')}">`,
       );
-      if (!errorPage) {
-        entries.push(`  <url><loc>${url}</loc>${
-          alternates.map(alternate => `<xhtml:link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}"/>`).join('')
-        }</url>`);
-      }
+      entries.push(`  <url><loc>${url}</loc>${
+        alternates.map(alternate => `<xhtml:link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}"/>`).join('')
+      }</url>`);
     }
     const rawHtml = await readFile(htmlFile, 'utf8');
+    if (origin && !errorPage && !isLoopback) {
+      const title = rawHtml.match(/<title>(.+?)<\/title>/)?.[1];
+      tags.push(productSchema('werk-ai-player', language, new URL(path, origin).href, title));
+    }
     const html = rawHtml.replace(/(<html\b[^>]*\slang=")[^"]+"/i, `$1${language}"`);
     await writeFile(htmlFile, html.replace('</head>', tags.join('\n') + '\n</head>'));
   }

@@ -1,0 +1,187 @@
+{
+  "browser": "159.0.8154.59",
+  "artifact": "step2industrie/dist",
+  "origin": "http://127.0.0.1:8474",
+  "date": "2026-12-13T20:25:21.203Z",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "interactions": [
+    "/",
+    "/en/",
+    "/unternehmen/",
+    "/en/companies/",
+    "/unternehmen/step2part/",
+    "/en/companies/step2elox/",
+    "/kontakt/",
+    "/en/contact/"
+  ],
+  "routeCount": 62,
+  "tests": [
+    {
+      "width": 320,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 375,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 390,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 430,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 768,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1024,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1440,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1920,
+      "javaScript": false,
+      "reducedMotion": true,
+      "pages": 62,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 320,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 375,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 390,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 430,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 768,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1024,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1440,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    },
+    {
+      "width": 1920,
+      "javaScript": true,
+      "reducedMotion": false,
+      "pages": 8,
+      "keyboard": 8,
+      "passes": true
+    }
+  ],
+  "switcher": true,
+  "footer": true,
+  "keyboard": true,
+  "locale": true,
+  "metadata": true,
+  "contact": "mailto:carsten@step2part.de",
+  "axe": [
+    {
+      "pathname": "/",
+      "issues": []
+    },
+    {
+      "pathname": "/en/companies/",
+      "issues": []
+    },
+    {
+      "pathname": "/kompetenzen/",
+      "issues": []
+    },
+    {
+      "pathname": "/unternehmen/step2automation/",
+      "issues": []
+    },
+    {
+      "pathname": "/en/contact/",
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "filePreview": "DE home > DE companies > EN companies"
+}

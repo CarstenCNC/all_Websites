@@ -28,7 +28,7 @@ for (const page of pages) {
     descriptions.add(description);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, 'Duplicate ID: ' + route);
-    const languageLink = html.match(/href="([^"]+)" hreflang=/)?.[1];
+    const languageLink = html.match(/class="language" href="([^"]+)" hreflang=/)?.[1];
     assert.ok(languageLink, 'Missing language link: ' + route);
     const alternate = new URL(languageLink, base + route).pathname.replace(/index\.html$/, '');
     assert.equal(alternate, canonical(page, lang === 'de' ? 'en' : 'de'));

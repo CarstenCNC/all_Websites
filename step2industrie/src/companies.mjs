@@ -1,160 +1,81 @@
-// Source record for both languages. See COMPANY_DATA.md for evidence and approvals.
-export const companies = [
-  {
-    id: 'step2part',
-    name: 'step2part',
-    legalName: 'step2part GmbH',
-    operator: 'step2part GmbH',
-    status: { de: 'CNC-Fertigungsbetrieb', en: 'CNC machining company' },
-    description: {
-      de: 'Die step2part GmbH fertigt CNC-Einzelteile, Sonderteile und Prototypen. Grundlage sind Zeichnungen, digitale Konstruktionsdaten oder Muster.',
-      en: 'step2part GmbH manufactures CNC-machined one-off parts, special components and prototypes from drawings, digital design files or samples.',
-    },
+import { readFileSync } from 'node:fs';
+
+const registry = JSON.parse(readFileSync(new URL('../../STEP2_GROUP_REGISTRY.json', import.meta.url), 'utf8'));
+
+// The local file owns editorial detail and approved artwork for the holding profiles.
+const profiles = {
+  step2part: {
     competencies: {
-      de: ['CNC-Zerspanung', 'Industrielle Präzisionsfertigung', 'Prototypen und Sonderteile'],
-      en: ['CNC machining', 'Industrial precision manufacturing', 'Prototypes and special components'],
+      de: ['CNC-Fräsen und CNC-Drehen', 'Prototypen und Sonderteile', 'Kleinserien und Serienfertigung'],
+      en: ['CNC milling and turning', 'Prototypes and special parts', 'Small batches and production runs']
     },
-    website: 'https://www.step2part.de/',
-    contact: { email: 'office@step2part.de', phone: null, address: 'Gewerbestraße 9, 26316 Varel' },
-    color: '#96dd55',
     logo: '/assets/brands/step2part-logo.png',
-    images: [],
-    approval: { de: 'Unternehmensangaben öffentlich belegt, Profilfreigabe offen', en: 'Company details publicly documented, profile approval pending' },
-    relationship: null,
+    image: { file: 'mill.webp', width: 840, height: 560 }
   },
-  {
-    id: 'step2automation',
-    name: 'step2automation',
-    legalName: null,
-    operator: 'step2part GmbH',
-    status: { de: 'Automatisierung und Robotik', en: 'Automation and robotics' },
-    description: {
-      de: 'step2automation steht im Kompetenzmodell für Robotik und Sondermaschinenbau. Das Konzept betrachtet, wie sich Maschinenbeschickung, Werkstückhandhabung und Anlagensteuerung verbinden lassen.',
-      en: 'step2automation represents robotics and special-purpose machinery in the capability model. The concept explores how machine tending, part handling and equipment control can work together.',
-    },
+  step2calc: {
     competencies: {
-      de: ['Industrierobotik', 'Sondermaschinenbau', 'Automatisierung von Fertigungsabläufen'],
-      en: ['Industrial robotics', 'Special-purpose machinery', 'Manufacturing process automation'],
+      de: ['3D-Bauteilanalyse', 'Fertigungsmerkmale', 'CNC-Kalkulation'],
+      en: ['3D part analysis', 'Manufacturing features', 'CNC cost estimation']
     },
-    website: 'https://www.step2automation.de/',
-    contact: null,
-    color: '#d46d21',
-    logo: null,
-    images: [],
-    approval: { de: 'Marken-, Betreiber- und Profilfreigabe offen', en: 'Brand, operator and profile approvals pending' },
-    relationship: null,
-  },
-  {
-    id: 'step2calc',
-    name: 'step2calc',
-    legalName: null,
-    operator: 'step2part GmbH',
-    status: { de: 'Softwareprojekt', en: 'Software project' },
-    description: {
-      de: 'step2calc ist ein Softwareprojekt für die digitale Kalkulation von CNC-Bauteilen. Es befasst sich damit, wie Bauteildaten und Fertigungsannahmen für nachvollziehbare Kostenschätzungen zusammengeführt werden können.',
-      en: 'step2calc is a software project for estimating the cost of CNC parts. It explores how to combine component data and manufacturing assumptions to make estimates easier to trace.',
-    },
-    competencies: {
-      de: ['Digitale Bauteilkalkulation', 'Fertigungsdaten', 'Softwareentwicklung'],
-      en: ['Digital component costing', 'Manufacturing data', 'Software development'],
-    },
-    website: 'https://www.step2calc.de/',
-    contact: null,
-    color: '#2347d7',
     logo: '/assets/brands/step2calc-icon.svg',
     logoIsIcon: true,
-    images: [],
-    approval: { de: 'Projektmarke im Bestandsprojekt freigegeben, Produkt- und Profilfreigabe offen', en: 'Brand approved in the existing project, product and profile approvals pending' },
-    relationship: null,
+    image: { file: 'feature-tree-light.png', width: 1440, height: 1080 }
   },
-  {
-    id: 'step2elox',
-    name: 'step2elox',
-    legalName: null,
-    operator: 'step2part GmbH',
-    status: { de: 'Eloxal und Harteloxal', en: 'Anodising and hard anodising' },
-    description: {
-      de: 'step2elox steht im Kompetenzmodell für das Eloxieren von Aluminium und technische Oberflächenveredelung. Im Impressum ist die step2part GmbH als Anbieterin aufgeführt.',
-      en: 'step2elox represents aluminium anodising and technical surface finishing in the capability model. Its website lists step2part GmbH as the provider in its legal notice.',
-    },
+  step2elox: {
     competencies: {
-      de: ['Eloxieren von Aluminium', 'Technische Oberflächenveredelung'],
-      en: ['Aluminium anodising', 'Technical surface finishing'],
+      de: ['Eloxieren von Aluminium', 'Technische Oberflächen'],
+      en: ['Aluminium anodising', 'Technical surfaces']
     },
-    website: 'https://www.step2elox.de/',
-    contact: { email: 'office@step2part.de', phone: null, address: null },
-    color: '#c55a11',
     logo: '/assets/brands/step2elox-logo.png',
-    images: [],
-    approval: { de: 'Website und Anbieter öffentlich belegt, Profilfreigabe offen', en: 'Website and provider publicly documented, profile approval pending' },
-    relationship: null,
+    image: { file: 'aluminium-study-small.webp', width: 650, height: 488 }
   },
-  {
-    id: 'werk-core',
-    name: 'WERK-CORE',
-    legalName: null,
-    operator: null,
-    status: { de: 'Plattformprojekt', en: 'Platform project' },
-    description: {
-      de: 'WERK-CORE stellt eine Plattform für Aufgaben, Dokumente und Freigaben in Industriebetrieben vor. KI-Fachagenten gehören zum Ansatz, wiederkehrende Arbeitsschritte vorzubereiten und Informationen zwischen Arbeitsbereichen zugänglich zu machen.',
-      en: 'WERK-CORE presents a platform for tasks, documents and approvals in industrial businesses. Its approach uses specialist AI agents to help prepare recurring tasks and make information available across work areas.',
-    },
+  step2automation: {
     competencies: {
-      de: ['Automatisierung mit KI im Unternehmen', 'Digitale Arbeitsabläufe', 'Industrielle Prozessdaten'],
-      en: ['AI-assisted business automation', 'Digital workflows', 'Industrial process data'],
+      de: ['Industrierobotik', 'Sondermaschinenbau', 'Maschinenbeschickung'],
+      en: ['Industrial robotics', 'Special-purpose machinery', 'Machine tending']
     },
-    website: 'https://www.werk-core.de/',
-    contact: null,
-    color: '#0e7490',
-    logo: null,
-    images: [],
-    approval: { de: 'Plattformauftritt öffentlich belegt, Betreiber und Profilfreigabe offen', en: 'Platform website publicly documented, operator and profile approval pending' },
-    relationship: null,
+    image: { file: 'robot.webp', width: 840, height: 560 }
   },
-  {
-    id: 'werk-ai-player',
-    name: 'WERK-AI Player',
-    legalName: null,
-    operator: 'step2part GmbH',
-    status: { de: 'KI-Anwendung für Windows', en: 'AI application for Windows' },
-    description: {
-      de: 'WERK-AI Player bringt spezialisierte KI-Modelle an den Windows-Arbeitsplatz. Die interaktive Produktvorschau zeigt, wie Beschäftigte Fragen zu ihrem Fachgebiet stellen und die Quellen einer Antwort einsehen können.',
-      en: 'WERK-AI Player brings specialist AI models to the Windows desktop. Its interactive preview shows how employees can ask questions about their work and view the sources behind an answer.',
-    },
+  'werk-core': {
     competencies: {
-      de: ['KI-Modelle am Arbeitsplatz', 'Modellpakete', 'Zugriff auf betriebliches Fachwissen'],
-      en: ['AI models in the workplace', 'Model packages', 'Access to in-house expertise'],
-    },
-    website: 'https://www.werk-ai-player.de/de/',
-    contact: { email: 'carsten@step2part.de', phone: null, address: null },
-    color: '#1e50a2',
-    logo: null,
-    images: [],
-    approval: { de: 'Produktauftritt und Website-Betreiber belegt', en: 'Product website and operator documented' },
-    relationship: null,
+      de: ['Digitale Arbeitsabläufe', 'Aufgaben und Freigaben', 'Industrielle Prozessdaten'],
+      en: ['Digital workflows', 'Tasks and approvals', 'Industrial process data']
+    }
   },
-  {
-    id: 'werk-ai-studio',
-    name: 'WERK-AI Studio',
-    legalName: null,
-    operator: 'step2part GmbH',
-    status: { de: 'Entwicklungsplattform für Sprachmodelle', en: 'Development platform for language models' },
-    description: {
-      de: 'WERK-AI Studio zeigt, wie Teams Sprachmodelle mit eigenem Fachwissen trainieren, ihre Antworten prüfen und Modelle für den Einsatz im Betrieb bereitstellen können.',
-      en: 'WERK-AI Studio shows how teams can train language models using in-house expertise, evaluate their answers and deploy the models for use at work.',
-    },
+  'werk-ai-studio': {
     competencies: {
       de: ['Training von Sprachmodellen', 'Modellbewertung', 'Modellbereitstellung'],
-      en: ['Language model training', 'Model evaluation', 'Model deployment'],
-    },
-    website: 'https://www.werk-ai-studio.de/',
-    contact: { email: 'carsten@step2part.de', phone: null, address: null },
-    color: '#d9f99f',
-    logo: null,
-    images: [],
-    approval: { de: 'Produktauftritt und Website-Betreiber belegt', en: 'Product website and operator documented' },
-    relationship: null,
+      en: ['Language model training', 'Model evaluation', 'Model deployment']
+    }
   },
-];
+  'werk-ai-player': {
+    competencies: {
+      de: ['KI-Modelle am Arbeitsplatz', 'Modellpakete', 'Zugriff auf betriebliches Fachwissen'],
+      en: ['AI models in the workplace', 'Model packages', 'Access to in-house expertise']
+    }
+  }
+};
 
-export const companyById = Object.fromEntries(companies.map(company => [company.id, company]));
+export const companies = Object.entries(profiles).map(([id, profile]) => {
+  const entry = registry.companies.find(company => company.id === id);
+  if (!entry) throw new Error('Missing STEP2 registry record for ' + id);
+  return {
+    id,
+    name: entry.brand,
+    role: entry.role,
+    entityType: entry.geo.entityType,
+    legalName: entry.legalName,
+    operator: entry.operator,
+    status: entry.category,
+    description: entry.detail,
+    shortDescription: entry.description,
+    website: entry.website,
+    websiteEn: entry.websiteEn,
+    englishTargetLanguage: entry.englishTargetLanguage,
+    cta: entry.cta,
+    contact: entry.contact,
+    parentOrganization: entry.parentOrganization,
+    operatorLocation: entry.operatorLocation,
+    ...profile
+  };
+});

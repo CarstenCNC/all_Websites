@@ -1,18 +1,18 @@
 # SEO-Audit
 
-Stand 6. Dezember 2026. Die Prüfung umfasst die lokale Vorschau und einen isolierten Produktionsrender mit synthetischen Testdaten im Arbeitsspeicher. Für die Produktionsprüfung sind die freigegebene HTTPS-Domain und der belegte Websitebetreiber erforderlich. Weder Testdaten noch Prüf-Origin wurden in die Projektkonfiguration übernommen.
+Stand 13. Dezember 2026. Geprüft wurden Vorschau, isolierte Testfälle für Freigaben und der tatsächliche lokale Netlify-Produktionsbuild mit der kanonischen Hauptadresse `https://step2industries.de`. [Prüfergebnisse](TEST_REPORT.md)
 
 | Prüfpunkt | Ergebnis |
 | --- | --- |
-| Maschinell lesbare Seiten | 29 DE- und 29 EN-Routen werden als statisches HTML gerendert. Jede geprüfte Route hat ein `html[lang]`, eine H1 und einen serverseitig verfügbaren Hauptinhalt. |
+| Maschinell lesbare Seiten | 31 DE- und 31 EN-Routen werden als statisches HTML gerendert. Jede geprüfte Route hat ein `html[lang]`, eine H1 und einen serverseitig verfügbaren Hauptinhalt. |
 | Titel und Beschreibung | Titel und Meta-Descriptions sind innerhalb beider Sprachfassungen pro Route individuell. Bei Firmenprofilen identifiziert die Markenschreibweise die jeweilige Seite. |
 | Sprachversionen | Gegenseitige `hreflang`-Links für `de` und `en` im Test-Render geprüft. `x-default` verweist auf das jeweilige deutsche Gegenstück. Die sichtbare Sprachwahl führt auch in der lokalen Vorschau zur korrespondierenden Seite. |
 | Canonical und Open Graph | Selbstreferenzierende absolute Canonicals im Produktionsrender. Open Graph umfasst Titel, Beschreibung, Websitebezeichnung und Locale. Mit bestätigtem Origin kommen absolute Seiten- und Bild-URLs hinzu. |
 | Navigation und Breadcrumbs | Layout und Unterseiten liefern direkte HTML-Links und sichtbare Breadcrumbs. Dieselben Routen bilden die BreadcrumbList im Produktionsgraphen. |
-| Strukturierte Daten | JSON-LD lässt sich für alle geprüften Routen parsen. Die Typen umfassen `WebSite`, `WebPage`, `AboutPage`, `CollectionPage`, `ContactPage` und `BreadcrumbList`. Der bestätigte Websitebetreiber wird bei Rechts- und Strukturfreigabe als `Organization` ausgegeben. |
+| Strukturierte Daten | JSON-LD mit `WebSite`, `WebPage`, `AboutPage`, `CollectionPage`, `ContactPage` und `BreadcrumbList`. Die bestätigte Betreiberin erscheint als `Organization`. Die Startseite und die Übersicht führen die sieben Profile in einer `ItemList`. Die Detailseiten verwenden die passenden Entitätstypen. [GEO-Audit](GEO_AUDIT.md) |
 | Sitemap und robots.txt | Der Produktionsbuild generiert aus demselben Routenkatalog die XML-Sitemap mit Sprachalternativen und den Sitemap-Verweis in `robots.txt`. Die Produktionsregeln erlauben allgemein das Crawling und erlauben `OAI-SearchBot` explizit. |
 | Indexierung der Vorschau | Die lokale Ausgabe enthält `noindex, nofollow` als Meta-Angabe und in den vorgesehenen Antwort-Headern. `robots.txt` sperrt die lokale Vorschau. Die Vorschau-Sitemap hat keine URLs. |
-| Externe Links | Direkte TLS-geprüfte HTTP-Checks für die belegten Firmen- und Markenauftritte dokumentiert. Die öffentlichen Ziele ohne bestätigte Domain fehlen im Renderer. [Unternehmensdaten](COMPANY_DATA.md) |
+| Externe Links | Die sieben Website-Ziele je Sprache sind gegen die [Registry](../STEP2_GROUP_REGISTRY.json) geprüft. HTTP- und Domainprüfungen stehen im [Integrationsbericht](../STEP2_GROUP_INTEGRATION_REPORT.md). |
 
 Die lokale Vorschau trägt aus Absicht keine produktiven Canonicals. Bei einem im Internet erreichbaren Staging ist Zugriffsschutz am Host erforderlich, damit auch die Vorschau selbst geschützt bleibt. Eine Sperre in `robots.txt` hindert Suchmaschinen daran, eine auf der Seite gesetzte `noindex`-Anweisung zu sehen. [Google Search Essentials](https://developers.google.com/search/docs/essentials) · [Google zu Noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) · [Lokalisierte Seiten](https://developers.google.com/search/docs/specialty/international/localized-versions) · [Schema.org](https://schema.org/)
 

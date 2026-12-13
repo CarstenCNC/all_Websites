@@ -85,7 +85,7 @@ function renderContact(lang) {
         <div class="reveal d1">
           <div class="card">
             <h2>${t("Direkter Kontakt", "Direct contact")}</h2>
-            <p id="online-inquiry-link" hidden><a class="link" href="#online-inquiry">${t("Bauteildaten online einreichen", "Submit part data online")}</a></p>
+            <p id="online-inquiry-link" hidden><a class="link" href="kontakt.html#online-inquiry">${t("Bauteildaten online einreichen", "Submit part data online")}</a></p>
             <div class="info-item"><span class="ic">@</span><div><b>E-Mail</b><a href="mailto:${email}">${email}</a></div></div>
             ${site.contactPhone ? `<div class="info-item"><span class="ic" aria-hidden="true">☎</span><div><b>${t("Telefon", "Phone")}</b><a href="tel:${site.contactPhone.replace(/[^+0-9]/g, "")}">${site.contactPhone}</a></div></div>` : ""}
             <div class="info-item"><span class="ic" aria-hidden="true">⌖</span><div><b>${t("Anschrift", "Address")}</b><span>${site.street}, ${site.postalCode} ${site.city}</span></div></div>

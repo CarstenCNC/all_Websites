@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { Icon } from './icon';
 import { Words } from './words';
-import { site } from './navigation';
+import { site, studioUrl } from './navigation';
 import { PageBase } from './page-base';
 
 type Localized = readonly [de: string, en: string];
@@ -55,6 +55,7 @@ const profiles: { name: string; question: Localized; answer: Localized; source: 
 })
 export class Home extends PageBase {
   readonly site = site;
+  readonly studioLink = studioUrl(this.language);
   readonly profiles = profiles;
   readonly selected = signal(0);
   readonly mode = signal<'local' | 'cloud'>('local');

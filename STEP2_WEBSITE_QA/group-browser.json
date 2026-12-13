@@ -1,0 +1,32 @@
+{
+  "browser": "159.0.8154.59",
+  "widths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "js": [
+    true,
+    false
+  ],
+  "reducedMotion": true,
+  "cases": {
+    "step2industries": 32,
+    "step2part": 32,
+    "step2calc": 32,
+    "step2elox": 32,
+    "step2automation": 32,
+    "werk-core": 32,
+    "werk-ai-player": 32,
+    "werk-ai-studio": 32
+  }
+}

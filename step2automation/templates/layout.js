@@ -1,20 +1,16 @@
+const { switcher, section, footer, publisher } = require('../../scripts/group-ui.cjs');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
 
 const primary = ['automation', 'engineering', 'solutions', 'knowledge', 'company'];
 const previewIcon = '/assets/brand/step2automation-icon.svg';
+const roboticsView = '/assets/visuals/automation-cell.svg#robotics';
 const showInNavigation = (ctx, id) => !ctx.production || !ctx.byId.get(id).stagingOnlyNavigation;
 const text = {
-  de: { skip: 'Zum Inhalt springen', home: 'Startseite', menu: 'Menü', nav: 'Hauptnavigation', crumbs: 'Brotkrumennavigation', language: 'English', request: 'Projekt anfragen', footer: 'Weitere Seiten', group: 'Fertigung und Oberflächen', tags: ['Automatisierung', 'Engineering', 'Lösungen', 'Wissen', 'Unternehmen'] },
-  en: { skip: 'Skip to content', home: 'Home', menu: 'Menu', nav: 'Main navigation', crumbs: 'Breadcrumb', language: 'Deutsch', request: 'Start a project inquiry', footer: 'More pages', group: 'Machining and surface finishing', tags: ['Automation', 'Engineering', 'Solutions', 'Insights', 'Company'] }
+  de: { skip: 'Zum Inhalt springen', home: 'Startseite', menu: 'Menü', nav: 'Hauptnavigation', crumbs: 'Brotkrumennavigation', language: 'English', request: 'Projekt anfragen', footer: 'Weitere Seiten', tags: ['Automatisierung', 'Engineering', 'Lösungen', 'Wissen', 'Unternehmen'] },
+  en: { skip: 'Skip to content', home: 'Home', menu: 'Menu', nav: 'Main navigation', crumbs: 'Breadcrumb', language: 'Deutsch', request: 'Start a project inquiry', footer: 'More pages', tags: ['Automation', 'Engineering', 'Solutions', 'Insights', 'Company'] }
 };
-
-function groupLink(lang) {
-  const german = lang === 'de';
-  const url = german ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
-  return `<a href="${url}">${german ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group'}</a>`;
-}
 
 function sections(items) {
   return items.map(({ title, paragraphs, bullets, links }) => `<section class="article-section">
@@ -41,7 +37,7 @@ function layout(ctx, body) {
   const brandMark = config.logoUrl
     ? `<img class="brand-logo" src="${escape(config.logoUrl)}" alt="${brand}" width="160" height="42" translate="no">`
     : `${fallbackIcon}<span translate="no">${brand}</span>`;
-  const favicon = config.logoUrl || (fallbackIcon ? previewIcon : '');
+  const favicon = config.logoUrl || (fallbackIcon ? previewIcon : roboticsView);
   const full = url(route(page.id));
   const alternatives = full ? `
   <link rel="canonical" href="${full}">
@@ -60,14 +56,27 @@ function layout(ctx, body) {
   };
   const graph = [webpage];
   if (config.brandApproved && full) {
-    graph.push({ '@type': 'Organization', '@id': url('/#organization'), name: config.companyName, legalName: config.legalEntity, url: url('/'), email: config.contactEmail, ...(config.logoUrl ? { logo: url(config.logoUrl) } : {}), ...(config.contactPhone ? {telephone: config.contactPhone} : {}), ...(config.legalApproved && config.legalEntity && config.address ? { address: config.address } : {}) });
-    const organization = { '@id': url('/#organization') };
+    const company = config.legalEntity === publisher.name ? publisher :
+      { '@id': url('/#operator'), '@type': 'Organization', name: config.legalEntity };
+    const operator = { '@id': company['@id'] };
+    const brandRef = { '@id': url('/#brand') };
+    const site = { '@id': url('/#website') };
+    graph.push(
+      { '@type': 'Brand', ...brandRef, name: config.companyName,
+        ...(config.logoUrl ? { logo: url(config.logoUrl) } : {}) },
+      { ...company, legalName: config.legalEntity,
+        email: config.contactEmail, ...(config.contactPhone ? { telephone: config.contactPhone } : {}),
+        ...(config.legalApproved && config.address ? { address: config.address } : {}) },
+      { '@type': 'WebSite', ...site, name: config.companyName, url: url('/'), publisher: operator,
+        about: brandRef, inLanguage: ['de', 'en'] }
+    );
+    webpage.isPartOf = site;
     if (webpage['@type'] === 'Article') {
       webpage.headline = pageData.title;
       webpage.mainEntityOfPage = full;
-      webpage.publisher = organization;
+      webpage.publisher = operator;
     }
-    if (page.offering) graph.push({ '@type': 'Service', name: pageData.title, description: pageData.description, url: full, provider: organization });
+    if (page.offering) graph.push({ '@type': 'Service', name: pageData.title, description: pageData.description, url: full, provider: operator, brand: brandRef });
   }
   if (full && breadcrumbs.length) graph.push({
     '@type': 'BreadcrumbList',
@@ -91,7 +100,7 @@ function layout(ctx, body) {
   <meta property="og:site_name" content="${brand}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">${alternatives}
-  ${favicon ? `<link rel="icon" href="${escape(favicon)}">` : ''}
+  <link rel="icon" href="${escape(favicon)}">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">${ld}</script>
@@ -104,11 +113,12 @@ function layout(ctx, body) {
 <body>
   <a class="skip-link" href="#main-content">${ui.skip}</a>
   <header class="site-header">
+    <div class="network-bar"><div class="container">${switcher('step2automation', lang)}</div></div>
     <div class="container header-inner">
       <a class="wordmark" href="${route('home')}">${brandMark}</a>
       <nav class="desktop-nav" aria-label="${ui.nav}">${nav}</nav>
       <div class="header-actions">${language}<a class="btn btn-small header-request" href="${route('inquiry')}">${ui.request}</a></div>
-      <details class="mobile-nav">
+      <details class="mobile-nav" name="s2g-header">
         <summary>${ui.menu}</summary>
         <nav aria-label="${ui.nav}">${nav}${language}<a href="${route('inquiry')}">${ui.request}</a></nav>
       </details>
@@ -117,14 +127,15 @@ function layout(ctx, body) {
   <main id="main-content" tabindex="-1">${breadcrumbs.length ? `
     <nav class="container breadcrumb" aria-label="${ui.crumbs}">
       <ol>${breadcrumbs.map(({ label, href }, index) => `<li>${index === breadcrumbs.length - 1 ? `<span aria-current="page">${escape(label)}</span>` : `<a href="${href}">${escape(label)}</a>`}</li>`).join('')}</ol>
-    </nav>` : ''}${body}
+    </nav>` : ''}${body}${page.id === 'home' ? section('step2automation', lang) : ''}
   </main>
   <footer class="site-footer" id="gruppe">
     <div class="container footer-grid">
-      <div><a class="wordmark" href="${route('home')}">${brandMark}</a><p>${lang === 'de' ? 'Industrielle Automatisierung und Robotik' : 'Industrial automation and robotics'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}
-        ${groupLink(lang)}</div>
+      <div><a class="wordmark" href="${route('home')}">${brandMark}</a><p>${lang === 'de' ? 'Industrielle Automatisierung und Robotik' : 'Industrial automation and robotics'}</p>
+        <address>${escape(config.legalEntity)}${config.address ? `<br>${escape(config.address)}` : ''}
+          ${config.contactConfirmed && config.contactEmail ? `<br><a href="mailto:${escape(config.contactEmail)}">${escape(config.contactEmail)}</a>` : ''}</address></div>
       <nav aria-label="${ui.footer}">${['contact', 'projects', 'references', 'imprint', 'privacy'].filter(id => showInNavigation(ctx, id)).map(id => `<a href="${route(id)}">${escape(ctx.byId.get(id)[lang].title)}</a>`).join('')}</nav>
-      <div><p>${ui.group}</p><a href="https://step2part.de/">step2part</a><a href="https://step2elox.de/">step2elox</a></div>
+      ${footer('step2automation', lang)}
     </div>
   </footer>
 </body>
@@ -132,4 +143,4 @@ function layout(ctx, body) {
 `;
 }
 
-module.exports = { escape, groupLink, layout, previewIcon, sections, showInNavigation, text };
+module.exports = { escape, layout, previewIcon, roboticsView, sections, showInNavigation, text };

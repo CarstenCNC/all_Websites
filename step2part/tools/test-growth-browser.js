@@ -80,7 +80,21 @@ async function checkNavigation(browser, prefix, width) {
       assert.equal(await toggle.getAttribute("aria-expanded"), "false");
       assert(await toggle.evaluate(node => document.activeElement === node), "Escape returns focus to the menu toggle");
       await toggle.click();
+      const services = nav.locator('[data-group="zerspanung"]');
+      await services.locator(".nav-link").click();
+      const submenuLink = services.locator(".mega a").first();
+      await submenuLink.waitFor({ state: "visible" });
+      assert(await submenuLink.evaluate(element => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.left >= 0 && bounds.right <= innerWidth;
+      }), `Service menu is clipped at ${width}px`);
+      await services.locator(".nav-link").click();
     }
+    assert(await nav.locator(".header-actions").evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      const language = element.querySelector(".lang-switch");
+      return bounds.left >= 0 && bounds.right <= innerWidth && language.scrollWidth <= language.clientWidth;
+    }), `Header actions are clipped at ${width}px`);
     const languageLink = nav.locator(`.lang-switch a[hreflang="${lang === "de" ? "en" : "de"}"]`);
     await languageLink.click();
     await page.waitForURL(url => url.pathname.replace(/index\.html$/, "") === (lang === "de" ? "/en/" : "/"));
@@ -231,7 +245,7 @@ async function main() {
     const chrome = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" };
     browser = await chromium.launch(chrome);
     evidence.browser = browser.version();
-    for (const width of [390, 768, 1024, 1440]) {
+    for (const width of [320, 375, 390, 430, 768, 1024, 1200, 1440, 1920]) {
       for (const prefix of ["/", "/en/"]) await checkNavigation(browser, prefix, width);
     }
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });

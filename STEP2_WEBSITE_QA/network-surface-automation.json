@@ -1,0 +1,633 @@
+{
+  "step2elox": {
+    "noJSKeyboardReducedMotion": [
+      {
+        "lang": "de",
+        "width": 320,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 375,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 390,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 430,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 768,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1024,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1440,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1920,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 375,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 430,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 768,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1024,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1920,
+        "routes": 6
+      }
+    ],
+    "lighthouse": {
+      "de": {
+        "mobile": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:23:37.628Z",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 61
+          },
+          "metrics": {
+            "LCP": "2.2 s",
+            "CLS": "0"
+          },
+          "issues": [
+            "is-crawlable",
+            "robots-txt"
+          ]
+        },
+        "desktop": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:23:49.322Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 61
+          },
+          "metrics": {
+            "LCP": "0.5 s",
+            "CLS": "0.005"
+          },
+          "issues": [
+            "is-crawlable",
+            "robots-txt"
+          ]
+        }
+      },
+      "en": {
+        "mobile": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:24:00.767Z",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 61
+          },
+          "metrics": {
+            "LCP": "2.2 s",
+            "CLS": "0"
+          },
+          "issues": [
+            "is-crawlable",
+            "robots-txt"
+          ]
+        },
+        "desktop": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:24:12.459Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 61
+          },
+          "metrics": {
+            "LCP": "0.5 s",
+            "CLS": "0"
+          },
+          "issues": [
+            "is-crawlable",
+            "robots-txt"
+          ]
+        }
+      }
+    },
+    "browser": "159.0.8154.59",
+    "artifact": "step2elox/dist",
+    "browserRun": "2026-12-13T20:23:15.473Z",
+    "checks": [
+      "localized group targets and cards",
+      "keyboard focus",
+      "reduced motion",
+      "mobile navigation",
+      "contact addresses",
+      "layout overflow",
+      "H1",
+      "HTTP status"
+    ],
+    "jsEnabled": [
+      {
+        "lang": "de",
+        "width": 320,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 375,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 390,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 430,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 768,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1024,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1440,
+        "routes": 6
+      },
+      {
+        "lang": "de",
+        "width": 1920,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 375,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 430,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 768,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1024,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "routes": 6
+      },
+      {
+        "lang": "en",
+        "width": 1920,
+        "routes": 6
+      }
+    ],
+    "webkit": {
+      "source": "local production files routed at HTTPS origin with emitted headers",
+      "browser": "WebKit 27.2",
+      "run": "2026-12-13T20:23:54.168Z",
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        576,
+        768,
+        801,
+        1024,
+        1051,
+        1088,
+        1440,
+        1920
+      ],
+      "languages": [
+        "de",
+        "en"
+      ],
+      "checks": [
+        "native disclosure",
+        "link visibility",
+        "switcher bounds",
+        "260px height with scrolling",
+        "group card bounds",
+        "header and footer overflow",
+        "no script",
+        "reduced motion"
+      ],
+      "cases": 24
+    },
+    "indexing": "Noindex retained by design. Strict CSP blocks the Lighthouse robots fetch. The direct HTTP test returned 200 and Disallow: /.",
+    "https": {
+      "minuteUTC": "2026-12-13T20:27Z",
+      "host": "www.step2elox.de",
+      "method": "curl.exe --noproxy * --resolve www.step2elox.de:443:35.157.26.135",
+      "dns": {
+        "1.1.1.1": "step2elox-web.netlify.app (35.157.26.135, 63.176.8.218)",
+        "8.8.8.8": "85.13.144.217"
+      },
+      "status200": [
+        "/",
+        "/en/",
+        "/eloxieren/",
+        "/hartcoatieren/",
+        "/anfrage/",
+        "/impressum/",
+        "/datenschutzerklaerung/",
+        "/en/anodising/",
+        "/en/hard-anodising/",
+        "/en/enquiry/",
+        "/en/legal-notice/",
+        "/en/privacy/",
+        "/robots.txt"
+      ],
+      "status301": {
+        "/datenschutz/": "https://www.step2elox.de/datenschutzerklaerung/"
+      },
+      "status404": [
+        "/sitemap.xml"
+      ]
+    }
+  },
+  "step2automation": {
+    "noJSKeyboardReducedMotion": [
+      {
+        "lang": "de",
+        "width": 320,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 375,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 390,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 430,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 768,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1024,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1440,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1920,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 375,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 430,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 768,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1024,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1920,
+        "routes": 3
+      }
+    ],
+    "lighthouse": {
+      "de": {
+        "mobile": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:22:38.140Z",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "LCP": "2.6 s",
+            "CLS": "0"
+          },
+          "issues": []
+        },
+        "desktop": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:23:00.764Z",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "LCP": "0.4 s",
+            "CLS": "0.069"
+          },
+          "issues": []
+        }
+      },
+      "en": {
+        "mobile": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:23:13.839Z",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "LCP": "2.5 s",
+            "CLS": "0"
+          },
+          "issues": []
+        },
+        "desktop": {
+          "version": "13.7.0",
+          "fetchTime": "2026-12-13T20:23:25.917Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "LCP": "0.4 s",
+            "CLS": "0"
+          },
+          "issues": []
+        }
+      }
+    },
+    "browser": "159.0.8154.59",
+    "artifact": "step2automation/dist",
+    "browserRun": "2026-12-13T20:22:35.103Z",
+    "checks": [
+      "localized group targets and cards",
+      "keyboard focus",
+      "reduced motion",
+      "mobile navigation",
+      "contact addresses",
+      "layout overflow",
+      "H1",
+      "HTTP status"
+    ],
+    "jsEnabled": [
+      {
+        "lang": "de",
+        "width": 320,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 375,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 390,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 430,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 768,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1024,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1440,
+        "routes": 3
+      },
+      {
+        "lang": "de",
+        "width": 1920,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 375,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 430,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 768,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1024,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "routes": 3
+      },
+      {
+        "lang": "en",
+        "width": 1920,
+        "routes": 3
+      }
+    ],
+    "webkit": {
+      "source": "local production files routed at HTTPS origin with emitted headers",
+      "browser": "WebKit 27.2",
+      "run": "2026-12-13T20:23:51.813Z",
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        576,
+        768,
+        801,
+        1024,
+        1051,
+        1088,
+        1440,
+        1920
+      ],
+      "languages": [
+        "de",
+        "en"
+      ],
+      "checks": [
+        "native disclosure",
+        "link visibility",
+        "switcher bounds",
+        "260px height with scrolling",
+        "group card bounds",
+        "header and footer overflow",
+        "no script",
+        "reduced motion"
+      ],
+      "cases": 24
+    },
+    "staging": {
+      "httpChecks": 95,
+      "browser": "Chrome/159.0.8154.59",
+      "routes": 78,
+      "mobileRoutes": 78,
+      "redirects": 7,
+      "accessibility": [
+        "DE desktop home",
+        "DE desktop CNC",
+        "EN mobile home",
+        "de mobile inquiry",
+        "en mobile inquiry"
+      ],
+      "inquiries": [
+        [
+          "de",
+          "confirmed email link on contact and project pages",
+          "upload form and API disabled",
+          "positive and zero annual effect"
+        ],
+        [
+          "en",
+          "confirmed email link on contact and project pages",
+          "upload form and API disabled",
+          "positive and zero annual effect"
+        ]
+      ],
+      "issues": [],
+      "noScriptNavigation": true
+    }
+  }
+}

@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const platform = require("../data/platform.json");
 const knowledge = require("../data/knowledge.json");
+const group = require("../../scripts/group-ui.cjs");
 
 const root = path.resolve(__dirname, "..");
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -34,7 +35,15 @@ function render(page, lang) {
   const publishedArticles = knowledge.filter(item => item.reviewed === true).map(item => (
     [`wissen/${item.slug}/`, item.de[0], item.en[0]]
   ));
-  const links = page.route === "wissen" ? [...page.links, ...publishedArticles] : page.links;
+  const links = page.route === "wissen" ? [...page.links, ...publishedArticles] : [...page.links];
+  if (page.route === "step2calc") {
+    const url = group.website("step2calc", lang);
+    if (url) links.unshift([url, "Zur CNC-Kalkulationssoftware step2calc", "Explore step2calc CNC costing software"]);
+  }
+  if (page.route === "technologien") {
+    const url = group.website("step2automation", lang);
+    if (url) links.push([url, "Roboterzellen mit step2automation planen", "Plan a robotic cell with step2automation"]);
+  }
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>

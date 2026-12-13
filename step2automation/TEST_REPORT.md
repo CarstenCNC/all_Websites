@@ -1,5 +1,20 @@
 # Testbericht
 
+## Gruppenintegration vom 13. Dezember 2026
+
+Im lokalen Staging bestanden 95 HTTP-Prüfungen. Chrome 159 lud alle 78 Inhaltsseiten jeweils in Desktop- und Mobilansicht und folgte den sieben Weiterleitungen. Die fünf axe-Prüfungen meldeten keine Verstöße. Kontakt und Projektanfrage verwenden in beiden Sprachen den freigegebenen E-Mail-Kontakt. Der Upload bleibt deaktiviert. Der Test hat keine Nachricht versendet.
+
+Die Produktionsdateien wurden lokal in Chrome in acht Breiten und in WebKit in zwölf Breiten geprüft. Die Gruppenlinks führen jeweils zur gewählten Sprachfassung. Das mobile Menü und der Unternehmenswechsel lassen sich auch mit deaktiviertem JavaScript bedienen.
+
+| Startseite | Performance mobil | Performance Desktop | Barrierefreiheit | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Deutsch | 96 | 99 | 100 | 100 | 100 |
+| Englisch | 97 | 100 | 100 | 100 | 100 |
+
+[Messdaten von Lighthouse 13.7.0 und Browserprüfungen](../STEP2_WEBSITE_QA/network-surface-automation.json) · [Wiederholbarer Browsertest der Gruppenlinks](../STEP2_WEBSITE_QA/group-browser.mjs)
+
+## Frühere Staging-Prüfung
+
 Die folgenden Ergebnisse stammen vom 6. Dezember 2026 aus dem lokalen Staging unter http://127.0.0.1:4176/ und einem Produktionsbuild mit synthetischen Freigabedaten. Die Ergebnisse für die Netlify-Veröffentlichung werden im [zentralen Testbericht](../TEST_REPORT.md) geführt.
 
 ## Automatisierte Ergebnisse

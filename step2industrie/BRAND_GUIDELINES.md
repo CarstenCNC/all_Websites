@@ -2,7 +2,7 @@
 
 ## Dachmarke
 
-Im redaktionellen Text lautet der Name **step2industries**. Der bestehende Schriftzug **STEP2 Industries** und das bestehende Projektzeichen bilden den Absender in Navigation und Fußzeile. Die Positionierung konzentriert sich auf die Verbindung von Fertigung, Automatisierung, Software und Digitalisierung. Der öffentliche Rechtsstatus richtet sich nach der ausdrücklichen Struktur- und Betreiberfreigabe.
+Im redaktionellen Text lautet der Name **step2industries**. Der Schriftzug **STEP2 Industries** bildet den Absender in Navigation und Fußzeile. Die Dachmarke verbindet Fertigung, Oberflächen, Automatisierung, Software und Digitalisierung im STEP2-Netzwerk. Die Nutzung des Projektzeichens erfordert die separate Bildmarkenfreigabe.
 
 | Gestaltung | Wert |
 | --- | --- |
@@ -10,7 +10,7 @@ Im redaktionellen Text lautet der Name **step2industries**. Der bestehende Schri
 | Anthrazit | `#101315` |
 | Akzentgrün | `#96DD55` |
 | Dunkles Grün für Textlinks | `#315E1C` |
-| Flächen | Weiß und `#F3F4F4` |
+| Flächen | Weiß und `#F3F6F2` |
 
 ## Markenportfolio
 
@@ -18,6 +18,6 @@ Operative Akzente erscheinen in den Karten der jeweiligen Marken. Verwende Statu
 
 ## Fotografie
 
-Die Titelfotografie zeigt einen CNC-Bearbeitungsschritt und ist als Symbolfoto ausgewiesen. Aufnahme von Daniel Smyth, in drei lokal ausgelieferten WebP-Größen. [Fotoquelle](https://www.pexels.com/photo/close-up-photo-of-metal-tool-10406128/), [Pexels-Lizenz](https://www.pexels.com/license/).
+Der Einstieg zeigt eine als Materialstudie gekennzeichnete Illustration mit Aluminiumbauteilen. Die Karten verwenden zusätzlich Bauartillustrationen und die Ansicht eines synthetischen Testbauteils. [Bildquellen](COMPANY_DATA.md)
 
 Sobald intern freigegebene Fotografie verfügbar ist, soll sie den tatsächlichen Maschinenpark, Werkstücke und Produktionssituationen zeigen. Bei Motiven mit Kundenteilen oder Personen die Nutzung und den Bildkontext vor Übernahme bestätigen.

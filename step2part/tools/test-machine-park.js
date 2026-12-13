@@ -140,7 +140,10 @@ assert.ok(layout.includes('direct: "maschinenpark/"'), "machine park must be a d
 assert.ok(contactDe.includes('id="anfrageformular"') && contactDe.includes('js/contact.js'));
 assert.ok(!de.includes("hero-machining.png") && !homeDe.includes("hero-machining.png"), "unverified generic visual must not represent the machine park");
 assert.ok(!/(TODO|Bild folgt|image coming soon)/i.test(de + en), "no public construction placeholders");
-assert.ok(sharedLayout.includes('href="https://step2elox.de/"'), "group footer must link to the confirmed step2elox domain");
+for (const brand of ["step2industries", "step2elox", "step2calc", "step2automation"]) {
+  const href = require("../../scripts/group-ui.cjs").website(brand, "de");
+  if (href) assert.ok(homeDe.split('<footer id="site-footer">')[1].includes('href="' + href + '"'), brand + " footer link");
+}
 assert.ok(!/groupPending|Domain ausstehend|Domain pending/.test(sharedLayout), "group footer must not show domain placeholder labels");
 assert.ok(!/(2000\s*x\s*900|210\s*kg|±\s*0[,.]005)/i.test(de + en), "unverified technical values must not appear on machine park pages");
 

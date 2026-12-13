@@ -303,6 +303,19 @@ werk-icon svg { display: block; }
     background: white; padding: 8px 11px 12px; box-shadow: 0 10px 20px #14284718;
   }
   .site-nav a { width: fit-content; font-size: .84rem; }
+  @media (scripting: none) {
+    .menu-toggle { display: none; }
+    .site-nav {
+      display: grid;
+      grid-row: 2;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .125rem .5rem;
+      padding-bottom: .75rem;
+    }
+    .site-nav a { white-space: normal; overflow-wrap: anywhere; }
+    .site-nav .keep-word { white-space: normal; }
+  }
   .hero-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 17px; }
   .workspace { grid-template-columns: minmax(108px, .38fr) minmax(0, 1fr); }
   .workspace-sidebar { padding-inline: 7px; }
@@ -321,6 +334,8 @@ werk-icon svg { display: block; }
 }
 @media (max-width: 500px) {
   .shell { width: calc(100% - 30px); }
+  .s2g-bar .s2g-switch > summary { margin-inline-start: auto; }
+  .s2g-bar .s2g-switch > nav { position: static; width: calc(100vw - 30px); box-shadow: none; }
   .header-layout { gap: 7px; min-height: 62px; }
   .header-layout .brand img { width: 150px; }
   .product-line { margin-bottom: 10px; }

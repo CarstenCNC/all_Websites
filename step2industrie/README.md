@@ -1,6 +1,6 @@
 # step2industries Corporate Website
 
-Statische Corporate Website mit 31 deutsch-englischen Routenpaaren. Zum lokalen Betrieb genügt Node.js ab Version 22.
+Statische Corporate Website mit 31 deutsch-englischen Routenpaaren. Der Build im Monorepo verwendet Node.js 24.22.1. Die folgenden Befehle laufen im Projektordner `step2industrie`.
 
 ```powershell
 npm.cmd run build
@@ -14,10 +14,11 @@ Die `index.html` in diesem Ordner öffnet die Dateivorschau ohne Server. Nach Ä
 | Datei oder Verzeichnis | Inhalt |
 | --- | --- |
 | `src/pages.mjs` | Paarweise gepflegte deutsche und englische Seiten |
-| `src/companies.mjs` | Belegtes Portfolio mit lokalisierten Statusangaben |
+| [Registry](../STEP2_GROUP_REGISTRY.json) und [Gruppennavigation](../scripts/group-ui.cjs) | Marken, Kontakt, Webziele, Beschreibungen, Wortmarken, Switcher und Gruppenfooter |
+| `src/companies.mjs` | Fachliche Schwerpunkte und lokale Visuals der sieben Profile |
 | `src/render.mjs` | Wiederverwendbare Seitenelemente und strukturierte Daten |
 | `public/assets/` | Gestaltung, Markenmaterial und Medien |
 | `site.config.json` | Betreiber-, Kontakt- und Freigabedaten |
 | `tools/build.mjs` | Generiert `.preview/` oder ein freigegebenes `dist/` |
 
-Für Veröffentlichungen gelten [DEPLOYMENT.md](DEPLOYMENT.md) und [OPEN_ITEMS.md](OPEN_ITEMS.md). `npm.cmd run validate:production` prüft Produktionsvoraussetzungen und Routing, `npm.cmd run package:production` erzeugt das Paket nach bestandener Prüfung.
+Für Veröffentlichungen gelten [DEPLOYMENT.md](DEPLOYMENT.md) und [OPEN_ITEMS.md](OPEN_ITEMS.md). `npm.cmd run validate:production` prüft Produktionsvoraussetzungen und Routing. `npm.cmd run package:netlify` erzeugt das Netlify-Paket für [step2industries.de](https://step2industries.de/).

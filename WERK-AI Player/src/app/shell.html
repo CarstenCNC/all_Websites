@@ -1,5 +1,6 @@
 <a class="skip" [href]="url(page()) + '#main'">{{ t('Zum Inhalt', 'Skip to content') }}</a>
 <header class="site-header" (keydown.escape)="closeMenu($event)">
+  <div class="shell s2g-bar"><werk-group part="switcher" [language]="language()" /></div>
   <div class="shell header-layout">
     <a [href]="url()" class="brand" aria-label="WERK-AI Player">
       <img src="/assets/brand.svg" alt="" width="196" height="44">
@@ -13,7 +14,7 @@
       @for (route of primary; track route) {
         <a [href]="url(route)" [attr.aria-current]="page() === route ? 'page' : null" [werkText]="name(route)"></a>
       }
-      <a class="nav-action" [href]="actionUrl()" (click)="open.set(false)" [attr.aria-label]="actionLabel()">
+      <a class="nav-action" [href]="actionUrl()" (click)="open.set(false)">
         {{ site.release ? t('Player herunterladen', 'Download Player') : t('Player entdecken', 'Explore Player') }}
       </a>
     </nav>
@@ -26,6 +27,7 @@
 </header>
 <main id="main" tabindex="-1">
   <ng-content />
+  @if (page() === 'home') { <werk-group part="section" [language]="language()" /> }
 </main>
 <footer class="site-footer">
   <div class="shell footer-layout">
@@ -34,12 +36,12 @@
         <img src="/assets/brand-dark.svg" alt="" width="196" height="44">
       </a>
       <p>{{ t('Deine KI. Einfach nutzen.', 'Your AI. Ready to work.') }}</p>
-      <p><a [href]="site.groupUrl[language()]">{{ t('STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group') }}</a></p>
+      <p><a [href]="overviewUrl[language()]">{{ t('STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group') }}</a></p>
     </div>
     <nav [attr.aria-label]="t('Produktinformationen', 'Product information')">
       <a [href]="actionUrl()" [werkText]="actionLabel()"></a>
       <a [href]="url('packages')" [werkText]="name('packages')"></a>
-      <a [href]="site.studioUrl || url() + '#studio'"><span class="keep-word">WERK-AI</span> Studio</a>
+      <a [href]="studioUrl(language()) || url() + '#studio'"><span class="keep-word">WERK-AI</span> Studio</a>
       <a [href]="url('inquiry')">{{ t('Produktanfrage', 'Product inquiry') }}</a>
     </nav>
     <nav [attr.aria-label]="t('Rechtliche Informationen', 'Legal information')">
@@ -48,4 +50,5 @@
       }
     </nav>
   </div>
+  <div class="shell s2g-bottom"><werk-group part="footer" [language]="language()" /></div>
 </footer>

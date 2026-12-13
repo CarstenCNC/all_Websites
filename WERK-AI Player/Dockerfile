@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+COPY --from=group /STEP2_GROUP_REGISTRY.json /STEP2_GROUP_REGISTRY.json
+COPY --from=group /scripts/group-ui.cjs /scripts/group-ui.css /scripts/product-schema.cjs /scripts/
 ARG SITE_URL
 ENV SITE_URL=${SITE_URL}
 ENV NG_CLI_ANALYTICS=false

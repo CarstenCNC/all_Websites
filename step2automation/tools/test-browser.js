@@ -234,9 +234,7 @@ async function run() {
       if (message.type() !== 'error') return;
       const url = message.location().url;
       const expectedRejection = url === base + '/api/project-request' && /\b415\b/.test(message.text());
-      // Chrome probes /favicon.ico on its own when the wordmark layout omits an icon.
-      const implicitIcon = config.brandMode === 'wordmark' && !config.logoUrl && url === base + '/favicon.ico' && /\b404\b/.test(message.text());
-      if (!expectedRejection && !implicitIcon) evidence.issues.push(url + ' ' + message.text());
+      if (!expectedRejection) evidence.issues.push(url + ' ' + message.text());
     });
     await page.setViewport({ width: 1440, height: 1000 });
     for (const [lang, links] of Object.entries(routes)) {

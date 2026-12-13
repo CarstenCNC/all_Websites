@@ -1,6 +1,8 @@
 import { editions as editionConfig, releases } from './releases.mjs';
+import group from '../../scripts/group-ui.cjs';
 
 const pair = (de, en) => ({ de, en });
+const player = pair(group.website('werk-ai-player', 'de'), group.website('werk-ai-player', 'en'));
 const item = (title, text, tag, preview) => ({ title, text, tag, preview });
 const link = (label, url) => ({ label, url });
 const section = (id, title, content = {}) => ({ id, title, ...content });
@@ -223,6 +225,7 @@ const deployment = page(
       links: [link(pair('Ollama Importdokumentation', 'Ollama import documentation'), 'https://docs.ollama.com/import')],
     }),
     section('targets', pair('Passende Zielumgebung auswählen', 'Choose a deployment target'), {
+      links: player.de && player.en ? [link(pair('WERK-AI Player für Windows', 'WERK-AI Player for Windows'), player)] : [],
       items: [
         item(pair('Lokaler Windows-PC', 'Local Windows PC'), pair('Modelle im lokalen Arbeitsbereich ausführen, sofern Format, Laufzeit und Hardware zusammenpassen.', 'Run models in the local workspace when format, runtime, and hardware are compatible.')),
         item(pair('Eigener GPU- oder Unternehmensserver', 'Dedicated GPU or company server'), pair('Modelle für interne Anwendungen mit festgelegten Netzwerkgrenzen und Rollen bereitstellen.', 'Serve models for internal applications with defined network boundaries and roles.')),

@@ -6,7 +6,7 @@ Der öffentliche zweisprachige Webauftritt wird statisch auf Netlify bereitgeste
 
 Im Git-verknüpften Netlify-Projekt `werk-ai-studio` als Package Directory `WERK-AI Studio` und als Production Branch `main` verwenden. Das Base Directory bleibt leer und verweist dadurch auf den Repository-Root.
 
-Solange die Unternehmensdomain aussteht, bleibt `SITE_ORIGIN` in Netlify leer. Der Produktionsbuild enthält Impressum, Datenschutz und den E-Mail-Projektkontakt sowie eine Indexierungssperre. Der statische Build betreibt keinen Kontakt-Endpunkt. Erst nach Freigabe und Einrichtung der Unternehmensdomain `SITE_ORIGIN` im Produktions-Build setzen und Canonicals, Sprachalternativen und Sitemap prüfen. Die frühere Domain-Idee `werk-ai.de` verweist auf einen anderen Anbieter. [Betreiberinformationen der fremden Domain](https://www.werk-ai.de/agb)
+In Produktion setzt die [netlify.toml](netlify.toml) `SITE_ORIGIN` auf `https://www.werk-ai-studio.de`. Die Vorschau bleibt für die Indexierung gesperrt. Die Netlify-Ausgabe bietet E-Mail-Kontakt. Docker Compose übergibt den Monorepo-Root als zusätzlichen Build-Kontext `group`. Nur die für den Build benötigten Registry- und Skriptdateien werden daraus kopiert.
 
 ## Lokal starten
 

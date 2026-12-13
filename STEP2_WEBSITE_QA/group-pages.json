@@ -1,0 +1,165 @@
+{
+  "step2industries": {
+    "de": 31,
+    "en": 31,
+    "errors": 2,
+    "sitemap": 62,
+    "noindex": 0,
+    "schema": 62,
+    "navigation": 64,
+    "localReferences": 2262,
+    "networkReferences": 952,
+    "external": [
+      "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
+      "https://www.netlify.com/trust-center/",
+      "https://www.lfd.niedersachsen.de/beschwerde"
+    ]
+  },
+  "step2part": {
+    "de": 33,
+    "en": 33,
+    "errors": 2,
+    "sitemap": 60,
+    "noindex": 6,
+    "schema": 66,
+    "navigation": 68,
+    "localReferences": 2067,
+    "networkReferences": 968,
+    "external": [
+      "https://www.netlify.com/pdf/netlify-dpa.pdf",
+      "https://www.netlify.com/trust-center/",
+      "https://www.lfd.niedersachsen.de/beschwerde",
+      "https://www.techpilot.com/en/profiles/step2part-gmbh",
+      "https://www.instagram.com/step2part/"
+    ]
+  },
+  "step2calc": {
+    "de": 35,
+    "en": 35,
+    "errors": 0,
+    "sitemap": 70,
+    "noindex": 0,
+    "schema": 70,
+    "navigation": 70,
+    "localReferences": 1898,
+    "networkReferences": 990,
+    "external": [
+      "https://www.iso.org/standard/63141.html",
+      "https://www.nist.gov/publications/machining-process-planning-activity-model-system-integration",
+      "https://www.sandvik.coromant.com/en-gb/knowledge/milling/milling-holes-cavities-pockets/closed-pockets-or-angles",
+      "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions",
+      "https://www.ihk.de/darmstadt/produktmarken/beraten-und-informieren/festigung-wachstum/kaufmaennisches/kalkulation-3795552",
+      "https://www.frankfurt-main.ihk.de/hauptnavigation/gruendung-und-foerderung/existenzgruendung-schritt-fuer-schritt/businessplan/kostenplanung-5248900",
+      "https://www.nist.gov/services-resources/software/step-file-analyzer-and-viewer",
+      "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+      "https://www.nist.gov/publications/feature-based-machining-system-using-step"
+    ]
+  },
+  "step2elox": {
+    "de": 6,
+    "en": 6,
+    "errors": 2,
+    "sitemap": 0,
+    "noindex": 12,
+    "schema": 12,
+    "navigation": 14,
+    "localReferences": 248,
+    "networkReferences": 208,
+    "external": [
+      "https://www.netlify.com/pdf/netlify-dpa.pdf",
+      "https://www.netlify.com/legal/subprocessors/",
+      "https://www.lfd.niedersachsen.de/beschwerde"
+    ]
+  },
+  "step2automation": {
+    "de": 39,
+    "en": 39,
+    "errors": 2,
+    "sitemap": 68,
+    "noindex": 10,
+    "schema": 78,
+    "navigation": 80,
+    "localReferences": 2720,
+    "networkReferences": 1132,
+    "external": [
+      "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_mit_Roboterautomatisierung.jpg",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+      "https://www.keyence.de/products/vision/vision-sys/",
+      "https://www.kuka.com/en-us/applications/handling-automation/machine-tending-automation",
+      "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
+      "https://www.netlify.com/trust-center/",
+      "https://www.lfd.niedersachsen.de/beschwerde",
+      "https://www.ethercat.org/en/technology.html",
+      "https://reference.opcfoundation.org/specs/OPC-10000-1/4/",
+      "https://www.dguv.de/fb-holzundmetall/sg/sg_maf/robotik/faq/index.jsp",
+      "https://eur-lex.europa.eu/eli/reg/2023/1230",
+      "https://www.beckhoff.com/en-en/products/automation/"
+    ]
+  },
+  "werk-core": {
+    "de": 42,
+    "en": 42,
+    "errors": 2,
+    "sitemap": 84,
+    "noindex": 0,
+    "schema": 84,
+    "navigation": 86,
+    "localReferences": 3634,
+    "networkReferences": 1302,
+    "external": [
+      "https://www.app.werk-core.de/",
+      "https://doi.org/10.6028/NIST.AI.600-1",
+      "https://modelcontextprotocol.io/specification/latest",
+      "https://arxiv.org/abs/2005.11401",
+      "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu",
+      "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+    ]
+  },
+  "werk-ai-player": {
+    "de": 14,
+    "en": 14,
+    "errors": 4,
+    "sitemap": 28,
+    "noindex": 0,
+    "schema": 28,
+    "navigation": 32,
+    "localReferences": 1016,
+    "networkReferences": 524,
+    "external": [
+      "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
+      "https://www.netlify.com/trust-center/",
+      "https://www.lfd.niedersachsen.de/beschwerde"
+    ]
+  },
+  "werk-ai-studio": {
+    "de": 15,
+    "en": 15,
+    "errors": 2,
+    "sitemap": 30,
+    "noindex": 0,
+    "schema": 30,
+    "navigation": 32,
+    "localReferences": 1876,
+    "networkReferences": 492,
+    "external": [
+      "https://docs.ollama.com/import",
+      "https://qdrant.tech/documentation/overview/",
+      "https://huggingface.co/docs/peft/package_reference/lora",
+      "https://huggingface.co/docs/peft/main/developer_guides/quantization",
+      "https://huggingface.co/docs/transformers/v4.57.1/en/model_memory_anatomy#anatomy-of-models-memory",
+      "https://huggingface.co/docs/peft/developer_guides/quantization",
+      "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization",
+      "https://docs.nvidia.com/cuda/wsl-user-guide/index.html",
+      "https://huggingface.co/BAAI/bge-m3",
+      "https://openai.com/index/introducing-gpt-oss/",
+      "https://docs.vllm.ai/en/stable/",
+      "https://github.com/ggml-org/llama.cpp",
+      "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
+      "https://www.netlify.com/trust-center/",
+      "https://www.lfd.niedersachsen.de/beschwerde",
+      "https://huggingface.co/docs/transformers/peft",
+      "https://huggingface.co/docs/trl/sft_trainer",
+      "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide"
+    ]
+  }
+}

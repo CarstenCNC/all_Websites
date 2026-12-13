@@ -1,7 +1,7 @@
 /* =========================================================================
    step2part – zentrale Layout-Bausteine
-   Einzige Datenquelle für Header, Mega-Menü, Footer und Sprachumschalter.
-   Jede Seite lädt nur diese Datei; Header/Footer werden injiziert.
+   Lokale Navigation, Mega-Menü, Footer und Sprachumschalter.
+   Die Gruppennavigation und Kontakte kommen aus dem statischen Build.
    ========================================================================= */
 (function () {
   "use strict";
@@ -91,9 +91,6 @@
       quote: "Bauteil anfragen", menu: "Menü",
       footerAbout: "Die step2part GmbH verbindet CNC-Zerspanung, Automatisierung, Luftfahrt und digitale Prozesse – von der ersten Idee bis zum montagefertigen Bauteil.",
       colServices: "Leistungen", colCompany: "Unternehmen", colContact: "Kontakt",
-      holdingLabel: "STEP2 Industries Unternehmensgruppe", holdingUrl: "https://step2industries.de/unternehmensgruppe/",
-      groupLabel: "Software und Oberflächentechnik",
-      groupKicker: "Software und Oberflächentechnik",
       impressum: "Impressum", datenschutz: "Datenschutz", agb: "Vertragsinformationen",
       rights: "Alle Rechte vorbehalten.", location: "Standort & Anfahrt", email: "E-Mail schreiben",
       home: "step2part GmbH – Startseite", nav: "Hauptnavigation"
@@ -102,9 +99,6 @@
       quote: "Request a quote", menu: "Menu",
       footerAbout: "step2part GmbH combines CNC machining, automation, aerospace and digital processes – from first idea to assembly-ready part.",
       colServices: "Services", colCompany: "Company", colContact: "Contact",
-      holdingLabel: "STEP2 Industries Group", holdingUrl: "https://step2industries.de/en/group/",
-      groupLabel: "Software and surface technology",
-      groupKicker: "Software and surface technology",
       impressum: "Legal notice", datenschutz: "Privacy", agb: "Contract information",
       rights: "All rights reserved.", location: "Location & directions", email: "Write email",
       home: "step2part GmbH – Home", nav: "Main navigation"
@@ -167,7 +161,7 @@
     var h = document.createElement("header"); document.body.insertBefore(h, document.body.firstChild); return h;
   })();
   headerEl.className = "site-header";
-  headerEl.innerHTML = header;
+  (headerEl.querySelector("[data-local-header]") || headerEl).innerHTML = header;
 
   var mainEl = document.querySelector("main");
   if (mainEl) {
@@ -201,19 +195,12 @@
     +     '<li><a href="'+pageHref("digitalisierung.html")+'">'+ (lang==="de"?"Digitalisierung":"Digital & AI") +'</a></li>'
     +     '<li><a href="'+pageHref("maschinenpark/")+'">'+ (lang==="de"?"Maschinenpark":"Machine park") +'</a></li>'
     +   '</ul></div>'
-    +   '<div class="footer-col"><h2>'+T.colCompany+'</h2><ul><li><a href="'+T.holdingUrl+'">'+T.holdingLabel+'</a></li>'+footerLinks("company")+'</ul></div>'
+    +   '<div class="footer-col"><h2>'+T.colCompany+'</h2><ul>'+footerLinks("company")+'</ul></div>'
     +   '<div class="footer-col" data-footer-contact><h2>'+T.colContact+'</h2><ul>'
     +     '<li><a href="'+pageHref("standort.html")+'">'+T.location+'</a></li>'
     +     '<li><a href="mailto:office@step2part.de">office@step2part.de</a></li>'
     +     '<li><a href="'+pageHref("kontakt.html")+'">'+T.quote+'</a></li>'
     +   '</ul></div>'
-    + '</div>'
-    + '<div class="footer-group" role="group" aria-label="'+T.groupLabel+'">'
-    +   '<span>'+T.groupKicker+'</span>'
-    +   '<div class="footer-group-links">'
-    +     '<a href="'+pageHref("step2calc/")+'">step2calc<small>'+ (lang==="de"?"CNC-Kalkulationssoftware":"CNC cost estimation software") +'</small></a>'
-    +     '<a href="https://step2elox.de/" rel="noopener">step2elox<small>'+ (lang==="de"?"Oberflächentechnik":"Surface technology") +'</small></a>'
-    +   '</div>'
     + '</div>'
     + '<div class="footer-bottom">'
     +   '<span>© step2part GmbH · '+T.rights+'</span>'
@@ -226,7 +213,7 @@
   })();
   var address = footerEl.querySelector("[data-company-address]");
   footerEl.className = "site-footer";
-  footerEl.innerHTML = footer;
+  (footerEl.querySelector("[data-local-footer]") || footerEl).innerHTML = footer;
   if (address) footerEl.querySelector("[data-footer-contact]").appendChild(address);
 
   if (localRoot) {
@@ -253,7 +240,10 @@
   // ---- Interaktion: Mobile-Toggle, Mega-Accordion, Scroll-Shadow --------
   var toggle = headerEl.querySelector(".nav-toggle");
   var nav = headerEl.querySelector(".main-nav");
+  var network = headerEl.querySelector(".s2g-switch");
+  var desktop = window.matchMedia("(min-width:75rem)");
   function setNavOpen(open, returnFocus) {
+    if (open && network) network.open = false;
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
@@ -275,7 +265,7 @@
   headerEl.querySelectorAll(".has-mega > .nav-link").forEach(function(link){
     var group = link.parentElement;
     function openDesktop() {
-      if (window.matchMedia("(min-width:1024px)").matches) {
+      if (desktop.matches) {
         group.classList.remove("is-dismissed");
         link.setAttribute("aria-expanded", "true");
       }
@@ -292,7 +282,7 @@
       }
     });
     group.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && window.matchMedia("(min-width:1024px)").matches) {
+      if (event.key === "Escape" && desktop.matches) {
         event.preventDefault();
         link.focus();
         group.classList.add("is-dismissed");
@@ -300,7 +290,7 @@
       }
     });
     link.addEventListener("click", function(e){
-      if (window.matchMedia("(max-width:1023px)").matches){
+      if (!desktop.matches){
         e.preventDefault();
         var open = link.parentElement.classList.toggle("open");
         link.setAttribute("aria-expanded", String(open));
@@ -309,19 +299,38 @@
   });
 
   nav.addEventListener("click", function (e) {
-    if (window.matchMedia("(max-width:1023px)").matches && e.target.closest(".mega a, .header-actions a")) setNavOpen(false, false);
+    if (!desktop.matches && e.target.closest(".mega a, .header-actions a")) setNavOpen(false, false);
   });
 
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && network && network.open) {
+      network.open = false;
+      network.querySelector("summary").focus();
+    }
     if (e.key === "Escape" && nav.classList.contains("open")) setNavOpen(false, true);
   });
+  if (network) {
+    network.addEventListener("toggle", function () {
+      if (network.open && nav.classList.contains("open")) setNavOpen(false, false);
+    });
+    document.addEventListener("click", function (event) {
+      if (network.open && !network.contains(event.target)) network.open = false;
+    });
+    network.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !network.contains(event.relatedTarget)) network.open = false;
+    });
+  }
 
   var onScroll = function(){ headerEl.classList.toggle("scrolled", window.scrollY > 8); };
   onScroll(); window.addEventListener("scroll", onScroll, { passive:true });
 
   // Menü bei Resize zurücksetzen
-  window.addEventListener("resize", function(){
-    if (window.innerWidth > 1023){ setNavOpen(false, false); }
+  desktop.addEventListener("change", function(){
+    setNavOpen(false, false);
+    nav.querySelectorAll(".has-mega").forEach(function(group){
+      group.classList.remove("open", "is-dismissed");
+      group.querySelector(".nav-link").setAttribute("aria-expanded", "false");
+    });
   });
 
   // globale Referenz für andere Skripte

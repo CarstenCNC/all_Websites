@@ -1,9 +1,5 @@
 {
   "siteUrl": "http://127.0.0.1:4174",
-  "groupUrl": {
-    "de": "https://step2industries.de/unternehmensgruppe/",
-    "en": "https://step2industries.de/en/group/"
-  },
   "studioUrl": null,
   "contactEmail": "carsten@step2part.de",
   "release": null,

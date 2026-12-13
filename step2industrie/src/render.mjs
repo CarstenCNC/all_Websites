@@ -1,17 +1,32 @@
+import groupUi from '../../scripts/group-ui.cjs';
 import { companies } from './companies.mjs';
 import { companyKey, escape as e, languages, route, routes } from './site.mjs';
 
 const icon = '/assets/brand/step2industries-icon.svg';
-const heroImage = '/assets/images/cnc-machining-1600.webp';
+const heroImage = '/assets/images/aluminium-study.webp';
+const brandId = 'step2industries';
 const groupRoutes = ['strategie', 'vision', 'werte', 'unternehmensentwicklung', 'management'];
 const capabilityRoutes = ['industrielle-fertigung', 'automatisierung', 'softwareentwicklung',
   'kuenstliche-intelligenz', 'industrielle-digitalisierung', 'oberflaechenveredelung'];
+const specialists = {
+  'industrielle-fertigung': ['step2part'],
+  automatisierung: ['step2automation'],
+  softwareentwicklung: ['step2calc'],
+  'kuenstliche-intelligenz': ['werk-ai-studio', 'werk-ai-player'],
+  'industrielle-digitalisierung': ['werk-core'],
+  oberflaechenveredelung: ['step2elox']
+};
 const developmentRoutes = ['partnerschaften', 'beteiligungen', 'innovation', 'technologieentwicklung'];
-const valueChain = ['step2calc', 'step2part', 'step2automation', 'step2elox', 'werk-core', 'werk-ai-studio', 'werk-ai-player'];
+const valueChain = [
+  ['Engineering', 'Engineering', 'Bauteildaten und Anforderungen klären', 'Define part data and requirements', 'technologieentwicklung'],
+  ['Fertigung', 'Manufacturing', 'Geometrie und Toleranzen umsetzen', 'Machine parts to the required tolerances', 'unternehmen/step2part'],
+  ['Oberfläche', 'Surface technology', 'Schutz und Funktion abstimmen', 'Specify protection and finish', 'unternehmen/step2elox'],
+  ['Automation', 'Automation', 'Wiederkehrende Handgriffe automatisieren', 'Automate repetitive handling', 'unternehmen/step2automation'],
+  ['Digitalisierung', 'Digitalisation', 'Bauteildaten für Angebote nutzen', 'Use part data to prepare quotes', 'unternehmen/step2calc']
+];
 const mainNav = ['unternehmensgruppe', 'unternehmen', 'kompetenzen', 'news'];
 const sections = {
   unternehmensgruppe: groupRoutes,
-  kompetenzen: capabilityRoutes,
   unternehmensentwicklung: developmentRoutes,
   news: ['innovation', 'technologieentwicklung'],
   karriere: ['unternehmen'],
@@ -68,19 +83,24 @@ function header(key, lang, config) {
   ${brand(config, lang)}
   <nav class="site-nav" aria-label="${navLabel}">${navigation(key, lang)}</nav>
   <div class="header-actions">
+    ${groupUi.switcher(brandId, lang)}
     <a class="language-switch" href="${route(key, alternate)}" hreflang="${alternate}" lang="${alternate}" aria-label="${alternate === 'en' ? 'EN · Read in English' : 'DE · Auf Deutsch lesen'}">${alternate.toUpperCase()}</a>
     ${textLink('kontakt', lang, label('kontakt', lang), 'button button-primary header-contact')}
-    <details class="mobile-nav"><summary class="nav-toggle">${translate(lang, 'Menü', 'Menu')}</summary><nav aria-label="${navLabel}">${navigation(key, lang, true)}</nav></details>
+    <details class="mobile-nav" name="s2g-header"><summary class="nav-toggle">${translate(lang, 'Menü', 'Menu')}</summary><nav aria-label="${navLabel}">${navigation(key, lang, true)}</nav></details>
   </div>
 </div></header>`;
 }
 
 function footer(lang, config) {
   return `<footer class="site-footer"><div class="container">
-  <div class="footer-grid"><div>${brand(config, lang)}<p>${translate(lang, 'Fertigung, Automatisierung und Digitalisierung.', 'Manufacturing, automation and digitalisation.')}</p>${config.address ? `<p>${e(config.address)}</p>` : ''}</div>
+  <div class="footer-grid"><div>${brand(config, lang)}
+    ${config.legalApproved && config.legalEntity ? `<p>${translate(lang, 'Website der', 'Website operated by')} ${e(config.legalEntity)}</p>` : ''}
+    ${config.address ? `<p>${e(config.address)}</p>` : ''}
+    ${config.contactConfirmed && config.contactEmail ? `<p><a href="mailto:${e(config.contactEmail)}">${e(config.contactEmail)}</a></p>` : ''}</div>
     <nav aria-label="${translate(lang, 'Unternehmen und Kompetenzen', 'Companies and capabilities')}">${['unternehmensgruppe', 'unternehmen', 'kompetenzen', 'unternehmensentwicklung'].map(key => textLink(key, lang)).join('')}</nav>
     <nav aria-label="${translate(lang, 'Weitere Seiten', 'More pages')}">${['news', 'karriere', 'partnerschaften', 'kontakt'].map(key => textLink(key, lang)).join('')}</nav>
   </div>
+  ${groupUi.footer(brandId, lang)}
   <div class="footer-bottom"><span>${e(config.companyName)}</span><nav aria-label="${translate(lang, 'Rechtliche Informationen', 'Legal information')}">${['impressum', 'datenschutz'].map(key => textLink(key, lang)).join('')}</nav></div>
 </div></footer>`;
 }
@@ -96,25 +116,52 @@ function card(key, lang) {
   return `<a class="card" href="${route(key, lang)}"><h3>${e(label(key, lang))}</h3><p>${e(page.description)}</p><span class="card-more" aria-hidden="true">${translate(lang, 'Mehr erfahren', 'Explore')}</span></a>`;
 }
 
-function websiteUrl(company, lang) {
-  return lang === 'en' ? new URL('/en/', company.website).href : company.website;
+function capabilityGrid(lang) {
+  const cards = capabilityRoutes.map(key => card(key, lang)).join('');
+  return section(translate(lang, 'Unsere Kompetenzfelder', 'Our capabilities'), `<div class="card-grid">${cards}</div>`, 'section-muted');
 }
 
-function brandGrid(lang, config) {
-  const visit = translate(lang, 'Zur Website', 'Visit website');
-  const profile = translate(lang, 'Unternehmensprofil', 'Company profile');
-  return `<div class="brand-grid">${companies.map(company => `<article class="brand-card brand-${company.id}">
-    <a class="brand-website" href="${e(websiteUrl(company, lang))}" aria-labelledby="brand-${company.id} visit-${company.id}">
-    <h3 class="brand-media" id="brand-${company.id}">${company.logo && config.showBrandAssets === true
-      ? company.logoIsIcon
-        ? `<span class="brand-with-icon" translate="no"><img src="${e(company.logo)}" alt="" width="32" height="32" loading="lazy">${e(company.name)}</span>`
-        : `<img class="brand-logo" src="${e(company.logo)}" alt="${e(company.name)}" width="128" height="38" loading="lazy">`
-      : `<span translate="no">${e(company.name)}</span>`}</h3>
-    <span class="brand-visit" id="visit-${company.id}">${visit}<span aria-hidden="true">↗</span></span></a>
-    <div class="brand-details"><p class="brand-status">${e(company.status[lang])}</p>
-    <p>${company.competencies[lang].map(e).join(' · ')}</p>
-    <a class="brand-profile" href="${route(companyKey(company.id), lang)}" aria-labelledby="profile-${company.id} brand-${company.id}"><span id="profile-${company.id}">${profile}</span></a></div>
-  </article>`).join('')}</div>`;
+function websiteUrl(company, lang) {
+  return groupUi.website(company.id, lang);
+}
+
+function companyLink(company, lang, className = 'brand-website') {
+  const destination = websiteUrl(company, lang);
+  if (!destination) return '';
+  const targetLang = lang === 'en' ? company.englishTargetLanguage : 'de';
+  const cta = company.cta[lang] + (targetLang !== lang ? ' (German)' : '');
+  return `<a class="${className}" href="${e(destination)}" hreflang="${targetLang}">${e(cta)} <span aria-hidden="true">↗</span></a>`;
+}
+
+function brandCard(company, lang, config) {
+  const logo = company.logo && config.showBrandAssets === true;
+  const image = company.image;
+  const artwork = image ? `<img class="brand-artwork" src="/assets/images/${e(image.file)}" width="${image.width}" height="${image.height}" alt="" loading="lazy">` : '';
+  return `<article class="brand-card brand-${company.id}">
+    ${artwork}
+    <div class="brand-details">
+      <h3 class="brand-media" id="brand-${company.id}">${logo
+        ? company.logoIsIcon
+          ? `<span class="brand-with-icon" translate="no"><img src="${e(company.logo)}" alt="" width="32" height="32" loading="lazy">${e(company.name)}</span>`
+          : `<img class="brand-logo" src="${e(company.logo)}" alt="${e(company.name)}" width="128" height="38" loading="lazy">`
+        : groupUi.wordmark(company.id)}</h3>
+      <p class="brand-status">${e(company.status[lang])}</p>
+      <p>${e(company.shortDescription[lang])}</p>
+      <div class="brand-actions">
+        ${companyLink(company, lang)}
+        <a class="brand-profile" href="${route(companyKey(company.id), lang)}" aria-labelledby="profile-${company.id} brand-${company.id}"><span id="profile-${company.id}">${translate(lang, 'Profil', 'Profile')}</span></a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function portfolio(lang, config, overview = false) {
+  const t = (de, en) => translate(lang, de, en);
+  const grid = entries => `<div class="brand-grid">${entries.map(company => brandCard(company, lang, config)).join('')}</div>`;
+  const title = overview ? t('Fertigung und Technologie', 'Manufacturing and technology') : t('Unternehmen und Marken', 'Companies and brands');
+  return section(title, grid(companies.filter(company => company.role === 'specialist')), 'portfolio') +
+    section(t('Software für industrielle Arbeitsabläufe', 'Software for industrial workflows'),
+      grid(companies.filter(company => company.role === 'product')), 'product-portfolio');
 }
 
 function section(heading, inner, modifier = '') {
@@ -125,32 +172,27 @@ function section(heading, inner, modifier = '') {
 
 function hero(lang, page) {
   return `<section class="hero"><div class="container hero-inner"><div class="hero-copy">
-    <h1>${page.heading.split(/(?<=\.)\s+/).map(clause => `<span>${e(clause)}</span>`).join(' ')}</h1>
-    <p class="lead">${translate(lang, 'Die Verbindung von Fertigung, Automatisierung und Digitalisierung.', 'Connecting manufacturing, automation and digitalisation.')}</p>
+    <h1>${e(page.heading)}</h1>
+    <p class="lead">${e(page.intro)}</p>
     <div class="hero-actions">
-      ${textLink('unternehmensgruppe', lang, translate(lang, 'Das Kompetenzmodell entdecken', 'Explore the capability model'), 'button button-primary')}
-      ${textLink('partnerschaften', lang, translate(lang, 'Partnerschaft anfragen', 'Enquire about a partnership'), 'button button-secondary')}
+      ${textLink('unternehmen', lang, translate(lang, 'Unternehmen entdecken', 'Explore the companies'), 'button button-primary')}
+      ${textLink('kontakt', lang, translate(lang, 'Kontakt aufnehmen', 'Get in touch'), 'button button-secondary')}
     </div>
   </div><figure class="hero-media"><picture>
-    <img src="${heroImage}" srcset="/assets/images/cnc-machining-640.webp 640w, /assets/images/cnc-machining-960.webp 960w, ${heroImage} 1600w" sizes="(min-width: 900px) 48vw, 100vw"
-       width="1600" height="1472" fetchpriority="high" alt="${translate(lang, 'Ein CNC-Fräser bearbeitet ein eingespanntes Metallwerkstück', 'A CNC cutter machines a clamped metal workpiece')}">
-  </picture><figcaption>${translate(lang, 'Symbolfoto', 'Illustrative photograph')} · Daniel Smyth / Pexels</figcaption></figure></div></section>`;
+    <img src="${heroImage}" srcset="/assets/images/aluminium-study-small.webp 650w, ${heroImage} 1300w" sizes="(min-width: 897px) 48vw, 100vw"
+       width="1300" height="975" fetchpriority="high" alt="${translate(lang, 'Materialstudie mit gefrästem Winkel, gedrehter Buchse und schwarz eloxiertem Klemmblock', 'Material study with a milled bracket, a turned bushing and a black anodised clamp')}">
+  </picture><figcaption>${translate(lang, 'Materialstudie · Aluminium', 'Material study · Aluminium')}</figcaption></figure></div></section>`;
 }
 
 function home(lang, page, config) {
   const t = (de, en) => translate(lang, de, en);
-  return hero(lang, page) + section(t('Gemeinsam Wert schaffen', 'Creating value together'),
-    `<div class="split-copy"><p class="lead">${t('Wir verbinden industrielle Fertigung, Automatisierung und Software zu einer leistungsfähigen technologischen Wertschöpfungskette.', 'We bring industrial manufacturing, automation and software together in a stronger technology value chain.')}</p>
-    <div><p>${t('step2industries ist ein strategisches Dachmarkenkonzept. Es zeigt, wie Fachwissen aus der Fertigung, der Automatisierung und der Softwareentwicklung bei industriellen Aufgaben zusammenwirken kann.', 'step2industries is a strategic umbrella brand concept. It shows how expertise in manufacturing, automation and software development can come together to solve industrial challenges.')}</p>${textLink('strategie', lang)}</div></div>`) +
-    section(t('Unsere Kompetenzfelder', 'Our capabilities'), `<div class="card-grid">${capabilityRoutes.map(key => card(key, lang)).join('')}</div>`, 'section-muted') +
-    section(t('Marken und Unternehmen', 'Brands and companies'), brandGrid(lang, config)) +
-    section(t('Technologische Wertschöpfung', 'The technology value chain'),
-      `<p class="lead">${t('Das strategische Kompetenzmodell zeigt, an welchen Stellen sich die Fachgebiete ergänzen können. Welche Schritte sich verbinden lassen, hängt vom jeweiligen Projekt ab.', 'This strategic capability model shows where disciplines can complement one another. Each project determines which steps can be connected.')}</p>
-      <ol class="value-chain" role="list">${valueChain.map(id => {
-        const key = companyKey(id);
-        const company = routes[key][lang].company;
-        return `<li><strong>${e(company.competencies[lang][0])}</strong>${textLink(key, lang, company.name)}</li>`;
-      }).join('')}</ol>`, 'section-dark') +
+  return hero(lang, page) + portfolio(lang, config) +
+    section(t('Vom Entwurf zum fertigen Bauteil', 'From design to finished part'),
+      `<p class="lead">${t('Schon bei der Konstruktion beeinflussen sich Werkstoff, Bearbeitung und Oberfläche. Welche Fachgebiete zusammenarbeiten, ergibt sich aus der Aufgabe.', 'Material, machining and finish influence one another from the design stage. The project determines which disciplines work together.')}</p>
+      <ul class="value-chain" role="list">${valueChain.map(([de, en, descriptionDe, descriptionEn, key]) =>
+        `<li><strong>${textLink(key, lang, t(de, en))}</strong><p>${t(descriptionDe, descriptionEn)}</p></li>`
+      ).join('')}</ul>`, 'section-dark') +
+    capabilityGrid(lang) +
     section(t('Unsere Vision', 'Our vision'), `<div class="split-copy"><p class="lead">${t('Eine Industrie, in der Daten und Fertigung enger zusammenarbeiten.', 'An industry where data and manufacturing work more closely together.')}</p><div>
       <p>${t('Fertigungsteams sollen Entscheidungen früher treffen können und Anlagen sich besser an wechselnde Aufgaben anpassen lassen.', 'Production teams should be able to make decisions earlier, and equipment should adapt more readily to changing tasks.')}</p>${textLink('vision', lang)}</div></div>`) +
     section(t('Innovation und Entwicklung', 'Innovation and development'), `<div class="card-grid">${['innovation', 'technologieentwicklung'].map(key => card(key, lang)).join('')}</div>`, 'section-muted') +
@@ -170,8 +212,8 @@ function contact(lang, config) {
   }
   const email = e(config.contactEmail);
   const contactName = config.projectContactName ? `<p>${e(config.projectContactName)}</p>` : '';
-  const guidance = t('Für Fragen zum Kompetenzmodell oder zu einem konkreten Kooperationsvorhaben schreiben Sie uns per E-Mail. Beschreiben Sie Ihre Aufgabenstellung und die beteiligten Fachgebiete.',
-    'For questions about the capability model or a specific collaboration, email us with a short description of the challenge and the disciplines involved.');
+  const guidance = t('Beschreiben Sie in Ihrer E-Mail kurz das Vorhaben und die beteiligten Fachgebiete.',
+    'In your email, briefly describe the project and the disciplines involved.');
   const phone = config.contactPhone ? `<p><a href="tel:${e(config.contactPhone.replace(/[^+\d]/g, ''))}">${e(config.contactPhone)}</a></p>` : '';
   const fields = [['company', t('Firma', 'Company'), 'text', 'organization'],
     ['name', t('Name', 'Name'), 'text', 'name'],
@@ -187,14 +229,14 @@ function contact(lang, config) {
 
 function companyContent(lang, company) {
   const t = (de, en) => translate(lang, de, en);
-  const address = company.contact?.address;
+  const address = company.operatorLocation;
   return `<section><h2>${t('Kompetenzprofil', 'Capability profile')}</h2><ul>${company.competencies[lang].map(item => `<li>${e(item)}</li>`).join('')}</ul></section>
   <section><h2>${t('Marke und Anbieter', 'Brand and provider')}</h2>
     ${company.legalName ? `<p><strong>${e(company.legalName)}</strong></p>` : ''}
     <p>${e(company.status[lang])}</p>
     ${company.operator && company.operator !== company.legalName ? `<p>${t('Website-Betreiber', 'Website operator')} <strong>${e(company.operator)}</strong></p>` : ''}
     ${company.contact?.email ? `<p><a href="mailto:${e(company.contact.email)}">${e(company.contact.email)}</a></p>` : ''}
-    ${address ? `<p>${e(address)}</p>` : ''}
+    ${address ? `<p>${t('Sitz der Betreiberin', 'Operator address')}<br>${e(address)}</p>` : ''}
   </section>`;
 }
 
@@ -226,20 +268,25 @@ function interior(key, lang, page, config) {
       `<section${key === 'news' ? ` id="article-${index + 1}"` : ''}><h2>${e(heading)}</h2>${body.map(text => `<p>${e(text)}</p>`).join('')}
         ${links.length ? `<ul>${links.map(item => `<li>${editorialLink(lang, item)}</li>`).join('')}</ul>` : ''}
       </section>`).join('');
-  const links = [...new Map([...(page.related ?? []), ...(sections[key] ?? []).map(slug => ({ slug, label: label(slug, lang) }))]
+  const extraPages = sections[key] ?? [];
+  const links = [...new Map([...(page.related ?? []), ...extraPages.map(slug => ({ slug, label: label(slug, lang) }))]
     .map(item => [item.slug, item])).values()];
+  const external = companies.filter(company => specialists[key]?.includes(company.id) && websiteUrl(company, lang));
+  const body = copy + (page.company ? companyContent(lang, page.company) : '') +
+    (key === 'kontakt' ? contact(lang, config) : '');
+  const related = links.map(item => editorialLink(lang, item)).concat(external.map(company => companyLink(company, lang)));
+  const aside = related.length ? `<aside class="callout">
+    <h2>${translate(lang, 'Weiterführende Seiten', 'Related pages')}</h2>
+    <ul>${related.map(item => `<li>${item}</li>`).join('')}</ul>
+  </aside>` : '';
   return `<div class="page-intro"><div class="container">${crumbs(key, lang)}
     <h1>${e(page.heading)}</h1>${hasLegal ? '' : `<p class="lead">${e(page.intro)}</p>`}
-    ${page.company ? `<div class="actions"><a class="button" href="${e(websiteUrl(page.company, lang))}">${translate(lang, 'Zur Website von', 'Visit the website of')} ${e(page.company.name)}&nbsp;<span aria-hidden="true">↗</span></a></div>` : ''}
+    ${page.company && websiteUrl(page.company, lang) ? `<div class="actions">${companyLink(page.company, lang, 'button')}</div>` : ''}
   </div></div>
-  <div class="section"><div class="container">
-    ${key === 'unternehmen' ? brandGrid(lang, config) : ''}
-    <div class="content-grid"><article class="article">
-      ${copy}${page.company ? companyContent(lang, page.company) : ''}
-      ${key === 'kontakt' ? contact(lang, config) : ''}
-    </article>
-    ${links.length ? `<aside class="callout"><h2>${translate(lang, 'Weiterführende Seiten', 'Related pages')}</h2><ul>${links.map(item => `<li>${editorialLink(lang, item)}</li>`).join('')}</ul></aside>` : ''}
-    </div>
+  ${key === 'unternehmen' ? portfolio(lang, config, true) : ''}
+  ${key === 'kompetenzen' ? capabilityGrid(lang) : ''}
+  <div class="section${body ? '' : ' related-only'}"><div class="container">
+    ${body ? `<div class="content-grid"><article class="article">${body}</article>${aside}</div>` : aside}
   </div></div>`;
 }
 
@@ -252,12 +299,39 @@ function schema(key, lang, page, config, origin) {
       kontakt: 'ContactPage' })[key] ?? 'WebPage',
     '@id': url + '#page', url, name: page.title, description: page.description, inLanguage: lang, isPartOf: { '@id': id }
   };
-  const graph = [website, webPage];
+  const brand = { '@type': 'Brand', '@id': origin + '/#brand', name: brandId, url: origin + '/' };
+  const graph = [website, webPage, brand];
+  website.about = { '@id': brand['@id'] };
+  if (!key || key === 'unternehmensgruppe') webPage.about = website.about;
+  if (!key || key === 'unternehmen') {
+    webPage.mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: companies.map((company, index) => ({
+        '@type': 'ListItem', position: index + 1, name: company.name,
+        url: origin + route(companyKey(company.id), lang)
+      }))
+    };
+  }
   if (config.legalEntity && config.legalApproved === true && config.structureApproved === true) {
-    const orgId = origin + '/#operator';
-    graph.push({ '@type': 'Organization', '@id': orgId, name: config.legalEntity, url: origin + '/',
-      ...(config.address ? { address: config.address } : {}) });
-    website.publisher = { '@id': orgId };
+    const publisher = config.legalEntity === groupUi.publisher.name ? groupUi.publisher :
+      { '@type': 'Organization', '@id': origin + '/#operator', name: config.legalEntity, url: origin + '/' };
+    graph.push({ ...publisher, ...(config.address ? { address: config.address } : {}) });
+    website.publisher = { '@id': publisher['@id'] };
+  }
+  if (page.company) {
+    const company = page.company;
+    const target = websiteUrl(company, lang);
+    if (company.legalName && company.legalName === config.legalEntity && website.publisher) {
+      webPage.about = website.publisher;
+    } else {
+      const fragments = { Brand: '#brand', SoftwareApplication: '#software', Organization: '#organization' };
+      const entity = { '@type': company.entityType, name: company.legalName || company.name, description: page.intro };
+      if (target) {
+        entity.url = target;
+        entity['@id'] = new URL('/' + fragments[company.entityType], target).href;
+      }
+      webPage.about = entity;
+    }
   }
   if (key) {
     webPage.breadcrumb = { '@id': url + '#breadcrumb' };
@@ -278,7 +352,7 @@ ${languages.map(locale => `<link rel="alternate" hreflang="${locale}" href="${e(
 <link rel="alternate" hreflang="x-default" href="${e(origin + route(key, 'de'))}">
 <meta property="og:url" content="${e(url)}">
 <meta property="og:image" content="${e(origin + heroImage)}">
-<meta property="og:image:alt" content="${translate(lang, 'CNC-Bearbeitung eines Metallwerkstücks', 'CNC machining a metal workpiece')}">
+<meta property="og:image:alt" content="${translate(lang, 'Materialstudie mit gedrehten und gefrästen Aluminiumteilen', 'Material study with turned and milled aluminium parts')}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${data}</script>` : '';
   return { data, html: `<!doctype html>
@@ -297,7 +371,9 @@ ${origin ? '' : '<meta name="robots" content="noindex, nofollow">'}
 <meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_GB'}">
 <meta property="og:locale:alternate" content="${lang === 'de' ? 'en_GB' : 'de_DE'}">
 ${meta}
-${config.showBrandAssets === true ? `<link rel="icon" href="${icon}" type="image/svg+xml">` : ''}
+${config.showBrandAssets === true
+  ? `<link rel="icon" href="${icon}" type="image/svg+xml">`
+  : '<link rel="icon" href="/assets/images/material-icon.png" type="image/png" sizes="48x48">'}
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>

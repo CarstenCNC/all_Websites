@@ -9,14 +9,14 @@
 
 Entwicklung → lokale Tests → Commit im Themenbranch → PR und Merge nach den geltenden Branch-Regeln → Netlify-GitHub-Build auf `main` → Veröffentlichung des erfolgreichen Deploys. GitHub Actions sind in diesem Stand nicht eingerichtet. Ein künftiger Workflow kann QA übernehmen. Produktivdeploys laufen über Netlify.
 
-Für step2elox ist der Veröffentlichungsort die eigene Netlify-Adresse. Die Anbindung von `step2elox.de` und die Aktivierung von Canonicals, hreflang, Sitemap und Indexierung gehören zu einer späteren, separat zu beauftragenden Domainumschaltung.
+Für step2elox ist [www.step2elox.de](https://www.step2elox.de/) als Hauptadresse bestätigt. Im Produktionspaket verweisen Canonicals und Sprachalternativen darauf. HTML, Header und robots.txt sperren die Indexierung bzw. das Crawling weiterhin. Eine Sitemap folgt erst nach Freigabe. Die Vorschau bleibt ohne Domainreferenzen in den Suchmetadaten. [Netzwerkfreigaben](STEP2_WEBSITE_RELEASE_GATES.md)
 
 ## Wann Netlify baut
 
 `[build].ignore` ruft vor dem Build einen JavaScript-Befehl ohne externe Pakete auf. Er vergleicht `CACHED_COMMIT_REF` mit `COMMIT_REF` und liefert `0` zum Überspringen oder `1` zum Bauen. Verglichen wird der kumulative Git-Diff zwischen den beiden Commits einschließlich Löschungen und beider Pfade bei Umbenennungen.
 
 - Jede Website reagiert auf Änderungen im eigenen Verzeichnis. Für den Player gehört dazu sein lokales Lockfile.
-- `scripts/site-inputs.json` hält Pfade gemeinsamer Komponenten und ihre betroffenen Websites fest. Aktuell gibt es keine solchen Build-Imports. Unbekannte Root-Pfade, die Build-Skripte, zentrale Konfiguration und Root-Lockfiles betreffen alle Websites.
+- [scripts/site-inputs.json](scripts/site-inputs.json) ordnet gemeinsame Quellen ihren Verbrauchern zu. Registry, Gruppen-HTML und CSS betreffen alle acht Websites. Das gemeinsame Software-Schema betrifft Player und Studio. Unbekannte Root-Pfade, zentrale Konfiguration und Root-Lockfiles führen zum Build aller Websites.
 - Root-Markdown, projektspezifische Markdown-Dokumentation auf oberster Ebene und in `docs/`, `deployment/` und `deploy/`, die beiden Intake-READMEs, der Projektindex, QA-Berichte, die Root-IDE-Konfiguration und GitHub-Workflow-Dateien lösen keinen Build aus. Markdown in Inhalts- oder Asset-Bäumen bleibt ein normaler Build-Eingang.
 - Erst- bzw. cachelose Builds, gleiche, fehlende oder ungültige Referenzen, unvollständiger Git-Verlauf und auseinanderlaufende Historien bauen vorsorglich.
 

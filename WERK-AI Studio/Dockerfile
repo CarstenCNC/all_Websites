@@ -3,7 +3,9 @@ WORKDIR /app
 ARG SITE_ORIGIN=""
 ARG SITE_INDEXABLE=false
 COPY . .
-COPY --from=typography /keep-words.cjs /scripts/keep-words.cjs
+COPY --from=group /STEP2_GROUP_REGISTRY.json /STEP2_GROUP_REGISTRY.json
+COPY --from=group /scripts/group-ui.cjs /scripts/group-ui.css /scripts/product-schema.cjs /scripts/
+COPY --from=group /scripts/keep-words.cjs /scripts/keep-words.cjs
 RUN npm run build
 
 FROM node:24-bookworm-slim AS runtime

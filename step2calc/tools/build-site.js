@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const { buildPages, renderPage, canonical, escape } = require('./render-site.js');
 const { publicFiles } = require('./public-files.js');
 const { filePreviewLinks } = require('./file-preview-links.js');
+const group = require('../../scripts/group-ui.cjs');
 
 const root = path.resolve(__dirname, '..');
 const args = new Set(process.argv.slice(2));
@@ -59,6 +60,7 @@ if (errors.length) {
 const renderConfig = staging ? { ...config, contactConfirmed: false, projectIntake: false } : config;
 const pages = buildPages(renderConfig);
 const outputs = new Map();
+outputs.set('css/group.css', group.css);
 const hashes = new Set();
 const languages = ['de', 'en'];
 for (const page of pages) {
@@ -155,7 +157,7 @@ if (pack || staging) {
       if (netlify && file === '.htaccess') continue;
       writeOutput(path.join(webroot, file), content);
     }
-    for (const file of assets) {
+    for (const file of assets.filter(file => !outputs.has(file))) {
       const destination = path.join(webroot, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(root, file), destination);

@@ -4,7 +4,7 @@ services:
     build:
       context: .
       additional_contexts:
-        typography: ../scripts
+        group: ..
       args:
         SITE_ORIGIN: ${SITE_ORIGIN:-}
         SITE_INDEXABLE: ${SITE_INDEXABLE:-false}

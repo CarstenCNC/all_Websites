@@ -1,3 +1,5 @@
+import group from '../../scripts/group-ui.cjs';
+import { productSchema } from '../../scripts/product-schema.cjs';
 import { keepWords } from '../../scripts/keep-words.cjs';
 import { pages, publicPages } from './content.mjs';
 import { renderWidget } from './widgets.mjs';
@@ -28,32 +30,32 @@ function actionLink(lang, className) {
 function header(lang, slug) {
   const alt = lang === 'de' ? 'en' : 'de';
   const langHref = href(alt, slug === null ? '' : slug);
-  return `<header class="site-header">
+  return `<header class="site-header"><div class="frame s2g-bar">${group.switcher('werk-ai-studio', lang)}</div>
     <div class="frame header-frame">
       <a class="wordmark" href="${href(lang)}"><img src="/assets/brand.svg" alt="WERK-AI Studio — ${t(lang, 'Startseite', 'Home')}" width="207" height="44"></a>
       <nav class="desktop-nav" aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">
         ${mainNav.slice(1, 7).map((item) => siteLink(lang, item, slug)).join('')}
-        <details class="nav-more"><summary>${t(lang, 'Ressourcen', 'Resources')} ${icon('chevron', 13)}</summary><div class="nav-panel">${['', ...mainNav.slice(7), 'hardware', 'security', 'licenses'].map((item) => siteLink(lang, item, slug)).join('')}</div></details>
+        <details class="nav-more" name="s2g-header"><summary>${t(lang, 'Ressourcen', 'Resources')} ${icon('chevron', 13)}</summary><div class="nav-panel">${['', ...mainNav.slice(7), 'hardware', 'security', 'licenses'].map((item) => siteLink(lang, item, slug)).join('')}</div></details>
       </nav>
       <div class="header-actions">
         <a class="language" href="${langHref}" hreflang="${alt}" lang="${alt}" aria-label="${t(lang, 'EN English', 'DE Deutsch')}">${icon('globe', 16)}${alt.toUpperCase()}</a>
         ${actionLink(lang, 'header-cta')}
       </div>
-      <details class="mobile-nav"><summary aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${icon('menu', 23)}</summary><nav aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${mainNav.map((item) => siteLink(lang, item, slug)).join('')}${actionLink(lang, 'button button-primary')}</nav></details>
+      <details class="mobile-nav" name="s2g-header"><summary aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${icon('menu', 23)}</summary><nav aria-label="${t(lang, 'Hauptnavigation', 'Main navigation')}">${mainNav.map((item) => siteLink(lang, item, slug)).join('')}${actionLink(lang, 'button button-primary')}</nav></details>
     </div>
   </header>`;
 }
 
 function footer(lang) {
   const groups = t(lang, ['Produkt', 'Ressourcen', 'Informationen'], ['Product', 'Resources', 'Information']);
-  const groupUrl = t(lang, 'https://step2industries.de/unternehmensgruppe/', 'https://step2industries.de/en/group/');
   return `<footer class="site-footer"><div class="frame">
     <div class="footer-main">
       <div class="footer-brand"><a class="wordmark" href="${href(lang)}"><img src="/assets/brand-dark.svg" alt="WERK-AI Studio — ${t(lang, 'Startseite', 'Home')}" width="207" height="44" loading="lazy"></a><p>${e(productLine)}</p><p>${t(lang, 'Deine Daten. Dein Wissen. Deine KI.', 'Your Data. Your Knowledge. Your Intelligence.')}</p>
-        <p><a href="${groupUrl}">${t(lang, 'STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group')}</a></p>
+        <p>${group.overviewLink(lang)}</p>
       </div>
       ${footerGroups.map((group, i) => `<nav aria-label="${groups[i]}"><h2>${groups[i]}</h2>${group.map((slug) => siteLink(lang, slug)).join('')}</nav>`).join('')}
     </div>
+    ${group.footer('werk-ai-studio', lang)}
     <div class="footer-bottom"><span>WERK-AI Studio</span><span>${t(lang, 'Produkt in Entwicklung', 'Product in development')}</span></div>
   </div></footer>`;
 }
@@ -137,6 +139,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
   <meta property="og:locale:alternate" content="${lang === 'de' ? 'en_US' : 'de_DE'}">
   <meta property="og:title" content="${e(title)}">
   <meta property="og:description" content="${e(metadata.lead)}">
+  ${indexable && siteOrigin && !missing ? productSchema('werk-ai-studio', lang, siteOrigin + href(lang, slug), title) : ''}
   ${siteOrigin && !missing ? `<meta property="og:url" content="${siteOrigin}${href(lang, slug)}">
   <meta property="og:image" content="${siteOrigin}/assets/social.png">
   <meta property="og:image:alt" content="WERK-AI Studio">
@@ -151,7 +154,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
 <body>
   <a class="skip" href="#main">${t(lang, 'Zum Inhalt', 'Skip to content')}</a>
   ${header(lang, slug)}
-  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, metadata, contactAvailable) : home(lang)}</main>
+  <main id="main" tabindex="-1">${missing ? notFound(lang) : slug ? article(lang, slug, metadata, contactAvailable) : home(lang) + group.section('werk-ai-studio', lang)}</main>
   ${footer(lang)}
 </body>
 </html>`);

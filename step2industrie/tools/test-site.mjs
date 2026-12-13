@@ -24,7 +24,7 @@ test('required routes and safety-sensitive portfolio fields', () => {
     'innovation', 'technologieentwicklung', 'news', 'karriere', 'kontakt', 'impressum', 'datenschutz'];
   assert.deepEqual(Object.values(routes).map(page => page.de.slug).sort(), slugs.sort());
   for (const brand of companies) {
-    assert.equal(brand.relationship, null);
+    assert.equal(brand.parentOrganization, null);
     assert.equal(new URL(brand.website).protocol, 'https:');
   }
 });
@@ -32,9 +32,15 @@ test('required routes and safety-sensitive portfolio fields', () => {
 test('company cards offer direct localised websites and distinct holding profiles', () => {
   for (const lang of languages) {
     for (const key of ['', 'unternehmen']) {
-      const { html } = renderPage(key, lang, config, config.siteUrl);
+      const { html, data } = renderPage(key, lang, config, config.siteUrl);
+      const { '@graph': graph } = JSON.parse(data);
+      const site = graph.find(node => node['@type'] === 'WebSite');
+      assert.equal(site.publisher['@id'], 'https://www.step2part.de/#organization');
+      assert.equal(site.about['@id'], config.siteUrl + '/#brand');
+      const overview = graph.find(node => node.mainEntity?.['@type'] === 'ItemList');
+      assert.equal(overview.mainEntity.itemListElement.length, companies.length);
       for (const company of companies) {
-        const website = lang === 'en' ? new URL(company.website).origin + '/en/' : company.website;
+        const website = lang === 'en' ? company.websiteEn : company.website;
         const profile = route('unternehmen/' + company.id, lang);
         const start = html.indexOf(`<article class="brand-card brand-${company.id}">`);
         assert.ok(start >= 0);
@@ -44,6 +50,10 @@ test('company cards offer direct localised websites and distinct holding profile
         assert.equal((card.match(/<a /g) || []).length, 2);
         const detail = renderPage('unternehmen/' + company.id, lang, config, config.siteUrl);
         assert.ok(detail.html.includes(`class="button" href="${website}"`));
+        const profilePage = JSON.parse(detail.data)['@graph'].find(node => node['@type'] === 'WebPage');
+        const fragment = { Brand: 'brand', SoftwareApplication: 'software', Organization: 'organization' }[company.entityType];
+        assert.ok(fragment, company.id);
+        assert.equal(profilePage.about['@id'], new URL(website).origin + '/#' + fragment);
       }
     }
   }
@@ -53,7 +63,9 @@ test('preview and production build and check all generated pages', async () => {
   const workspace = await mkdtemp(path.join(os.tmpdir(), 'step2-industries-test-'));
   const tmp = path.join(workspace, 'step2industrie');
   try {
-    await cp(path.join(root, '../scripts/keep-words.cjs'), path.join(workspace, 'scripts/keep-words.cjs'));
+    for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
+      await cp(path.join(root, '..', file), path.join(workspace, file));
+    }
     await Promise.all(['assets', 'public', 'src', 'tools'].map(dir =>
       cp(path.join(root, dir), path.join(tmp, dir), { recursive: true })
     ));
@@ -86,6 +98,7 @@ test('preview and production build and check all generated pages', async () => {
     assert.equal([...sitemap.matchAll(/<loc>/g)].length, routePairs.length);
     assert.match(await read(path.join(dist, 'robots.txt')), /User-agent: OAI-SearchBot\nAllow: \//);
     assert.match(await read(path.join(dist, '_headers')), /Strict-Transport-Security/);
+    assert.match(await read(path.join(dist, '_headers')), /connect-src 'self';/);
     assert.match(await read(path.join(dist, '.htaccess')), /form-action 'none'/);
     await assert.rejects(stat(path.join(dist, 'site.config.json')), { code: 'ENOENT' });
     await assert.rejects(stat(path.join(dist, 'src')), { code: 'ENOENT' });
@@ -139,6 +152,7 @@ test('preview and production build and check all generated pages', async () => {
       assert.equal(await read(path.join(webroot, 'robots.txt')), 'User-agent: *\nDisallow: /\n');
       assert.doesNotMatch(await read(path.join(webroot, 'sitemap.xml')), /<loc>/);
       assert.match(await read(path.join(webroot, '_headers')), /X-Robots-Tag: noindex, nofollow/);
+      assert.doesNotMatch(await read(path.join(webroot, '_headers')), /connect-src/);
       assert.equal(await read(path.join(webroot, '_redirects')), '/impressum.html /impressum/ 301!\n/datenschutz.html /datenschutz/ 301!\n');
       for (const name of ['impressum.html', 'datenschutz.html', '.htaccess', 'assets/brand', 'assets/brands']) {
         await assert.rejects(stat(path.join(webroot, name)), { code: 'ENOENT' });

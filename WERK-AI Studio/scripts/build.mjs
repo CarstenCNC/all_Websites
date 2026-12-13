@@ -1,4 +1,5 @@
-import { cp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
+import group from '../../scripts/group-ui.cjs';
+import { appendFile, cp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage, routes } from '../src/site.mjs';
@@ -40,6 +41,7 @@ export async function build({ output = projectOutput, netlify = false, productio
   }
   await mkdir(output, { recursive: true });
   await cp(new URL('public/', root), output, { recursive: true });
+  await appendFile(new URL('assets/site.css', output), group.css);
   for (const lang of ['de', 'en']) {
     for (const slug of routes) {
       const prefix = href(lang, slug).slice(1);

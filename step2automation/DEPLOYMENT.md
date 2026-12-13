@@ -5,7 +5,7 @@ Das Netlify-Projekt verwendet das gemeinsame GitHub-Repository mit `main` als Pr
 Der folgende Befehl überprüft die öffentliche Projektadresse aus dem Repository-Root.
 
 ```powershell
-npm --prefix step2automation run check:deployment -- --url=https://step2automation.netlify.app
+npm --prefix step2automation run check:deployment
 ```
 
 ## Lokale Staging-Umgebung
@@ -25,7 +25,7 @@ Ein gemeinsamer externer Staging-Host ist bisher nicht bestätigt. Für eine sp�
 
 ## Freigabe und statisches Produktionspaket
 
-Für den Erststart auf der Netlify-Projektadresse ist der statische E-Mail-Modus gewählt. Projektanfragen richten sich an Carsten Glaesener unter `carsten@step2part.de`. Der Node-Dienst für Anfragen ist erst bei einem späteren Formularbetrieb erforderlich. Mit `domainReady: false` versieht der Build alle Seiten mit `noindex` und hält die Einträge der Sitemap zurück. Nach gesonderter Einrichtung und erfolgreichem HTTPS-Test der Unternehmensdomain `domainReady` im Repository auf `true` setzen. Der nächste Produktionsbuild erzeugt die Canonicals, hreflang-Verweise und Sitemap für `siteUrl`.
+Die Website nutzt den statischen E-Mail-Modus. Projektanfragen richten sich an Carsten Glaesener unter `carsten@step2part.de`. Der Node-Dienst für Anfragen ist erst bei einem späteren Formularbetrieb erforderlich. Die bestätigte Produktionsdomain ist `https://www.step2automation.de`. Mit `domainReady: true` erzeugt der Produktionsbuild Canonicals, hreflang-Verweise und Sitemap für `siteUrl`. Die Vorschau behält ihre Indexierungssperre.
 
 1. In `site.config.json` die freigegebene HTTPS-Domain, Kontaktadresse, Betreiber- und Adressdaten, Vertretung und geltende Register-/Umsatzsteuerangaben aus überprüften Quellen eintragen. Der Erststart verwendet `brandMode: "wordmark"` mit leerer `logoUrl`. Ein späterer Wechsel zu `brandMode: "image"` erfordert ein freigegebenes Original-Logo als lokales Asset unter `/assets/`.
 2. Vollständiges Impressum und Datenschutzhinweise für beide Sprachen pflegen. Die entsprechenden Freigabewerte `brandApproved`, `contactConfirmed`, `legalApproved` und `privacyApproved` erst nach der tatsächlichen Freigabe setzen. Den Formularbetrieb separat anhand des konkreten Hostings prüfen. Wenn `projectIntake` für Produktion aktiv sein soll, nach Freigabe `intakeApproved` setzen.

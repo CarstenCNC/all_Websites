@@ -68,6 +68,9 @@ const evidence = { base, testedAt: new Date().toISOString(), contacts: [], onlin
     });
     await page.goto(base + prefix + "kontakt.html");
     await page.locator("#online-inquiry").waitFor({ state: "visible" });
+    const target = new URL(page.url());
+    target.hash = "online-inquiry";
+    assert.equal(await page.locator("#online-inquiry-link a").getAttribute("href"), target.href);
     await page.locator("#quote-name").fill("QA");
     await page.locator("#quote-company").fill("Example");
     await page.locator("#quote-email").fill("qa@example.invalid");
@@ -108,7 +111,7 @@ const evidence = { base, testedAt: new Date().toISOString(), contacts: [], onlin
   evidence.noScriptFallback = true;
   assert.deepStrictEqual(evidence.errors, []);
   await browser.close();
-  const output = path.resolve(__dirname, "../../STEP2_WEBSITE_QA/part-contact.json");
+  const output = process.env.QA_REPORT_PATH || path.resolve(__dirname, "../../STEP2_WEBSITE_QA/part-contact.json");
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, JSON.stringify(evidence, null, 2));
   console.log("DE/EN email drafts, multipart inquiry with simulated API and no-script fallback passed.");

@@ -3,6 +3,7 @@ const path = require("path");
 const site = require("../site.config.json");
 const { renderContact } = require("./quote-page");
 const serviceQuestions = require("../data/service-questions.json");
+const group = require("../../scripts/group-ui.cjs");
 
 const root = path.resolve(__dirname, "..");
 const enDir = path.join(root, "en");
@@ -1718,6 +1719,7 @@ function renderServiceQuestions(file, lang) {
   const questions = serviceQuestions[file];
   if (!questions) return "";
   const en = lang === "en";
+  const surfaceUrl = file === "weitere-verfahren.html" && group.website("step2elox", lang);
   return `<section class="section" aria-labelledby="questions-heading">
     <div class="container">
       <h2 id="questions-heading">${en ? "Technical questions" : "Technische Fragen"}</h2>
@@ -1725,6 +1727,7 @@ function renderServiceQuestions(file, lang) {
         ${questions.map(([id, deQuestion, deAnswer, enQuestion, enAnswer]) => `<div id="${esc(id)}" class="card"><h3>${esc(en ? enQuestion : deQuestion)}</h3><p>${esc(en ? enAnswer : deAnswer)}</p></div>`).join("\n        ")}
       </div>
       <div class="actions">
+        ${surfaceUrl ? `<a class="text-link" href="${esc(surfaceUrl)}">${en ? "Aluminium anodising at step2elox" : "Eloxieren von Aluminium bei step2elox"}</a>` : ""}
         <a class="btn btn-secondary" href="maschinenpark/">${en ? "See the machine park" : "Maschinenpark ansehen"}</a>
         <a class="text-link" href="leistungen/">${en ? "Related machining services" : "Verwandte Leistungen"}</a>
       </div>

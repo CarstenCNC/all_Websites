@@ -116,11 +116,14 @@ async function checkBrowser() {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
       const { url } = message.location();
-      // Chrome requests its default favicon even when the site supplies no approved brand assets.
-      if (url === base + '/favicon.ico' && !config.logoUrl) return;
       if (message.type() === 'error') errors.push(`${url}: ${message.text()}`);
     });
     await page.goto(base + '/');
+    const icon = await page.locator('link[rel="icon"]').evaluate(element => new URL(element.href).pathname);
+    assert.equal(icon, configured ? '/assets/brand/step2calc-icon.svg' : '/assets/icons/step-model.svg');
+    const iconResponse = await fetch(base + icon);
+    assert.equal(iconResponse.status, 200);
+    assert.match(iconResponse.headers.get('content-type'), /image\/svg\+xml/);
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('class'), 'skip-link');
     await page.keyboard.press('Enter');

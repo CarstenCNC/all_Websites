@@ -1,10 +1,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { escape, groupLink, layout, previewIcon, text } = require('../templates/layout');
+const { escape, layout, previewIcon, roboticsView, text } = require('../templates/layout');
 const { home } = require('../templates/home');
 const { inquiry } = require('../templates/inquiry');
 const { generic } = require('../templates/page');
 const { keepWords } = require('../../scripts/keep-words.cjs');
+const { css: groupCss, footer, switcher } = require('../../scripts/group-ui.cjs');
 const { filePreviewLinks } = require('./file-preview-links');
 const pages = [...require('../templates/site-pages'), ...require('../data/pages')];
 
@@ -143,12 +144,12 @@ function notFound(lang) {
   const title = german ? 'Seite nicht gefunden' : 'Page not found';
   return `<!doctype html>
 <html lang="${lang}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><link rel="stylesheet" href="/css/style.css"></head>
-<body><main class="container page-shell"><div class="page-heading"><h1>${title}</h1>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><link rel="icon" href="${roboticsView}"><link rel="stylesheet" href="/css/style.css"></head>
+<body><header class="network-bar"><div class="container">${switcher('step2automation', lang)}</div></header><main class="container page-shell"><div class="page-heading"><h1>${title}</h1>
 <p>${german ? 'Die aufgerufene Adresse ist nicht verfügbar.' : 'The requested address is unavailable.'}</p>
 <div class="actions"><a class="btn" href="${german ? '/' : '/en/'}">${text[lang].home}</a><a class="text-link" href="${german ? '/en/' : '/'}" lang="${german ? 'en' : 'de'}">${text[lang].language}</a></div>
 </div></main>
-<footer class="site-footer"><div class="container">${groupLink(lang)}</div></footer></body>
+<footer class="site-footer"><div class="container">${footer('step2automation', lang)}</div></footer></body>
 </html>\n`;
 }
 
@@ -232,6 +233,7 @@ function pack(files, target, production = false) {
         filter: source => !production || source !== excludedIcon
       });
     }
+    fs.appendFileSync(path.join(staging, 'css/style.css'), '\n' + groupCss);
     if (fs.existsSync(dest)) {
       if (!fs.lstatSync(dest).isDirectory()) throw new Error('Package destination is not a directory');
       fs.renameSync(dest, backup);

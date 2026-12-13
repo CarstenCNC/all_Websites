@@ -1,0 +1,40 @@
+{
+  "base": "http://127.0.0.1:59417",
+  "testedAt": "2026-12-13T20:40:07.846Z",
+  "contacts": [
+    {
+      "language": "de",
+      "required": true,
+      "invalidEmail": true,
+      "encodedBody": true,
+      "machineReference": true,
+      "truthfulStatus": true
+    },
+    {
+      "language": "en",
+      "required": true,
+      "invalidEmail": true,
+      "encodedBody": true,
+      "machineReference": true,
+      "truthfulStatus": true
+    }
+  ],
+  "onlineIntake": [
+    {
+      "language": "de",
+      "twoParts": true,
+      "upload": true,
+      "retryReference": true,
+      "mobileWidth": true
+    },
+    {
+      "language": "en",
+      "twoParts": true,
+      "upload": true,
+      "retryReference": true,
+      "mobileWidth": true
+    }
+  ],
+  "errors": [],
+  "noScriptFallback": true
+}
