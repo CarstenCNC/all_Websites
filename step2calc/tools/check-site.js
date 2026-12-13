@@ -46,6 +46,10 @@ for (const page of pages) {
     assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}|%%[A-Z_]+%%/);
     if (!config.siteUrl || config.domainReady === false) assert.match(html, /name="robots" content="noindex, nofollow"/);
     if (route === '/' || route === '/en/') {
+      // The title and the explanatory text together form the link's accessible name.
+      const stepCards = html.match(/<a class="step-card"[^>]*>/g) ?? [];
+      assert.equal(stepCards.length, 4, route + ' workflow links');
+      for (const card of stepCards) assert.doesNotMatch(card, /aria-label(?:ledby)?=/, route);
       assert.equal(html.includes(homeScreenshot), showsHomeScreenshot(config), route);
       assert.equal(/class="container hero-layout"/.test(html), showsHomeScreenshot(config), route);
       assert.equal(html.includes('assets/visuals/mixed-holes.png'), config.showDevelopmentMedia === true, route);
