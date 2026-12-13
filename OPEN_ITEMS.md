@@ -2,7 +2,7 @@
 
 | Website | Ausstehende Freigaben bzw. Eingaben |
 | --- | --- |
-| step2part | Die bei Netlify hinterlegte Domain `step2part.de` braucht die Umschaltung der Web-DNS-Einträge. Es fehlt der Zugriff auf die DNS-Zone. Betriebskontakt ist Carsten Glaesener. |
+| step2part | Die Website ist unter [www.step2part.de](https://www.step2part.de/) veröffentlicht. Die technische Übernahme der bestehenden DNS-Zone aus dem alten KAS in den Zielvertrag ist separat offen. Betriebskontakt ist Carsten Glaesener. |
 | step2automation | Der öffentliche Auftritt verwendet E-Mail-Anfragen. Für den späteren Formularbetrieb ist eine separate Inbetriebnahme erforderlich. [Offene Betreiberangaben](step2automation/OPEN_ITEMS.md) |
 | STEP2 Calc | Softwarezugang und Veröffentlichung weiterer Produktmedien benötigen die jeweilige Produktfreigabe. |
 | STEP2 Industries | Aussagen zu Gesellschaftsstruktur, Beteiligungen und Markenrechten sowie zusätzliche Medien vor Aufnahme belegen. |
