@@ -16,8 +16,8 @@ const related: Record<PageKey, RouteKey[]> = {
   help: ['gettingStarted', 'inquiry'],
   legal: ['privacyPolicy'],
   privacyPolicy: ['privacy', 'legal'],
-  licensing: ['inquiry', 'terms'],
-  terms: ['legal', 'licensing'],
+  licensing: ['inquiry', 'terms', 'business'],
+  terms: ['legal', 'licensing', 'business'],
   notFound: ['home', 'help']
 };
 

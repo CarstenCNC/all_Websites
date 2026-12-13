@@ -4,6 +4,7 @@ const site = require("../site.config.json");
 const { renderContact } = require("./quote-page");
 const serviceQuestions = require("../data/service-questions.json");
 const group = require("../../scripts/group-ui.cjs");
+const terms = require("../../scripts/terms.cjs");
 
 const root = path.resolve(__dirname, "..");
 const enDir = path.join(root, "en");
@@ -1457,26 +1458,8 @@ const legalPages = [
   {
     file: "agb.html",
     parent: parents.legal,
-    de: {
-      title: "Vertragsinformationen",
-      meta: "Informationen der step2part GmbH zu Projektanfragen, Angeboten und den zugehörigen Vertragsunterlagen.",
-      eyebrow: "Rechtliches",
-      lead: "Hinweise zu Projektanfragen und Vertragsunterlagen für CNC-Fertigung.",
-      prose: [
-        ["Projekt anfragen", 'Über die <a href="kontakt.html">Kontaktseite</a> können Sie ein Angebot für Ihr Vorhaben anfragen. Die Website bietet keine Online-Bestellung an.'],
-        ["Bedingungen zum Angebot", 'Wenn Sie die Vertragsbedingungen zu einem konkreten Angebot einsehen oder besprechen möchten, wenden Sie sich bitte an die <a href="impressum.html">step2part GmbH</a>.']
-      ]
-    },
-    en: {
-      title: "Contract information",
-      meta: "Information from step2part GmbH on project enquiries, quotes and related contract documents.",
-      eyebrow: "Legal",
-      lead: "Information on project enquiries and contract documents for CNC machining.",
-      prose: [
-        ["Request a quote", 'Use the <a href="kontakt.html">contact page</a> to request a quote for your project. The website has no online ordering facility.'],
-        ["Terms for your quote", 'Contact <a href="impressum.html">step2part GmbH</a> if you would like to review or discuss the contract terms for a specific quote.']
-      ]
-    }
+    de: { title: terms.title("de"), meta: terms.description("de") },
+    en: { title: terms.title("en"), meta: terms.description("en") }
   }
 ];
 
@@ -1735,11 +1718,21 @@ function renderServiceQuestions(file, lang) {
   </section>`;
 }
 
+function renderTerms(page, lang) {
+  const breadcrumb = renderBreadcrumb(page, { title: terms.label(lang) }, lang);
+  const content = terms.render(lang, { pageHref: page.file, assetBase: relPrefix(lang) || "./" });
+  return `<div class="container-narrow section-sm">
+    <nav class="breadcrumb" aria-label="${lang === "en" ? "Breadcrumb" : "Brotkrumennavigation"}">${breadcrumb}</nav>
+    <h1>${esc(page[lang].title)}</h1>
+    ${content}
+  </div>`;
+}
+
 function renderPage(page, lang) {
   const data = page[lang];
   const prefix = relPrefix(lang);
   const contactBody = page.file === "kontakt.html" ? renderContact(lang) : "";
-  const body = [
+  const body = page.file === "agb.html" ? renderTerms(page, lang) : [
     renderHero(page, data, lang),
     renderProcess(data, lang),
     renderCards(data, lang),

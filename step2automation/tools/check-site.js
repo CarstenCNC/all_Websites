@@ -3,10 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { aliases, createRoutes, render } = require('./build-site');
 const config = require('../site.config.json');
+const terms = require('../../scripts/terms.cjs');
 
 const root = path.resolve(__dirname, '..');
 const { routes, byId } = createRoutes();
 const files = render(config, false);
+const termsAssets = new Set(terms.files.map(name => '/legal/terms/' + name));
 const filename = route => route.slice(1) + (route.endsWith('/') ? 'index.html' : '');
 
 function inspect() {
@@ -34,7 +36,8 @@ function inspect() {
       for (const [, target] of file.matchAll(/(?:href|src)="(\/[^"]+|#[^"]+)"/g)) {
         const [local, fragment] = target.split('#');
         const targetPage = local ? files.get(filename(local)) : file;
-        assert.ok(targetPage || (local && fs.existsSync(path.join(root, local))), `${route} → ${target}`);
+        // The isolated release test checks the actual PDF files copied during packaging.
+        assert.ok(targetPage || termsAssets.has(local) || (local && fs.existsSync(path.join(root, local))), `${route} → ${target}`);
         if (fragment && targetPage) assert.ok(targetPage.includes(`id="${fragment}"`), `${route} → ${target}`);
         checkedLinks += 1;
       }

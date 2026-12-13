@@ -1,5 +1,10 @@
 @import '@fontsource-variable/manrope/wght.css';
 
+werk-business-terms .shell { max-width: 47rem; }
+werk-business-terms .page-hero { padding-block: 1.75rem; }
+werk-business-terms .s2t a.s2t-download { background: var(--blue); border-color: var(--blue); }
+werk-business-terms .s2t a.s2t-download:hover { background: var(--navy); }
+
 :root {
   hyphens: none;
   --card-tint: #f5f8fd;

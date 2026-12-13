@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { aliasRoutes, createRoutes, headers, render } = require('./build-site');
 const config = require('../site.config.json');
+const terms = require('../../scripts/terms.cjs');
 
 async function checkDeployment(base, settings, staging) {
   const production = !staging;
@@ -80,10 +81,12 @@ async function checkDeployment(base, settings, staging) {
     });
   }
 
-  for (const [href, type] of [['/css/style.css', /^text\/css/], ['/assets/visuals/cnc-tending-640.jpg', /^image\/jpeg/], ...(settings.logoUrl ? [[settings.logoUrl, /^image\//]] : [])]) {
+  const pdfAssets = terms.files.map(name => ['/legal/terms/' + name, /^application\/pdf/]);
+  for (const [href, type] of [['/css/style.css', /^text\/css/], ['/assets/visuals/cnc-tending-640.jpg', /^image\/jpeg/], ...pdfAssets, ...(settings.logoUrl ? [[settings.logoUrl, /^image\//]] : [])]) {
     await check(href, async response => {
       assert.equal(response.status, 200);
       assert.match(response.headers.get('content-type') || '', type);
+      if (href.endsWith('.pdf')) assert.match(response.headers.get('x-robots-tag') || '', /noindex/i);
       await response.body?.cancel();
     });
   }

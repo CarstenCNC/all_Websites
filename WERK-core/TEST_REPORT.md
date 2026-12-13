@@ -1,5 +1,13 @@
 # Testbericht WERK-CORE-Website
 
+## B2B-AGB vom 13. Dezember 2026
+
+`npm test`, lokale Vorschau, Dateivorschau und beide Netlify-Builds bestanden. Die 86 Seiten und zwei Fehlerseiten verlinken im Footer die AGB in der jeweiligen Sprache. Die 84 Sitemap-URLs bleiben erhalten. Die zwei AGB-Seiten haben im Produktionspaket `noindex, follow`. Die PDF-Dateien stimmen bytegenau mit den [Quelldateien](../legal/terms/output/pdf/) überein und erhalten im Paket eine eigene `X-Robots-Tag`-Regel.
+
+Playwright mit Chrome 159.0.8154.59 prüfte beide AGB-Seiten in der HTTP-Vorschau und im lokal ausgelieferten Netlify-Produktionspaket mit und ohne JavaScript bei 320, 375, 390, 430, 768, 1024, 1440 und 1920 px. Jeweils 32 Ansichten blieben ohne horizontalen Überlauf. Geprüft wurden auch der Footer bei 404, die Tastaturbedienung des Inhaltsverzeichnisses und der mobilen Sprachwahl, der PDF-Download mit `application/pdf` sowie die relativen Pfade der Dateivorschau. axe-core meldete in jeweils vier Stichproben bei 320 und 1440 px keine Verstöße.
+
+## Frühere Projektabnahme
+
 Stand 6. Dezember 2026. Geprüft wurde der eigenständige Website-Build mit 84 Seiten in Deutsch und Englisch. Die Release- und Lighthouse-Prüfungen liefen auf einer isolierten Projektkopie mit synthetischen Testtexten im lokalen Dateisystem. Die Vorschau im Arbeitsverzeichnis behält ihre Indexierungssperre.
 
 ## Automatisierte und funktionale Prüfung

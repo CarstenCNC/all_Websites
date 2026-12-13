@@ -19,6 +19,7 @@ Die HTTP-Vorschau läuft auf [127.0.0.1:4184](http://127.0.0.1:4184/). `PORT` se
 
 - `content/pages.mjs` enthält Produktseiten, Titel, Beschreibungen, deutsch-englische Routen und freigegebene Kontaktadressen.
 - `content/articles.mjs` enthält die Fachartikel und ihre Quellen.
+- [AGB-Modul](../scripts/terms.cjs) und [gemeinsame Inhalte](../legal/terms/) liefern die B2B-AGB unter `/agb/` und `/en/terms-and-conditions/` mit Sprachwechsel und PDF-Download.
 - `scripts/render.mjs` enthält die gemeinsame Seitenstruktur und die synthetischen Demo-Abläufe.
 - `static/assets/` enthält das Stylesheet, lokale Schriftdateien und die Produktbilder.
 - `dist/` enthält ausschließlich das für die Website erzeugte Auslieferungspaket.

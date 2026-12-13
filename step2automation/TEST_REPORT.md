@@ -1,5 +1,13 @@
 # Testbericht
 
+## B2B-AGB vom 13. Dezember 2026
+
+Die Produktions- und Vorschaupakete enthalten beide Sprachfassungen sowie die zwei geprüften PDF-Dateien. Die 68 Sitemap-Einträge blieben unverändert. Der isolierte Test mit einer manipulierten PDF-Datei stoppte den Build, das vorherige Paket blieb erhalten.
+
+Der lokale HTTP-Test bestand 99 Prüfungen. Chrome 159 lud alle 80 Inhaltsseiten bei 1440 und 320 Pixeln. Sieben axe-Prüfungen einschließlich beider AGB-Seiten meldeten keine Verstöße. Die neue Route ist über die Fußzeile jeder Inhalts- und Fehlerseite erreichbar.
+
+Die AGB wurden auf Deutsch und Englisch bei 320, 375, 390, 430, 768, 1024, 1440 und 1920 Pixeln in Chrome und WebKit ohne JavaScript geprüft. Sprachwechsel und Inhaltsverzeichnis funktionierten per Tastatur. Die Druckansicht behielt Überschrift und Klauseln bei. Downloads in Chrome mit und ohne JavaScript entsprachen in beiden Paketen bytegenau der jeweiligen PDF-Quelle.
+
 ## Gruppenintegration vom 13. Dezember 2026
 
 Im lokalen Staging bestanden 95 HTTP-Prüfungen. Chrome 159 lud alle 78 Inhaltsseiten jeweils in Desktop- und Mobilansicht und folgte den sieben Weiterleitungen. Die fünf axe-Prüfungen meldeten keine Verstöße. Kontakt und Projektanfrage verwenden in beiden Sprachen den freigegebenen E-Mail-Kontakt. Der Upload bleibt deaktiviert. Der Test hat keine Nachricht versendet.

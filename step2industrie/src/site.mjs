@@ -1,3 +1,4 @@
+import terms from '../../scripts/terms.cjs';
 import { pages } from './pages.mjs';
 import { companies } from './companies.mjs';
 
@@ -20,7 +21,14 @@ const companyPages = Object.fromEntries(companies.map(company => [
   }]))
 ]));
 
-export const routes = { ...pages, ...companyPages };
+const termsPage = Object.fromEntries(languages.map(lang => [lang, {
+  slug: lang === 'de' ? 'agb' : 'terms-and-conditions',
+  title: terms.title(lang),
+  heading: terms.title(lang),
+  description: terms.description(lang)
+}]));
+
+export const routes = { ...pages, ...companyPages, agb: termsPage };
 
 export function route(key, lang) {
   const { slug } = routes[key][lang];

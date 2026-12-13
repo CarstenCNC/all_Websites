@@ -10,6 +10,7 @@ Zweisprachige Website der step2part GmbH zu Eloxal und Harteloxal. Die Verfahren
 | Bauteilanfrage | `/anfrage/` | `/en/enquiry/` |
 | Impressum | `/impressum/` | `/en/legal-notice/` |
 | Datenschutz | `/datenschutzerklaerung/` | `/en/privacy/` |
+| AGB für Geschäftskunden | `/agb/` | `/en/terms-and-conditions/` |
 
 Der bisherige Pfad `/datenschutz/` leitet weiterhin dauerhaft auf `/datenschutzerklaerung/` weiter. Unbekannte Pfade erhalten eine deutschsprachige 404-Seite. Pfade unter `/en/` erhalten die englische 404-Seite.
 
@@ -23,13 +24,17 @@ Node.js 24.22.1 verwenden und die Befehle im Repository-Root ausführen.
 | Vorschau | `npm run preview:step2elox` | `step2elox/dist-preview` |
 | Website-Tests | `npm --prefix step2elox test` | Temporäre Prüfausgaben |
 
-Die Hauptdomain [www.step2elox.de](https://www.step2elox.de/) und die [englische Startseite](https://www.step2elox.de/en/) antworten am öffentlichen Netlify-Ziel mit HTTP 200. Der Produktionsbuild generiert aus der [Gruppenregistrierung](../STEP2_GROUP_REGISTRY.json) für alle zwölf Inhaltsseiten Canonical, Sprachalternativen und Open-Graph-Daten. Vorschauen und Fehlerseiten erhalten keine kanonischen Verweise. Schema.org-Microdata verbinden Website, Leistungsseiten und Betreiberangaben im statischen HTML.
+Die Hauptdomain [www.step2elox.de](https://www.step2elox.de/) und die [englische Startseite](https://www.step2elox.de/en/) antworten am öffentlichen Netlify-Ziel mit HTTP 200. Der Produktionsbuild generiert aus der [Gruppenregistrierung](../STEP2_GROUP_REGISTRY.json) für alle 14 Inhaltsseiten Canonical, Sprachalternativen und Open-Graph-Daten. Vorschauen und Fehlerseiten erhalten keine kanonischen Verweise. Schema.org-Microdata verbinden Website, Leistungsseiten und Betreiberangaben im statischen HTML.
 
 Das Netlify-Projekt verwendet das Monorepo, den Production Branch `main`, ein leeres Base Directory und `step2elox` als Package Directory. Die [Netlify-Konfiguration](netlify.toml) enthält die Build- und Weiterleitungsregeln. Der Build braucht keine zusätzlichen Umgebungsvariablen.
 
 Die Indexierung wird separat freigegeben. Die Pakete liefern `noindex` als Header und HTML-Angabe, eine Crawlersperre in `robots.txt` und keine Sitemap. Die Domain-, HTTPS- und Mailzuordnung folgt dem [DNS-Plan](../DNS_SETUP_ALL_INKL.md).
 
-## Prüfung am 13. Dezember 2026
+Das [zentrale AGB-Modul](../scripts/terms.cjs) stellt beide Sprachfassungen und lokale PDF-Downloads unter `/legal/terms/` bereit. Die Indexierungssperre `noindex, nofollow` gilt weiterhin für das gesamte Elox-Paket.
+
+Die Prüfung vom 13. Dezember 2026 umfasste beide Sprachfassungen, die Links in allen 16 Fußzeilen einschließlich der Fehlerseiten, die Druckansicht und die Tastaturbedienung ohne JavaScript in Chrome und WebKit bei acht Breiten von 320 bis 1920 Pixeln. Die lokal heruntergeladenen PDFs aus Vorschau und Produktionspaket entsprachen bei aktiviertem und deaktiviertem JavaScript bytegenau der Quelle. Bei einer beschädigten PDF im isolierten Test brach der Build ab und beide letzten Pakete blieben unverändert.
+
+## Prüfung am 13. Dezember 2026 vor der AGB-Erweiterung
 
 Die zwölf Inhaltsseiten antworteten am Netlify-Ziel über HTTPS mit HTTP 200. Der alte Datenschutzpfad leitete mit 301 weiter. Die DNS-Antworten wichen um 20:27 UTC noch ab. Cloudflare lieferte das Netlify-Ziel, Google einen älteren A-Eintrag. Vor einer Umschaltung die öffentliche Auflösung erneut prüfen.
 

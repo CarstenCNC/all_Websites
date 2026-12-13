@@ -7,6 +7,7 @@ const host = '127.0.0.1';
 const port = Number(process.env.PORT ?? 4184);
 const root = resolve(fileURLToPath(new URL('../dist/', import.meta.url)));
 const types = {
+  '.pdf': 'application/pdf',
   '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
 };

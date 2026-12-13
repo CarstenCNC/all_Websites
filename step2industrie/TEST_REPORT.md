@@ -1,5 +1,13 @@
 # Testbericht
 
+## B2B-AGB vom 13. Dezember 2026
+
+Alle vier Node-Tests, lokale Vorschau, Dateivorschau, Produktionsprüfung sowie beide Netlify-Builds bestanden. Die 64 Seiten und zwei Fehlerseiten verlinken im Footer die jeweilige Sprache. Die 62 Sitemap-URLs bleiben erhalten. Die zwei AGB-Seiten haben im Produktionspaket `noindex, follow`. Die zwei PDF-Kopien stimmen bytegenau mit den [Quelldateien](../legal/terms/output/pdf/) überein. Das Paket enthält für sie eine eigene `X-Robots-Tag`-Regel.
+
+Playwright mit Chrome 159.0.8154.59 prüfte beide AGB-Seiten in der HTTP-Vorschau und im lokal ausgelieferten Netlify-Produktionspaket mit und ohne JavaScript bei 320, 375, 390, 430, 768, 1024, 1440 und 1920 px. Jeweils 32 Ansichten blieben ohne horizontalen Überlauf. Geprüft wurden auch die Tastaturbedienung der 404-Footer und des Inhaltsverzeichnisses, der Sprachwechsel, der PDF-Download mit `application/pdf` und die relativen Pfade der Dateivorschau. axe-core meldete in jeweils vier Stichproben bei 320 und 1440 px keine Verstöße. Die folgenden Lighthouse-Werte gelten für die vorherige Prüfung der Startseiten.
+
+## Gruppenintegration vor der AGB-Erweiterung
+
 Stand 13. Dezember 2026. Node.js 24.22.1, Chrome 159.0.8154.59 und Lighthouse 13.7.0. Der Browser prüfte das mit `npm.cmd run package:netlify` erzeugte Produktionspaket lokal unter `http://127.0.0.1:8474` mit den vorgesehenen Sicherheitsheadern und Gzip für Textdateien. Der jeweilige öffentliche Stand ist im [Integrationsbericht](../STEP2_GROUP_INTEGRATION_REPORT.md) dokumentiert.
 
 ## Build und Funktion

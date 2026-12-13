@@ -1,4 +1,5 @@
 const { switcher, section, footer, publisher } = require('../../scripts/group-ui.cjs');
+const terms = require('../../scripts/terms.cjs');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -19,6 +20,13 @@ function sections(items) {
     ${bullets?.length ? '<ul>' + bullets.map(item => `<li>${escape(item)}</li>`).join('') + '</ul>' : ''}
     ${links?.length ? '<ul class="source-links">' + links.map(({ label, url }) => `<li><a href="${escape(url)}">${escape(label)}</a></li>`).join('') + '</ul>' : ''}
   </section>`).join('\n');
+}
+
+function legalLinks(lang, links, byId, activePage) {
+  return ['imprint', 'privacy', 'terms'].map(id => {
+    const title = id === 'terms' ? terms.label(lang) : byId.get(id)[lang].title;
+    return `<a href="${links.get(id)}"${activePage === id ? ' aria-current="page"' : ''}>${escape(title)}</a>`;
+  }).join('');
 }
 
 function layout(ctx, body) {
@@ -93,7 +101,7 @@ function layout(ctx, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
+  ${noindex ? `<meta name="robots" content="noindex, ${full && page.follow ? 'follow' : 'nofollow'}">` : ''}
   <meta name="theme-color" content="#f3f4f4">
   <meta property="og:type" content="${webpage['@type'] === 'Article' ? 'article' : 'website'}">
   <meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_GB'}">
@@ -134,7 +142,7 @@ function layout(ctx, body) {
       <div><a class="wordmark" href="${route('home')}">${brandMark}</a><p>${lang === 'de' ? 'Industrielle Automatisierung und Robotik' : 'Industrial automation and robotics'}</p>
         <address>${escape(config.legalEntity)}${config.address ? `<br>${escape(config.address)}` : ''}
           ${config.contactConfirmed && config.contactEmail ? `<br><a href="mailto:${escape(config.contactEmail)}">${escape(config.contactEmail)}</a>` : ''}</address></div>
-      <nav aria-label="${ui.footer}">${['contact', 'projects', 'references', 'imprint', 'privacy'].filter(id => showInNavigation(ctx, id)).map(id => `<a href="${route(id)}">${escape(ctx.byId.get(id)[lang].title)}</a>`).join('')}</nav>
+      <nav aria-label="${ui.footer}">${['contact', 'projects', 'references'].filter(id => showInNavigation(ctx, id)).map(id => `<a href="${route(id)}">${escape(ctx.byId.get(id)[lang].title)}</a>`).join('')}${legalLinks(lang, routes[lang], ctx.byId, page.id)}</nav>
       ${footer('step2automation', lang)}
     </div>
   </footer>
@@ -143,4 +151,4 @@ function layout(ctx, body) {
 `;
 }
 
-module.exports = { escape, layout, previewIcon, roboticsView, sections, showInNavigation, text };
+module.exports = { escape, layout, legalLinks, previewIcon, roboticsView, sections, showInNavigation, text };

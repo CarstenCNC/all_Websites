@@ -1,4 +1,5 @@
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { productSchema } from '../../scripts/product-schema.cjs';
 import { keepWords } from '../../scripts/keep-words.cjs';
 import { pages, publicPages } from './content.mjs';
@@ -12,7 +13,7 @@ const mainNav = ['', 'platform', 'models', 'training', 'knowledge', 'deployment'
 const footerGroups = [
   ['platform', 'models', 'training', 'knowledge', 'deployment'],
   ['use-cases', 'docs', 'hardware', 'download'],
-  ['contact', 'security', 'licenses', 'imprint', 'privacy'],
+  ['contact', 'security', 'licenses', 'imprint', 'privacy', 'agb'],
 ];
 const moduleIcons = ['layers', 'layers', 'grid', 'database', 'book', 'activity', 'activity', 'code', 'box', 'grid', 'chip', 'code'];
 
@@ -97,10 +98,12 @@ function renderSection(lang, slug, section, contactAvailable) {
 
 function article(lang, slug, { label: pageLabel, title, lead, sections }, contactAvailable) {
   const d = (de, en) => t(lang, de, en);
-  return `<div class="page-hero"><div class="frame page-hero-inner">
+  const hero = `<div class="page-hero"><div class="frame page-hero-inner">
       <nav class="breadcrumbs" aria-label="${d('Brotkrumennavigation', 'Breadcrumb')}"><a href="${href(lang)}">${d('Startseite', 'Home')}</a><span aria-hidden="true">/</span><span aria-current="page">${e(pageLabel)}</span></nav>
-      <h1>${e(title)}</h1><p>${e(lead)}</p>
-    </div></div>
+      <h1>${e(title)}</h1>${slug === 'agb' ? '' : `<p>${e(lead)}</p>`}
+    </div></div>`;
+  if (slug === 'agb') return hero + `<div class="frame">${terms.render(lang)}</div>`;
+  return `${hero}
     <div class="frame article-layout">
       <aside class="page-sidebar">
         <nav aria-label="${d('Auf dieser Seite', 'On this page')}"><h2>${d('Auf dieser Seite', 'On this page')}</h2><ul>${sections.map(({ id, title: sectionTitle }) => `<li><a href="#${e(id)}">${e(sectionTitle)}</a></li>`).join('')}</ul></nav>
@@ -132,7 +135,7 @@ export function renderPage(lang, slug, { siteOrigin, indexable = false, contactA
   <title>${e(title)}</title>
   <meta name="description" content="${e(metadata.lead)}">
   <meta name="theme-color" content="#172334">
-  ${!indexable || missing ? '<meta name="robots" content="noindex, nofollow">' : ''}
+  ${!indexable || missing ? '<meta name="robots" content="noindex, nofollow">' : slug === 'agb' ? '<meta name="robots" content="noindex, follow">' : ''}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${platformName}">
   <meta property="og:locale" content="${lang === 'de' ? 'de_DE' : 'en_US'}">

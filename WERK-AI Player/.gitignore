@@ -4,6 +4,8 @@ dist/
 .angular/
 src/app/group-panel.generated.html
 src/app/group-links.generated.json
+src/app/terms.generated.html
+public/legal/terms/
 playwright-report/
 test-results/
 .env

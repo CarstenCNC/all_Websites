@@ -1,5 +1,7 @@
 # WERK-AI Studio
 
+Die [B2B-AGB](../STEP2_AGB.md) unter `/agb/` und `/en/terms-and-conditions/` sind über Footer und Lizenzseite erreichbar. Sie ersetzen keine Produktlizenz. Die Druckfassungen kommen beim Build aus der gemeinsamen Quelle und liegen im eigenen Webroot.
+
 **Industrial Intelligence & LLM Development Platform**
 
 Deine Daten. Dein Wissen. Deine KI.

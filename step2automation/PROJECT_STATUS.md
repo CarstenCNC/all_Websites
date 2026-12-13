@@ -4,7 +4,7 @@
 
 | Ergebnis | Status |
 | --- | --- |
-| Deutsch und Englisch | 39 Inhalte je Sprache und sieben Alias-Routen |
+| Deutsch und Englisch | 40 Inhalte je Sprache einschließlich B2B-AGB und sieben Alias-Routen |
 | Automatisierung und Engineering | Leistungsbereich und technische Kriterien aus vorhandener Dokumentation entwickelt |
 | Projekte | Drei typische Anwendungen als technische Beispiele |
 | RoboMan / A.R.M. | Interne Evidenz gesichtet. Freigabe und Originalmedien offen |

@@ -25,6 +25,7 @@ Für die optionalen Browserprüfungen stehen `test:browser`, `test:contact` und 
 | Zweisprachige Themenübersichten und technische Fragen | `data/platform.json`, `data/service-questions.json` |
 | Fachartikel | `data/knowledge.json`, mit lokalem Editor unter `tools/knowledge-editor.html` |
 | Bestandsseiten und Navigation | `tools/generate-pages.js`, `js/layout.js` |
+| B2B-AGB unter `/agb.html` und `/en/agb.html` | `../scripts/terms.cjs` und `../legal/terms/`. Der Build kopiert die PDFs in den lokalen Webroot. |
 | Permanente Weiterleitungen | `data/redirects.json` |
 
 Die Kontaktseite bietet standardmäßig einen E-Mail-Entwurf. Der separat betreibbare Anfrage- und Uploaddienst steht unter `services/inquiry/`. [Dienst und Aktivierung](services/inquiry/README.md)

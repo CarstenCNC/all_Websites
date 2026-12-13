@@ -15,6 +15,7 @@ const routePairs = [
   ['/de/datenschutzerklaerung', '/en/privacy-policy'],
   ['/de/lizenzen', '/en/licensing'],
   ['/de/nutzungsbedingungen', '/en/terms'],
+  ['/de/agb', '/en/terms-and-conditions'],
 ] as const;
 
 const routes = routePairs.flat();
@@ -199,6 +200,8 @@ test('health, discovery files, and localized error pages return appropriate resp
       expect(sitemapPaths).toContain(route);
     }
     expect(sitemapPaths.some((path) => path.endsWith('/404'))).toBe(false);
+    expect(sitemapPaths).not.toContain('/de/agb');
+    expect(sitemapPaths).not.toContain('/en/terms-and-conditions');
     expect(robotsText).toMatch(/Sitemap:\s+https?:\/\/[^\s]+\/sitemap\.xml/i);
   }
 

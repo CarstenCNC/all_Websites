@@ -63,6 +63,12 @@ test('Netlify ignore decisions against real Git history (local simulation)', asy
     expectBuilds(before, commit('packages/ui/button.js'), ['step2part', 'werk-core']);
     const sharedFileBase = git('rev-parse', 'HEAD');
     expectBuilds(sharedFileBase, commit('scripts/keep-words.cjs'), inputs.sharedInputs['scripts/keep-words.cjs']);
+    const termsBase = git('rev-parse', 'HEAD');
+    expectBuilds(termsBase, commit('legal/terms/terms.json'), all);
+    const pdfBase = git('rev-parse', 'HEAD');
+    expectBuilds(pdfBase, commit('legal/terms/output/pdf/edition.pdf'), all);
+    const rendererBase = git('rev-parse', 'HEAD');
+    expectBuilds(rendererBase, commit('scripts/terms.cjs'), all);
   });
   await t.test('E: central scripts and root lockfile rebuild all, local lockfile rebuilds one', () => {
     const before = git('rev-parse', 'HEAD');

@@ -4,6 +4,7 @@ const path = require("node:path");
 const site = require("../site.config.json");
 const { keepWords } = require("../../scripts/keep-words.cjs");
 const group = require("../../scripts/group-ui.cjs");
+const terms = require("../../scripts/terms.cjs");
 const { platformPages } = require("./generate-platform");
 const legacyPages = require("../data/legacy-pages.json");
 
@@ -124,13 +125,13 @@ function finalize(html, relative) {
   html = html.replace(/\s*<\/head>/, "\n  " + metadata.join("\n  ") + "\n</head>");
   html = html.replace(/<noscript data-navigation>[\s\S]*?<\/noscript>/g, "");
   const language = en ? "../" + deRoute.slice(1) : "en/" + deRoute.slice(1);
+  const lang = en ? "en" : "de";
   const labels = en
-    ? ["Home", "Services", "Technologies", "Industries", "Machine park", "Guidance", "Contact", "Legal notice", "Privacy", "Deutsch"]
-    : ["Start", "Leistungen", "Technologien", "Branchen", "Maschinenpark", "Wissen", "Kontakt", "Impressum", "Datenschutz", "English"];
-  const links = ["./", "leistungen/", "technologien/", "branchen/", "maschinenpark/", "wissen/", "kontakt.html", "impressum.html", "datenschutz.html", language || "./"];
+    ? ["Home", "Services", "Technologies", "Industries", "Machine park", "Guidance", "Contact", "Legal notice", "Privacy", terms.label(lang), "Deutsch"]
+    : ["Start", "Leistungen", "Technologien", "Branchen", "Maschinenpark", "Wissen", "Kontakt", "Impressum", "Datenschutz", terms.label(lang), "English"];
+  const links = ["./", "leistungen/", "technologien/", "branchen/", "maschinenpark/", "wissen/", "kontakt.html", "impressum.html", "datenschutz.html", "agb.html", language || "./"];
   const nav = links.map((href, index) => `<a href="${href}">${labels[index]}</a>`).join(" · ");
   const fallback = `<noscript data-navigation><nav aria-label="${en ? "Main navigation" : "Hauptnavigation"}" class="container">${nav}</nav></noscript>`;
-  const lang = en ? "en" : "de";
   const switcher = group.switcher("step2part", lang);
   const assetPrefix = en ? "../" : "";
   const homeLink = `<a class="logo logo--header" href="./" aria-label="${en ? "step2part – Home" : "step2part – Startseite"}"><img src="${assetPrefix}assets/brand/step2part-logo.png" alt="" width="410" height="123"></a>`;
@@ -140,7 +141,7 @@ function finalize(html, relative) {
   html = html.replace("</head>", '  <link rel="stylesheet" data-group-css href="' + (en ? "../" : "") + 'css/group.css">\n</head>');
   const phone = site.contactPhone ? `<br><a href="tel:${site.contactPhone.replace(/[^+0-9]/g, "")}">${escape(site.contactPhone)}</a>` : "";
   const address = `<address class="company-address" data-company-address>${escape(site.companyName)}<br>${escape(site.street)}<br>${escape(site.postalCode)} ${escape(site.city)}${phone}</address>`;
-  const localLinks = `<nav aria-label="${en ? "Company information" : "Firmeninformationen"}"><a href="kontakt.html">${labels[6]}</a> · <a href="impressum.html">${labels[7]}</a> · <a href="datenschutz.html">${labels[8]}</a></nav>`;
+  const localLinks = `<nav aria-label="${en ? "Company information" : "Firmeninformationen"}"><a href="kontakt.html">${labels[6]}</a> · <a href="impressum.html">${labels[7]}</a> · <a href="datenschutz.html">${labels[8]}</a> · <a href="agb.html">${labels[9]}</a></nav>`;
   html = html.replace(/<footer id="site-footer"[^>]*>[\s\S]*?<\/footer>/,
     '<footer id="site-footer"><div data-local-footer><div class="container">' + address + localLinks + '</div></div>' + group.footer("step2part", lang) + '</footer>');
   // Preserve the published contact mailbox consistently across the static site.
@@ -150,6 +151,7 @@ function finalize(html, relative) {
 
 function run() {
   fs.writeFileSync(path.join(root, "css/group.css"), group.css);
+  terms.writeAssets(root);
   // Error documents are served at arbitrary missing URLs and need absolute links.
   for (const lang of ["de", "en"]) {
     const file = path.join(root, lang === "en" ? "en/404.html" : "404.html");
@@ -157,7 +159,7 @@ function run() {
     const en = lang === "en";
     const base = en ? "/en/" : "/";
     const header = `<header class="group-header-row" data-error-header>${group.switcher("step2part", lang)}</header>`;
-    const legal = `<div class="container" data-local-footer><a href="${base}impressum.html">${en ? "Legal notice" : "Impressum"}</a> · <a href="${base}datenschutz.html">${en ? "Privacy" : "Datenschutz"}</a></div>`;
+    const legal = `<div class="container" data-local-footer><a href="${base}impressum.html">${en ? "Legal notice" : "Impressum"}</a> · <a href="${base}datenschutz.html">${en ? "Privacy" : "Datenschutz"}</a> · <a href="${base}agb.html">${terms.label(lang)}</a></div>`;
     const footer = `<footer id="site-footer" data-error-footer>${legal}${group.footer("step2part", lang)}</footer>`;
     const page = fs.readFileSync(file, "utf8")
       .replace(/\s*<link rel="stylesheet" data-group-css[^>]*>/g, "")

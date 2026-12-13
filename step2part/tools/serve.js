@@ -7,6 +7,7 @@ const { allRedirects, isPublic } = require("./routes");
 const root = path.resolve(__dirname, "..");
 const port = process.argv[2] === undefined ? 4173 : Number(process.argv[2]);
 const mime = {
+  ".pdf": "application/pdf",
   ".html": "text/html; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
@@ -19,6 +20,7 @@ const mime = {
   ".avif": "image/avif",
   ".woff2": "font/woff2"
 };
+require("../../scripts/terms.cjs").writeAssets(root);
 
 const server = http.createServer((request, response) => {
   let pathname;
@@ -63,6 +65,7 @@ const server = http.createServer((request, response) => {
       }
       const type = mime[path.extname(file)] || "application/octet-stream";
       const headers = { "Content-Type": type, "Vary": "Accept-Encoding" };
+      if (type === "application/pdf") headers["X-Robots-Tag"] = "noindex";
       if (/\bgzip\b/.test(request.headers["accept-encoding"] || "") && /^(text\/|application\/(javascript|json))/.test(type)) {
         headers["Content-Encoding"] = "gzip";
         body = zlib.gzipSync(body);

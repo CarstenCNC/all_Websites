@@ -30,7 +30,8 @@ function prepare(candidate) {
     .map(([, name, value]) => `  ${name}: ${value}\n`);
   if (!headers.some(header => header.startsWith("  Content-Security-Policy:")) ||
       !headers.some(header => header.startsWith("  Cache-Control:"))) throw new Error("Incomplete deployment header policy.");
-  fs.writeFileSync(path.join(candidate, "_headers"), generated + "/*\n" + headers.join(""));
+  fs.writeFileSync(path.join(candidate, "_headers"), generated + "/*\n" + headers.join("") +
+    "\n/legal/terms/*\n  X-Robots-Tag: noindex\n");
   const hostRules = [
     `http://step2part-web.netlify.app/* ${siteUrl}/:splat 301!`,
     `https://step2part-web.netlify.app/* ${siteUrl}/:splat 301!`

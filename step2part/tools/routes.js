@@ -3,6 +3,7 @@ const path = require("node:path");
 const redirects = require("../data/redirects.json");
 const { platformPages } = require("./generate-platform");
 const legacyPages = require("../data/legacy-pages.json");
+const terms = require("../../scripts/terms.cjs");
 
 const bilingual = Object.entries(redirects).filter(([from]) => !from.endsWith(".xml") && from !== "/datenschutzerklaerung/");
 const allRedirects = {
@@ -19,6 +20,7 @@ const publicPages = [
 const publicFiles = new Set([
   ...publicPages,
   ...publicPages.map(file => "en/" + file),
+  ...terms.files.map(file => "legal/terms/" + file),
   "favicon.ico", "robots.txt", "sitemap.xml"
 ]);
 const publicDirectories = new Set(["assets", "css", "js"]);

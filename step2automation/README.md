@@ -14,6 +14,7 @@ Die lokale Staging-Vorschau läuft auf http://127.0.0.1:4176/. Der Server baut d
 - `data/pages.js` enthält die zweisprachigen Leistungs- und Fachinhalte.
 - `templates/` enthält Seitentypen, Layout, Startseite und Projektanfrage.
 - `site.config.json` enthält Betreiberangaben, Kontaktdaten und Freigaben.
+- Das [zentrale AGB-Modul](../scripts/terms.cjs) liefert die Seiten `/agb/` und `/en/terms-and-conditions/` sowie beide PDF-Downloads unter `/legal/terms/`. Die Seiten bleiben aus der Sitemap ausgeschlossen. Footer und Sprachwechsel funktionieren auch ohne JavaScript.
 - `npm run build` und `npm run package:staging` schreiben das gesperrte Paket nach `dist-staging/`.
 - `npm run validate:production` prüft die verbindlichen Freigaben und rendert zur Kontrolle im Speicher.
 - `npm run package:production` schreibt bei gültigen Freigaben das Paket nach `dist/`.

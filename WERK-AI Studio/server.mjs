@@ -238,6 +238,7 @@ async function sendFile(request, response, entry, status, english) {
     'Content-Length': entry.info.size,
     'Cache-Control': status === 404 || extension === '.html' ? 'no-cache' : 'public, max-age=3600',
     ...(extension === '.html' && { 'Content-Language': english ? 'en' : 'de' }),
+    ...(extension === '.pdf' && /step2part-agb-b2b-/.test(entry.path) && { 'X-Robots-Tag': 'noindex' }),
     ...(extension === '.exe' && { 'Content-Disposition': 'attachment' }),
   });
   if (request.method === 'HEAD') return response.end();

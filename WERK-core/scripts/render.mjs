@@ -1,4 +1,5 @@
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { relative } from 'node:path/posix';
 import { keepWords } from '../../scripts/keep-words.cjs';
 import { contacts } from '../content/pages.mjs';
@@ -8,6 +9,7 @@ export const escape = (value) => String(value).replace(/[&<>"']/g, (character) =
 })[character]);
 
 const labels = {
+  terms: [terms.label('de'), terms.label('en')],
   platform: ['Plattform', 'Platform'], departments: ['Abteilungen', 'Departments'], solutions: ['Lösungen', 'Solutions'],
   technology: ['Technologie', 'Technology'], insights: ['Wissen', 'Insights'], demo: ['Demo anfragen', 'Request a demo'],
   login: ['Anmelden', 'Sign in'], contact: ['Kontakt', 'Contact'], company: ['Unternehmen', 'Company'],
@@ -117,7 +119,7 @@ export function createRenderer(pages, options) {
     const navigation = () => `<header class="top" id="top"><div class="container s2g-bar">${group.switcher('werk-core', language)}</div><div class="container header-inner"><a class="brand" href="${href('home')}"><span class="brand-mark">${logoMark}</span> WERK-CORE</a><nav class="desktop-nav" aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}</nav><div class="desktop-actions">${actions()}</div><details class="mobile-nav" name="s2g-header"><summary>${t('Menü', 'Menu')}</summary><nav aria-label="${t('Hauptnavigation', 'Main navigation')}">${topLinks.map((id) => link(id)).join('')}${actions()}</nav></details></div></header>`;
     const footer = () => `<footer class="footer"><div class="container footer-inner"><div><a class="brand" href="${href('home')}"><span class="brand-mark">${logoMark}</span> WERK-CORE</a><p>${t('Die digitale Zukunftsfabrik', 'The digital future factory')}</p>
         <p>${group.overviewLink(language)}</p>
-        ${mail(contacts.inquiries, contacts.inquiries)}</div><nav aria-label="${t('Weitere Seiten', 'More pages')}"><div>${['features', 'integrations', 'security', 'roadmap', 'faq', 'changelog'].map((id) => link(id)).join('')}</div><div>${['demo', 'contact', 'company', 'imprint', 'privacy', 'login'].map((id) => link(id)).join('')}</div></nav></div><div class="container s2g-bottom">${group.footer('werk-core', language)}</div></footer>`;
+        ${mail(contacts.inquiries, contacts.inquiries)}</div><nav aria-label="${t('Weitere Seiten', 'More pages')}"><div>${['features', 'integrations', 'security', 'roadmap', 'faq', 'changelog'].map((id) => link(id)).join('')}</div><div>${['demo', 'contact', 'company', 'imprint', 'privacy', 'terms', 'login'].map((id) => link(id)).join('')}</div></nav></div><div class="container s2g-bottom">${group.footer('werk-core', language)}</div></footer>`;
 
     const closing = () => `<section class="closing" id="kontakt"><div class="container closing-inner"><div><h2>${t('Welchen Prozess möchten Sie verbessern?', 'Which process would you like to improve?')}</h2><p>${t('Bringen Sie einen konkreten Vorgang in die Demo mit. Wir zeigen Ihnen, welche Schritte sich in WERK-CORE abbilden lassen.', 'Bring a real workflow to the demo. We’ll show which steps can be represented in WERK-CORE.')}</p></div>${page.id === 'demo' ? demoButton() : button('demo')}</div></section>`;
 
@@ -134,6 +136,7 @@ export function createRenderer(pages, options) {
     for (let current = index.get(page.parent); current; current = index.get(current.parent)) ancestors.unshift(current);
     const breadcrumbs = () => `<nav class="breadcrumbs" aria-label="${t('Brotkrumennavigation', 'Breadcrumbs')}"><ol>${ancestors.map((item) => `<li>${link(item.id)}</li>`).join('')}<li aria-current="page">${escape(label(page.id))}</li></ol></nav>`;
     const special = {
+      terms: () => `<div class="container">${terms.render(language, { assetBase: filePreview ? localPath('/') + '/' : '/' })}</div>`,
       integrations: () => {
         const calc = group.website('step2calc', language);
         return calc ? `<div class="container slim article"><a href="${escape(calc)}">${t('CNC-Kalkulation mit step2calc', 'CNC cost estimation with step2calc')}</a></div>` : '';
@@ -147,9 +150,13 @@ export function createRenderer(pages, options) {
       features: () => `<section class="container slim article"><h2>${t('Stand der Funktionen', 'Feature status')}</h2><dl class="status-list"><dt>${t('Produktiv im Betreiberbetrieb', 'Live in internal operation')}</dt><dd>${t('Arbeitsplatz, Aufgaben, Chat, ausgewählte Abteilungsabläufe und kontrollierte E-Mail-Workflows.', 'Workspace, tasks, chat, selected departmental processes and controlled email workflows.')}</dd><dt>${t('In Entwicklung oder Erprobung', 'In development or testing')}</dt><dd>${t('Weitere Fachabläufe und ausgewählte Connectoren, abhängig vom Entwicklungsstand und der jeweiligen Abnahme.', 'Additional specialised workflows and selected connectors, subject to development and deployment testing.')}</dd><dt>${t('Allgemeine Kundenfreigabe offen', 'General customer release pending')}</dt><dd>${t('Öffentliche Registrierung, Kauf, Preise und Lizenzpakete werden nach Freigabe kommuniziert.', 'Public registration, purchasing, pricing and licensing packages will be communicated after approval.')}</dd></dl></section>`,
     };
 
-    const legal = options.legal?.[page.id]?.[language];
+    const isTerms = page.id === 'terms';
+    const legal = ['imprint', 'privacy'].includes(page.id) ? options.legal?.[page.id]?.[language] : undefined;
     const sections = legal ?? info.sections;
-    const article = () => `<div class="page-head"><div class="container">${breadcrumbs()}<h1>${escape(info.title)}</h1><p class="lead">${escape(info.description)}</p>${page.id === 'demo' ? `<div class="buttons demo-actions">${demoButton()}<a class="button button-secondary" href="#simulation">${t('Simulation ansehen', 'View simulation')}</a></div>` : ''}</div></div>
+    const article = () => `<div class="page-head${isTerms ? ' terms-intro' : ''}"><div class="container">${breadcrumbs()}
+      <h1>${escape(info.title)}</h1>
+      ${isTerms ? '' : `<p class="lead">${escape(info.description)}</p>`}
+      ${page.id === 'demo' ? `<div class="buttons demo-actions">${demoButton()}<a class="button button-secondary" href="#simulation">${t('Simulation ansehen', 'View simulation')}</a></div>` : ''}</div></div>
       ${sections?.length ? `<div class="container slim article">${textSections(sections)}</div>` : ''}
       ${['imprint', 'privacy'].includes(page.id) && !legal ? `<div class="container slim article"><p>${t('Interne Vorschau. Die freigegebenen Angaben werden vor Veröffentlichung ergänzt.', 'Internal preview. Approved information will be added before publication.')}</p>${mail(contacts.privacy, contacts.privacy)}</div>` : ''}
       ${info.sources?.length ? `<section class="container slim article sources"><h2>${t('Quellen', 'Sources')}</h2><ul>${info.sources.map(({ label: name, url }) => `<li><a href="${escape(url)}">${escape(name)}</a></li>`).join('')}</ul></section>` : ''}
@@ -158,7 +165,7 @@ export function createRenderer(pages, options) {
 
     const canonical = options.siteUrl + path(page, language);
     const indexable = options.indexable && page.id !== 'missing';
-    const robots = indexable ? 'index, follow' : 'noindex, nofollow';
+    const robots = !indexable ? 'noindex, nofollow' : isTerms ? 'noindex, follow' : 'index, follow';
     const title = page.id === 'home' ? info.title : `${info.title} | WERK-CORE`;
     const illustration = page.id === 'home' ? factoryImage : ['leitstand-cnc.webp', cncAlt, 733, 1100];
     const [imageFile, imageAlt, imageWidth, imageHeight] = options.showScreenshots

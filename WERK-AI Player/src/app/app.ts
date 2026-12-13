@@ -13,6 +13,7 @@ function languageRoutes(language: (typeof languages)[number]): Route[] {
       path: slug, pathMatch: 'full', data: { language, key },
       loadComponent: key === 'home' ? () => import('./home').then(module => module.Home)
         : key === 'inquiry' ? () => import('./inquiry').then(module => module.Inquiry)
+        : key === 'business' ? () => import('./terms').then(module => module.BusinessTerms)
         : () => import('./interior').then(module => module.Interior)
     })),
     {

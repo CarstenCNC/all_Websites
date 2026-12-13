@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameS
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { keepWords } from '../../scripts/keep-words.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -24,6 +25,7 @@ const routePairs = {
   inquiry: ['/anfrage/', '/en/enquiry/'],
   imprint: ['/impressum/', '/en/legal-notice/'],
   privacy: ['/datenschutzerklaerung/', '/en/privacy/'],
+  terms: ['/agb/', '/en/terms-and-conditions/'],
   error: ['/404.html', '/en/404.html']
 };
 const routes = Object.fromEntries(['de', 'en'].map((lang, i) =>
@@ -145,12 +147,15 @@ function render(lang, page) {
   const l = labels[lang];
   const other = lang === 'de' ? 'en' : 'de';
   const links = routes[lang];
-  const text = page === 'home' ? home[lang] : editorial[lang][page];
+  const text = page === 'terms'
+    ? { title: terms.title(lang) + ' | ' + home.brand, description: terms.description(lang) }
+    : page === 'home' ? home[lang] : editorial[lang][page];
   const title = text?.title ?? l[page] + ' | ' + home.brand;
   let content;
   if (page === 'home') content = renderHome(lang) + group.section('step2elox', lang);
   else if (page === 'inquiry') content = renderInquiry(lang);
   else if (page === 'anodising' || page === 'hard') content = renderProcess(lang,page);
+  else if (page === 'terms') content = `<article class="shell terms-content">${breadcrumb(lang, terms.label(lang))}<h1>${escape(terms.title(lang))}</h1>${terms.render(lang)}</article>`;
   else if (page === 'error') content = `<div class="shell legal-content"><h1>${l.error}</h1><p><a href="${links.home}">${l.back}</a></p></div>`;
   else content = renderLegal(lang,page);
   const c = home.contact;
@@ -176,7 +181,7 @@ ${pageMetadata(lang, page, title, text?.description)}
   <div><h2>${escape(home[lang].contactHeading)}</h2><address><span itemprop="brand" itemscope itemtype="https://schema.org/Brand"${site ? ` itemid="${escape(site)}#brand"` : ''}><span itemprop="name">${escape(home.brand)}</span></span> &middot; <span itemprop="name">${escape(group.publisher.name)}</span><br>
     <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">${escape(c.street)}</span><br><span itemprop="postalCode">${escape(c.postalCode)}</span> <span itemprop="addressLocality">${escape(c.city)}</span></span></address></div>
   <div class="footer-contact"><a href="mailto:${c.email}"><span itemprop="email">${c.email}</span></a><a href="tel:${c.telephone}"><span itemprop="telephone">${c.phone}</span></a></div>
-  </div>${group.footer('step2elox', lang)}<div class="footer-base"><a href="${links.home}">${l.back}</a><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a></nav></div></div></footer>
+  </div>${group.footer('step2elox', lang)}<div class="footer-base"><a href="${links.home}">${l.back}</a><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a><a href="${links.terms}"${current('terms')}>${escape(terms.label(lang))}</a></nav></div></div></footer>
 </body></html>\n`;
 }
 
@@ -204,6 +209,7 @@ try {
   }
   const siteCss = readFileSync(path.join(root, 'src/styles.css'), 'utf8');
   writeFileSync(path.join(next, 'assets/site.css'), siteCss + '\n' + group.css);
+  terms.writeAssets(next);
   copyFileSync(path.join(root, 'src/_headers'), path.join(next, '_headers'));
   writeFileSync(path.join(next, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   for (const { file, html } of pages) {

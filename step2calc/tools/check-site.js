@@ -4,6 +4,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { buildPages, canonical } = require('./render-site.js');
 const { homeScreenshot, showsHomeScreenshot } = require('./public-files.js');
+const terms = require('../../scripts/terms.cjs');
 
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
@@ -13,6 +14,8 @@ const titles = new Set();
 const descriptions = new Set();
 
 execFileSync(process.execPath, [path.join(root, 'tools/build-site.js'), '--check'], { stdio: 'inherit' });
+// Local file previews use generated copies. The source of truth is outside this project.
+terms.writeAssets(root);
 
 for (const page of pages) {
   for (const lang of ['de', 'en']) {

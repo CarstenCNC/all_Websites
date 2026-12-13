@@ -7,6 +7,7 @@ const { pageFiles } = require("./finalize-pages");
 const { allRedirects, nginxRedirects } = require("./routes");
 const root = path.resolve(__dirname, "..");
 const config = require("../site.config.json");
+const terms = require("../../scripts/terms.cjs");
 let count = 0;
 const titles = new Set();
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -29,6 +30,20 @@ for (const relative of pageFiles()) {
   assert(fallback, relative + " no-script navigation");
   assert(fallback.includes('href="impressum.html"'), relative + " no-script legal notice link");
   assert(fallback.includes('href="datenschutz.html"'), relative + " no-script privacy link");
+  const lang = relative.startsWith("en/") ? "en" : "de";
+  const termsLink = `href="agb.html">${terms.label(lang)}</a>`;
+  assert(fallback.includes(termsLink), relative + " no-script terms link");
+  assert(html.split('<footer id="site-footer">')[1].includes(termsLink), relative + " static terms link");
+  if (relative.endsWith("agb.html")) {
+    assert(html.includes('name="robots" content="noindex,follow"') && !indexed.has(url));
+    assert(html.includes(terms.title(lang)) && html.includes('class="s2t"'));
+    assert(html.includes('legal/terms/' + terms.files.find(file => file.endsWith("-" + lang + ".pdf"))));
+    const anchors = [...html.matchAll(/href="agb\.html#([^"]+)"/g)];
+    assert(anchors.length > 0, "Terms need a table of contents");
+    for (const [, id] of anchors) assert(html.includes('id="' + id + '"'), relative + "#" + id);
+    const preview = require("./prepare-all-inkl-preview").publicHtml(html);
+    assert(preview.includes(termsLink) && preview.includes('noindex, nofollow, noarchive'));
+  }
   assert(html.includes(`<meta property="og:url" content="${url}">`), relative + " social URL");
   const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const graph = schemas.find(schema => schema["@graph"])?.["@graph"];
@@ -92,6 +107,8 @@ for (const locale of ["", "en/"]) {
 fs.mkdirSync(path.join(input, "js"));
 fs.copyFileSync(path.join(root, "js/layout.js"), path.join(input, "js/layout.js"));
 const previewPackage = path.join(fixture, "netlify-preview");
+assert(require("./prepare-all-inkl-preview").publicLayout(fs.readFileSync(path.join(input, "js/layout.js"), "utf8"))
+  .includes('pageHref("agb.html")'));
 require("./prepare-netlify-preview").prepare(input, previewPackage);
 const productionPackage = require("./prepare-netlify-release").prepare(input);
 const expectedHostRules = ["http", "https"].map(scheme =>
@@ -100,6 +117,7 @@ for (const output of [previewPackage, productionPackage]) {
   const redirects = fs.readFileSync(path.join(output, "_redirects"), "utf8").split("\n");
   if (output === productionPackage) {
     assert.deepStrictEqual(redirects.slice(0, 2), expectedHostRules);
+    assert(fs.readFileSync(path.join(output, "_headers"), "utf8").includes("/legal/terms/*\n  X-Robots-Tag: noindex"));
   } else {
     assert(!redirects.some(rule => rule.includes("step2part-web.netlify.app")));
   }

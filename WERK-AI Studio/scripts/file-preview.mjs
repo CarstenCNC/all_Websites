@@ -8,6 +8,7 @@ const output = new URL('../.file-preview/', import.meta.url);
 
 await mkdir(output, { recursive: true });
 await cp(new URL('assets/', source), new URL('assets/', output), { recursive: true });
+await cp(new URL('legal/', source), new URL('legal/', output), { recursive: true });
 
 function renderPreview(markup, target, lang, route) {
   const currentDir = new URL('.', target).pathname;
@@ -25,7 +26,7 @@ function renderPreview(markup, target, lang, route) {
       const suffix = value.slice(path.length);
       const file = !path || path.endsWith('/')
         ? new URL(path + 'index.html', output)
-        : new URL(path, path.startsWith('assets/') ? output : source);
+        : new URL(path, /^(assets|legal)\//.test(path) ? output : source);
       return attribute + posix.relative(currentDir, file.pathname) + suffix + '"';
     })
     .replace('</body>', `<p class="frame" style="padding-block: 1rem">${previewNote} <a href="http://127.0.0.1:4173${route}">${serverView}</a></p></body>`);

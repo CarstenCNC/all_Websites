@@ -1,5 +1,10 @@
 @layer reset, site;
 
+main:has(.s2t) .frame { max-width: 47rem; }
+main:has(.s2t) .page-hero-inner { padding-block: 2rem; }
+main .s2t a.s2t-download { background: var(--blue); border-color: var(--blue); }
+main .s2t a.s2t-download:hover { background: var(--navy); }
+
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-padding-top: 2rem; }

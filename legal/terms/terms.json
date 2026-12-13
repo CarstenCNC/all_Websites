@@ -1,0 +1,388 @@
+{
+  "version": "2026-12-13",
+  "company": "step2part GmbH",
+  "address": "Gewerbestraße 9, 26316 Varel",
+  "email": "office@step2part.de",
+  "de": {
+    "label": "AGB",
+    "title": "Allgemeine Geschäftsbedingungen",
+    "description": "Lieferungen und Leistungen der step2part GmbH für Geschäftskunden. Diese AGB gelten nur, wenn sie in den Vertrag einbezogen werden. Privatkunden sind ausgenommen.",
+    "edition": "Stand 13. Dezember 2026",
+    "registration": "Amtsgericht Oldenburg (Oldenburg), HRB 221163",
+    "country": "Deutschland",
+    "contents": "Inhalt",
+    "back": "Zum Inhalt der AGB",
+    "download": "AGB herunterladen",
+    "page": "Seite",
+    "topics": [
+      {
+        "heading": "Vertrag und Geltung",
+        "sections": [
+          {
+            "id": "1",
+            "title": "Vertragspartner und Anwendungsbereich",
+            "clauses": [
+              "Diese Bedingungen gelten für Lieferungen und Leistungen der step2part GmbH („wir“) an Unternehmer im Sinne von § 14 BGB („Kunde“), die bei Vertragsschluss im Rahmen ihrer gewerblichen oder selbstständigen beruflichen Tätigkeit handeln. Verträge mit Verbrauchern sind ausgenommen.",
+              "Entscheidend ist der im Angebot bezeichnete Vertragspartner. Der Auftritt unter einer Marke begründet weder einen Vertrag mit einem weiteren Unternehmen noch dessen Mithaftung.",
+              "Es gilt die bei Vertragsschluss einbezogene Fassung. Eine spätere Veröffentlichung ändert laufende Verträge nicht. Die Abschnitte A bis F ergänzen die allgemeinen Bestimmungen nur für die jeweils vereinbarten Leistungen."
+            ]
+          },
+          {
+            "id": "2",
+            "title": "Angebot und Vertragsschluss",
+            "clauses": [
+              "Unsere Webseiten informieren über das Leistungsangebot. Der Besuch einer Webseite, eine Anfrage oder eine automatische Eingangsbestätigung führen für sich genommen zu keinem Vertrag. Für den Vertragsschluss müssen Angebot und Annahme übereinstimmen.",
+              "Für die Bindung an ein Angebot gilt die darin genannte Frist, sonst die gesetzliche Regelung. Als unverbindlich ausgewiesene Schätzungen dienen der Planung. Weicht die Annahme vom Angebot ab, bedarf der geänderte Inhalt einer Einigung.",
+              "Individuelle Abreden haben Vorrang. Bei Widersprüchen gehen die vereinbarten projektspezifischen Bedingungen diesen AGB vor. Abweichenden oder ergänzenden Einkaufsbedingungen des Kunden widersprechen wir. Für ihre Geltung ist unsere Zustimmung erforderlich."
+            ]
+          },
+          {
+            "id": "3",
+            "title": "Leistungsumfang und Änderungen",
+            "clauses": [
+              "Maßgeblich sind die vereinbarten Leistungen, Beschaffenheiten, Mengen und Verwendungszwecke einschließlich der einbezogenen Spezifikationen. Eine Beratung, Prüfung oder Entwicklung gehört zum Auftrag, soweit sie vereinbart oder gesetzlich geschuldet ist.",
+              "Beide Seiten teilen erkannte Widersprüche in den Vorgaben unverzüglich mit. Vor der Umsetzung einer Änderung klären sie deren Folgen für Preis, Termine und Qualität und halten die Einigung möglichst in Textform fest. Gesetzliche Änderungsrechte und der Vorrang individueller Abreden bleiben unberührt."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Auftragsabwicklung",
+        "sections": [
+          {
+            "id": "4",
+            "title": "Mitwirkung und Termine",
+            "clauses": [
+              "Der Kunde stellt die für den Auftrag erforderlichen und von ihm zu beschaffenden Unterlagen, Freigaben, Materialien und Zugänge zu den vereinbarten Zeitpunkten bereit. Wir benennen den Bedarf rechtzeitig und weisen auf erkennbare Lücken hin.",
+              "Verbindliche Termine und Meilensteine richten sich nach dem Vertrag. Sobald eine Verzögerung absehbar ist, informiert die betroffene Partei die andere über Ursache, voraussichtliche Dauer und mögliche Gegenmaßnahmen.",
+              "Bei unabwendbaren Ereignissen außerhalb des Einflussbereichs der Parteien prüfen beide Seiten zumutbare Alternativen und stimmen das weitere Vorgehen ab. Die Folgen von Leistungshindernissen, ausbleibender Mitwirkung und Verzug richten sich nach dem Gesetz. Dies gilt auch für Rücktritt und Schadensersatz nach Maßgabe von Abschnitt 8."
+            ]
+          },
+          {
+            "id": "5",
+            "title": "Preise und Zahlung",
+            "clauses": [
+              "Es gelten die vereinbarten Preise. Zu als netto ausgewiesenen Beträgen kommt die gesetzlich geschuldete Umsatzsteuer hinzu. Für Verpackung, Transport, Inbetriebnahme und Reisekosten gilt die vereinbarte Kostenverteilung, andernfalls die gesetzliche Regelung.",
+              "Zahlungsfristen und Abschläge ergeben sich aus dem Vertrag. Im Übrigen gelten die gesetzlichen Vorschriften zu Fälligkeit, Verzug, Zinsen und Verzugspauschale. Gesetzliche Aufrechnungs- und Zurückbehaltungsrechte bleiben bestehen."
+            ]
+          },
+          {
+            "id": "6",
+            "title": "Lieferung, Eigentum und Abnahme",
+            "clauses": [
+              "Lieferort, Versandart und Gefahrübergang richten sich nach der Vereinbarung, ergänzend nach dem Gesetz. Wir behalten uns das Eigentum an verkaufter Ware bis zur vollständigen Zahlung des jeweiligen Kaufpreises vor. Die Voraussetzungen einer Herausgabe richten sich nach dem Gesetz.",
+              "Soweit eine Abnahme geschuldet ist, stellen wir das Werk zur Prüfung bereit. Die Parteien dokumentieren möglichst gemeinsam das Ergebnis und offene Punkte. Wegen unwesentlicher Mängel darf der Kunde die Abnahme nicht verweigern. Für Abnahme, Abnahmefiktion, Vorbehalte und Fälligkeit gelten die gesetzlichen Voraussetzungen."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Mängel und Haftung",
+        "sections": [
+          {
+            "id": "7",
+            "title": "Prüfung und Mängelrechte",
+            "clauses": [
+              "Für Sach- und Rechtsmängel gelten die gesetzlichen Rechte des jeweiligen Vertragstyps. Das gilt auch für die Lieferung herzustellender beweglicher Sachen, die Bearbeitung beigestellter Teile und die laufende Bereitstellung von Software.",
+              "Ist § 377 HGB anwendbar, hat der Kunde die Ware nach Ablieferung im gesetzlich vorgesehenen Umfang unverzüglich zu untersuchen und festgestellte Mängel unverzüglich anzuzeigen. Bei zunächst nicht erkennbaren Mängeln ist die Anzeige unverzüglich nach Entdeckung erforderlich. Die gesetzlichen Ausnahmen, insbesondere bei Arglist, bleiben unberührt.",
+              "Zur schnellen Bearbeitung bitten wir um Auftragsnummer, eine Beschreibung der Abweichung und, soweit verfügbar, geeignete Belege. Diese Angaben sind keine zusätzliche Voraussetzung für Mängelrechte. Der Kunde ermöglicht die erforderliche Prüfung und Nacherfüllung im gesetzlich geschuldeten Umfang.",
+              "Wer die Art der Nacherfüllung wählt, wer die Kosten trägt und wann weitere Rechte wie Selbstvornahme, Minderung, Rücktritt oder Kündigung bestehen, richtet sich nach dem anwendbaren Recht. Gesetzliche Rückgriffsrechte und Verjährungsfristen bleiben unberührt."
+            ]
+          },
+          {
+            "id": "8",
+            "title": "Schadensersatz",
+            "clauses": [
+              "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei schuldhafter Verletzung von Leben, Körper oder Gesundheit und bei Arglist. Dies gilt auch für das Verhalten unserer gesetzlichen Vertreter und Erfüllungsgehilfen. Die Haftung aus einer übernommenen Garantie nach deren Inhalt sowie jede zwingende gesetzliche Haftung, insbesondere nach dem Produkthaftungsgesetz, bleiben unberührt.",
+              "Außerhalb dieser Fälle haften wir bei einfacher Fahrlässigkeit nur bei Verletzung einer wesentlichen Vertragspflicht. Wesentlich ist eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf. Dazu gehört etwa die Lieferung funktionsfähiger Teile. Der Ersatz ist dann auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden begrenzt.",
+              "Diese Regeln gelten für vertragliche und außervertragliche Schadensersatzansprüche und entsprechend für den Ersatz vergeblicher Aufwendungen. Sie ändern die gesetzliche Beweislast nicht."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Rechte und Vertragsende",
+        "sections": [
+          {
+            "id": "9",
+            "title": "Unterlagen und Vertraulichkeit",
+            "clauses": [
+              "Jede Seite darf überlassene Unterlagen, Modelle, Programme und Betriebsdaten der anderen nur für den Vertragszweck nutzen, soweit keine weitergehenden Rechte bestehen. Sie stellt sicher, dass sie die dafür erforderlichen Rechte an ihren Beiträgen einräumen darf. Vorbestehende Schutzrechte verbleiben beim jeweiligen Berechtigten.",
+              "Beide Seiten schützen als vertraulich gekennzeichnete oder erkennbar vertrauliche Informationen mit angemessenen Maßnahmen, auch nach Vertragsende, solange sie vertraulich sind. Zugang erhalten nur Personen, die ihn für den Auftrag benötigen und zur Vertraulichkeit verpflichtet sind.",
+              "Ausgenommen sind rechtmäßig bereits bekannte, ohne Pflichtverletzung öffentliche, unabhängig entwickelte oder rechtmäßig von Dritten erlangte Informationen. Gesetzlich erlaubte Meldungen und vorgeschriebene Offenlegungen bleiben zulässig. Eine vorgeschriebene Offenlegung kündigt die betroffene Seite vorab an, soweit rechtlich erlaubt und möglich."
+            ]
+          },
+          {
+            "id": "10",
+            "title": "Datenschutz und Sicherheit",
+            "clauses": [
+              "Beide Seiten beachten die für sie geltenden Datenschutz- und Sicherheitsvorgaben. Verarbeiten wir personenbezogene Daten im Auftrag, schließen die Parteien vor Beginn dieser Verarbeitung die erforderliche Vereinbarung nach Art. 28 DSGVO. Diese AGB ersetzen sie nicht.",
+              "Erkannte Sicherheitsvorfälle mit Auswirkungen auf die andere Seite teilen die Parteien einander unverzüglich mit und unterstützen sich bei der Schadensbegrenzung. Gesetzliche Meldepflichten bleiben bestehen."
+            ]
+          },
+          {
+            "id": "11",
+            "title": "Laufzeit, Außenhandel und Recht",
+            "clauses": [
+              "Vertragsdauer und ordentliche Kündigung richten sich nach der Vereinbarung und den gesetzlichen Regeln. Gesetzliche Kündigungsrechte, insbesondere aus wichtigem Grund, bleiben bestehen. Nach Vertragsende geben beide Seiten vertrauliche Unterlagen auf Verlangen zurück oder löschen sie, soweit keine Nutzungsrechte, Aufbewahrungspflichten oder berechtigten Beweissicherungsinteressen entgegenstehen. Zurückbehaltene Informationen bleiben geschützt.",
+              "Jede Seite beachtet die für sie einschlägigen Exportkontroll- und Sanktionsvorschriften und unterstützt die andere mit den erforderlichen Informationen. Gesetzliche Verbote und Genehmigungsvorbehalte bleiben maßgeblich.",
+              "Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts (CISG). Zwingende Vorschriften bleiben unberührt. Für den Gerichtsstand gelten die gesetzlichen Bestimmungen."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Fertigung und Anlagen",
+        "sections": [
+          {
+            "id": "A",
+            "title": "CNC-Fertigung und Präzisionsbauteile",
+            "clauses": [
+              "Grundlage der Fertigung sind die vereinbarten Revisionsstände von Zeichnungen, CAD-Daten und Stücklisten. Weichen Modell und Zeichnung voneinander ab, klären die Parteien vor dem betroffenen Arbeitsschritt, welche Vorgabe gilt.",
+              "Werkstoff, Toleranzen, Prüfmerkmale, Losgrößen sowie der Umfang von Zeugnissen und Messprotokollen richten sich nach dem Auftrag. Der Kunde weist rechtzeitig auf besondere Einsatzbedingungen und sicherheitskritische Merkmale hin, die uns sonst nicht erkennbar sind. Für regulierte Anwendungen, etwa in der Luftfahrt, stimmen die Parteien vorab die Anforderungen an Rückverfolgbarkeit, Nachweise und Freigaben ab. Gesetzliche Pflichten bleiben unberührt.",
+              "Ist eine Erstbemusterung mit Serienfreigabe vereinbart, beginnt die Serie nach dieser Freigabe. Die Freigabe lässt unsere Verantwortung für die vertragsgemäße Fertigung und bestehende Prüf- und Hinweispflichten unberührt."
+            ]
+          },
+          {
+            "id": "B",
+            "title": "Oberflächentechnik und Beistellteile",
+            "clauses": [
+              "Der Kunde informiert uns über ihm bekannte Legierungen, Vorbehandlungen, Rückstände und empfindliche Bereiche beigestellter Teile. Wir prüfen die Teile im geschuldeten Umfang und melden erkennbare Risiken vor der Bearbeitung.",
+              "Bei Eloxal und anderen Oberflächen sind insbesondere Sichtflächen, Kontaktstellen, Abdeckungen, Schichtdicke, Maßänderungen und Farbvergleich zu klären. Maßgeblich sind die vereinbarten Grenzwerte, Muster und Prüfbedingungen. Verfahrensbedingte Schwankungen müssen sich im vereinbarten Rahmen halten.",
+              "Wird ein Problem am Ausgangsmaterial erkennbar, stimmen die Parteien weitere Prüfungen oder eine Nacharbeit vorab ab. Für Verlust oder Beschädigung beigestellter Teile gelten die gesetzlichen Regeln und Abschnitt 8."
+            ]
+          },
+          {
+            "id": "C",
+            "title": "Automatisierung, Robotik und Projektarbeit",
+            "clauses": [
+              "Der Auftrag legt fest, welche Beratungs- oder Entwicklungsleistungen und welche konkreten Ergebnisse geschuldet sind. Die Parteien bestimmen die Schnittstellen zu Bestandsanlagen, die benötigte Infrastruktur, den Zugang zum Einsatzort und die Zuständigkeiten für Integration, Dokumentation und Prüfungen. Gesetzliche Pflichten zur Sicherheit und Konformitätsbewertung bleiben bei der jeweils verpflichteten Partei.",
+              "Vereinbarte Funktionsprüfungen erfolgen unter den festgelegten Bedingungen, etwa mit definierten Bauteilen und Taktzeiten. Für optische Prüfungen legen die Parteien insbesondere Fehlerarten, Referenzteile und Erkennungsgrenzen fest. Ein erfolgreicher Test allein gilt weder als Teilabnahme noch als Freigabe für den Betrieb. Vor dem Betrieb sind die erforderlichen Schutzmaßnahmen und Freigaben sicherzustellen."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Software, Daten und KI",
+        "sections": [
+          {
+            "id": "D",
+            "title": "Software und Nutzungsrechte",
+            "clauses": [
+              "Bereitstellungsform, Laufzeit, Nutzerkreis, Systemumgebung, Schnittstellen, Pflege und Support ergeben sich aus dem Auftrag und den einbezogenen Lizenzbedingungen. Fehlt eine nähere Festlegung, erhält der Kunde die für den vereinbarten Zweck erforderlichen einfachen Nutzungsrechte. Umfang und Dauer richten sich dann nach dem Vertragszweck.",
+              "Für Fremdkomponenten gelten die jeweils anwendbaren Lizenzen. Auf für den Kunden relevante Lizenzbedingungen weisen wir vor Vertragsschluss hin. Gesetzliche Rechte, insbesondere auf Sicherungskopien, Programmuntersuchung und Herstellung der Interoperabilität, sowie der Erschöpfungsgrundsatz bleiben unberührt."
+            ]
+          },
+          {
+            "id": "E",
+            "title": "Datenverarbeitung und laufende Dienste",
+            "clauses": [
+              "Bei gehosteten Diensten vereinbaren die Parteien vor Vertragsschluss die Leistungsparameter und die Aufgaben bei Betrieb, Datensicherung, Wiederherstellung und Vertragsende. Der Kunde schützt seine Zugangsdaten und meldet Anzeichen unbefugter Nutzung unverzüglich. Jede Seite sichert die Daten in ihrem Verantwortungsbereich angemessen.",
+              "Soweit die EU-Datenverordnung (Data Act) anwendbar ist, bleiben insbesondere Zugangs-, Nutzungs-, Übertragungs- und Wechselrechte erhalten. Erforderliche Angaben und konkrete Wechselbedingungen, einschließlich Fristen, Formaten, Unterstützung, Datenabruf und Löschung, stellen wir vor Vertragsschluss in den jeweiligen Leistungsunterlagen bereit."
+            ]
+          },
+          {
+            "id": "F",
+            "title": "Kalkulation, KI und Arbeitsergebnisse",
+            "clauses": [
+              "Für Analysen und Kalkulationen stellt der Kunde geeignete und rechtmäßig nutzbare Eingaben bereit. Wir verwenden Kundeninhalte zur Leistungserbringung. Ein Training allgemeiner KI-Modelle mit diesen Inhalten setzt eine gesonderte Vereinbarung und die erforderlichen Rechte voraus.",
+              "Der Kunde prüft Vorschläge, erzeugte Inhalte und Kalkulationen vor einer geschäftlichen oder technischen Freigabe fachlich, insbesondere Annahmen zu Material, Bearbeitung, Zeit und Kosten. Eine Kalkulation allein ist kein verbindliches Angebot zur Fertigung.",
+              "Vereinbarte Genauigkeiten, Prüfleistungen und Mängelrechte bleiben bestehen. Jede Seite erfüllt ihre gesetzlichen Pflichten beim Einsatz von KI nach ihrer tatsächlichen Rolle. Rechte an Ergebnissen werden nur im Umfang bestehender und übertragbarer Rechte eingeräumt."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "label": "Terms and conditions",
+    "title": "General Terms and Conditions",
+    "description": "Goods and services supplied by step2part GmbH to business customers. These terms apply only when incorporated into the contract. Consumers are excluded.",
+    "edition": "Version dated 13 December 2026",
+    "registration": "Local Court of Oldenburg (Oldenburg), HRB 221163",
+    "country": "Germany",
+    "contents": "Contents",
+    "back": "Back to contents",
+    "download": "Download terms",
+    "page": "Page",
+    "topics": [
+      {
+        "heading": "Contract and scope",
+        "sections": [
+          {
+            "id": "1",
+            "title": "Contracting parties and scope",
+            "clauses": [
+              "These terms apply to goods and services supplied by step2part GmbH (“we”) to customers acting in the course of their trade, business or independent profession as entrepreneurs within the meaning of section 14 of the German Civil Code (BGB). Consumer contracts are excluded.",
+              "The contracting party is the one named in the offer. Use of a brand does not create a contract with another company or make it jointly liable.",
+              "The version incorporated when the contract is concluded applies. Publishing a later version does not amend existing contracts. Sections A to F supplement the general terms only for the relevant goods and services agreed."
+            ]
+          },
+          {
+            "id": "2",
+            "title": "Offers and contract formation",
+            "clauses": [
+              "Our websites describe our products and services. Visiting a website, making an enquiry or receiving an automated acknowledgement does not in itself create a contract. The offer and acceptance must match for a contract to be concluded.",
+              "An offer is binding for the period stated in it or, in the absence of such a period, as provided by law. Estimates identified as non-binding are for planning purposes. If an acceptance departs from the offer, the parties must agree on the changes.",
+              "Individual agreements take precedence. In case of conflict, agreed project-specific terms prevail over these terms. We object to any differing or supplemental purchasing conditions of the customer. Such conditions require our consent to apply."
+            ]
+          },
+          {
+            "id": "3",
+            "title": "Scope of performance and changes",
+            "clauses": [
+              "The agreed goods, services, characteristics, quantities and intended uses, including incorporated specifications, govern the scope. Advice, testing or development is included to the extent agreed or required by law.",
+              "Each party promptly notifies the other of any inconsistency it identifies in the specifications. Before implementing a change, they clarify its impact on price, timing and quality and record their agreement in text form where possible. Statutory rights to make changes and the priority of individual agreements remain unaffected."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Fulfilling the order",
+        "sections": [
+          {
+            "id": "4",
+            "title": "Cooperation and timing",
+            "clauses": [
+              "The customer provides the documents, approvals, materials and access required for the order for which it is responsible at the agreed times. We communicate our requirements in good time and flag any apparent omissions.",
+              "Binding deadlines and milestones are set by the contract. As soon as a delay becomes foreseeable, the affected party informs the other of the cause, likely duration and possible mitigating measures.",
+              "If an unavoidable event beyond the parties’ control occurs, both parties consider reasonable alternatives and agree on how to proceed. The effects of impediments to performance, lack of cooperation and default are governed by law. This also applies to rescission and to damages subject to section 8."
+            ]
+          },
+          {
+            "id": "5",
+            "title": "Prices and payment",
+            "clauses": [
+              "The agreed prices apply. Statutory VAT, where due, is added to amounts marked as net. The agreed allocation of packaging, transport, commissioning and travel costs applies. Otherwise, these costs are governed by law.",
+              "Payment periods and instalments are set by the contract. Statutory rules otherwise apply to due dates, default, interest and lump-sum compensation for late payment. Statutory rights of set-off and retention remain unaffected."
+            ]
+          },
+          {
+            "id": "6",
+            "title": "Delivery, title and acceptance",
+            "clauses": [
+              "The place of delivery, method of dispatch and transfer of risk are governed by the agreement and, on matters it does not address, by law. We retain title to goods sold until the corresponding purchase price has been paid in full. The conditions for recovering the goods are governed by law.",
+              "Where acceptance of work is required, we make the work available for inspection. Where possible, the parties jointly record the result and any outstanding items. The customer may not refuse acceptance on account of minor defects. The statutory requirements for acceptance, deemed acceptance, reservations of rights and payment becoming due apply."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Defects and liability",
+        "sections": [
+          {
+            "id": "7",
+            "title": "Inspection and remedies",
+            "clauses": [
+              "Statutory rights for material defects and defects of title apply according to the type of contract. This also applies to the supply of movable goods to be manufactured, the processing of customer-supplied parts and the ongoing provision of software.",
+              "Where section 377 of the German Commercial Code (HGB) applies, the customer must inspect the goods after delivery to the extent required by law and notify us of defects, in both cases without undue delay. Defects that were initially undetectable must be reported without undue delay after discovery. Statutory exceptions, in particular in cases of fraudulent concealment, remain unaffected.",
+              "To help us respond promptly, please provide the order number, a description of the deviation and any suitable evidence available. These details are not an additional condition for remedies. The customer enables the necessary examination and cure to the extent required by law.",
+              "The applicable law determines who chooses the form of cure, who bears the costs and when other rights, such as remedying the defect oneself, price reduction, rescission or termination, are available. Statutory rights of recourse and limitation periods remain unaffected."
+            ]
+          },
+          {
+            "id": "8",
+            "title": "Damages",
+            "clauses": [
+              "Our liability is unlimited for intent and gross negligence, for culpably causing death, bodily injury or harm to health, and for fraud. This includes the conduct of our legal representatives and persons performing our obligations. Liability under a guarantee in accordance with its terms and all mandatory statutory liability, in particular under the German Product Liability Act, remain unaffected.",
+              "In other cases, we are liable for ordinary negligence only for breach of a material contractual duty. A duty is material if it makes proper performance of the contract possible in the first place and the customer can ordinarily rely on its fulfilment. Delivery of functional parts is one example. Compensation is then limited to losses typical of the contract and foreseeable at the time of contracting.",
+              "These rules apply to contractual and non-contractual claims for damages and, by analogy, to reimbursement of wasted expenditure. They do not change the statutory burden of proof."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Rights and end of contract",
+        "sections": [
+          {
+            "id": "9",
+            "title": "Documents and confidentiality",
+            "clauses": [
+              "Each party may use the other’s documents, models, programs and operational data only for the purposes of the contract unless it has further rights. Each ensures that it may grant the necessary rights in its contributions. Pre-existing intellectual property remains with the respective rights holder.",
+              "Each party takes reasonable measures to protect information marked as confidential or recognisably confidential, including after the contract ends, for as long as it remains confidential. Access is limited to those who need it for the order and are bound by confidentiality.",
+              "This excludes information already lawfully known, made public without breach of duty, developed independently or lawfully obtained from third parties. Reports permitted by law and compulsory disclosures remain allowed. The disclosing party gives advance notice of a compulsory disclosure where lawful and possible."
+            ]
+          },
+          {
+            "id": "10",
+            "title": "Data protection and security",
+            "clauses": [
+              "Each party complies with the data protection and security requirements applicable to it. Where we process personal data on behalf of the customer, the parties enter into the necessary agreement under Article 28 GDPR before that processing begins. These terms do not replace that agreement.",
+              "The parties notify each other without undue delay of any security incident they identify that affects the other party and cooperate to limit damage. Statutory reporting duties remain unaffected."
+            ]
+          },
+          {
+            "id": "11",
+            "title": "Term, foreign trade and applicable law",
+            "clauses": [
+              "Duration and ordinary termination are governed by the agreement and by law. Statutory termination rights, in particular for good cause, remain unaffected. At the end of the contract, each party returns or deletes confidential documents on request unless rights of use, retention duties or legitimate interests in preserving evidence preclude this. Retained information remains protected.",
+              "Each party complies with applicable export controls and sanctions and assists the other with necessary information. Statutory prohibitions and authorisation requirements remain applicable.",
+              "German law applies, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). Mandatory provisions remain unaffected. Jurisdiction is governed by the statutory rules."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Manufacturing and systems",
+        "sections": [
+          {
+            "id": "A",
+            "title": "CNC machining and precision parts",
+            "clauses": [
+              "Production is based on the agreed revisions of drawings, CAD data and bills of materials. If the model and drawing differ, the parties clarify which specification applies before the affected operation.",
+              "The order sets the material, tolerances, inspection characteristics, batch sizes and scope of certificates and measurement reports. The customer alerts us in good time to special operating conditions and safety-critical characteristics that would otherwise not be apparent to us. For regulated applications such as aviation, the parties agree in advance on traceability, documentation and approval requirements. Statutory duties remain unaffected.",
+              "Where first article inspection and approval for series production are agreed, series production starts after approval. This does not affect our responsibility for manufacturing in accordance with the contract or any duties to inspect and give warnings."
+            ]
+          },
+          {
+            "id": "B",
+            "title": "Surface treatment and customer-supplied parts",
+            "clauses": [
+              "The customer informs us of known alloys, previous treatments, residues and sensitive areas of supplied parts. We inspect the parts to the extent required and flag apparent risks before processing.",
+              "For anodising and other finishes, the parties should clarify visible surfaces, contact points, masking, coating thickness, dimensional changes and colour comparison in particular. The agreed limits, samples and test conditions apply. Process variations must stay within the agreed limits.",
+              "If a problem with the base material becomes apparent, the parties agree in advance on further testing or rework. Loss of or damage to customer-supplied parts is governed by law and section 8."
+            ]
+          },
+          {
+            "id": "C",
+            "title": "Automation, robotics and project services",
+            "clauses": [
+              "The order sets out the advisory or development services and the specific results due. The parties define interfaces to existing equipment, required infrastructure, site access and responsibilities for integration, documentation and testing. Statutory safety and conformity assessment duties remain with the party to whom they apply.",
+              "Agreed functional tests take place under the specified conditions, for example with defined workpieces and cycle times. For optical inspections, the parties specify defect types, reference parts and detection limits in particular. A successful test alone does not constitute partial acceptance or clearance for operation. Required safeguards and approvals must be in place before operation."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Software, data and AI",
+        "sections": [
+          {
+            "id": "D",
+            "title": "Software and rights of use",
+            "clauses": [
+              "The delivery model, term, authorised users, system environment, interfaces, maintenance and support are governed by the order and incorporated licence terms. Unless further specified, the customer receives the non-exclusive rights of use necessary for the agreed purpose. Their scope and duration then depend on the purpose of the contract.",
+              "Third-party components are subject to their applicable licences. We draw attention to relevant licence terms before the contract is concluded. Statutory rights, in particular to make backup copies, study programs and achieve interoperability, and the principle of exhaustion remain unaffected."
+            ]
+          },
+          {
+            "id": "E",
+            "title": "Data processing and ongoing services",
+            "clauses": [
+              "For hosted services, the parties agree before contracting on service parameters and responsibilities for operation, backups, recovery and exit. The customer protects its credentials and reports indications of unauthorised use without undue delay. Each party adequately safeguards data within its area of responsibility.",
+              "Where the EU Data Act applies, rights of access, use, porting and switching in particular remain unaffected. We provide required information and specific switching terms, including time limits, formats, assistance, data retrieval and deletion, in the relevant service documents before contracting."
+            ]
+          },
+          {
+            "id": "F",
+            "title": "Costing, AI and results",
+            "clauses": [
+              "For analysis and costing, the customer supplies suitable inputs that may lawfully be used. We use customer content to provide the services. Training general AI models with that content requires a separate agreement and the necessary rights.",
+              "The customer carries out a professional review of suggestions, generated content and estimates before commercial or technical approval, particularly assumptions on material, machining, time and costs. A cost calculation alone is not a binding offer to manufacture.",
+              "Agreed accuracy, testing services and rights in respect of defects remain unaffected. Each party fulfils its statutory obligations when using AI according to its actual role. Rights in results are granted only to the extent such rights exist and may be transferred."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import terms from '../../scripts/terms.cjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const published = 'dist';
@@ -19,12 +20,14 @@ const pages = [
   ['/anfrage/', 'de'],
   ['/impressum/', 'de'],
   ['/datenschutzerklaerung/', 'de'],
+  ['/agb/', 'de'],
   ['/en/', 'en'],
   ['/en/anodising/', 'en'],
   ['/en/hard-anodising/', 'en'],
   ['/en/enquiry/', 'en'],
   ['/en/legal-notice/', 'en'],
   ['/en/privacy/', 'en'],
+  ['/en/terms-and-conditions/', 'en'],
   ['/404.html', 'de'],
   ['/en/404.html', 'en']
 ];
@@ -69,18 +72,33 @@ function checkOutput(files, production) {
   assert.match(robots, /^Disallow:\s*\/$/m);
   assert.doesNotMatch(robots, /^Sitemap:/mi);
   assert.ok(!files.has('sitemap.xml'));
-  assert.match(headers, /X-Robots-Tag:\s*noindex\b/i);
+  assert.match(headers, /^  X-Robots-Tag: noindex, nofollow$/im);
   assert.match(headers, /X-Content-Type-Options:\s*nosniff/i);
   assert.match(headers, /Content-Security-Policy:[^\r\n]*frame-ancestors 'none'/i);
   assert.match(headers, /Content-Security-Policy:[^\r\n]*form-action 'none'/i);
   assert.ok(![...files.keys()].some(file => /^(?:content\/|scripts\/|package\.json$|netlify\.toml$)/.test(file)));
+  const pdfPaths = terms.files.map(name => 'legal/terms/' + name);
+  assert.deepEqual([...files.keys()].filter(file => file.startsWith('legal/')).sort(), pdfPaths.sort());
+  for (const file of pdfPaths) assert.equal(files.get(file).subarray(0, 5).toString(), '%PDF-');
 
   for (const [route, lang] of pages) {
     const file = files.get(fileFor(route));
     assert.ok(file, 'Missing route: ' + route);
     const html = file.toString('utf8');
     assert.match(html, new RegExp(`<html[^>]+lang=["']${lang}["']`, 'i'));
-    assert.match(html, /<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex\b)[^>]*>/i);
+    const termsRoute = lang === 'de' ? '/agb/' : '/en/terms-and-conditions/';
+    const isTerms = route === termsRoute;
+    assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'), route);
+    const current = isTerms ? ' aria-current="page"' : '';
+    assert.ok(html.split('<footer')[1].includes(`href="${termsRoute}"${current}>${terms.label(lang)}</a>`), route);
+    if (isTerms) {
+      assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+      assert.ok(html.includes(`<h1>${terms.title(lang)}</h1>`));
+      const alternate = lang === 'de' ? '/en/terms-and-conditions/' : '/agb/';
+      assert.equal(html.match(/<a class="language"[^>]+href="([^"]+)"/)[1], alternate);
+      const pdf = pdfPaths.find(file => file.endsWith('-' + lang + '.pdf'));
+      assert.ok(html.includes(`href="/${pdf}"`), route);
+    }
     if (production && !route.endsWith('404.html')) {
       const domain = 'https://www.step2elox.de';
       const alternate = html.match(/<a class="language"[^>]+href="([^"]+)"/)[1];
@@ -157,8 +175,8 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   const workspace = await mkdtemp(join(tmpdir(), 'step2elox-build-test-'));
   const fixture = join(workspace, 'step2elox');
   t.after(() => rm(workspace, { recursive: true, force: true }));
-  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
-    await cp(join(project, '..', file), join(workspace, file));
+  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json', 'scripts/terms.cjs', 'legal/terms']) {
+    await cp(join(project, '..', file), join(workspace, file), { recursive: true });
   }
   const excluded = new Set([published, preview, 'node_modules', '.git', '.netlify']);
   await cp(project, fixture, { recursive: true, filter: source =>
@@ -219,6 +237,13 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   }
 
   await writeFile(legalPath, original);
+  const sourcePdf = join(workspace, 'legal/terms/output/pdf', terms.files[0]);
+  const pdf = await readFile(sourcePdf);
+  await writeFile(sourcePdf, pdf.subarray(0, -1));
+  assert.equal(run('production').status, 1, 'Damaged AGB download must stop packaging');
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), release);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
+  await writeFile(sourcePdf, pdf);
   const home = JSON.parse(await readFile(join(fixture, 'content/home.json'), 'utf8'));
   assert.match(home.heroImage.src, /^\/assets\/[\w-]+\.(?:png|jpg|webp)$/);
   await rm(join(fixture, 'public', home.heroImage.src.slice(1)));

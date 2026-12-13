@@ -104,6 +104,7 @@ strong{color:var(--text)}
 .container-narrow{width:min(820px, 92%); margin-inline:auto}
 .section{padding:clamp(64px, 8vw, 128px) 0}
 .section-sm{padding:clamp(32px, 4vw, 56px) 0}
+@media(max-width:360px){main:has(.s2t) .container-narrow h1{font-size:clamp(1.35rem,7.7vw,1.7rem)}}
 .section.alt{background:var(--bg-2); border-block:1px solid var(--line)}
 .section.dark{
   background:linear-gradient(135deg,#282e32 0%,var(--industrial-dark-2) 52%,var(--industrial-dark) 100%);

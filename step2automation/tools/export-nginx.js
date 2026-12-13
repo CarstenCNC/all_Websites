@@ -17,6 +17,13 @@ console.log([
   '    try_files $uri $uri/ =404;',
   '}',
   'location / { try_files $uri $uri/ =404; }',
+  ...(production && config.domainReady !== false ? [
+    'location /legal/terms/ {',
+    '    try_files $uri =404;',
+    ...metadata.map(line => '    ' + line),
+    '    add_header X-Robots-Tag "noindex" always;',
+    '}'
+  ] : []),
   'location ~ ^/(?:[.]|_headers$|_redirects$) { return 404; }',
   ...metadata,
   ''

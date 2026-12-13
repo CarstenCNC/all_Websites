@@ -1,5 +1,7 @@
 # WERK-AI Player
 
+Die [B2B-AGB](../STEP2_AGB.md) unter `/de/agb/` und `/en/terms-and-conditions/` sind eine eigene vorgerenderte Route. Produktlizenzen und die bisherigen Website- und Angebotsinformationen bleiben separat. Der Vorbuild erzeugt die Angular-Vorlage und kopiert die geprüften PDF-Dateien aus der gemeinsamen Quelle.
+
 **Your AI. Your Workplace.**
 
 Deine KI. Einfach nutzen.

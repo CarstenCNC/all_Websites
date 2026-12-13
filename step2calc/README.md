@@ -16,6 +16,8 @@ Die Vorschau läuft auf http://127.0.0.1:4175/. `PORT` ändert den Port. `conten
 
 Die `index.html` in diesem Ordner kannst du direkt im Browser öffnen. Nach Änderungen `npm.cmd run build` ausführen und die Browserseite neu laden.
 
+Die B2B-AGB der step2part GmbH erscheinen unter `/agb/` und `/en/terms-and-conditions/`. Der Build übernimmt HTML und PDFs aus `../scripts/terms.cjs` und `../legal/terms/`. Die generierten PDF-Kopien verbleiben im jeweiligen Webroot. Die Softwarelizenz wird separat gepflegt.
+
 ## Browserprüfung
 
 Die Browserprüfung nutzt Chrome und ein vorhandenes Playwright-Modul. `PLAYWRIGHT_MODULE` kann auf den Modulpfad einer vorhandenen QA-Umgebung zeigen.

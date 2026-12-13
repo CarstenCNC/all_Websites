@@ -91,7 +91,7 @@
       quote: "Bauteil anfragen", menu: "Menü",
       footerAbout: "Die step2part GmbH verbindet CNC-Zerspanung, Automatisierung, Luftfahrt und digitale Prozesse – von der ersten Idee bis zum montagefertigen Bauteil.",
       colServices: "Leistungen", colCompany: "Unternehmen", colContact: "Kontakt",
-      impressum: "Impressum", datenschutz: "Datenschutz", agb: "Vertragsinformationen",
+      impressum: "Impressum", datenschutz: "Datenschutz", agb: "AGB",
       rights: "Alle Rechte vorbehalten.", location: "Standort & Anfahrt", email: "E-Mail schreiben",
       home: "step2part GmbH – Startseite", nav: "Hauptnavigation"
     },
@@ -99,7 +99,7 @@
       quote: "Request a quote", menu: "Menu",
       footerAbout: "step2part GmbH combines CNC machining, automation, aerospace and digital processes – from first idea to assembly-ready part.",
       colServices: "Services", colCompany: "Company", colContact: "Contact",
-      impressum: "Legal notice", datenschutz: "Privacy", agb: "Contract information",
+      impressum: "Legal notice", datenschutz: "Privacy", agb: "Terms and conditions",
       rights: "All rights reserved.", location: "Location & directions", email: "Write email",
       home: "step2part GmbH – Home", nav: "Main navigation"
     }

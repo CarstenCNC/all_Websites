@@ -2,7 +2,7 @@
 
 | Bereich | Stand |
 | --- | --- |
-| Website | 62 reguläre Seiten und zwei lokalisierte Fehlerseiten. |
+| Website | 62 indexierbare Seiten, zwei Sprachfassungen der B2B-AGB mit `noindex` und zwei lokalisierte Fehlerseiten. |
 | Portfolio | Vier STEP2-Fachmarken und drei WERK-Produkte mit Profil, Website-CTA und direktem Kontakt in beiden Sprachfassungen. |
 | News | Zwei redaktionelle Fachbeiträge als Einstieg. Unternehmensmeldungen, Projekte und Stellenangebote benötigen bestätigte Inhalte. |
 | Medien | Wortmarken, Materialstudie, Bauartillustrationen und freigegebenes STEP-Testbauteil. [Quellen](COMPANY_DATA.md) |

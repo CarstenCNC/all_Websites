@@ -6,6 +6,8 @@ Stand 13. Dezember 2026 · [Stammdaten](STEP2_GROUP_REGISTRY.json) · [Integrati
 
 ## Fachliche Zuständigkeiten
 
+Über den Rechtsbereich im Footer ist die deutsch- oder englischsprachige Fassung der [B2B-AGB der step2part GmbH](STEP2_AGB.md) erreichbar. HTML und PDF liegen jeweils auf der besuchten Website. Die Marke bestimmt weder eine weitere Vertragspartei noch eine gesellschaftsrechtliche Beziehung. Impressum, Datenschutz, Lizenzhinweise und bestehende Kontaktwege bleiben eigenständig.
+
 | Projekt im Repository | Öffentlicher Auftritt | Rolle und typischer Einstieg |
 | --- | --- | --- |
 | `step2industrie` | [step2industries](https://step2industries.de/) | Dachmarke. Welche Fachrichtung passt zum Vorhaben? |

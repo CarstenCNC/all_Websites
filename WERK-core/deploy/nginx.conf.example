@@ -1,4 +1,9 @@
 # Include this file inside nginx's http context, behind the TLS reverse proxy.
+map $uri $werk_terms_robots {
+    default "";
+    ~^/legal/terms/ noindex;
+}
+
 server {
     listen 127.0.0.1:8086;
     server_name www.werk-core.de;
@@ -17,6 +22,7 @@ server {
     add_header Referrer-Policy strict-origin-when-cross-origin always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
     add_header Cache-Control no-cache always;
+    add_header X-Robots-Tag $werk_terms_robots always;
 
     location = /impressum.html { return 301 /impressum/; }
     location = /datenschutz.html { return 301 /datenschutz/; }

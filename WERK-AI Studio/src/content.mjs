@@ -1,5 +1,7 @@
 import { editions as editionConfig, releases } from './releases.mjs';
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
+import { href } from './util.mjs';
 
 const pair = (de, en) => ({ de, en });
 const player = pair(group.website('werk-ai-player', 'de'), group.website('werk-ai-player', 'en'));
@@ -457,7 +459,8 @@ const licenses = page(
       body: pair('Für Modellgewichte, Adapter, Trainingsdaten und Bibliotheken gelten jeweils die Bedingungen ihrer Herausgeber. Prüfe jede Variante und Revision auf Nutzungs- und Weitergaberechte. Freigegebene Softwarepakete erhalten ihre eigenen Lizenzhinweise und Drittanbieterangaben.', 'Model weights, adapters, training data, and libraries are governed by their publishers’ terms. Review usage and redistribution rights for each variant and revision. Approved software packages will include their own license and third-party notices.'),
     }),
     section('terms', pair('Nutzungsbedingungen', 'Terms of use'), {
-      body: pair('Vor einem öffentlichen Angebot sind die Anwendbarkeit von Nutzungsbedingungen und die Produktlizenz vom Betreiber zu klären. Verbindliche Preise, Lizenzbedingungen und Leistungszusagen werden erst mit einer Freigabe veröffentlicht.', 'Before a public offering, the operator must determine whether terms of use apply and finalize the product license. Binding prices, terms, and service commitments will be published only after approval.'),
+      body: pair('Für Geschäftskunden gelten die AGB der step2part GmbH, wenn sie in den Vertrag einbezogen werden. Nutzungsumfang, Preise und Support ergeben sich aus dem jeweiligen Angebot und den vereinbarten Produktlizenzen.', 'The terms and conditions of step2part GmbH apply to business customers when incorporated into the contract. The offer and agreed product licences define the scope of use, prices and support.'),
+      links: [link(pair(terms.title('de'), terms.title('en')), pair(href('de', 'agb'), href('en', 'agb')))],
     }),
   ],
 );
@@ -520,6 +523,8 @@ export const pages = {
   licenses,
   imprint,
   privacy,
+  agb: page(pair(terms.label('de'), terms.label('en')), pair(terms.title('de'), terms.title('en')),
+    pair(terms.description('de'), terms.description('en')), []),
 };
 
 const publicOperator = 'step2part GmbH, Gewerbestraße 9, 26316 Varel';

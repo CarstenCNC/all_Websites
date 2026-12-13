@@ -8,7 +8,7 @@ const { routes } = JSON.parse(await readFile(manifest, 'utf8'));
 const styles = (await readdir(source)).filter(file => file.endsWith('.css'));
 
 await mkdir(output, { recursive: true });
-for (const path of ['assets/', 'media/', ...styles]) {
+for (const path of ['assets/', 'media/', 'legal/', ...styles]) {
   await cp(new URL(path, source), new URL(path, output), { recursive: true });
 }
 
@@ -49,7 +49,7 @@ function renderPreview(markup, target, route) {
         const localPath = path.slice(1);
         const file = path.endsWith('/')
           ? new URL(localPath + 'index.html', output)
-          : new URL(localPath, path.startsWith('/assets/') ? output : source);
+          : new URL(localPath, /^\/(assets|legal)\//.test(path) ? output : source);
         return attribute + relative(file) + suffix + '"';
       }
       if (styles.includes(value)) {
