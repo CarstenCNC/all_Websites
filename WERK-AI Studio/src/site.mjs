@@ -46,9 +46,12 @@ function header(lang, slug) {
 
 function footer(lang) {
   const groups = t(lang, ['Produkt', 'Ressourcen', 'Informationen'], ['Product', 'Resources', 'Information']);
+  const groupUrl = t(lang, 'https://step2industries.de/unternehmensgruppe/', 'https://step2industries.de/en/group/');
   return `<footer class="site-footer"><div class="frame">
     <div class="footer-main">
-      <div class="footer-brand"><a class="wordmark" href="${href(lang)}"><img src="/assets/brand-dark.svg" alt="WERK-AI Studio — ${t(lang, 'Startseite', 'Home')}" width="207" height="44" loading="lazy"></a><p>${e(productLine)}</p><p>${t(lang, 'Deine Daten. Dein Wissen. Deine KI.', 'Your Data. Your Knowledge. Your Intelligence.')}</p></div>
+      <div class="footer-brand"><a class="wordmark" href="${href(lang)}"><img src="/assets/brand-dark.svg" alt="WERK-AI Studio — ${t(lang, 'Startseite', 'Home')}" width="207" height="44" loading="lazy"></a><p>${e(productLine)}</p><p>${t(lang, 'Deine Daten. Dein Wissen. Deine KI.', 'Your Data. Your Knowledge. Your Intelligence.')}</p>
+        <p><a href="${groupUrl}">${t(lang, 'STEP2 Industries Unternehmensgruppe', 'STEP2 Industries Group')}</a></p>
+      </div>
       ${footerGroups.map((group, i) => `<nav aria-label="${groups[i]}"><h2>${groups[i]}</h2>${group.map((slug) => siteLink(lang, slug)).join('')}</nav>`).join('')}
     </div>
     <div class="footer-bottom"><span>WERK-AI Studio</span><span>${t(lang, 'Produkt in Entwicklung', 'Product in development')}</span></div>
