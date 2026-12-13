@@ -8,6 +8,6 @@
 | STEP2 Industries | Aussagen zu Gesellschaftsstruktur, Beteiligungen und Markenrechten sowie zusätzliche Medien vor Aufnahme belegen. |
 | WERK-CORE | Die Anwendung hat eine eigene Betriebsumgebung. Die Freigaben für weitere Produktfunktionen stehen in den [offenen Punkten der Website](WERK-core/OPEN_ITEMS.md). |
 | WERK-AI Player | Download von Software oder Modellpaketen setzt eine freigegebene Version einschließlich Prüfsumme voraus. |
-| step2elox | Für die Umschaltung der bei Netlify hinterlegten Domain `step2elox.de` fehlt der Zugriff auf die DNS-Zone. Danach TLS und Produktions-SEO vor der Aufnahme in den Suchindex prüfen. [Projekt und Quellen](step2elox/README.md) |
+| step2elox | Die Webziele sind im bisherigen KAS gesetzt. Eine technische Übernahme der DNS-Zone in einen anderen Vertrag ist separat zu koordinieren. Die Freigabe zur Suchindexierung steht aus. [Projekt und Quellen](step2elox/README.md) |
 
 Die fünf weiteren Websites verwenden auf ausdrückliche Bestätigung die step2part GmbH als Betreiberin, Carsten Glaesener als Projektkontakt und `office@step2part.de` für Datenschutzanliegen. Bei Änderungen der Betreiberangaben, zuständigen Stellen, Dienstleister oder Verarbeitungszwecke die Rechtstexte beider Sprachfassungen anpassen. Die bestehenden Mailrouten, Produkt-Subdomains und Schritte für die DNS-Umschaltung sind in der [DNS-Anleitung](DNS_SETUP_ALL_INKL.md) dokumentiert.
