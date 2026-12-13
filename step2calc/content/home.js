@@ -126,7 +126,7 @@ function homeBody(lang, url, escape, config) {
         <h2>${e(c.process)}</h2>
         <ol class="steps">${c.steps.map(([title, detail], index) => {
           const { page, icon } = workflowTopics[index];
-          return `<li><a class="step-card" href="${url(page)}" aria-labelledby="step-title-${index}">
+          return `<li><a class="step-card" href="${url(page)}">
             <div class="step-visual" aria-hidden="true"><span>0${index + 1}</span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></div>
             <div class="step-copy"><h3 id="step-title-${index}">${e(title)} <span aria-hidden="true">→</span></h3><p>${e(detail)}</p></div>
           </a></li>`;
