@@ -17,7 +17,8 @@ const routePairs = Object.keys(routes).flatMap(key => languages.map(lang => ({ k
 test('required routes and safety-sensitive portfolio fields', () => {
   const slugs = ['', 'unternehmensgruppe', 'strategie', 'vision', 'werte', 'unternehmensentwicklung',
     'management', 'unternehmen', 'unternehmen/step2part', 'unternehmen/step2automation',
-    'unternehmen/step2calc', 'unternehmen/step2elox', 'unternehmen/werk-core', 'kompetenzen',
+    'unternehmen/step2calc', 'unternehmen/step2elox', 'unternehmen/werk-core',
+    'unternehmen/werk-ai-player', 'unternehmen/werk-ai-studio', 'kompetenzen',
     'industrielle-fertigung', 'automatisierung', 'softwareentwicklung', 'kuenstliche-intelligenz',
     'industrielle-digitalisierung', 'oberflaechenveredelung', 'partnerschaften', 'beteiligungen',
     'innovation', 'technologieentwicklung', 'news', 'karriere', 'kontakt', 'impressum', 'datenschutz'];
@@ -33,7 +34,7 @@ test('company cards offer direct localised websites and distinct holding profile
     for (const key of ['', 'unternehmen']) {
       const { html } = renderPage(key, lang, config, config.siteUrl);
       for (const company of companies) {
-        const website = company.website + (lang === 'en' ? 'en/' : '');
+        const website = lang === 'en' ? new URL(company.website).origin + '/en/' : company.website;
         const profile = route('unternehmen/' + company.id, lang);
         const start = html.indexOf(`<article class="brand-card brand-${company.id}">`);
         assert.ok(start >= 0);
@@ -41,6 +42,8 @@ test('company cards offer direct localised websites and distinct holding profile
         assert.ok(card.includes(`class="brand-website" href="${website}"`));
         assert.ok(card.includes(`class="brand-profile" href="${profile}"`));
         assert.equal((card.match(/<a /g) || []).length, 2);
+        const detail = renderPage('unternehmen/' + company.id, lang, config, config.siteUrl);
+        assert.ok(detail.html.includes(`class="button" href="${website}"`));
       }
     }
   }

@@ -1,6 +1,6 @@
 # step2industries Corporate Website
 
-Statische Corporate Website mit 29 deutsch-englischen Routenpaaren. Zum lokalen Betrieb genügt Node.js ab Version 22.
+Statische Corporate Website mit 31 deutsch-englischen Routenpaaren. Zum lokalen Betrieb genügt Node.js ab Version 22.
 
 ```powershell
 npm.cmd run build

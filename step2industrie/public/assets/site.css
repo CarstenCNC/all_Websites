@@ -277,6 +277,8 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
 .brand-step2calc { --portfolio-accent: #2347d7; }
 .brand-step2elox { --portfolio-accent: #c55a11; }
 .brand-werk-core { --portfolio-accent: #0e7490; }
+.brand-werk-ai-player { --portfolio-accent: #1e50a2; }
+.brand-werk-ai-studio { --portfolio-accent: #d9f99f; }
 .brand-media {
   display: grid;
   place-items: center;
