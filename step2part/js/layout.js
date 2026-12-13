@@ -91,6 +91,7 @@
       quote: "Bauteil anfragen", menu: "Menü",
       footerAbout: "Die step2part GmbH verbindet CNC-Zerspanung, Automatisierung, Luftfahrt und digitale Prozesse – von der ersten Idee bis zum montagefertigen Bauteil.",
       colServices: "Leistungen", colCompany: "Unternehmen", colContact: "Kontakt",
+      holdingLabel: "STEP2 Industries Unternehmensgruppe", holdingUrl: "https://step2industries.de/unternehmensgruppe/",
       groupLabel: "Software und Oberflächentechnik",
       groupKicker: "Software und Oberflächentechnik",
       impressum: "Impressum", datenschutz: "Datenschutz", agb: "Vertragsinformationen",
@@ -101,6 +102,7 @@
       quote: "Request a quote", menu: "Menu",
       footerAbout: "step2part GmbH combines CNC machining, automation, aerospace and digital processes – from first idea to assembly-ready part.",
       colServices: "Services", colCompany: "Company", colContact: "Contact",
+      holdingLabel: "STEP2 Industries Group", holdingUrl: "https://step2industries.de/en/group/",
       groupLabel: "Software and surface technology",
       groupKicker: "Software and surface technology",
       impressum: "Legal notice", datenschutz: "Privacy", agb: "Contract information",
@@ -199,7 +201,7 @@
     +     '<li><a href="'+pageHref("digitalisierung.html")+'">'+ (lang==="de"?"Digitalisierung":"Digital & AI") +'</a></li>'
     +     '<li><a href="'+pageHref("maschinenpark/")+'">'+ (lang==="de"?"Maschinenpark":"Machine park") +'</a></li>'
     +   '</ul></div>'
-    +   '<div class="footer-col"><h2>'+T.colCompany+'</h2><ul>'+footerLinks("company")+'</ul></div>'
+    +   '<div class="footer-col"><h2>'+T.colCompany+'</h2><ul><li><a href="'+T.holdingUrl+'">'+T.holdingLabel+'</a></li>'+footerLinks("company")+'</ul></div>'
     +   '<div class="footer-col" data-footer-contact><h2>'+T.colContact+'</h2><ul>'
     +     '<li><a href="'+pageHref("standort.html")+'">'+T.location+'</a></li>'
     +     '<li><a href="mailto:office@step2part.de">office@step2part.de</a></li>'

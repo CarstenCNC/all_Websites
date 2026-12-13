@@ -154,9 +154,11 @@ function renderPage(page, lang, all, config, origin) {
     </nav>
     <a class="language" href="${canonical(page, otherLang)}" hreflang="${otherLang}" lang="${otherLang}">${ui.lang}</a>
   </div></header>`;
+  const groupUrl = lang === 'de' ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
   const footer = `<footer class="site-footer"><div class="container footer-inner">
     <div><a class="wordmark" href="${url('home')}">${mark}</a>
-      <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}</div>
+      <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}
+      <p><a href="${groupUrl}">${lang === 'de' ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group'}</a></p></div>
     <nav aria-label="${ui.more}">${linkList(['company', 'contact', 'imprint', 'privacy'].map(byId), lang)}</nav>
   </div></footer>`;
   const title = escape(localized.metaTitle || localized.title) + ' | ' + brand;
