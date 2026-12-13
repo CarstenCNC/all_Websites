@@ -133,7 +133,7 @@ assert.ok(sample.includes('data-size-filter="x"') && sample.includes('data-size-
 
 assert.ok(de.includes('"numberOfItems": 15'), "German ItemList must declare 15 items");
 assert.ok(en.includes('"numberOfItems": 15'), "English ItemList must declare 15 items");
-assert.ok(de.includes('<link rel="canonical" href="https://step2part.de/maschinenpark/">'));
+assert.ok(de.includes('<link rel="canonical" href="https://www.step2part.de/maschinenpark/">'));
 assert.ok(read("maschinenpark.html").includes('url=maschinenpark/'), "legacy German URL must redirect");
 assert.ok(read(path.join("en", "maschinenpark.html")).includes('url=maschinenpark/'), "legacy English URL must redirect");
 assert.ok(layout.includes('direct: "maschinenpark/"'), "machine park must be a direct main navigation item");

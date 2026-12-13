@@ -169,7 +169,8 @@ async function checkNoJavaScript(browser) {
     const page = await context.newPage();
     const sitemapResponse = await page.request.get(base + "/sitemap.xml");
     assert.equal(sitemapResponse.status(), 200);
-    assert.match(await (await page.request.get(base + "/robots.txt")).text(), /Sitemap:\s*https:\/\/step2part\.de\/sitemap\.xml/i);
+    const crawlerRules = await (await page.request.get(base + "/robots.txt")).text();
+    assert(crawlerRules.includes(`Sitemap: ${siteUrl}/sitemap.xml`));
     const urls = [...(await sitemapResponse.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
     const indexed = new Set(urls.map(url => url.href));
     assert(urls.length > 0 && indexed.size === urls.length);

@@ -52,7 +52,7 @@ for (const relative of pageFiles()) {
   count++;
 }
 assert.deepStrictEqual(indexed, expectedIndexed, "Sitemap must contain precisely the indexable canonical URLs");
-const crawlerRules = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+const crawlerRules = fs.readFileSync(path.join(root, "robots.txt"), "utf8").replace(/\r\n/g, "\n");
 assert(crawlerRules.includes("User-agent: OAI-SearchBot\nAllow: /"));
 assert(crawlerRules.includes("User-agent: GPTBot\nDisallow: /"));
 assert(crawlerRules.includes(`Sitemap: ${config.siteUrl}/sitemap.xml`));
