@@ -146,14 +146,15 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   });
   const legalPath = join(fixture, legalSource);
   const netlify = await readFile(join(fixture, 'netlify.toml'), 'utf8');
-  const redirects = [...netlify.matchAll(/\[\[redirects\]\]\s+from\s*=\s*"([^"]+)"\s+to\s*=\s*"([^"]+)"\s+status\s*=\s*(\d+)/g)]
-    .map(([, from, to, status]) => [from, to, Number(status)]);
+  const redirects = [...netlify.matchAll(/\[\[redirects\]\]\s+from\s*=\s*"([^"]+)"\s+to\s*=\s*"([^"]+)"\s+status\s*=\s*(\d+)(?:\s+force\s*=\s*(true|false))?/g)]
+    .map(([, from, to, status, force]) => [from, to, Number(status), force === 'true']);
   assert.deepEqual(redirects, [
-    ['/datenschutz/', '/datenschutzerklaerung/', 301],
-    ['/en/*', '/en/404.html', 404],
-    ['/*', '/404.html', 404]
+    ['https://step2elox-web.netlify.app/*', 'https://www.step2elox.de/:splat', 301, true],
+    ['http://step2elox-web.netlify.app/*', 'https://www.step2elox.de/:splat', 301, true],
+    ['/datenschutz/', '/datenschutzerklaerung/', 301, false],
+    ['/en/*', '/en/404.html', 404, false],
+    ['/*', '/404.html', 404, false]
   ]);
-  assert.doesNotMatch(netlify, /^\s*force\s*=\s*true\b/m);
   const original = await readFile(legalPath, 'utf8');
   const invalid = JSON.parse(original);
   invalid.de.privacy = [];

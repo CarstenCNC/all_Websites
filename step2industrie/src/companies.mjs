@@ -81,7 +81,7 @@ export const companies = [
       de: ['Eloxieren von Aluminium', 'Technische Oberflächenveredelung'],
       en: ['Aluminium anodising', 'Technical surface finishing'],
     },
-    website: 'https://step2elox-web.netlify.app/',
+    website: 'https://www.step2elox.de/',
     contact: { email: 'office@step2part.de', phone: null, address: null },
     color: '#c55a11',
     logo: '/assets/brands/step2elox-logo.png',
