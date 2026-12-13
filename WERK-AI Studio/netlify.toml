@@ -24,6 +24,18 @@
     X-Frame-Options = "DENY"
 
 [[redirects]]
+  from = "https://werk-ai-studio.netlify.app/*"
+  to = "https://www.werk-ai-studio.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://werk-ai-studio.netlify.app/*"
+  to = "https://www.werk-ai-studio.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/api"
   to = "/404.html"
   status = 404

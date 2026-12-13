@@ -9,3 +9,15 @@
 [context.production]
   command = "npm --prefix step2calc run package:netlify && npm --prefix step2calc test"
   publish = "step2calc/dist"
+
+[[redirects]]
+  from = "https://step2calc-web.netlify.app/*"
+  to = "https://www.step2calc.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://step2calc-web.netlify.app/*"
+  to = "https://www.step2calc.de/:splat"
+  status = 301
+  force = true

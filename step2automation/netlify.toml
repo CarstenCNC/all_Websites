@@ -12,6 +12,19 @@
   publish = "step2automation/dist"
 
 # The build generates the context-specific _headers and _redirects.
+
+[[redirects]]
+  from = "https://step2automation.netlify.app/*"
+  to = "https://www.step2automation.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://step2automation.netlify.app/*"
+  to = "https://www.step2automation.de/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/en/*"
   to = "/en/404.html"
