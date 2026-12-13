@@ -98,11 +98,12 @@ export function createRenderer(pages, options) {
     const mail = (address, title, css = '', subject = '') => `<a${css ? ` class="${css}"` : ''} href="mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}">${escape(title)}</a>`;
     const img = (file, alt, width, height, priority = false) => `<img src="${asset(file)}" width="${width}" height="${height}" alt="${escape(alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
     const cncAlt = t('CNC-Frässpindel über einem Aluminiumwerkstück', 'CNC milling spindle over an aluminium workpiece');
+    const factoryImage = ['vernetzte-fabrik.webp', t('Eine Produktionsplanerin prüft den digitalen Hallenplan auf einem Tablet vor einer automatisierten Fertigungslinie.', 'A production planner checks a digital factory floor plan on a tablet beside an automated production line.'), 1280, 960];
     const dashboardCaption = t('Originalansicht · synthetische Beispieldaten', 'Application screenshot · synthetic example data');
     const dashboard = () => `<figure class="hero-visual" id="dashboard"><div class="window-heading"><span class="window-dot"></span>${t('WERK-CORE Arbeitsplatz', 'WERK-CORE workspace')}</div><a href="${asset('werk-core-dashboard.png')}" aria-label="${t('Originalansicht des WERK-CORE-Arbeitsplatzes vergrößern', 'View the full-size WERK-CORE workspace screenshot')}">${img('werk-core-dashboard.png', t('WERK-CORE-Arbeitsplatz mit Abteilungen, Aufgaben und KI-Assistent', 'WERK-CORE workspace with departments, tasks and an AI assistant'), 1366, 900, true)}</a><figcaption>${dashboardCaption}</figcaption></figure>`;
     const heroVisual = () => options.showScreenshots
       ? dashboard()
-      : `<figure class="hero-visual hero-illustration">${img('leitstand-cnc.webp', cncAlt, 733, 1100, true)}</figure>`;
+      : `<figure class="hero-visual hero-illustration">${img(...factoryImage, true)}</figure>`;
     const workflow = () => `<figure class="workflow-image">${img('werk-core-workflow.png', t('WERK-CORE Workflow-Manager mit geöffneten Testdaten und Schrittprotokoll', 'WERK-CORE workflow manager showing test data and a step log'), 1440, 900)}<figcaption>${t('Originalansicht des Workflow-Managers · isolierter Testfall', 'Workflow manager screenshot · isolated test case')}</figcaption></figure>`;
     const demoButton = () => mail(contacts.inquiries, t('Geführte Demo per E-Mail anfragen', 'Request a guided demo by email'), 'button', t('WERK-CORE Demo anfragen', 'WERK-CORE demo request'));
     const demo = () => `<section class="container section" aria-labelledby="simulation"><div class="section-heading"><h2 id="simulation">${t('Einen Vorgang Schritt für Schritt ansehen', 'Explore a case step by step')}</h2><p>${t('Simulation mit synthetischen Daten. Alle Schritte laufen ausschließlich auf dieser Seite.', 'Simulation with synthetic data. Every step runs entirely on this page.')}</p></div><div class="demo-cases">${demoCases.map((example, i) => {
@@ -154,9 +155,10 @@ export function createRenderer(pages, options) {
     const indexable = options.indexable && page.id !== 'missing';
     const robots = indexable ? 'index, follow' : 'noindex, nofollow';
     const title = page.id === 'home' ? info.title : `${info.title} | WERK-CORE`;
-    const [imageFile, imageWidth, imageHeight, imageAlt] = options.showScreenshots
-      ? ['werk-core-dashboard.png', 1366, 900, dashboardCaption]
-      : ['leitstand-cnc.webp', 733, 1100, cncAlt];
+    const illustration = page.id === 'home' ? factoryImage : ['leitstand-cnc.webp', cncAlt, 733, 1100];
+    const [imageFile, imageAlt, imageWidth, imageHeight] = options.showScreenshots
+      ? ['werk-core-dashboard.png', dashboardCaption, 1366, 900]
+      : illustration;
     const organisationId = `${options.siteUrl}/#organization`;
     const websiteId = `${options.siteUrl}/#website`;
     const applicationId = `${options.siteUrl}/#software`;
