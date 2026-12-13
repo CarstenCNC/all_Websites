@@ -12,6 +12,18 @@
   publish = "step2elox/dist"
 
 [[redirects]]
+  from = "https://step2elox-web.netlify.app/*"
+  to = "https://www.step2elox.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://step2elox-web.netlify.app/*"
+  to = "https://www.step2elox.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/datenschutz/"
   to = "/datenschutzerklaerung/"
   status = 301

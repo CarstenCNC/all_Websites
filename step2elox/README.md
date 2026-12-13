@@ -23,9 +23,9 @@ Node.js 24.22.1 verwenden und die Befehle im Repository-Root ausführen.
 | Vorschau | `npm run preview:step2elox` | `step2elox/dist-preview` |
 | Website-Tests | `npm --prefix step2elox test` | Temporäre Prüfausgaben |
 
-Das separate Netlify-Projekt ist unter [step2elox-web.netlify.app](https://step2elox-web.netlify.app/) veröffentlicht. Es verwendet das Monorepo, den Production Branch `main`, ein leeres Base Directory und `step2elox` als Package Directory. Die [Netlify-Konfiguration](netlify.toml) enthält die Build- und Weiterleitungsregeln. Der Build braucht keine zusätzlichen Umgebungsvariablen.
+Die Firmenwebsite ist unter [www.step2elox.de](https://www.step2elox.de/) erreichbar. Die Produktionsadresse des Netlify-Projekts führt auf dieselbe Unterseite der Firmendomain. Das Projekt verwendet das Monorepo, den Production Branch `main`, ein leeres Base Directory und `step2elox` als Package Directory. Die [Netlify-Konfiguration](netlify.toml) enthält die Build- und Weiterleitungsregeln. Der Build braucht keine zusätzlichen Umgebungsvariablen.
 
-Bis zur gesondert beauftragten Domainumschaltung bleiben beide Build-Kontexte außerhalb der Indexierung. Die Pakete liefern `noindex` als Header und HTML-Angabe, eine Crawlersperre in `robots.txt` und keine Sitemap. Der bisherige WordPress-Auftritt bleibt unter [step2elox.de](https://step2elox.de/) erreichbar. Die Domain-, HTTPS- und Mailzuordnung folgt dem [DNS-Plan](../DNS_SETUP_ALL_INKL.md).
+Die Indexierung wird separat freigegeben. Die Pakete liefern `noindex` als Header und HTML-Angabe, eine Crawlersperre in `robots.txt` und keine Sitemap. Die Domain-, HTTPS- und Mailzuordnung folgt dem [DNS-Plan](../DNS_SETUP_ALL_INKL.md).
 
 ## Quellen und Dateien
 
