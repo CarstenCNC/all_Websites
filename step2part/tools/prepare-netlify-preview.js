@@ -44,7 +44,7 @@ function prepare(source, target) {
     for (const entry of fs.readdirSync(path.join(input, directory), { withFileTypes: true })) {
       const relative = directory ? directory + "/" + entry.name : entry.name;
       if (relative === "assets/hero-machining.png") continue;
-      if (!isPublic(relative) || /^(?:en\/)?(?:agb|datenschutz)\.html$/.test(relative)) {
+      if (!isPublic(relative) || /^(?:en\/)?datenschutz\.html$/.test(relative)) {
         throw new Error("Unexpected private or excluded path in public preview: " + relative);
       }
       const from = path.join(input, relative);

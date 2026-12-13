@@ -25,7 +25,9 @@ npm.cmd run validate:production
 npm.cmd run package:netlify
 ```
 
-Die Paketierung erzeugt `dist` mit den Seiten, öffentlichen Assets und einer Sitemap mit 62 Einträgen. Der Preview-Build setzt `noindex` im HTTP-Header und im HTML. Die Preview-Sitemap bleibt leer. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Produktionspakets. Die Datei `.step2-build-output` kennzeichnet das verwaltete Ausgabeverzeichnis.
+Die Paketierung erzeugt `dist` mit 64 Seiten, zwei Fehlerseiten, öffentlichen Assets und einer Sitemap mit 62 Einträgen. Der Preview-Build setzt `noindex` im HTTP-Header und im HTML. Die Preview-Sitemap bleibt leer. Quellcode, Freigabedatei, Entwicklungswerkzeuge und `.preview` liegen außerhalb des Produktionspakets. Die Datei `.step2-build-output` kennzeichnet das verwaltete Ausgabeverzeichnis.
+
+Der Build liest die [gemeinsamen B2B-AGB](../legal/terms/), prüft die Prüfsummen von Text und PDFs und übernimmt die beiden PDFs nach `/legal/terms/`. Im Produktionspaket bleiben die beiden HTML-Fassungen mit `noindex, follow` außerhalb der Sitemap. Vor der Bereitstellung beide Footer-Links auf `/agb/` und `/en/terms-and-conditions/`, den Sprachwechsel und die passenden Downloads prüfen. Für die PDFs sind `Content-Type: application/pdf` und `X-Robots-Tag: noindex` vorgesehen.
 
 ## Zielhost konfigurieren und abnehmen
 

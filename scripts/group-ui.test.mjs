@@ -14,7 +14,7 @@ test('registry, published projects, build dependencies and publisher agree', () 
   const sites = Object.keys(inputs.sites).sort();
   assert.equal(new Set(companies.map(c => c.id)).size, companies.length);
   assert.deepEqual(publicSites.map(key).sort(), sites);
-  for (const file of ['STEP2_GROUP_REGISTRY.json', 'scripts/group-ui.cjs', 'scripts/group-ui.css']) {
+  for (const file of ['STEP2_GROUP_REGISTRY.json', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'scripts/terms.cjs', 'legal/terms/']) {
     assert.deepEqual(inputs.sharedInputs[file].toSorted(), sites);
   }
   const umbrella = publicSites.find(c => c.role === 'umbrella');

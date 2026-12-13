@@ -3,12 +3,12 @@
     "home": "", "features": "funktionen", "models": "ki-modelle", "packages": "modellpakete",
     "useCases": "anwendungsbereiche", "privacy": "datenschutz", "gettingStarted": "erste-schritte",
     "download": "download", "help": "hilfe", "inquiry": "anfrage", "legal": "impressum",
-    "privacyPolicy": "datenschutzerklaerung", "licensing": "lizenzen", "terms": "nutzungsbedingungen", "notFound": "404"
+    "privacyPolicy": "datenschutzerklaerung", "licensing": "lizenzen", "terms": "nutzungsbedingungen", "business": "agb", "notFound": "404"
   },
   "en": {
     "home": "", "features": "features", "models": "ai-models", "packages": "model-packages",
     "useCases": "use-cases", "privacy": "data-control", "gettingStarted": "getting-started",
     "download": "download", "help": "help", "inquiry": "inquiry", "legal": "legal-notice",
-    "privacyPolicy": "privacy-policy", "licensing": "licensing", "terms": "terms", "notFound": "404"
+    "privacyPolicy": "privacy-policy", "licensing": "licensing", "terms": "terms", "business": "terms-and-conditions", "notFound": "404"
   }
 }

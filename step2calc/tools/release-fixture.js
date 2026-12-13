@@ -8,9 +8,10 @@ function createFixture() {
   const temp = path.join(workspace, 'step2calc');
   fs.mkdirSync(temp);
   fs.mkdirSync(path.join(workspace, 'scripts'));
-  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
+  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'scripts/terms.cjs', 'STEP2_GROUP_REGISTRY.json']) {
     fs.copyFileSync(path.join(root, '..', file), path.join(workspace, file));
   }
+  fs.cpSync(path.join(root, '../legal/terms'), path.join(workspace, 'legal/terms'), { recursive: true });
   for (const file of ['tools', 'content', 'site.config.json', 'assets', 'css', 'js', 'deployment']) {
     fs.cpSync(path.join(root, file), path.join(temp, file), { recursive: true });
   }

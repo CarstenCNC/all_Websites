@@ -1,4 +1,5 @@
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { appendFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,7 +120,7 @@ async function build() {
   };
   for (const code of languages) files.set(code === 'de' ? '/404.html' : '/en/404.html', render(missing, code));
 
-  const sitemap = indexable ? allPages.flatMap((page) => languages.map((language) => {
+  const sitemap = indexable ? allPages.filter((page) => page.id !== 'terms').flatMap((page) => languages.map((language) => {
     const url = (code) => escape(site.origin + path(page, code));
     return `  <url><loc>${url(language)}</loc>${languages.map((code) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${url(code)}"/>`).join('')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('de')}"/>\n  </url>`;
   })).join('\n') : '';
@@ -133,6 +134,7 @@ async function build() {
     filter: (source) => (showScreenshots || !screenshots.has(source)) && (!netlify || source !== join(root, 'static', '.htaccess')),
   });
   await appendFile(join(output, 'assets', 'site.css'), group.css);
+  terms.writeAssets(output);
   if (netlify) {
     const headers = await readFile(join(output, '_headers'), 'utf8');
     const contextHeaders = [
@@ -141,6 +143,7 @@ async function build() {
     ];
     await writeFile(join(output, '_headers'), `${headers.trimEnd()}\n  ${contextHeaders.join('\n  ')}\n`);
   }
+  if (indexable) await appendFile(join(output, '_headers'), '\n/legal/terms/*\n  X-Robots-Tag: noindex\n');
   await Promise.all([...files].map(async ([route, contents]) => {
     const filename = join(output, route.slice(1));
     await mkdir(join(filename, '..'), { recursive: true });

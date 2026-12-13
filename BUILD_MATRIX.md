@@ -33,9 +33,12 @@ npm --prefix step2calc run package:netlify
 npm --prefix step2calc test
 npm --prefix "WERK-AI Player" test
 npm run check:network
+npm run check:terms
 ```
 
 `npm run check` prüft auch den Freigabestatus der Verweise und die Zuordnung der gemeinsamen Dateien. `npm run check:network` wertet die HTML-Pakete inklusive Sprachverweisen, Ankern und strukturierten Daten aus und öffnet die Startseiten in Playwright. Die Antworten kommen aus den lokalen Produktionsordnern. Berichte stehen in [group-pages.json](STEP2_WEBSITE_QA/group-pages.json) und [group-browser.json](STEP2_WEBSITE_QA/group-browser.json). Für eine einzelne Website lässt sich beispielsweise `node STEP2_WEBSITE_QA/group-browser.mjs step2industries` ausführen. Für Live- und Staging-Prüfungen gilt der [Freigabeablauf](STEP2_WEBSITE_RELEASE_GATES.md).
+
+`npm run check:terms` ruft die beiden AGB-Seiten jeder Website über die Fußzeile auf, gleicht alle Klauseln mit der gemeinsamen Quelle ab und prüft die heruntergeladenen Dateien per SHA-256. Der Browser verwendet lokale HTTP-Server. Mit `AXE_PATH` auf eine vorhandene `axe-core/axe.min.js` werden zusätzlich WCAG-Regeln auf den AGB-Seiten ausgewertet. [Lokaler Prüfbericht](STEP2_WEBSITE_QA/terms-browser.json)
 
 ## Öffentliche Websites nach dem Release prüfen
 
@@ -46,6 +49,8 @@ node STEP2_WEBSITE_QA/group-live-pages.mjs
 node STEP2_WEBSITE_QA/group-journeys.mjs
 node STEP2_WEBSITE_QA/group-lighthouse-live.mjs /pfad/zu/node_modules/lighthouse/cli/index.js
 node STEP2_WEBSITE_QA/group-labels.mjs STEP2_WEBSITE_QA/group-live-pages.json /pfad/zu/node_modules/axe-core/axe.min.js
+node STEP2_WEBSITE_QA/terms-browser.mjs live STEP2_WEBSITE_QA/terms-live.json
+node STEP2_WEBSITE_QA/group-lighthouse-live.mjs /pfad/zu/node_modules/lighthouse/cli/index.js STEP2_WEBSITE_QA/terms-lighthouse-live.json --terms
 ```
 
 Der erste Lauf prüft die statischen Inhaltsseiten mit System-DNS und HTTPS. Der zweite öffnet ausgewählte Websitewechsel in Chrome. Der dritte misst nacheinander jede deutsche und englische Startseite mobil und am Desktop. Die vierte Prüfung untersucht WCAG 2.5.3 mit der axe-Regel `label-content-name-mismatch`. Die Prüfungen aktualisieren jeweils die gleichnamige JSON-Datei unter `STEP2_WEBSITE_QA`. Stattdessen kann als letztes Argument eine abweichende Ausgabedatei angegeben werden. Die [Abnahme](STEP2_GROUP_INTEGRATION_REPORT.md) weist die tatsächlich verwendeten Versionen aus.

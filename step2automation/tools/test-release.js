@@ -6,6 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { aliasRoutes, createRoutes, render } = require('./build-site');
 const { previewIcon } = require('../templates/layout');
 const config = require('../site.config.json');
+const terms = require('../../scripts/terms.cjs');
 
 assert.throws(() => render({
   ...config, siteUrl: '', logoUrl: '', brandApproved: false
@@ -52,8 +53,19 @@ const files = render(released, true);
 const sitemap = files.get('sitemap.xml');
 let indexed = 0;
 for (const [lang, links] of Object.entries(routes)) {
+  const termsPath = lang === 'de' ? '/agb/' : '/en/terms-and-conditions/';
+  assert.equal(links.get('terms'), termsPath);
+  const errorPage = files.get(lang === 'de' ? '404.html' : 'en/404.html');
+  assert.ok(errorPage.split('<footer')[1].includes(`href="${termsPath}">${terms.label(lang)}</a>`));
   for (const [id, route] of links) {
     const page = files.get(route.slice(1) + 'index.html');
+    assert.ok(page.split('<footer')[1].includes(`href="${termsPath}"`), route);
+    if (id === 'terms') {
+      assert.match(page, /<meta name="robots" content="noindex, follow">/);
+      assert.ok(page.includes(`<h1>${terms.title(lang)}</h1>`));
+      assert.ok(page.includes(`href="/legal/terms/${terms.files.find(name => name.endsWith('-' + lang + '.pdf'))}"`));
+      assert.ok(!sitemap.includes(termsPath));
+    }
     assert.ok(page.includes(`rel="canonical" href="${origin + route}"`));
     assert.ok(page.includes(`hreflang="de" href="${origin + routes.de.get(id)}"`));
     assert.ok(page.includes(`hreflang="en" href="${origin + routes.en.get(id)}"`));
@@ -70,7 +82,10 @@ assert.equal(sitemap.match(/<loc>/g).length, indexed);
 assert.match(files.get('robots.txt'), /User-agent: OAI-SearchBot[\s\S]*Disallow: \/api\//);
 assert.match(files.get('robots.txt'), /User-agent: GPTBot[\s\S]*Disallow: \/\n/);
 assert.match(files.get('_headers'), /Strict-Transport-Security/);
-assert.doesNotMatch(files.get('_headers'), /X-Robots-Tag/);
+const pdfHeaders = '/legal/terms/*\n  X-Robots-Tag: noindex\n';
+assert.ok(files.get('_headers').includes(pdfHeaders));
+assert.doesNotMatch(files.get('_headers').replace(pdfHeaders, ''), /X-Robots-Tag/);
+assert.ok(files.get('.htaccess').includes('Header always set X-Robots-Tag "noindex"'));
 assert.match(files.get('_redirects'), /^\/impressum\.html \/impressum\/ 301$/m);
 assert.ok(files.get('.htaccess').includes('RedirectMatch 301 "^/impressum\\.html$" "/impressum/"'));
 assert.match(files.get('en/404.html'), /<h1>Page not found<\/h1>/);
@@ -138,9 +153,8 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'step2automation-release
 const fixture = path.join(workspace, 'step2automation');
 try {
   fs.mkdirSync(fixture);
-  fs.mkdirSync(path.join(workspace, 'scripts'));
-  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
-    fs.copyFileSync(path.join(project, '..', file), path.join(workspace, file));
+  for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json', 'scripts/terms.cjs', 'legal/terms']) {
+    fs.cpSync(path.join(project, '..', file), path.join(workspace, file), { recursive: true });
   }
   for (const entry of ['tools', 'templates', 'data', 'assets', 'css', 'js', 'LICENSE']) fs.cpSync(path.join(project, entry), path.join(fixture, entry), { recursive: true });
   fs.writeFileSync(path.join(fixture, 'site.config.json'), JSON.stringify(released));
@@ -176,6 +190,11 @@ try {
   const expectedRedirects = redirects.map(([source, target]) => `${source} ${target} 301!\n`).join('');
   for (const webroot of [output, path.join(fixture, 'dist-staging')]) {
     assert.equal(fs.readFileSync(path.join(webroot, '_redirects'), 'utf8'), expectedRedirects);
+    const pdfDirectory = path.join(webroot, 'legal/terms');
+    assert.deepEqual(fs.readdirSync(pdfDirectory).sort(), [...terms.files].sort());
+    for (const name of terms.files) {
+      assert.equal(fs.readFileSync(path.join(pdfDirectory, name)).subarray(0, 5).toString(), '%PDF-');
+    }
     for (const [source, target] of redirects) {
       assert.ok(!fs.existsSync(path.join(webroot, aliasFile(source))), source);
       assert.ok(fs.existsSync(path.join(webroot, aliasFile(target))), target);
@@ -186,6 +205,14 @@ try {
     assert.ok(destination.includes(`rel="canonical" href="${origin + target}"`), target);
   }
   assert.match(fs.readFileSync(path.join(output, 'projektanfrage', 'index.html'), 'utf8'), /mailto:fixture@step2part.de/);
+  // A stale PDF in the isolated inputs must never replace a complete release.
+  const pdfName = terms.files[0];
+  const sourcePdf = path.join(workspace, 'legal/terms/output/pdf', pdfName);
+  const publishedPdf = path.join(output, 'legal/terms', pdfName);
+  const originalPdf = fs.readFileSync(publishedPdf);
+  fs.appendFileSync(sourcePdf, '\n');
+  assert.equal(netlifyRelease().status, 1);
+  assert.deepEqual(fs.readFileSync(publishedPdf), originalPdf);
   console.log(`Verified release approvals, ${indexed} sitemap entries, crawler rules and package boundary using isolated data.`);
 } finally {
   if (path.dirname(workspace) === os.tmpdir() && path.basename(workspace).startsWith('step2automation-release-')) {

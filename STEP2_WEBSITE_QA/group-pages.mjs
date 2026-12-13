@@ -5,6 +5,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import registry from '../STEP2_GROUP_REGISTRY.json' with { type: 'json' };
 import inputs from '../scripts/site-inputs.json' with { type: 'json' };
+import terms from '../scripts/terms.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { companies } = registry;
@@ -35,7 +36,7 @@ try {
     if (elox ? existsSync(sitemap) || !/^Disallow: \/\s*$/m.test(robots) :
       !robots.includes(origin + '/sitemap.xml')) problems.add(id + ' crawler policy');
     const result = results[id] = { de: 0, en: 0, errors: 0, sitemap: locs.size, noindex: 0, schema: 0,
-      navigation: 0, localReferences: 0, networkReferences: 0, external: [] };
+      navigation: 0, termsLinks: 0, localReferences: 0, networkReferences: 0, external: [] };
     for (const file of readdirSync(out, { recursive: true }).filter(file => file.endsWith('.html'))) {
       const path = '/' + file.split(sep).join('/').replace(/index\.html$/, '');
       const url = origin + path;
@@ -54,10 +55,19 @@ try {
             get('[itemid]', 'itemid').includes('https://www.step2part.de/#organization'),
           relationship: /"(?:parentOrganization|subOrganization)"\s*:/.test(JSON.stringify(schema)),
           ids: get('[id]', 'id'), switcher: links('header .s2g-switch'), footer: links('footer .s2g-footer'),
+          legal: Array.from(doc.querySelectorAll('footer a[href]'), a => [a.textContent.trim(), a.getAttribute('href')]),
+          terms: doc.querySelectorAll('main .s2t').length,
           refs: [...get('a[href], link[href]', 'href'), ...get('img[src], script[src], source[src], video[src]', 'src')]
         };
       }, read(join(out, file)));
       const language = info.lang === 'en' ? 'websiteEn' : 'website';
+      const expected = id === 'step2part' ? (info.lang === 'de' ? '/agb.html' : '/en/agb.html') :
+        info.lang === 'en' ? '/en/terms-and-conditions/' : id === 'werk-ai-player' ? '/de/agb/' : '/agb/';
+      const legal = info.legal.filter(([label]) => label === terms.label(info.lang));
+      if (legal.length === 1 && new URL(legal[0][1], new URL(info.base || url, url)).href === origin + expected) {
+        result.termsLinks++;
+      } else problems.add(url + ' B2B footer');
+      if (info.terms !== Number(path === expected) || (path === expected && !info.noindex)) problems.add(url + ' B2B page');
       const peers = companies.filter(c => c.id !== id && c.publicationStatus === 'public-website').map(c => c[language]).sort();
       if ([info.switcher, info.footer].every(a => JSON.stringify(a) === JSON.stringify(peers))) result.navigation++;
       else problems.add(url + ' navigation');

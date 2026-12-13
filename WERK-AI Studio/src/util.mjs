@@ -5,6 +5,7 @@ export const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch
 export const t = (lang, de, en) => lang === 'de' ? de : en;
 
 export function href(lang, slug = '') {
+  if (lang === 'en' && slug === 'agb') return '/en/terms-and-conditions/';
   return `/${lang === 'en' ? 'en/' : ''}${slug ? slug + '/' : ''}`;
 }
 

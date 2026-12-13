@@ -95,7 +95,8 @@ test('localized 404, health, crawl controls and security headers', async () => {
   }
   assert.deepEqual(await (await fetch(preview + '/healthz')).json(), { ok: true });
   const sitemap = await (await fetch(preview + '/sitemap.xml')).text();
-  assert.equal(sitemap.match(/<loc>/g).length, routes.length * 2);
+  assert.equal(sitemap.match(/<loc>/g).length, routes.filter(slug => slug !== 'agb').length * 2);
+  assert.doesNotMatch(sitemap, /\/(agb|terms-and-conditions)\//);
   assert.match(await (await fetch(preview + '/robots.txt')).text(), /Sitemap: https:\/\/studio\.example\.com\/sitemap\.xml/);
   assert.throws(() => readSettings({ SITE_INDEXABLE: 'true', SITE_ORIGIN: 'http://127.0.0.1:4173' }), /HTTPS/);
   assert.throws(() => readSettings({ SITE_ORIGIN: 'https://studio.example.com/preview/' }), /without a path/);

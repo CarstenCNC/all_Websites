@@ -6,6 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { buildPages, canonical } = require('./render-site.js');
 const { createFixture } = require('./release-fixture.js');
 const { homeScreenshot } = require('./public-files.js');
+const terms = require('../../scripts/terms.cjs');
 
 const fixture = createFixture();
 const { temp, config, save, approve, dispose } = fixture;
@@ -58,7 +59,9 @@ try {
   assert.ok(read('dist/.htaccess').includes('mod_deflate.c'));
   assert.ok(read('dist/_redirects').includes('/impressum.html /impressum/ 301'));
   assert.match(read('dist/robots.txt'), /User-agent: OAI-SearchBot\nAllow: \//);
-  assert.equal([...sitemap.matchAll(/<url>/g)].length, pages.length * 2);
+  assert.equal([...sitemap.matchAll(/<url>/g)].length, pages.filter(page => !page.noindex).length * 2);
+  assert.match(headers, /\/legal\/terms\/\*\n  X-Robots-Tag: noindex/);
+  assert.deepEqual(fs.readdirSync(path.join(temp, 'dist/legal/terms')).sort(), [...terms.files].sort());
   assert.ok(Buffer.byteLength(headers.split('\n')[1]) < 8192, 'CSP must fit a common hosting header limit');
   for (const page of pages) {
     for (const lang of ['de', 'en']) {
@@ -66,8 +69,15 @@ try {
       const html = read('dist' + canonical(page, lang) + 'index.html');
       assert.ok(html.includes('<link rel="canonical" href="' + current + '">'));
       assert.ok(html.includes('hreflang="x-default" href="' + config.siteUrl + canonical(page, 'de') + '"'));
-      assert.ok(sitemap.includes('<loc>' + current + '</loc>'));
-      assert.ok(!html.includes('noindex'));
+      const termsPath = lang === 'de' ? '/agb/' : '/en/terms-and-conditions/';
+      assert.ok(html.split('<footer')[1].includes('href="' + termsPath + '">' + terms.label(lang) + '</a>'));
+      assert.equal(sitemap.includes('<loc>' + current + '</loc>'), page.id !== 'terms');
+      if (page.id === 'terms') {
+        assert.equal(canonical(page, lang), termsPath);
+        assert.ok(html.includes('name="robots" content="noindex,follow"'));
+        assert.ok(html.includes('class="s2t"'));
+        assert.ok(html.includes('/legal/terms/' + terms.files.find(file => file.endsWith('-' + lang + '.pdf'))));
+      } else assert.ok(!html.includes('noindex'));
       const [, schema] = html.match(/application\/ld\+json">([^<]+)<\/script>/);
       const data = JSON.parse(schema);
       assert.ok(data['@graph'].some(item => item['@type'] === 'Organization'));
@@ -102,13 +112,23 @@ try {
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'site.config.json')));
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, 'nginx-staging-vhost.conf.template')));
   assert.equal(run('--staging', '--netlify').status, 0, 'Netlify preview builds from approved data as a preview');
-  assert.equal(read(stageRoot + '_redirects'), '/impressum.html /impressum/ 301!\n/datenschutz.html /datenschutz/ 301!\n');
+  assert.equal(read(stageRoot + '_redirects'), '/impressum.html /impressum/ 301!\n/datenschutz.html /datenschutz/ 301!\n/en/* /en/404.html 404\n');
   assert.match(read(stageRoot + '_headers'), /X-Robots-Tag: noindex, nofollow/);
   assert.doesNotMatch(read(stageRoot + 'index.html'), /rel="canonical"/);
   assert.ok(!fs.existsSync(path.join(temp, stageRoot, '.htaccess')));
   assert.ok(!fs.existsSync(path.join(temp, 'staging-dist/nginx-staging-vhost.conf.template')));
   const fullMedia = run('--production', '--package', '--netlify');
   assert.equal(fullMedia.status, 0, fullMedia.stderr);
+  for (const output of ['dist/', stageRoot]) {
+    for (const name of terms.files) {
+      const pdf = fs.readFileSync(path.join(temp, output, 'legal/terms', name));
+      assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    }
+    for (const [file, termsPath] of [['404.html', '/agb/'], ['en/404.html', '/en/terms-and-conditions/']]) {
+      assert.ok(read(output + file).includes('href="' + termsPath + '"'));
+      assert.doesNotMatch(read(output + file), /rel="canonical"/);
+    }
+  }
   checkPackagedMedia('dist/', { hero: true, details: true });
   checkPackagedMedia(stageRoot, { hero: true, details: true });
 

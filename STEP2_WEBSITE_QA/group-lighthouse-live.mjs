@@ -5,13 +5,17 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 const { companies } = JSON.parse(readFileSync('STEP2_GROUP_REGISTRY.json','utf8'));
-const [cli, output = 'STEP2_WEBSITE_QA/group-lighthouse-live.json', ...selected] = process.argv.slice(2);
+const [cli, output = 'STEP2_WEBSITE_QA/group-lighthouse-live.json', ...options] = process.argv.slice(2);
+const selected = options.filter(option=>option!=='--terms');
+const terms = options.includes('--terms') ? JSON.parse(readFileSync('STEP2_WEBSITE_QA/terms-browser.json','utf8')).sites : null;
 const temp = mkdtempSync(join(tmpdir(), 's2-audits-'));
 const results = [];
 const file = join(temp,'audit.json');
 let failed = false;
 for (const site of companies.filter(s=>s.publicationStatus === 'public-website' && (!selected.length || selected.includes(s.id)))) {
-  for (const [lang, url] of [['de',site.website],['en',site.websiteEn]]) {
+  const targets = terms ? terms[site.id].routes.map(path=>new URL(path,site.website).href) : [site.website,site.websiteEn];
+  if (targets.length !== 2) throw new Error(site.id+' missing language target');
+  for (const [lang, url] of [['de',targets[0]],['en',targets[1]]]) {
     for (const profile of ['mobile','desktop']) {
       const flags = [cli,url,'--output=json','--output-path='+file,'--quiet',
         '--chrome-flags=--headless=new --disable-extensions --no-first-run --no-proxy-server'];
@@ -28,7 +32,7 @@ for (const site of companies.filter(s=>s.publicationStatus === 'public-website' 
       const [performance, accessibility, bestPractices, seo] =
         ['performance','accessibility','best-practices','seo'].map(key=>Math.round(categories[key].score*100));
       const issues=Object.entries(audits).filter(([,v])=>v.score!==null&&v.score<1&&v.scoreDisplayMode==='binary').map(([key])=>key);
-      const pass=performance>=90&&accessibility>=95&&bestPractices>=95&&(site.id==='step2elox'||seo>=95);
+      const pass=performance>=90&&accessibility>=95&&bestPractices>=95&&(Boolean(terms)||site.id==='step2elox'||seo>=95);
       failed ||= !pass;
       results.push({site:site.id,url,mainDocumentUrl,finalDisplayedUrl,lang,profile,version:lighthouseVersion,fetchTime,performance,accessibility,
         bestPractices,seo,LCPms:Math.round(audits['largest-contentful-paint'].numericValue),

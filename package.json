@@ -4,8 +4,9 @@
   "engines": { "node": "24.x" },
   "scripts": {
     "build": "node scripts/run-sites.mjs build",
-    "check": "node --test scripts/group-ui.test.mjs scripts/keep-words.test.mjs scripts/netlify-ignore.test.mjs && node scripts/run-sites.mjs check",
+    "check": "node --test scripts/group-ui.test.mjs scripts/keep-words.test.mjs scripts/netlify-ignore.test.mjs scripts/terms.test.mjs && node scripts/run-sites.mjs check",
     "check:network": "node STEP2_WEBSITE_QA/group-pages.mjs && node STEP2_WEBSITE_QA/group-browser.mjs",
+    "check:terms": "node STEP2_WEBSITE_QA/terms-browser.mjs",
     "build:step2part": "npm --prefix step2part run package:netlify",
     "preview:step2part": "npm --prefix step2part run package:netlify:preview",
     "build:step2automation": "npm --prefix step2automation run package:production -- --netlify",

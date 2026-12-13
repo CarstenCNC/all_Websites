@@ -8,6 +8,8 @@ Der vorliegende Produktionsstand verwendet die zweisprachigen Anbieter- und Date
 
 Die Domain `www.werk-core.de` ist freigegeben. `domainReady: true` aktiviert im Produktionsbuild Canonicals, Sprachalternativen und Sitemap. Vorschau und nicht freigegebene Konfigurationen bleiben für Suchmaschinen gesperrt.
 
+Die [gemeinsamen B2B-AGB](../legal/terms/) werden unabhängig von den Anbieter- und Datenschutzangaben eingebunden. Der Build prüft die Prüfsummen von Text und PDFs und übernimmt die beiden PDFs nach `/legal/terms/`. Von 86 Sprachseiten erscheinen 84 in der Produktionssitemap. Die AGB unter `/agb/` und `/en/terms-and-conditions/` tragen `noindex, follow`. Vor der Bereitstellung die Links in den Fußzeilen, den Sprachwechsel und beide PDF-Downloads prüfen. Für die PDFs sind `Content-Type: application/pdf` und `X-Robots-Tag: noindex` vorgesehen.
+
 Die öffentlichen Kontaktlinks führen zu `carsten@step2part.de` für Anfragen und Demos sowie zu `office@step2part.de` für Datenschutz. Der Zugang der Firmenkunden bleibt eine direkte Verlinkung auf `www.app.werk-core.de`. Die Website enthält eine statische Demo mit Beispieldaten. `screenshotsApproved` bleibt bis zur gesonderten Medienfreigabe auf `false`. In diesem Zustand zeigt die Startseite die mit ImageGen erstellte vernetzte Fabrik. Die Lösungsseite verwendet die CNC-Illustration.
 
 ## Beobachteter Betrieb am 6. Dezember 2026

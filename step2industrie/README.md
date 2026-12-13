@@ -1,6 +1,6 @@
 # step2industries Corporate Website
 
-Statische Corporate Website mit 31 deutsch-englischen Routenpaaren. Der Build im Monorepo verwendet Node.js 24.22.1. Die folgenden Befehle laufen im Projektordner `step2industrie`.
+Statische Corporate Website mit 32 deutsch-englischen Routenpaaren. Der Build im Monorepo verwendet Node.js 24.22.1. Die folgenden Befehle laufen im Projektordner `step2industrie`.
 
 ```powershell
 npm.cmd run build
@@ -15,6 +15,7 @@ Die `index.html` in diesem Ordner öffnet die Dateivorschau ohne Server. Nach Ä
 | --- | --- |
 | `src/pages.mjs` | Paarweise gepflegte deutsche und englische Seiten |
 | [Registry](../STEP2_GROUP_REGISTRY.json) und [Gruppennavigation](../scripts/group-ui.cjs) | Marken, Kontakt, Webziele, Beschreibungen, Wortmarken, Switcher und Gruppenfooter |
+| [AGB-Modul](../scripts/terms.cjs) und [gemeinsame Inhalte](../legal/terms/) | B2B-AGB mit Sprachwechsel und PDF-Download unter `/agb/` und `/en/terms-and-conditions/` |
 | `src/companies.mjs` | Fachliche Schwerpunkte und lokale Visuals der sieben Profile |
 | `src/render.mjs` | Wiederverwendbare Seitenelemente und strukturierte Daten |
 | `public/assets/` | Gestaltung, Markenmaterial und Medien |

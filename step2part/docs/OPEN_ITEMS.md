@@ -18,7 +18,7 @@ Die lokale Paketvorbereitung ist von diesen Freigaben unabhängig. [Deployment](
 |---|---|
 | Geschäftsdaten | Unternehmensdaten einschließlich Geschäftsführung, Register und USt-IdNr. am 7. Dezember 2026 durch den Auftraggeber bestätigt. |
 | Datenschutz | Die deutsche und englische Fassung beschreiben die statische Auslieferung über Netlify, E-Mail-Anfragen und Betroffenenrechte. Bei Änderungen des Hostingvertrags, der Datenverarbeitung oder der Datenschutzkontakte die Angaben anpassen. |
-| Vertragsinformationen | Der Auftraggeber hat die Beschreibung des individuellen Angebotsprozesses gewählt. Die bisherigen AGB-Pfade führen auf die Vertragsinformationen in DE und EN. |
+| B2B-AGB | Die Seiten `/agb.html` und `/en/agb.html` enthalten die jeweiligen AGB und den PDF-Download. Vor der Veröffentlichung HTML und PDF mit der für Angebote vorgesehenen Fassung abgleichen. |
 | Migration | Benennung des Hosts und des Betreibers für Produktionsfreigabe, vollständige WordPress- und Datenbanksicherung, Rückfallprüfung sowie vorhandene Weiterleitungen und Auswertung relevanter alter URLs. |
 | Schrittweite für weitere Firmenauftritte | Quelle oder verwalteter Systemzugang für den eigenständigen step2elox-Auftritt, falls seine Schreibweise im selben Durchgang vereinheitlicht werden soll. Die Website nennt bereits die richtige Anschrift in Kurzform. Gesellschaftsstatus und Anbieterangaben der einzelnen Marken separat bestätigen. |
 

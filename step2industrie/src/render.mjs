@@ -1,4 +1,5 @@
 import groupUi from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { companies } from './companies.mjs';
 import { companyKey, escape as e, languages, route, routes } from './site.mjs';
 
@@ -34,6 +35,7 @@ const sections = {
   kontakt: ['unternehmen']
 };
 const labels = {
+  agb: languages.map(lang => terms.label(lang)),
   unternehmensgruppe: ['Unternehmensgruppe', 'Group'],
   unternehmen: ['Unternehmen', 'Companies'],
   kompetenzen: ['Kompetenzen', 'Capabilities'],
@@ -101,7 +103,7 @@ function footer(lang, config) {
     <nav aria-label="${translate(lang, 'Weitere Seiten', 'More pages')}">${['news', 'karriere', 'partnerschaften', 'kontakt'].map(key => textLink(key, lang)).join('')}</nav>
   </div>
   ${groupUi.footer(brandId, lang)}
-  <div class="footer-bottom"><span>${e(config.companyName)}</span><nav aria-label="${translate(lang, 'Rechtliche Informationen', 'Legal information')}">${['impressum', 'datenschutz'].map(key => textLink(key, lang)).join('')}</nav></div>
+  <div class="footer-bottom"><span>${e(config.companyName)}</span><nav aria-label="${translate(lang, 'Rechtliche Informationen', 'Legal information')}">${['impressum', 'datenschutz', 'agb'].map(key => textLink(key, lang)).join('')}</nav></div>
 </div></footer>`;
 }
 
@@ -257,6 +259,11 @@ function legalParagraph(paragraph, lang) {
 }
 
 function interior(key, lang, page, config) {
+  if (key === 'agb') {
+    return `<div class="page-intro terms-intro"><div class="container">${crumbs(key, lang)}
+      <h1>${e(page.heading)}</h1>
+    </div></div><div class="container">${terms.render(lang, {})}</div>`;
+  }
   const imprint = key === 'impressum' && config.legalApproved;
   const privacy = key === 'datenschutz' && config.privacyApproved;
   const legal = imprint ? config.imprintText : privacy ? config.privacyText : '';
@@ -346,6 +353,7 @@ export function renderPage(key, lang, config, origin) {
   const page = routes[key][lang];
   const url = origin + route(key, lang);
   const title = page.title + ' | ' + config.companyName;
+  const robots = !origin ? 'noindex, nofollow' : key === 'agb' ? 'noindex, follow' : '';
   const data = origin ? schema(key, lang, page, config, origin) : '';
   const meta = origin ? `<link rel="canonical" href="${e(url)}">
 ${languages.map(locale => `<link rel="alternate" hreflang="${locale}" href="${e(origin + route(key, locale))}">`).join('\n')}
@@ -362,7 +370,7 @@ ${languages.map(locale => `<link rel="alternate" hreflang="${locale}" href="${e(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title>
 <meta name="description" content="${e(page.description)}">
-${origin ? '' : '<meta name="robots" content="noindex, nofollow">'}
+${robots ? `<meta name="robots" content="${robots}">` : ''}
 <meta name="theme-color" content="#101315">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${e(config.companyName)}">

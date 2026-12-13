@@ -9,6 +9,7 @@ const axeSource = require.resolve(process.env.AXE_CORE_MODULE || "axe-core");
 const port = process.env.QA_PORT || "4186";
 const base = process.env.QA_BASE_URL || `http://127.0.0.1:${port}`;
 const { siteUrl } = require("../site.config.json");
+const terms = require("../../scripts/terms.cjs");
 const evidence = { browser: "", viewports: [], machineParks: [], staticRoutes: 0, accessibility: [], errors: [] };
 
 async function waitForServer(server) {
@@ -212,6 +213,16 @@ async function checkNoJavaScript(browser) {
       }
       evidence.staticRoutes++;
     }
+    for (const [prefix, lang] of [["/", "de"], ["/en/", "en"]]) {
+      await page.goto(base + prefix + "maschinenpark/");
+      await page.locator("footer").getByRole("link", { name: terms.label(lang), exact: true }).click();
+      assert.equal(new URL(page.url()).pathname, prefix + "agb.html");
+      assert.equal(await page.locator("main h1").textContent(), terms.title(lang));
+      const link = page.locator('.s2t a[href*="agb.html#"]').first();
+      await link.click();
+      assert.equal(new URL(page.url()).pathname, prefix + "agb.html");
+      assert(await page.evaluate(() => Boolean(location.hash && document.getElementById(location.hash.slice(1)))));
+    }
     assert.equal((await page.request.get(base + "/__unknown_qa_page__/")).status(), 404);
   } finally {
     await context.close();
@@ -254,7 +265,7 @@ async function main() {
     for (const prefix of ["/", "/en/"]) await checkFilters(page, prefix);
     await checkTechnicalFilters(page);
     await checkNoJavaScript(browser);
-    await accessibility(page, ["/", "/en/", "/maschinenpark/", "/en/maschinenpark/", "/anfrage/", "/en/anfrage/"]);
+    await accessibility(page, ["/", "/en/", "/maschinenpark/", "/en/maschinenpark/", "/anfrage/", "/en/anfrage/", "/agb.html", "/en/agb.html"]);
     assert.deepEqual(evidence.errors, []);
     assert.deepEqual(evidence.accessibility.flatMap(result => result.violations), [], "axe-core reported accessibility violations");
   } finally {

@@ -159,8 +159,13 @@ test.describe('without JavaScript', () => {
   test('the native inquiry form cannot send its contents to the site', async ({ page }) => {
     await page.goto('/de/anfrage/');
     const formRequests: string[] = [];
+    const favicon = new URL('/assets/mark.svg', page.url()).href;
     await page.route('**/*', async (route) => {
-      formRequests.push(route.request().url());
+      const request = route.request();
+      // Chrome may request the icon after load. Keep checking every navigation, query and body.
+      if (request.url() === favicon && request.method() === 'GET' &&
+          !request.isNavigationRequest() && request.postData() === null) return route.continue();
+      formRequests.push(request.url());
       await route.abort();
     });
 

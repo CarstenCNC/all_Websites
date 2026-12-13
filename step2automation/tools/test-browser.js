@@ -299,12 +299,27 @@ async function run() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'Mobile inquiry overflow');
       await page.screenshot({ path: path.join(output, `automation-inquiry-${lang}-mobile.png`), fullPage: true });
       evidence.accessibility.push(await accessibility(page, `${lang} mobile inquiry`));
+      await evaluateRoute(page, routes[lang].get('terms'));
+      evidence.accessibility.push(await accessibility(page, `${lang} mobile terms`));
     }
     await page.setJavaScriptEnabled(false);
     await evaluateRoute(page, '/');
     assert.equal(await page.$eval('.hero h1', heading => heading.textContent.trim()), 'Industrielle Automatisierung, Robotik und Sondermaschinenbau');
     await page.click('.mobile-nav summary');
     assert.equal(await page.$eval('.mobile-nav', details => details.open), true);
+    await page.click('.mobile-nav summary');
+    await Promise.all([page.waitForNavigation(), page.click(`footer a[href="${routes.de.get('terms')}"]`)]);
+    assert.equal(new URL(page.url()).pathname, routes.de.get('terms'));
+    await page.click('.mobile-nav summary');
+    await Promise.all([page.waitForNavigation(), page.click('.mobile-nav [hreflang="en"]')]);
+    assert.equal(new URL(page.url()).pathname, routes.en.get('terms'));
+    const anchor = '.s2t a[href^="#"]';
+    const target = await page.$eval(anchor, link => link.hash);
+    await page.focus(anchor);
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).hash, target);
+    assert.equal(await page.$eval(':target', element => '#' + element.id), target);
+    evidence.noScriptTerms = true;
     assert.deepEqual(evidence.issues, []);
     evidence.noScriptNavigation = true;
     await fs.writeFile(path.join(output, 'automation-browser.json'), JSON.stringify(evidence, null, 2));

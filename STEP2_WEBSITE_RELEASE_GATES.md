@@ -4,6 +4,8 @@ Geltungsbereich ist die Vernetzung der acht bestehenden öffentlichen Websites i
 
 ## Änderungen freigeben
 
+Für [AGB-Änderungen](STEP2_AGB.md) vor dem Einsatz die Vertragspartei und den Kundenkreis abgleichen. Je Sprache die aktuelle PDF-Anlage, Version und sichtbar ausgegebenen Klauseln vergleichen. `npm run check:terms` testet die acht lokalen Pakete. Die technische Prüfung gibt keine Auskunft über die Wirksamkeit einer Klausel im Einzelvertrag.
+
 | Schritt | Voraussetzung und Nachweis |
 | --- | --- |
 | Bestand sichern | SHA des bisherigen `main`, Betreiberin, Projektzuordnung und letzter veröffentlichter Netlify-Deploy je Website prüfen. Den Wiederherstellungspunkt vor dem Merge mit der folgenden Tabelle abgleichen. |

@@ -6,7 +6,7 @@ const { siteUrl } = require("../site.config.json");
 
 const privacy = siteUrl + "/datenschutzerklaerung/";
 const robots = '<meta name="robots" content="noindex, nofollow, noarchive">';
-const legalDraft = /^(?:en\/)?(?:agb|datenschutz)\.html$/;
+const legalDraft = /^(?:en\/)?datenschutz\.html$/;
 const draftMeta = /<meta name="(?:content-status|legal-status)" content="draft">/;
 
 function publicHtml(html) {
@@ -24,9 +24,8 @@ function publicHtml(html) {
 }
 
 function publicLayout(layout) {
-  const updated = layout.replace('pageHref("datenschutz.html")', JSON.stringify(privacy))
-    .replace(/<a href="'\+pageHref\("agb\.html"\)\+'">'\+T\.agb\+'<\/a>/, "");
-  if (/agb\.html|datenschutz\.html/.test(updated) || !updated.includes(privacy)) {
+  const updated = layout.replace('pageHref("datenschutz.html")', JSON.stringify(privacy));
+  if (/datenschutz\.html/.test(updated) || !updated.includes(privacy) || !updated.includes('pageHref("agb.html")')) {
     throw new Error("The shared footer no longer matches the known legal-link markup.");
   }
   return updated;

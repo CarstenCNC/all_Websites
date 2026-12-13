@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import terms from '../../scripts/terms.cjs';
 import { companies } from '../src/companies.mjs';
 import { renderPage } from '../src/render.mjs';
 import { languages, route, routeFile, routes, validateConfig } from '../src/site.mjs';
@@ -21,8 +22,9 @@ test('required routes and safety-sensitive portfolio fields', () => {
     'unternehmen/werk-ai-player', 'unternehmen/werk-ai-studio', 'kompetenzen',
     'industrielle-fertigung', 'automatisierung', 'softwareentwicklung', 'kuenstliche-intelligenz',
     'industrielle-digitalisierung', 'oberflaechenveredelung', 'partnerschaften', 'beteiligungen',
-    'innovation', 'technologieentwicklung', 'news', 'karriere', 'kontakt', 'impressum', 'datenschutz'];
+    'innovation', 'technologieentwicklung', 'news', 'karriere', 'kontakt', 'impressum', 'datenschutz', 'agb'];
   assert.deepEqual(Object.values(routes).map(page => page.de.slug).sort(), slugs.sort());
+  assert.equal(route('agb', 'en'), '/en/terms-and-conditions/');
   for (const brand of companies) {
     assert.equal(brand.parentOrganization, null);
     assert.equal(new URL(brand.website).protocol, 'https:');
@@ -63,8 +65,9 @@ test('preview and production build and check all generated pages', async () => {
   const workspace = await mkdtemp(path.join(os.tmpdir(), 'step2-industries-test-'));
   const tmp = path.join(workspace, 'step2industrie');
   try {
-    for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css', 'STEP2_GROUP_REGISTRY.json']) {
-      await cp(path.join(root, '..', file), path.join(workspace, file));
+    for (const file of ['scripts/keep-words.cjs', 'scripts/group-ui.cjs', 'scripts/group-ui.css',
+      'STEP2_GROUP_REGISTRY.json', 'scripts/terms.cjs', 'legal/terms']) {
+      await cp(path.join(root, '..', file), path.join(workspace, file), { recursive: true });
     }
     await Promise.all(['assets', 'public', 'src', 'tools'].map(dir =>
       cp(path.join(root, dir), path.join(tmp, dir), { recursive: true })
@@ -95,10 +98,12 @@ test('preview and production build and check all generated pages', async () => {
     assert.equal(release.status, 0, release.stderr);
     const dist = path.join(tmp, 'dist');
     const sitemap = await read(path.join(dist, 'sitemap.xml'));
-    assert.equal([...sitemap.matchAll(/<loc>/g)].length, routePairs.length);
+    assert.equal([...sitemap.matchAll(/<loc>/g)].length, routePairs.filter(({ key }) => key !== 'agb').length);
+    assert.doesNotMatch(sitemap, /\/agb\/|\/en\/terms-and-conditions\//);
     assert.match(await read(path.join(dist, 'robots.txt')), /User-agent: OAI-SearchBot\nAllow: \//);
     assert.match(await read(path.join(dist, '_headers')), /Strict-Transport-Security/);
     assert.match(await read(path.join(dist, '_headers')), /connect-src 'self';/);
+    assert.match(await read(path.join(dist, '_headers')), /\/legal\/terms\/\*\n  X-Robots-Tag: noindex/);
     assert.match(await read(path.join(dist, '.htaccess')), /form-action 'none'/);
     await assert.rejects(stat(path.join(dist, 'site.config.json')), { code: 'ENOENT' });
     await assert.rejects(stat(path.join(dist, 'src')), { code: 'ENOENT' });
@@ -109,10 +114,24 @@ test('preview and production build and check all generated pages', async () => {
       const [before, after] = await Promise.all([read(path.join(previewDir, file)), read(path.join(dist, file))]);
       assert.match(before, /noindex, nofollow/);
       assert.doesNotMatch(before, /rel="canonical"/);
-      assert.doesNotMatch(after, /noindex/);
+      assert.ok(after.slice(after.indexOf('<footer')).includes(`href="${route('agb', lang)}">${terms.label(lang)}</a>`));
+      if (key === 'agb') {
+        assert.match(after, /name="robots" content="noindex, follow"/);
+        assert.ok(after.includes(`<h1>${terms.title(lang)}</h1>`));
+        const pdf = terms.files.find(name => name.endsWith(`-${lang}.pdf`));
+        assert.ok(pdf && after.includes(`href="/legal/terms/${pdf}"`));
+        const other = lang === 'de' ? 'en' : 'de';
+        assert.ok(after.includes(`class="language-switch" href="${route('agb', other)}"`));
+        const local = await read(path.join(tmp, '.file-preview', file));
+        assert.ok(local.includes(`href="${path.posix.relative(path.posix.dirname(file), 'legal/terms/' + pdf)}"`));
+        assert.equal((await readFile(path.join(tmp, '.file-preview', 'legal', 'terms', pdf))).toString('ascii', 0, 5), '%PDF-');
+        for (const [, id] of after.matchAll(/href="#([^"]+)"/g)) assert.ok(after.includes(`id="${id}"`), id);
+      } else {
+        assert.doesNotMatch(after, /noindex/);
+        assert.ok(sitemap.includes(`<loc>${origin + location}</loc>`));
+      }
       assert.ok(after.includes(`<html lang="${lang}">`));
       assert.ok(after.includes(`rel="canonical" href="${origin + location}"`));
-      assert.ok(sitemap.includes(`<loc>${origin + location}</loc>`));
       for (const locale of languages) {
         assert.ok(after.includes(`hreflang="${locale}" href="${origin + route(key, locale)}"`));
       }
@@ -132,6 +151,10 @@ test('preview and production build and check all generated pages', async () => {
         if (anchor) assert.ok((await read(target)).includes(`id="${anchor}"`));
         else await stat(target);
       }));
+    }
+    for (const lang of languages) {
+      const errorPage = await read(path.join(dist, lang === 'de' ? '404.html' : 'en/404.html'));
+      assert.ok(errorPage.slice(errorPage.indexOf('<footer')).includes(`href="${route('agb', lang)}">${terms.label(lang)}</a>`));
     }
     const contact = await read(path.join(dist, routeFile(route('kontakt', 'de'))));
     assert.match(contact, /id="project-request"/);
@@ -157,7 +180,8 @@ test('preview and production build and check all generated pages', async () => {
       for (const name of ['impressum.html', 'datenschutz.html', '.htaccess', 'assets/brand', 'assets/brands']) {
         await assert.rejects(stat(path.join(webroot, name)), { code: 'ENOENT' });
       }
-      for (const name of ['index.html', 'en/index.html', 'impressum/index.html', 'datenschutz/index.html']) {
+      for (const name of ['index.html', 'en/index.html', 'impressum/index.html', 'datenschutz/index.html',
+        'agb/index.html', 'en/terms-and-conditions/index.html']) {
         const page = await read(path.join(webroot, name));
         assert.match(page, /noindex, nofollow/);
         assert.doesNotMatch(page, /rel="canonical"|og:url|assets\/brands?\//);

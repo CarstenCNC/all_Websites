@@ -1,4 +1,5 @@
 import groupUi from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { appendFile, cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +15,7 @@ const netlify = process.argv.includes('--netlify');
 const legacy = { '/impressum.html': 'impressum', '/datenschutz.html': 'datenschutz' };
 
 function sitemap(origin) {
-  const entries = !origin ? [] : Object.keys(routes).flatMap(key => languages.map(lang => {
+  const entries = !origin ? [] : Object.keys(routes).filter(key => key !== 'agb').flatMap(key => languages.map(lang => {
     const alt = [...languages, 'x-default'].map(locale =>
       `<xhtml:link rel="alternate" hreflang="${locale}" href="${escape(origin + route(key, locale === 'x-default' ? 'de' : locale))}"/>`
     ).join('');
@@ -41,6 +42,7 @@ async function writeBuild(files, targetName, showBrandAssets) {
     const logos = path.join(root, 'public', 'assets', 'brands');
     await cp(path.join(root, 'public'), stage, { recursive: true, filter: source => showBrandAssets || source !== logos });
     await appendFile(path.join(stage, 'assets', 'site.css'), '\n' + groupUi.css);
+    terms.writeAssets(stage);
     for (const dir of showBrandAssets ? ['fonts', 'brand'] : ['fonts']) {
       await cp(path.join(root, 'assets', dir), path.join(stage, 'assets', dir), { recursive: true });
     }
@@ -92,7 +94,8 @@ async function build() {
     : 'User-agent: *\nDisallow: /\n');
   files.set('sitemap.xml', sitemap(origin));
   files.set('_headers', '/*\n' + headers.map(([key, value]) => `  ${key}: ${value}\n`).join('') +
-    '/assets/*\n  Cache-Control: public, max-age=3600, must-revalidate\n');
+    '/assets/*\n  Cache-Control: public, max-age=3600, must-revalidate\n' +
+    (indexable ? '/legal/terms/*\n  X-Robots-Tag: noindex\n' : ''));
   files.set('_redirects', Object.entries(legacy).map(([from, key]) => `${from} ${route(key, 'de')} 301!\n`).join(''));
   if (!netlify) files.set('.htaccess', `Options -Indexes
 DirectoryIndex index.html
@@ -104,6 +107,7 @@ RewriteRule ^datenschutz\\.html$ /datenschutz/ [R=301,L]
 </IfModule>
 <IfModule mod_headers.c>
 ${headers.map(([key, value]) => `Header always set ${key} "${value}"`).join('\n')}
+${indexable ? 'Header always set X-Robots-Tag "noindex" "expr=%{REQUEST_URI} =~ m#^/legal/terms/#"' : ''}
 <FilesMatch "\\.(css|js|svg|webp|woff2)$">
 Header always set Cache-Control "public, max-age=3600, must-revalidate"
 </FilesMatch>

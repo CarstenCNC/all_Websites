@@ -122,7 +122,14 @@ img { display: block; max-width: 100%; }
 .footer-contact { display: grid; gap: .4rem; font-size: clamp(1rem,1.7vw,1.45rem); }
 .footer-contact a:first-child { color: #ffc595; }
 .footer-base { border-top: 1px solid #56605d; padding-block: 1.25rem; color: #d3dad6; font-size: .87rem; }
-.legal-content { padding-block: clamp(2.9rem, 6vw, 6rem); }
+.footer-base nav { flex-wrap: wrap; row-gap: .6rem; }
+.footer-base [aria-current="page"] { color: #ffc595; }
+.legal-content, .terms-content { padding-block: clamp(2.9rem, 6vw, 6rem); }
+.terms-content { max-width: 47rem; padding-top: clamp(1.8rem, 3.6vw, 3rem); }
+.terms-content h1 { margin-bottom: 1.5rem; }
+.terms-content .s2t a.s2t-download { background: var(--copper); border-color: var(--copper); }
+.terms-content .s2t a.s2t-download:hover { background: #863812; }
+.terms-content .s2t a.s2t-download:focus-visible { outline-color: var(--copper); }
 .legal-content h1 { margin-bottom: 2rem; font-size: clamp(2rem, 6.4vw, 6.9rem); }
 .legal-content h2 { font-size: clamp(1.65rem,2.5vw,2.45rem); margin-bottom: .8rem; }
 .legal-content section { max-width: 68ch; padding: 1.5rem 0; border-top: 1px solid var(--line); }

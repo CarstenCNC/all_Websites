@@ -4,7 +4,8 @@ Stand 13. Dezember 2026. Geprüft wurden Vorschau, isolierte Testfälle für Fre
 
 | Prüfpunkt | Ergebnis |
 | --- | --- |
-| Maschinell lesbare Seiten | 31 DE- und 31 EN-Routen werden als statisches HTML gerendert. Jede geprüfte Route hat ein `html[lang]`, eine H1 und einen serverseitig verfügbaren Hauptinhalt. |
+| Maschinell lesbare Seiten | 32 DE- und 32 EN-Routen werden als statisches HTML gerendert. Jede geprüfte Route hat ein `html[lang]`, eine H1 und einen serverseitig verfügbaren Hauptinhalt. |
+| B2B-AGB | `/agb/` und `/en/terms-and-conditions/` bleiben mit `noindex, follow` außerhalb der produktiven Sitemap. Die PDFs unter `/legal/terms/` erhalten `X-Robots-Tag: noindex`. |
 | Titel und Beschreibung | Titel und Meta-Descriptions sind innerhalb beider Sprachfassungen pro Route individuell. Bei Firmenprofilen identifiziert die Markenschreibweise die jeweilige Seite. |
 | Sprachversionen | Gegenseitige `hreflang`-Links für `de` und `en` im Test-Render geprüft. `x-default` verweist auf das jeweilige deutsche Gegenstück. Die sichtbare Sprachwahl führt auch in der lokalen Vorschau zur korrespondierenden Seite. |
 | Canonical und Open Graph | Selbstreferenzierende absolute Canonicals im Produktionsrender. Open Graph umfasst Titel, Beschreibung, Websitebezeichnung und Locale. Mit bestätigtem Origin kommen absolute Seiten- und Bild-URLs hinzu. |

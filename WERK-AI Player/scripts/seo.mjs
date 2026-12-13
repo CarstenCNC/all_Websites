@@ -86,7 +86,7 @@ for (const language of languages) {
       '<meta property="og:image:alt" content="WERK-AI Player">',
       `<meta property="og:locale:alternate" content="${language === 'de' ? 'en_US' : 'de_DE'}">`,
     ];
-    if (!origin || errorPage) tags.push(`<meta name="robots" content="noindex, ${origin ? 'follow' : 'nofollow'}">`);
+    if (!origin || errorPage || key === 'business') tags.push(`<meta name="robots" content="noindex, ${origin ? 'follow' : 'nofollow'}">`);
     if (origin && !errorPage) {
       const url = absolute(path);
       const alternates = languages.map(code => ({
@@ -99,7 +99,7 @@ for (const language of languages) {
         `<meta property="og:image" content="${absolute('assets/social.png')}">`,
         `<meta name="twitter:image" content="${absolute('assets/social.png')}">`,
       );
-      entries.push(`  <url><loc>${url}</loc>${
+      if (key !== 'business') entries.push(`  <url><loc>${url}</loc>${
         alternates.map(alternate => `<xhtml:link rel="alternate" hreflang="${alternate.code}" href="${alternate.url}"/>`).join('')
       }</url>`);
     }
@@ -122,7 +122,8 @@ if (netlify) {
     copyFile(new URL(routePath('de', 'notFound') + 'index.html', output), new URL('404.html', output)),
     copyFile(new URL(routePath('en', 'notFound') + 'index.html', output), new URL('en/404.html', output)),
     rm(new URL('index.csr.html', output), { force: true }),
-    writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`),
+    writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`
+      + (origin ? '/legal/terms/*\n  X-Robots-Tag: noindex\n' : '')),
   ]);
 }
 if (origin) {

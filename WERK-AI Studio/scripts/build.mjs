@@ -1,4 +1,5 @@
 import group from '../../scripts/group-ui.cjs';
+import terms from '../../scripts/terms.cjs';
 import { appendFile, cp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,6 +43,7 @@ export async function build({ output = projectOutput, netlify = false, productio
   await mkdir(output, { recursive: true });
   await cp(new URL('public/', root), output, { recursive: true });
   await appendFile(new URL('assets/site.css', output), group.css);
+  terms.writeAssets(fileURLToPath(output));
   for (const lang of ['de', 'en']) {
     for (const slug of routes) {
       const prefix = href(lang, slug).slice(1);
@@ -53,7 +55,7 @@ export async function build({ output = projectOutput, netlify = false, productio
   }
 
   const mapOrigin = settings.siteOrigin || 'http://127.0.0.1:4173';
-  const sitemap = ['de', 'en'].flatMap((lang) => routes.map((slug) => `  <url>
+  const sitemap = ['de', 'en'].flatMap((lang) => routes.filter(slug => slug !== 'agb').map((slug) => `  <url>
     <loc>${mapOrigin}${href(lang, slug)}</loc>
     <xhtml:link rel="alternate" hreflang="de" href="${mapOrigin}${href('de', slug)}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${mapOrigin}${href('en', slug)}"/>
@@ -70,7 +72,8 @@ export async function build({ output = projectOutput, netlify = false, productio
       ...(!settings.indexable ? ['X-Robots-Tag: noindex, nofollow'] : []),
       ...(production ? ['Strict-Transport-Security: max-age=31536000'] : []),
     ];
-    await writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`);
+    await writeFile(new URL('_headers', output), `/*\n${headers.map(header => '  ' + header + '\n').join('')}`
+      + (settings.indexable ? '/legal/terms/*\n  X-Robots-Tag: noindex\n' : ''));
   }
   console.log(`Built ${routes.length * 2} localized pages and 2 error pages in ${fileURLToPath(output)}`);
 }

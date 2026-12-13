@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { escape, layout, previewIcon, roboticsView, text } = require('../templates/layout');
+const { escape, layout, legalLinks, previewIcon, roboticsView, text } = require('../templates/layout');
+const terms = require('../../scripts/terms.cjs');
 const { home } = require('../templates/home');
 const { inquiry } = require('../templates/inquiry');
 const { generic } = require('../templates/page');
@@ -122,16 +123,19 @@ function aliasRoutes(routes) {
 
 function deploymentFiles(production, domainReady, redirects, netlify) {
   const values = Object.entries(headers(production, domainReady));
+  const indexable = production && domainReady !== false;
   const cache = 'public, max-age=3600, must-revalidate';
   const apacheRedirects = redirects.map(([source, target]) =>
     `RedirectMatch 301 "^${source.replaceAll('.', '\\.')}$" "${target}"`).join('\n');
   return {
     _headers: '/*\n' + values.map(([key, value]) => `  ${key}: ${value}\n`).join('') +
-      ['assets', 'css', 'js'].map(directory => `/${directory}/*\n  Cache-Control: ${cache}\n`).join(''),
+      ['assets', 'css', 'js'].map(directory => `/${directory}/*\n  Cache-Control: ${cache}\n`).join('') +
+      (indexable ? '/legal/terms/*\n  X-Robots-Tag: noindex\n' : ''),
     _redirects: redirects.map(([source, target]) => `${source} ${target} ${netlify ? '301!' : '301'}`).join('\n') + '\n',
     '.htaccess': 'Options -Indexes\nDirectoryIndex index.html\nErrorDocument 404 /404.html\n' +
       `<IfModule mod_alias.c>\n${apacheRedirects}\n</IfModule>\n<IfModule mod_headers.c>\n` +
       values.map(([key, value]) => `Header always set ${key} "${value}"\n`).join('') +
+      (indexable ? '<FilesMatch "\\.pdf$">\nHeader always set X-Robots-Tag "noindex"\n</FilesMatch>\n' : '') +
       `<FilesMatch "\\.(css|js|svg|png|jpg|webp|woff2)$">\nHeader always set Cache-Control "${cache}"\n</FilesMatch>\n</IfModule>\n` +
       '<IfModule mod_deflate.c>\nAddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml text/xml text/plain image/svg+xml\n</IfModule>\n'
   };
@@ -139,7 +143,7 @@ function deploymentFiles(production, domainReady, redirects, netlify) {
 
 const filename = route => route.slice(1) + (route.endsWith('/') ? 'index.html' : '');
 
-function notFound(lang) {
+function notFound(lang, links, byId) {
   const german = lang === 'de';
   const title = german ? 'Seite nicht gefunden' : 'Page not found';
   return `<!doctype html>
@@ -149,7 +153,7 @@ function notFound(lang) {
 <p>${german ? 'Die aufgerufene Adresse ist nicht verfügbar.' : 'The requested address is unavailable.'}</p>
 <div class="actions"><a class="btn" href="${german ? '/' : '/en/'}">${text[lang].home}</a><a class="text-link" href="${german ? '/en/' : '/'}" lang="${german ? 'en' : 'de'}">${text[lang].language}</a></div>
 </div></main>
-<footer class="site-footer"><div class="container">${footer('step2automation', lang)}</div></footer></body>
+<footer class="site-footer"><div class="container"><nav class="error-legal" aria-label="${german ? 'Rechtliches' : 'Legal information'}">${legalLinks(lang, links, byId)}</nav>${footer('step2automation', lang)}</div></footer></body>
 </html>\n`;
 }
 
@@ -179,7 +183,7 @@ function render(config, production, netlify = false) {
       const breadcrumbs = id === 'home' ? [] : [
         { href: route('home'), label: text[lang].home },
         ...(hub && hub !== id ? [{ href: route(hub), label: label(hub) }] : []),
-        { href, label: label(id) }
+        { href, label: id === 'terms' ? terms.label(lang) : label(id) }
       ];
       const noindex = !origin || !!page.noindex;
       const ctx = { byId, routes, label, route, url, entries, cards, config, production, page, lang, breadcrumbs, noindex };
@@ -203,8 +207,8 @@ function render(config, production, netlify = false) {
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${target}">${origin ? `<link rel="canonical" href="${url(target)}">` : ''}<title>${escape(title)}</title></head><body><main><h1>${escape(title)}</h1><a href="${target}">${label} ${escape(title)}</a></main></body></html>
 `);
   }
-  files.set('404.html', notFound('de'));
-  files.set('en/404.html', notFound('en'));
+  files.set('404.html', notFound('de', routes.de, byId));
+  files.set('en/404.html', notFound('en', routes.en, byId));
   files.set('robots.txt', robots(origin));
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
@@ -233,6 +237,7 @@ function pack(files, target, production = false) {
         filter: source => !production || source !== excludedIcon
       });
     }
+    terms.writeAssets(staging);
     fs.appendFileSync(path.join(staging, 'css/style.css'), '\n' + groupCss);
     if (fs.existsSync(dest)) {
       if (!fs.lstatSync(dest).isDirectory()) throw new Error('Package destination is not a directory');

@@ -39,8 +39,10 @@ if (process.argv.includes("--package")) {
     } else fs.writeFileSync(target, fs.readFileSync(source));
   }
   for (const name of fs.readdirSync(root)) {
-    if (isPublic(name)) copy(path.join(root, name), path.join(out, name));
+    if (name !== "legal" && isPublic(name)) copy(path.join(root, name), path.join(out, name));
   }
+  // A clean checkout has no generated local PDF copies. Always package the shared originals.
+  require("../../scripts/terms.cjs").writeAssets(out);
   // Source data, tools, Git and legal approval config never enter the webroot.
   const destination = netlify ? require("./prepare-netlify-release").prepare(out) : out;
   console.log(`Complete DE/EN static package: ${destination}`);

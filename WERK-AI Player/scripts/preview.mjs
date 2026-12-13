@@ -13,6 +13,7 @@ const types = {
   '.ico': 'image/x-icon',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
@@ -61,6 +62,7 @@ function sendFile(request, response, file, status) {
   const assetPath = relative(root, file.filename).split(sep).join('/');
   const immutable = status === 200 && /^(?:media\/)?[^/]+-[A-Z0-9_-]{8}\.(?:js|css|woff2)$/i.test(assetPath);
   response.writeHead(status, {
+    ...(assetPath.startsWith('legal/terms/') && { 'X-Robots-Tag': 'noindex' }),
     'Content-Type': types[extname(file.filename)] ?? 'application/octet-stream',
     'Content-Length': file.size,
     'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',

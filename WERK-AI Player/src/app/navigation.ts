@@ -7,7 +7,7 @@ export const slugs = routeSlugs;
 export const languages = ['de', 'en'] as const;
 export type RouteKey = keyof typeof slugs.de;
 export const primary: RouteKey[] = ['home', 'features', 'models', 'useCases', 'privacy', 'gettingStarted', 'download', 'help'];
-export const footer: RouteKey[] = ['legal', 'privacyPolicy', 'licensing', 'terms'];
+export const footer: RouteKey[] = ['legal', 'privacyPolicy', 'business', 'licensing', 'terms'];
 
 const labels: Record<Language, Record<RouteKey, string>> = {
   de: {
@@ -15,13 +15,13 @@ const labels: Record<Language, Record<RouteKey, string>> = {
     useCases: 'Anwendungsbereiche', privacy: 'Datenschutz', gettingStarted: 'Erste Schritte',
     download: 'Download', help: 'Hilfe', inquiry: 'Anfrage', legal: 'Impressum',
     privacyPolicy: 'Datenschutzerklärung', licensing: 'Lizenzinformationen', terms: 'Website- und Angebotsinformationen',
-    notFound: 'Seite nicht gefunden'
+    business: groupLinks.terms.de.label, notFound: 'Seite nicht gefunden'
   },
   en: {
     home: 'Home', features: 'Features', models: 'AI models', packages: 'Model packages', useCases: 'Use cases',
     privacy: 'Data control', gettingStarted: 'Getting started', download: 'Download', help: 'Help',
     inquiry: 'Inquiry', legal: 'Legal notice', privacyPolicy: 'Privacy policy', licensing: 'Licensing',
-    terms: 'Website and offer information', notFound: 'Page not found'
+    terms: 'Website and offer information', business: groupLinks.terms.en.label, notFound: 'Page not found'
   }
 };
 

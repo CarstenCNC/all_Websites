@@ -1,5 +1,6 @@
 const { copy } = require('./home');
 const { words } = require('./inquiry');
+const terms = require('../../scripts/terms.cjs');
 
 const page = (id, group, de, en, extra = {}) => ({ id, group, de, en, ...extra });
 const local = (slug, title, description, lead = description) => ({ slug, title, description, lead });
@@ -36,5 +37,9 @@ module.exports = [
   page('imprint', 'legal', local('impressum', 'Impressum', 'Rechtliche Anbieterinformationen für step2automation.'),
     local('legal-notice', 'Legal notice', 'Legal notice for the operator of step2automation.'), { noindex: true }),
   page('privacy', 'legal', local('datenschutz', 'Datenschutz', 'Hinweise zum Datenschutz auf der Website step2automation.'),
-    local('privacy', 'Privacy notice', 'Privacy information for the step2automation website.'), { noindex: true })
+    local('privacy', 'Privacy notice', 'Privacy information for the step2automation website.'), { noindex: true }),
+  page('terms', 'legal',
+    local('agb', terms.title('de'), terms.description('de')),
+    local('terms-and-conditions', terms.title('en'), terms.description('en')),
+    { noindex: true, follow: true })
 ];

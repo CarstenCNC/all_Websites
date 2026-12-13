@@ -6,6 +6,7 @@ const { once } = require('node:events');
 const { buildPages, canonical } = require('./render-site.js');
 const { createFixture } = require('./release-fixture.js');
 const { homeScreenshot } = require('./public-files.js');
+const terms = require('../../scripts/terms.cjs');
 
 const configured = process.argv.includes('--configured');
 let chromium;
@@ -95,10 +96,10 @@ async function checkBrowser() {
       assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
       await response.text();
     }));
-    for (const privatePath of ['/.git/config', '/tools/build-site.js', '/site.config.json', '/SECURITY_REPORT.md']) {
+    for (const privatePath of ['/.git/config', '/tools/build-site.js', '/site.config.json', '/SECURITY_REPORT.md', '/legal/terms/unpublished.pdf', '/en/missing/']) {
       const response = await fetch(base + privatePath);
       assert.equal(response.status, 404);
-      await response.text();
+      assert((await response.text()).includes(privatePath.startsWith('/en/') ? 'href="/en/terms-and-conditions/"' : 'href="/agb/"'));
     }
     const legacy = await fetch(base + '/impressum.html', { redirect: 'manual' });
     assert.equal(legacy.status, 301);
@@ -157,6 +158,21 @@ async function checkBrowser() {
     assert.ok(await noScripts.locator('#main-nav').isVisible());
     await noScripts.locator('a[href="#prozess"]').click();
     assert.equal(new URL(noScripts.url()).hash, '#prozess');
+    await noScripts.locator('footer').getByRole('link', { name: terms.label('de'), exact: true }).click();
+    assert.equal(new URL(noScripts.url()).pathname, '/agb/');
+    for (const lang of ['de', 'en']) {
+      if (lang === 'en') {
+        await noScripts.locator('a.language').click();
+        assert.equal(new URL(noScripts.url()).pathname, '/en/terms-and-conditions/');
+      }
+      assert.equal(await noScripts.locator('h1').innerText(), terms.title(lang));
+      const url = await noScripts.locator('.s2t a[href$="-' + lang + '.pdf"]').first().evaluate(link => link.href);
+      const pdf = await fetch(url);
+      assert.equal(pdf.status, 200);
+      assert.equal(pdf.headers.get('content-type'), 'application/pdf');
+      assert.match(pdf.headers.get('x-robots-tag'), /noindex/);
+      assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+    }
     await noScripts.close();
 
     if (configured) {

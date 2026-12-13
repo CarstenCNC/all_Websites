@@ -5,6 +5,7 @@ const { buildPages, renderPage, canonical, escape } = require('./render-site.js'
 const { publicFiles } = require('./public-files.js');
 const { filePreviewLinks } = require('./file-preview-links.js');
 const group = require('../../scripts/group-ui.cjs');
+const terms = require('../../scripts/terms.cjs');
 
 const root = path.resolve(__dirname, '..');
 const args = new Set(process.argv.slice(2));
@@ -74,6 +75,16 @@ for (const page of pages) {
   }
 }
 
+// A 404 can be returned from any path. Use absolute local links, no canonical and no schema.
+const notFound = { id: 'not-found',
+  de: { slug: '', title: 'Seite nicht gefunden', description: 'Die angeforderte Seite ist unter dieser Adresse nicht verfügbar.' },
+  en: { slug: '', title: 'Page not found', description: 'The requested page is unavailable at this address.' }
+};
+for (const lang of languages) {
+  const { html } = renderPage(notFound, lang, pages, renderConfig, '');
+  outputs.set(lang === 'en' ? 'en/404.html' : '404.html', html);
+}
+
 for (const [file, slug, label] of [['impressum.html', '/impressum/', 'Impressum'], ['datenschutz.html', '/datenschutz/', 'Datenschutz']]) {
   const preferred = indexable ? '<link rel="canonical" href="' + escape(origin + slug) + '">' : '';
   outputs.set(file, '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + preferred + '<title>' + label + ' | step2calc</title></head><body><main><h1>' + label + '</h1><a href="' + slug + '">' + label + ' öffnen</a></main></body></html>\n');
@@ -82,7 +93,7 @@ for (const [file, slug, label] of [['impressum.html', '/impressum/', 'Impressum'
 outputs.set('robots.txt', indexable
   ? 'User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n'
   : 'User-agent: *\nDisallow: /\n');
-const sitemapEntries = indexable ? pages.flatMap(page => languages.map(lang => {
+const sitemapEntries = indexable ? pages.filter(page => !page.noindex).flatMap(page => languages.map(lang => {
   const alternates = [...languages, 'x-default'].map(code => '<xhtml:link rel="alternate" hreflang="' + code +
     '" href="' + escape(origin + canonical(page, code === 'x-default' ? 'de' : code)) + '"/>').join('');
   return '  <url><loc>' + escape(origin + canonical(page, lang)) + '</loc>' + alternates + '</url>';
@@ -107,12 +118,16 @@ const headers = {
 };
 const assetCache = staging ? headers['Cache-Control'] : 'public, max-age=3600, must-revalidate';
 outputs.set('_headers', '/*\n' + Object.entries(headers).map(([name, value]) => '  ' + name + ': ' + value).join('\n') +
-  '\n' + ['assets', 'css', 'js'].map(dir => '/' + dir + '/*\n  Cache-Control: ' + assetCache + '\n').join(''));
+  '\n' + ['assets', 'css', 'js'].map(dir => '/' + dir + '/*\n  Cache-Control: ' + assetCache + '\n').join('') +
+  (indexable ? '/legal/terms/*\n  X-Robots-Tag: noindex\n' : ''));
 const redirectStatus = netlify ? '301!' : '301';
-outputs.set('_redirects', `/impressum.html /impressum/ ${redirectStatus}\n/datenschutz.html /datenschutz/ ${redirectStatus}\n`);
+outputs.set('_redirects', `/impressum.html /impressum/ ${redirectStatus}\n/datenschutz.html /datenschutz/ ${redirectStatus}\n` +
+  (netlify ? '/en/* /en/404.html 404\n' : ''));
 const apacheHeaders = Object.entries(headers).map(([name, value]) => 'Header always set ' + name + ' "' + value + '"').join('\n');
 outputs.set('.htaccess', [
   'Options -Indexes', 'DirectoryIndex index.html',
+  'ErrorDocument 404 /404.html',
+  '<If "%{REQUEST_URI} =~ m#^/en/#">', 'ErrorDocument 404 /en/404.html', '</If>',
   ...(staging ? [
     '# Keep this denial until the staging HTTPS virtual host has verified access protection.',
     'Require all denied'
@@ -122,6 +137,7 @@ outputs.set('.htaccess', [
     '</IfModule>'
   ]),
   '<IfModule mod_headers.c>', apacheHeaders,
+  ...(indexable ? ['<FilesMatch "\\.pdf$">', 'Header always set X-Robots-Tag "noindex"', '</FilesMatch>'] : []),
   '<FilesMatch "\\.(css|js|svg|png|jpg|jpeg|webp|avif|ico|woff2)$">',
   'Header always set Cache-Control "' + assetCache + '"', '</FilesMatch>', '</IfModule>',
   '<IfModule mod_deflate.c>',
@@ -141,8 +157,10 @@ function writeOutput(destination, content) {
 }
 
 if (!staging && !netlify) {
+  if (!check) terms.writeAssets(root);
   for (const [file, content] of outputs) {
-    writeOutput(path.join(root, file), file.endsWith('.html') ? filePreviewLinks(file, content) : content);
+    const localPreview = file.endsWith('.html') && !file.endsWith('404.html');
+    writeOutput(path.join(root, file), localPreview ? filePreviewLinks(file, content) : content);
   }
 }
 if (pack || staging) {
@@ -151,6 +169,7 @@ if (pack || staging) {
   const stage = fs.mkdtempSync(path.join(root, '.dist-stage-'));
   try {
     const webroot = staging ? path.join(stage, 'webroot') : stage;
+    terms.writeAssets(webroot);
     for (const [file, content] of outputs) {
       if (file === 'impressum.html' || file === 'datenschutz.html') continue;
       if (staging && file === '_redirects' && !netlify) continue;

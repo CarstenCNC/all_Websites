@@ -1,4 +1,5 @@
 const { escape, sections, showInNavigation } = require('./layout');
+const terms = require('../../scripts/terms.cjs');
 
 const legalLink = /https:\/\/[^\s<>"']+|(?<![\w.%+])(?:mailto:)?[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}|\+\d{1,3}(?: \d{1,5}){2,5}/gi;
 
@@ -82,7 +83,9 @@ function generic(ctx) {
       content += `<p><a class="text-link" href="tel:${config.contactPhone.replace(/[^+\d]/g, '')}">${escape(config.contactPhone)}</a></p>`;
     }
   }
-  if (page.group === 'legal') {
+  if (page.id === 'terms') {
+    content += terms.render(lang);
+  } else if (page.group === 'legal') {
     const imprint = page.id === 'imprint';
     const field = imprint ? 'imprintText' : 'privacyText';
     const approved = imprint ? config.legalApproved : config.privacyApproved;

@@ -3,6 +3,7 @@ const { knowledge } = require('../content/knowledge.mjs');
 const { homeContent, homeBody } = require('../content/home.js');
 const { keepWords } = require('../../scripts/keep-words.cjs');
 const group = require('../../scripts/group-ui.cjs');
+const terms = require('../../scripts/terms.cjs');
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -53,7 +54,10 @@ function buildPages(config) {
     { id: 'contact', group: 'sales',
       de: { slug: 'kontakt', title: 'Kontakt zu step2calc', description: 'Informationen zum Kontakt für Fragen zur CNC-Kalkulationssoftware step2calc.' },
       en: { slug: 'contact', title: 'Contact step2calc', description: 'Contact information for questions about step2calc CNC costing software.' } },
-    ...legal
+    ...legal,
+    { id: 'terms', group: 'legal', noindex: true,
+      de: { slug: 'agb', title: terms.title('de'), label: terms.label('de'), description: terms.description('de') },
+      en: { slug: 'terms-and-conditions', title: terms.title('en'), label: terms.label('en'), description: terms.description('en') } }
   ];
   if (new Set(result.map(page => page.id)).size !== result.length) throw Error('Duplicate content ID');
   return result;
@@ -94,7 +98,7 @@ function contactBody(config, lang) {
 
 function linkList(entries, lang, classes = '') {
   return `<ul class="${classes}">${entries.map(entry =>
-    `<li><a href="${canonical(entry, lang)}">${escape(entry[lang].title)}</a></li>`).join('')}</ul>`;
+    `<li><a href="${canonical(entry, lang)}">${escape(entry[lang].label || entry[lang].title)}</a></li>`).join('')}</ul>`;
 }
 
 function legalCopy(text) {
@@ -123,7 +127,7 @@ function renderPage(page, lang, all, config, origin) {
   const trail = home ? [] : [
     { name: ui.home, path: url('home') },
     ...(ancestor ? [{ name: ancestor[lang].title, path: canonical(ancestor, lang) }] : []),
-    { name: localized.title, path: current }
+    { name: localized.label || localized.title, path: current }
   ];
   const breadcrumb = trail.length ? `<nav class="crumbs" aria-label="${ui.crumbs}"><ol>${trail.map((item, index) =>
     `<li>${index + 1 === trail.length ? `<span aria-current="page">${escape(item.name)}</span>` :
@@ -133,7 +137,8 @@ function renderPage(page, lang, all, config, origin) {
   const sourcesList = localized.sources?.length ? `<section class="prose-section"><h2>${ui.sources}</h2><ul>${localized.sources.map(source =>
     `<li><a href="${escape(source.url)}">${escape(source.label)}</a></li>`).join('')}</ul></section>` : '';
   const headingClass = /\S{17}/u.test(localized.title) ? ' class="long-title"' : '';
-  const articleBody = `<div class="page-head"><div class="container">${breadcrumb}<h1${headingClass}>${escape(localized.title)}</h1>
+  const pageHeading = `<div class="page-head"><div class="container">${breadcrumb}<h1${headingClass}>${escape(localized.title)}</h1>`;
+  const articleBody = `${pageHeading}
     <p class="lead">${escape(localized.description)}</p></div></div>
     <div class="container article-layout"><div class="prose">
     ${(localized.sections || []).map(section => `<section class="prose-section"><h2>${escape(section.title)}</h2>
@@ -161,8 +166,14 @@ function renderPage(page, lang, all, config, origin) {
       <p>${lang === 'de' ? 'Vom STEP-Modell zur digitalen Bauteilkalkulation.' : 'From STEP model to digital part costing.'}</p>
       ${config.address ? `<p>${config.legalEntity ? escape(config.legalEntity) + '<br>' : ''}${escape(config.address)}</p>` : ''}
       </div>
-    <nav aria-label="${ui.more}">${linkList(['company', 'contact', 'imprint', 'privacy'].map(byId), lang)}</nav>
+    <nav aria-label="${ui.more}">${linkList(['company', 'contact', 'imprint', 'privacy', 'terms'].map(byId), lang)}</nav>
   </div>${group.footer('step2calc', lang)}</footer>`;
+  let content = articleBody;
+  if (home) content = homeBody(lang, url, escape, config) + group.section('step2calc', lang);
+  if (page.id === 'terms') content = `${pageHeading}</div></div>
+    <div class="container section">${terms.render(lang, { assetBase: '/' })}</div>`;
+  if (page.id === 'not-found') content = `${pageHeading}
+    <p class="lead">${escape(localized.description)}</p><a class="btn" href="${url('home')}">${ui.home}</a></div></div>`;
   const title = escape(localized.metaTitle || localized.title) + ' | ' + brand;
   const description = escape(localized.description);
   const socialImage = origin + '/assets/visuals/feature-tree-light.png';
@@ -173,7 +184,7 @@ function renderPage(page, lang, all, config, origin) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
-  <meta name="description" content="${description}">
+  <meta name="description" content="${description}">${origin && page.noindex ? '\n  <meta name="robots" content="noindex,follow">' : ''}
   <meta name="theme-color" content="#f5f8f9">
   <meta property="og:type" content="${page.type === 'Article' ? 'article' : 'website'}">
   <meta property="og:site_name" content="${brand}">
@@ -197,7 +208,7 @@ function renderPage(page, lang, all, config, origin) {
 </head>
 <body>
   ${header}
-  <main id="main-content" tabindex="-1">${home ? homeBody(lang, url, escape, config) + group.section('step2calc', lang) : articleBody}</main>
+  <main id="main-content" tabindex="-1">${content}</main>
   ${footer}
 </body>
 </html>

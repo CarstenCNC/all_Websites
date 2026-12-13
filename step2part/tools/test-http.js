@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { allRedirects } = require("./routes");
+const terms = require("../../scripts/terms.cjs");
 
 test("static HTTP statuses, public routes, redirects and private paths", async () => {
   const server = spawn(process.execPath, [path.join(__dirname, "serve.js"), "0"]);
@@ -38,10 +39,19 @@ test("static HTTP statuses, public routes, redirects and private paths", async (
       assert.equal(response.status, 200, route);
       assert.match(await response.text(), /<html lang="(?:de|en)">/);
     }
-    for (const route of ["/not-found", "/en/not-found", "/api/anfragen", "/site.config.json", "/data/machines.json", "/services/inquiry/server.js", "/tools/knowledge-editor.html", "/docs/SEO_AUDIT.md", "/.git/config"]) {
+    for (const file of terms.files) {
+      const response = await fetch(base + "/legal/terms/" + file);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), "application/pdf");
+      assert.match(response.headers.get("x-robots-tag"), /noindex/);
+      assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
+    }
+    for (const route of ["/not-found", "/en/not-found", "/legal/terms/unpublished.pdf", "/api/anfragen", "/site.config.json", "/data/machines.json", "/services/inquiry/server.js", "/tools/knowledge-editor.html", "/docs/SEO_AUDIT.md", "/.git/config"]) {
       const response = await fetch(base + route);
       assert.equal(response.status, 404, route);
-      assert.match(await response.text(), route.startsWith("/en/") ? /Page not found/ : /Seite nicht gefunden/);
+      const html = await response.text();
+      assert.match(html, route.startsWith("/en/") ? /Page not found/ : /Seite nicht gefunden/);
+      assert(html.includes(route.startsWith("/en/") ? 'href="/en/agb.html"' : 'href="/agb.html"'));
     }
     const robots = await fetch(base + "/robots.txt");
     assert.equal(robots.status, 200);

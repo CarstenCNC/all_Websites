@@ -1,3 +1,5 @@
+import terms from '../../scripts/terms.cjs';
+
 const locale = ([slug, title, description, sections = []]) => ({
   slug, title, description, sections: sections.map(([title, text]) => ({ title, text })),
 });
@@ -232,6 +234,10 @@ export const pages = [
   page('privacy', 'home',
     ['datenschutz', 'Datenschutz', 'Informationen zum Datenschutz auf der WERK-CORE-Website.'],
     ['privacy', 'Privacy notice', 'Privacy information for the WERK-CORE website.']),
+
+  page('terms', 'home',
+    ['agb', terms.title('de'), terms.description('de')],
+    ['terms-and-conditions', terms.title('en'), terms.description('en')]),
 ];
 
 export const contacts = {
