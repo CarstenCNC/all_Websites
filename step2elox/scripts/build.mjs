@@ -129,6 +129,8 @@ function render(lang, page) {
   else if (page === 'error') content = `<div class="shell legal-content"><h1>${l.error}</h1><p><a href="${links.home}">${l.back}</a></p></div>`;
   else content = renderLegal(lang,page);
   const c = home.contact;
+  const groupUrl = lang === 'de' ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
+  const groupLabel = lang === 'de' ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group';
   const alternate = routes[other][page === 'error' ? 'home' : page];
   const current = key => key === page ? ' aria-current="page"' : '';
   return `<!doctype html>
@@ -146,7 +148,7 @@ ${text?.description ? '<meta name="description" content="' + escape(text.descrip
 <footer class="site-footer"><div class="shell"><div class="footer-main">
   <div><h2>${escape(home[lang].contactHeading)}</h2><address>${escape(c.name)}<br>${escape(c.street)}<br>${escape(c.postalCode)} ${escape(c.city)}</address></div>
   <div class="footer-contact"><a href="mailto:${c.email}">${c.email}</a><a href="tel:${c.telephone}">${c.phone}</a></div>
-  </div><div class="footer-base"><span>step2part GmbH</span><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a></nav></div></div></footer>
+  </div><div class="footer-base"><span>step2part GmbH</span><a href="${groupUrl}">${groupLabel}</a><nav aria-label="${l.legal}"><a href="${links.imprint}"${current('imprint')}>${l.imprint}</a><a href="${links.privacy}"${current('privacy')}>${l.privacy}</a></nav></div></div></footer>
 </body></html>\n`;
 }
 

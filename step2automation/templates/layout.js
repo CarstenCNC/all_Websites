@@ -10,6 +10,12 @@ const text = {
   en: { skip: 'Skip to content', home: 'Home', menu: 'Menu', nav: 'Main navigation', crumbs: 'Breadcrumb', language: 'Deutsch', request: 'Start a project inquiry', footer: 'More pages', group: 'Machining and surface finishing', tags: ['Automation', 'Engineering', 'Solutions', 'Insights', 'Company'] }
 };
 
+function groupLink(lang) {
+  const german = lang === 'de';
+  const url = german ? 'https://step2industries.de/unternehmensgruppe/' : 'https://step2industries.de/en/group/';
+  return `<a href="${url}">${german ? 'STEP2 Industries Unternehmensgruppe' : 'STEP2 Industries Group'}</a>`;
+}
+
 function sections(items) {
   return items.map(({ title, paragraphs, bullets, links }) => `<section class="article-section">
     <h2>${escape(title)}</h2>
@@ -115,7 +121,8 @@ function layout(ctx, body) {
   </main>
   <footer class="site-footer" id="gruppe">
     <div class="container footer-grid">
-      <div><a class="wordmark" href="${route('home')}">${brandMark}</a><p>${lang === 'de' ? 'Industrielle Automatisierung und Robotik' : 'Industrial automation and robotics'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}</div>
+      <div><a class="wordmark" href="${route('home')}">${brandMark}</a><p>${lang === 'de' ? 'Industrielle Automatisierung und Robotik' : 'Industrial automation and robotics'}</p>${config.address ? `<p>${escape(config.address)}</p>` : ''}
+        ${groupLink(lang)}</div>
       <nav aria-label="${ui.footer}">${['contact', 'projects', 'references', 'imprint', 'privacy'].filter(id => showInNavigation(ctx, id)).map(id => `<a href="${route(id)}">${escape(ctx.byId.get(id)[lang].title)}</a>`).join('')}</nav>
       <div><p>${ui.group}</p><a href="https://step2part.de/">step2part</a><a href="https://step2elox.de/">step2elox</a></div>
     </div>
@@ -125,4 +132,4 @@ function layout(ctx, body) {
 `;
 }
 
-module.exports = { escape, layout, previewIcon, sections, showInNavigation, text };
+module.exports = { escape, groupLink, layout, previewIcon, sections, showInNavigation, text };

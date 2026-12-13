@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { escape, layout, previewIcon, text } = require('../templates/layout');
+const { escape, groupLink, layout, previewIcon, text } = require('../templates/layout');
 const { home } = require('../templates/home');
 const { inquiry } = require('../templates/inquiry');
 const { generic } = require('../templates/page');
@@ -147,7 +147,8 @@ function notFound(lang) {
 <body><main class="container page-shell"><div class="page-heading"><h1>${title}</h1>
 <p>${german ? 'Die aufgerufene Adresse ist nicht verfügbar.' : 'The requested address is unavailable.'}</p>
 <div class="actions"><a class="btn" href="${german ? '/' : '/en/'}">${text[lang].home}</a><a class="text-link" href="${german ? '/en/' : '/'}" lang="${german ? 'en' : 'de'}">${text[lang].language}</a></div>
-</div></main></body>
+</div></main>
+<footer class="site-footer"><div class="container">${groupLink(lang)}</div></footer></body>
 </html>\n`;
 }
 
