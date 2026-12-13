@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-12-13T23:17:15.733Z",
+  "edition": "2026-12-13",
+  "target": "live",
+  "widths": [
+    320,
+    1440
+  ],
+  "sites": {
+    "step2industries": {
+      "origin": "https://step2industries.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2part": {
+      "origin": "https://www.step2part.de",
+      "routes": [
+        "/agb.html",
+        "/en/agb.html"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2calc": {
+      "origin": "https://www.step2calc.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2elox": {
+      "origin": "https://www.step2elox.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "step2automation": {
+      "origin": "https://www.step2automation.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-core": {
+      "origin": "https://www.werk-core.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-ai-player": {
+      "origin": "https://www.werk-ai-player.de",
+      "routes": [
+        "/de/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    },
+    "werk-ai-studio": {
+      "origin": "https://www.werk-ai-studio.de",
+      "routes": [
+        "/agb/",
+        "/en/terms-and-conditions/"
+      ],
+      "cases": 8,
+      "downloads": 4,
+      "axe": 4,
+      "errors": []
+    }
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "159.0.8154.59"
+  }
+}

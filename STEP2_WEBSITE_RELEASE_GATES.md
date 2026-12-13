@@ -16,7 +16,13 @@ Für [AGB-Änderungen](STEP2_AGB.md) vor dem Einsatz die Vertragspartei und den 
 | Produktion | Nur nach bestandenen Prüfungen und den geltenden Branch-Regeln in `main` integrieren. Die acht Netlify-Projekte veröffentlichen unabhängig. Commit, Projekt, Auslieferungspfad und Status vergleichen. HTTPS, Domainvarianten, Weiterleitungen, Hauptseiten, Unterseiten, Header, Robots, Sitemap und Netzwerkziele erneut prüfen. |
 | Regression | Betroffenes Netlify-Projekt auswählen, bei Bedarf automatische Veröffentlichung sperren, den geprüften früheren Deploy über **Publish Deploy** reaktivieren. Danach Status, Canonicals, Sprachseiten und Kontakte verifizieren. Fehlerkorrektur über einen neuen PR einspielen. |
 
-## Geprüfte Wiederherstellungspunkte vom 13. Dezember 2026
+## Veröffentlichung der B2B-AGB
+
+Für [PR 33](https://github.com/CarstenCNC/all_Websites/pull/33) wurden der vollständige Git-Verlauf des bisherigen Hauptstands `7acba101` gesichert und alle acht bisherigen Netlify-Deployments über ihre jeweilige unveränderliche Adresse geprüft. Jedes lieferte HTTP 200. Der [Nachweis pro Projekt](STEP2_WEBSITE_QA/terms-deployments.json) nennt unter `previous.id` den Rückkehrpunkt unmittelbar vor der AGB-Änderung, unter `preview.id` die geprüfte Vorschau und unter `production.id` das Ergebnis. Der Live-Abgleich vom 14. Dezember 2026 ergab auf allen acht Websites den identischen Quellstand `afd9b930`.
+
+Bei einem Rückgriff auf den Stand vor PR 33 fehlen die neuen öffentlichen AGB-Links. Die zum jeweiligen Auftrag gespeicherten Vertragsunterlagen bleiben maßgeblich. Eine Rücknahme muss auch im Git-Stand nachvollzogen werden, damit der nächste Build die gewünschte Fassung erhält.
+
+## Frühere Wiederherstellungspunkte vom 13. Dezember 2026
 
 Vor der Integration war `c70f93a069db993586281c0ed1d98320829791902b4a2cd0f4e3358314a3c070` der Hauptbranch. Das lokal gesicherte Git-Bundle enthält seine vollständige Historie. `git bundle verify` war erfolgreich. SHA-256 des Bundles ist `B6999CF0148478657BD5C050A32C60A6998892A4163DB19F066300CDDF598C1C`. Die Sicherung gehört außerhalb der öffentlichen Webpakete aufbewahrt.
 

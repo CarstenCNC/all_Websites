@@ -20,8 +20,22 @@ for (const site of companies.filter(s=>s.publicationStatus === 'public-website' 
       const flags = [cli,url,'--output=json','--output-path='+file,'--quiet',
         '--chrome-flags=--headless=new --disable-extensions --no-first-run --no-proxy-server'];
       if (profile==='desktop') flags.push('--preset=desktop');
-      const processResult = spawnSync(process.execPath, flags, {stdio:'inherit',windowsHide:true,timeout:120000});
-      if(processResult.status!==0) throw new Error(site.id+' Lighthouse process error');
+      // A missing navigation trace has no score. Retry only that specific recording error
+      // in a fresh Chrome profile. A valid measurement, including a low score, is final.
+      const traceFailures = [];
+      for (;;) {
+        const run = spawnSync(process.execPath, flags, {stdio:'inherit',windowsHide:true,timeout:120000});
+        if (run.status===0) break;
+        if (run.error) throw run.error;
+        let failure;
+        try { failure=JSON.parse(readFileSync(file, 'utf8')); } catch { /* No usable audit. */ }
+        if (failure?.runtimeError?.code !== 'NO_NAVSTART' || failure.requestedUrl !== url || traceFailures.length>=2) {
+          throw new Error(site.id+' '+lang+' '+profile+' Lighthouse process error');
+        }
+        traceFailures.push({fetchTime:failure.fetchTime,code:failure.runtimeError.code});
+        console.warn('Missing trace, repeating',url,profile);
+        unlinkSync(file);
+      }
       const { categories, audits, fetchTime, mainDocumentUrl, finalDisplayedUrl, lighthouseVersion, runtimeError } =
         JSON.parse(readFileSync(file, 'utf8'));
       // The Angular router may remove a trailing slash after loading the canonical URL.
@@ -36,7 +50,8 @@ for (const site of companies.filter(s=>s.publicationStatus === 'public-website' 
       failed ||= !pass;
       results.push({site:site.id,url,mainDocumentUrl,finalDisplayedUrl,lang,profile,version:lighthouseVersion,fetchTime,performance,accessibility,
         bestPractices,seo,LCPms:Math.round(audits['largest-contentful-paint'].numericValue),
-        CLS:audits['cumulative-layout-shift'].numericValue,TBTms:Math.round(audits['total-blocking-time'].numericValue),issues,pass});
+        CLS:audits['cumulative-layout-shift'].numericValue,TBTms:Math.round(audits['total-blocking-time'].numericValue),issues,pass,
+        ...(traceFailures.length ? {traceFailures} : {})});
       console.log(site.id,lang,profile,performance,accessibility,bestPractices,seo,issues.join(','),pass);
       writeFileSync(output,JSON.stringify(results,null,2)+'\n');
       unlinkSync(file);

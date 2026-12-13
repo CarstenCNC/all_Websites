@@ -16,6 +16,8 @@ Die Website nennt zunächst den Namen, die fachliche Zuständigkeit und den geei
 
 ## Redaktion und Prüfung
 
+Die [B2B-AGB](STEP2_AGB.md) nennen die step2part GmbH als Anbieterin der dort geregelten Leistungen. Die Firmierung, die Anschrift und die allgemeine E-Mail-Adresse werden mit dem Betreiber-Eintrag der Registry verglichen. Welche Partei tatsächlich den Vertrag schließt, ergibt sich aus dem jeweiligen Angebot. Aus der gemeinsamen Fassung folgt keine zusätzliche gesellschaftsrechtliche Zuordnung.
+
 - Der Projektkontakt für die Dachmarke, Software und Automatisierung ist Carsten Glaesener, `carsten@step2part.de`. Für die Fertigungs- und Oberflächenanfragen gilt `office@step2part.de`. Maßgeblich bleiben die Kontakt- und Rechtstexte der jeweiligen Website. Varel bezeichnet den Sitz der Betreiberin. Separate Niederlassungen sind nicht belegt.
 - `publisher` verknüpft die Website mit der Betreiberin. `about`, `mainEntity` und `BreadcrumbList` erläutern den Gegenstand und den Seitenpfad. DE und EN teilen sich die stabile Organisations-ID. `parentOrganization` bleibt in der Registry leer. Die Ausgaben enthalten weder `parentOrganization` noch `subOrganization`.
 - Die Texte trennen bereits verfügbare Leistungen, geplante Funktionen und reine Demonstrationen. Kein erfundener Preis, keine fingierte Bewertung, Downloadfreigabe, Zertifizierung oder Partnerschaft. Empfehlungen für passende Fachseiten bleiben redaktionelle Verweise.
