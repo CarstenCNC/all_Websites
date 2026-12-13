@@ -17,7 +17,7 @@ Stand 6. Dezember 2026. [`src/companies.mjs`](src/companies.mjs) enthält das zw
 
 ## Linkprüfung
 
-Die fünf Firmenlinks in der Unternehmensübersicht, auf der Startseite und in den Profilen verwenden die Adressen aus `src/companies.mjs`. Deutsch führt zur Startseite, Englisch zu `/en/`. Für step2part und step2elox sind die neuen Netlify-Auftritte eingetragen, solange die eigenen Domains auf die früheren Websites zeigen. Beide Sprachfassungen aller fünf Ziele waren am 7. Dezember 2026 über HTTPS erreichbar. [step2part](https://step2part-web.netlify.app/) · [step2automation](https://www.step2automation.de/) · [step2calc](https://www.step2calc.de/) · [step2elox](https://step2elox-web.netlify.app/) · [WERK-CORE](https://www.werk-core.de/)
+Die fünf Firmenlinks in der Unternehmensübersicht, auf der Startseite und in den Profilen verwenden die Adressen aus `src/companies.mjs`. Deutsch führt zur Startseite, Englisch zu `/en/`. Für step2elox ist der neue Netlify-Auftritt eingetragen, bis die eigene Domain umgeschaltet wird. [step2part](https://www.step2part.de/) · [step2automation](https://www.step2automation.de/) · [step2calc](https://www.step2calc.de/) · [step2elox](https://step2elox-web.netlify.app/) · [WERK-CORE](https://www.werk-core.de/)
 
 ## Lokale Ressourcen und Rechte
 

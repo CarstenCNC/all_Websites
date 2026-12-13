@@ -14,7 +14,7 @@ export const companies = [
       de: ['CNC-Zerspanung', 'Industrielle Präzisionsfertigung', 'Prototypen und Sonderteile'],
       en: ['CNC machining', 'Industrial precision manufacturing', 'Prototypes and special components'],
     },
-    website: 'https://step2part-web.netlify.app/',
+    website: 'https://www.step2part.de/',
     contact: { email: 'office@step2part.de', phone: null, address: 'Gewerbestraße 9, 26316 Varel' },
     color: '#96dd55',
     logo: '/assets/brands/step2part-logo.png',
