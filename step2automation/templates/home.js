@@ -1,19 +1,36 @@
-const { escape, showInNavigation } = require('./layout');
+const { showInNavigation } = require('./layout');
+const { visual } = require('./visuals');
 
 const copy = {
   de: {
-    title: 'Industrielle Automatisierung, Robotik und Sondermaschinenbau',
+    title: 'Roboterzellen für Ihre Fertigung',
     seoTitle: 'Industrielle Automatisierung und Robotik',
-    description: 'step2automation verbindet Robotik, CNC-Maschinenbeschickung, Sondermaschinenbau und Engineering für industrielle Fertigungsprozesse.',
-    brand: 'Wir automatisieren industrielle Prozesse. Individuell. Intelligent. Zukunftsorientiert.',
-    primary: 'Automatisierungsprojekt anfragen',
-    secondary: 'Automatisierungslösungen entdecken',
-    alt: 'Roboterarm vor einem geöffneten CNC-Bearbeitungszentrum in einer Werkstatt',
-    caption: 'Anwendungsfoto CNC-Beladung',
-    licenseChange: 'skaliert',
-    services: 'Automatisierung für Ihre Fertigung',
-    servicesIntro: 'Die Aufgabe beginnt am Werkstück. Daraus ergeben sich Greifer, Zuführung, Maschinenanbindung und Bedienkonzept.',
-    tiles: ['Roboterzellen und Systemintegration für wiederkehrende Handhabungsaufgaben.', 'Bestehende oder neue Werkzeugmaschinen mit automatischer Be- und Entladung verbinden.', 'Mechanik und Peripherie für Fertigungsaufgaben mit besonderen Anforderungen auslegen.', 'Abläufe, Steuerungen und Schnittstellen über alle Komponenten hinweg abstimmen.'],
+    description: 'step2automation integriert KUKA-Roboter, KEYENCE-Kameras und Steuerungstechnik für CNC-Beladung, Bauteilhandling und Qualitätsprüfung.',
+    brand: 'Wir verbinden KUKA-Roboter und KEYENCE-Kameras mit Ihren Maschinen. So kann eine Zelle Rohteile greifen, die CNC-Maschine beladen und fertige Werkstücke prüfen.',
+    primary: 'Projekt anfragen',
+    planner: 'Zelle in 3D planen',
+    features: [
+      {
+        image: 'tending', title: 'CNC-Beladung mit KUKA',
+        detail: 'Der Roboter führt den Rohling ins Spannfutter und entnimmt nach der Bearbeitung das Drehteil. Wir konstruieren die Greiffinger passend zur Kontur, programmieren die Bewegungen und stimmen den Teilewechsel mit der CNC-Steuerung ab.',
+        links: [['robotics', 'Robotertechnik'], ['cnc', 'Maschinenbeschickung']]
+      },
+      {
+        image: 'vision', title: 'Kameraprüfung mit KEYENCE',
+        detail: 'Liegt das Teil richtig? Sind alle Bohrungen vorhanden? Wir richten Kamera und Beleuchtung am Werkstück ein. Die Steuerung nutzt die Bilddaten, um den Greifpunkt zu korrigieren oder Teile zur Nachprüfung auszusortieren.',
+        links: [['vision', 'Bildverarbeitung'], ['integration', 'Roboterintegration']]
+      }
+    ],
+    services: 'Was wir in Ihre Zelle integrieren',
+    servicesIntro: 'Wir planen die Stationen rund um Ihr Werkstück und binden vorhandene Maschinen ein.',
+    solutions: 'Alle Lösungen ansehen',
+    tasks: [
+      ['handling', 'Zuführung und Teiletransport', 'Rohteile aus Magazinen entnehmen, Werkstücke wenden und zwischen Bearbeitung und Prüfung übergeben.'],
+      ['grippers', 'Greifertechnik', 'Greiffinger auf die Kontur abstimmen und für Teilefamilien Wechselgreifer vorsehen.'],
+      ['special-machines', 'Sondermaschinenbau', 'Vorrichtungen und Stationen für spezielle Spann-, Übergabe- und Prüfaufgaben entwickeln.'],
+      ['engineering', 'Steuerung und Bedienung', 'SPS-Abläufe programmieren und am Bedienpanel zeigen, wo ein Werkstück nach einer Unterbrechung steht.'],
+      ['industrial-networks', 'Maschinenschnittstellen', 'Freigaben, Teilekennungen und Prüfergebnisse zwischen Roboter, Maschine und Steuerung austauschen.']
+    ],
     process: 'Von der Analyse bis zur Inbetriebnahme',
     steps: [
       ['Analyse', 'Werkstückspektrum, Fertigungstakt, Anlagenbestand und Ziele erfassen.'],
@@ -21,14 +38,10 @@ const copy = {
       ['Integration', 'Roboter, Steuerung und Peripherie verbinden und Normal- sowie Störfälle testen.'],
       ['Inbetriebnahme', 'Abläufe an der Anlage prüfen und Bedienung, Wiederanlauf und Übergabe abstimmen.']
     ],
-    cases: 'Typische Anwendungen',
-    caseIntro: 'Eine Werkzeugmaschine beladen, Teile nach Orientierung greifen oder Werkstücke zwischen Stationen übergeben. Welche Lösung passt, hängt vom Materialfluss und den vorhandenen Schnittstellen ab.',
-    tech: 'Technik im Zusammenspiel',
-    techIntro: 'Sensoren melden Zustände, die Steuerung koordiniert Freigaben und der Greifer hält das Werkstück. Die Schnittstellenplanung verbindet diese Aufgaben zu einem nachvollziehbaren Ablauf.',
-    diagram: 'Prinzipskizze einer CNC-Roboterzelle mit Kamera und Schnittstellen.',
+    cellLink: 'Roboterzellen', bufferLink: 'Paletten und Teilepuffer',
     project: 'Projekte und Referenzen',
-    projectPublished: 'Projektanwendungen',
-    projectIntro: 'Die Anwendungsübersicht zeigt, wie sich CNC-Beladung, Roboterhandling und Kameraprüfung planen lassen.',
+    projectPublished: 'Anwendungsbeispiele',
+    projectIntro: 'Wie greift ein Roboter verdrehte Gehäuse vom Förderband? Was passiert, wenn eine Bohrung fehlt? Drei Beispiele zeigen das Zusammenspiel von Roboter, Kamera und Steuerung.',
     projectLink: 'Anwendungsbeispiele ansehen',
     reference: 'Referenzübersicht ansehen',
     economy: 'Wirtschaftlichkeit am Prozess bewerten',
@@ -39,18 +52,34 @@ const copy = {
     contactIntro: 'Beschreiben Sie das Werkstück, die Maschine und das gewünschte Ergebnis. Diese Angaben helfen bei der ersten technischen Einordnung.'
   },
   en: {
-    title: 'Industrial automation, robotics and special-purpose machinery',
+    title: 'Robot cells for your production line',
     seoTitle: 'Industrial automation and robotics',
-    description: 'step2automation combines robotics, CNC machine tending, special-purpose machinery and engineering for industrial manufacturing.',
-    brand: 'We automate industrial processes. Tailored. Intelligent. Built for the future.',
-    primary: 'Discuss an automation project',
-    secondary: 'Explore automation solutions',
-    alt: 'Robot arm in front of an open CNC machining centre in a workshop',
-    caption: 'CNC machine tending example',
-    licenseChange: 'resized',
-    services: 'Automation for your production process',
-    servicesIntro: 'Start with the workpiece. Its requirements shape the gripper, infeed, machine interface and operator controls.',
-    tiles: ['Robot cells and system integration for repeatable handling tasks.', 'Connect new or existing machine tools to automatic loading and unloading.', 'Specify mechanics and peripherals for production tasks with special requirements.', 'Coordinate sequences, controls and interfaces across system components.'],
+    description: 'step2automation integrates KUKA robots, KEYENCE cameras and control systems for CNC machine tending, part handling and quality inspection.',
+    brand: 'We connect KUKA robots and KEYENCE cameras to your machines. A single cell can pick blanks, load the CNC machine and inspect finished parts.',
+    primary: 'Discuss a project',
+    planner: 'Plan a cell in 3D',
+    features: [
+      {
+        image: 'tending', title: 'CNC machine tending with KUKA',
+        detail: 'The robot loads a blank into the chuck and removes the finished part after turning. We design the fingers, program the robot movements and coordinate the exchange with the CNC controller.',
+        links: [['robotics', 'Robotic automation'], ['cnc', 'Machine tending']]
+      },
+      {
+        image: 'vision', title: 'Visual inspection with KEYENCE',
+        detail: 'Is the part in position? Are all the holes present? We set up the camera and lighting for your part. The controller uses the results to adjust the pickup point or divert parts for further inspection.',
+        links: [['vision', 'Machine vision'], ['integration', 'Robot integration']]
+      }
+    ],
+    services: 'What we integrate into your cell',
+    servicesIntro: 'We design the stations around your workpiece and connect the machines already on your shop floor.',
+    solutions: 'Explore all solutions',
+    tasks: [
+      ['handling', 'Infeed and part transfer', 'Pick blanks from magazines, turn workpieces over and transfer them from machining to inspection.'],
+      ['grippers', 'Gripper design', 'Match fingers to the part profile and plan gripper changes for different part families.'],
+      ['special-machines', 'Special-purpose machinery', 'Develop fixtures and stations for custom clamping, transfer and inspection tasks.'],
+      ['engineering', 'Controls and operator interfaces', 'Program PLC sequences and show operators where the part is after an interruption.'],
+      ['industrial-networks', 'Machine interfaces', 'Exchange signals, part IDs and inspection results between the robot, machine and controller.']
+    ],
     process: 'From analysis to commissioning',
     steps: [
       ['Analysis', 'Capture the workpiece range, cycle time, installed equipment and production goals.'],
@@ -58,14 +87,10 @@ const copy = {
       ['Integration', 'Connect the robot, controls and peripherals, then test routine and fault conditions.'],
       ['Commissioning', 'Check the sequence on the equipment and agree on operation, restart and handover.']
     ],
-    cases: 'Common applications',
-    caseIntro: 'Load a machine tool, pick parts in a defined orientation or transfer workpieces between stations. The right setup depends on material flow and the interfaces already available.',
-    tech: 'How the components work together',
-    techIntro: 'Sensors report conditions, the controller coordinates permissions, and the gripper holds the workpiece. Interface engineering joins those tasks into a sequence the operators can follow.',
-    diagram: 'Schematic of a CNC robot cell with a camera and equipment interfaces.',
+    cellLink: 'Robot cells', bufferLink: 'Pallets and buffers',
     project: 'Projects and case studies',
-    projectPublished: 'Project applications',
-    projectIntro: 'The application overview outlines how to plan CNC tending, robotic handling and camera-based inspection.',
+    projectPublished: 'Automation in practice',
+    projectIntro: 'How does a robot pick housings that arrive at different angles? What happens when a hole is missing? Three examples show how the robot, camera and controller work together.',
     projectLink: 'Explore application examples',
     reference: 'View case studies',
     economy: 'Evaluate the economics of your process',
@@ -76,50 +101,50 @@ const copy = {
     contactIntro: 'Describe the workpiece, machine and intended outcome. These details help establish the engineering scope.'
   }
 };
-const source = 'https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_mit_Roboterautomatisierung.jpg';
 
 function home(ctx) {
-  const { lang, route, cards, label, entries } = ctx;
+  const { lang, route, cards, entries } = ctx;
   const t = copy[lang];
-  const services = ['robotics', 'cnc', 'special-machines', 'engineering'];
   const showReferences = showInNavigation(ctx, 'references');
-  const heading = escape(t.title).replace('Sondermaschinenbau', '<span class="hero-compound">Sondermaschinenbau</span>');
   return `<section class="hero">
-  <div class="container hero-grid">
+  <div class="hero-grid">
     <div class="hero-copy">
-      <h1>${heading}</h1>
-      <p class="lead">${escape(t.brand)}</p>
-      <div class="actions"><a class="btn" href="${route('inquiry')}">${t.primary}</a><a class="btn btn-secondary" href="${route('solutions')}">${t.secondary}</a></div>
+      <h1>${t.title}</h1>
+      <p class="lead">${t.brand}</p>
+      <div class="actions">
+        <a class="btn" href="${route('inquiry')}#inquiry-contact">${t.primary}</a>
+        <a class="btn btn-secondary" href="${route('inquiry')}#cell-planner">${t.planner}</a>
+      </div>
     </div>
-    <figure class="hero-photo">
-      <img src="/assets/visuals/cnc-tending-1280.jpg" srcset="/assets/visuals/cnc-tending-640.jpg 640w, /assets/visuals/cnc-tending-1280.jpg 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1280px) 44vw, 570px" width="1280" height="960" fetchpriority="high" alt="${t.alt}">
-      <figcaption id="tending-photo-credit"><span>${t.caption}</span><span><a href="${source}" lang="de">EGU-Metall CNC-Fräsen mit Roboterautomatisierung</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (${t.licenseChange})</span></figcaption>
-    </figure>
+    ${visual('cell', lang, true)}
   </div>
   </section>
-  <section class="section" id="automation">
-    <div class="container">
-      <div class="section-heading"><h2>${t.services}</h2><p>${t.servicesIntro}</p></div>
-      <div class="service-grid">${services.map((id, i) => `<a class="service-card" href="${route(id)}">
-        <div class="service-media">${id === 'cnc'
-          ? '<img class="service-photo" src="/assets/visuals/cnc-tending-640.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">'
-          : `<img src="/assets/visuals/automation-cell.svg#${id}" width="280" height="150" loading="lazy" decoding="async" alt="">`}</div>
-        <div class="service-body"><h3 id="service-${id}">${escape(label(id))}</h3>
-        <p>${t.tiles[i]}</p><span class="service-arrow" aria-hidden="true">↗</span></div></a>`).join('')}</div>
+  <div class="section container split-grid applications" id="automation">
+    ${t.features.map(({ image, title, detail, links }) => `<section>
+      ${visual(image, lang)}
+      <h2>${title}</h2><p>${detail}</p>
+      <div class="application-links">${links.map(([id, label]) => `<a class="text-link" href="${route(id)}">${label}</a>`).join('')}</div>
+    </section>`).join('')}
+  </div>
+  <section class="section section-alternate" id="zellen">
+    <div class="container split-grid">
+      <div class="technical">
+        <h2>${t.services}</h2><p>${t.servicesIntro}</p>
+        ${visual('overview', lang)}
+        <div class="application-links">
+          <a class="text-link" href="${route('robot-cells')}">${t.cellLink}</a>
+          <a class="text-link" href="${route('palletizing')}">${t.bufferLink}</a>
+        </div>
+      </div>
+      <div id="schnittstellen" class="tasks">
+        ${t.tasks.map(([id, title, detail]) => `<div><h3><a href="${route(id)}">${title}</a></h3><p>${detail}</p></div>`).join('')}
+        <a class="text-link" href="${route('solutions')}">${t.solutions}</a>
+      </div>
     </div>
   </section>
   <section class="section section-dark" id="prozess">
     <div class="container"><h2>${t.process}</h2>
       <ol class="process-grid">${t.steps.map(([title, detail], i) => `<li><span aria-hidden="true">0${i + 1}</span><h3>${title}</h3><p>${detail}</p></li>`).join('')}</ol>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container split-grid">
-      <div id="zellen"><h2>${t.cases}</h2><p>${t.caseIntro}</p>${cards(['cnc', 'handling', 'palletizing'], 'compact-cards')}</div>
-      <div class="technical" id="schnittstellen"><h2>${t.tech}</h2><p>${t.techIntro}</p>
-        <img src="/assets/visuals/automation-cell.svg" width="720" height="460" loading="lazy" decoding="async" alt="${t.diagram}">
-        ${cards(['vision', 'grippers', 'industrial-networks'], 'compact-cards')}
-      </div>
     </div>
   </section>
   <section class="section section-alternate">
@@ -132,6 +157,6 @@ function home(ctx) {
     <div class="container"><h2>${t.knowledge}</h2>${cards(entries('knowledge').filter(item => item.id !== 'knowledge').slice(0, 3).map(item => item.id))}
     <a class="text-link" href="${route('knowledge')}">${t.knowledgeLink}</a></div>
   </section>
-  <section class="section final-cta" id="kontakt"><div class="container"><h2>${t.contact}</h2><p>${t.contactIntro}</p><a class="btn" href="${route('inquiry')}">${t.primary}</a></div></section>`;
+  <section class="section final-cta" id="kontakt"><div class="container"><h2>${t.contact}</h2><p>${t.contactIntro}</p><a class="btn" href="${route('inquiry')}#inquiry-contact">${t.primary}</a></div></section>`;
 }
 module.exports = { copy, home };

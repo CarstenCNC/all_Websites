@@ -4,6 +4,8 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
 
+const { visuals } = require('./visuals');
+
 const primary = ['automation', 'engineering', 'solutions', 'knowledge', 'company'];
 const previewIcon = '/assets/brand/step2automation-icon.svg';
 const roboticsView = '/assets/visuals/automation-cell.svg#robotics';
@@ -53,8 +55,8 @@ function layout(ctx, body) {
   <link rel="alternate" hreflang="en" href="${url(routes.en.get(page.id))}">
   <link rel="alternate" hreflang="x-default" href="${url(routes.de.get(page.id))}">
   <meta property="og:url" content="${full}">
-  <meta property="og:image" content="${url('/assets/visuals/cnc-tending-1280.jpg')}">
-  <meta property="og:image:alt" content="${lang === 'de' ? 'Beispiel einer robotergestützten CNC-Beladung' : 'Example of robotic CNC machine tending'}">` : '';
+  <meta property="og:image" content="${url(`/assets/visuals/${visuals.cell.name}-${visuals.cell.width}.webp`)}">
+  <meta property="og:image:alt" content="${lang === 'de' ? 'KI-Visualisierung einer Zelle mit KUKA-Roboter und KEYENCE-Kamera' : 'AI-generated illustration of a cell with a KUKA robot and KEYENCE camera'}">` : '';
   const webpage = {
     '@type': page.group === 'knowledge' && page.id !== 'knowledge' ? 'Article' : 'WebPage',
     name: pageData.title,

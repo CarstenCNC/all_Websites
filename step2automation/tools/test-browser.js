@@ -254,7 +254,23 @@ async function run() {
       assert.equal(new URL(page.url()).pathname, routes[source.startsWith('/en/') ? 'en' : 'de'].get(id));
       evidence.redirects += 1;
     }
+    for (const [lang, links] of Object.entries(routes)) {
+      await evaluateRoute(page, links.get('home'));
+      const actions = await page.$$eval('.hero .actions a', links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(actions, ['#inquiry-contact', '#cell-planner'].map(hash => links.get('inquiry') + hash));
+      for (const id of ['robotics', 'integration', 'cnc', 'grippers', 'vision', 'solutions', 'robot-cells']) {
+        await evaluateRoute(page, links.get(id));
+        assert.ok(await page.$eval('.with-visual h1', async heading => {
+          await document.fonts.ready;
+          return heading.scrollWidth <= heading.clientWidth + 1;
+        }), `${lang}/${id} heading exceeds the text column`);
+      }
+    }
     await evaluateRoute(page, '/');
+    await page.$$eval('.cell-visual img', images => Promise.all(images.map(image => {
+      image.loading = 'eager';
+      return image.decode();
+    })));
     await page.screenshot({ path: path.join(output, 'automation-home-desktop.png'), fullPage: true });
     evidence.accessibility.push(await accessibility(page, 'DE desktop home'));
     await evaluateRoute(page, routes.de.get('cnc'));
@@ -304,7 +320,9 @@ async function run() {
     }
     await page.setJavaScriptEnabled(false);
     await evaluateRoute(page, '/');
-    assert.equal(await page.$eval('.hero h1', heading => heading.textContent.trim()), 'Industrielle Automatisierung, Robotik und Sondermaschinenbau');
+    assert.equal(await page.$eval('.hero h1', heading => heading.textContent.trim()), 'Roboterzellen für Ihre Fertigung');
+    assert.match(await page.$eval('.hero .lead', lead => lead.textContent), /KUKA-Roboter.*KEYENCE-Kameras/);
+    assert.ok(await page.$eval('.hero img', image => image.naturalWidth > 0 && image.currentSrc.includes('kuka-keyence')));
     await page.click('.mobile-nav summary');
     assert.equal(await page.$eval('.mobile-nav', details => details.open), true);
     await page.click('.mobile-nav summary');
