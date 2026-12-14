@@ -1,6 +1,8 @@
 const { escape, sections, showInNavigation } = require('./layout');
 const terms = require('../../scripts/terms.cjs');
 
+const { visual } = require('./visuals');
+
 const legalLink = /https:\/\/[^\s<>"']+|(?<![\w.%+])(?:mailto:)?[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}|\+\d{1,3}(?: \d{1,5}){2,5}/gi;
 
 function legalHref(label) {
@@ -49,14 +51,14 @@ function renderLegalText(value, lang) {
 
 const examples = {
   de: [
-    { title: 'CNC-Beladung aus einem Teilepuffer', paragraphs: ['Ein Roboter setzt Rohteile aus einem Magazin in eine Spannvorrichtung und entnimmt die bearbeiteten Teile. Zu klären sind Spänereinigung, Spannzustand, Teilewechselzeit und die Pufferreichweite pro Schicht.'] },
-    { title: 'Werkstücke zwischen Stationen übergeben', paragraphs: ['Beim Umsetzen von der Bearbeitung zur Prüfung muss jede Station das richtige Werkstück erhalten. Ablagepunkte, Teilekennzeichnung und definierte Wiederanlaufzustände begrenzen den Aufwand bei einer Unterbrechung.'] },
-    { title: 'Bauteillage vor dem Greifen ermitteln', paragraphs: ['Eine Kamera meldet Position und Orientierung an die Zellensteuerung. Repräsentative Teile mit Ölfilm, Reflexionen oder variabler Lage zeigen, wie stabil das System im späteren Betrieb messen kann.'] }
+    { title: 'Eine Drehmaschine aus dem Magazin beladen', paragraphs: ['Ein KUKA-Roboter holt einen Rohling aus dem Magazin. Mit dem freien Greifer entnimmt er das Fertigteil aus dem Spannfutter und setzt den Rohling ein. Erst wenn die Maschine das Spannen bestätigt und der Roboter den Arbeitsraum verlassen hat, kann der nächste Bearbeitungstakt beginnen.', 'Wir prüfen, ob der Doppelgreifer durch die Maschinentür passt und wie viele Rohlinge für die gewünschte Laufzeit ins Magazin müssen.'] },
+    { title: 'Verdrehte Teile vom Förderband greifen', paragraphs: ['Gehäuse kommen in unterschiedlichen Winkeln an der Übergabestation an. Eine KEYENCE-Kamera erkennt ihre Lage anhand der Außenkontur und einer Bohrung. Die Steuerung rechnet die Bildkoordinaten in die Greifposition des Roboters um.', 'Mit Musterteilen testen wir, wie Ölfilm und Reflexionen die Erkennung beeinflussen. Bei unklarer Lage bleibt der Griff aus und die Bedienperson erhält eine Meldung.'] },
+    { title: 'Fehlende Bohrungen vor der Ablage erkennen', paragraphs: ['Nach dem Fräsen legt der Roboter das Gehäuse in eine Prüfaufnahme. Die KEYENCE-Kamera prüft das Bohrbild für die jeweilige Variante. Die SPS ordnet das Ergebnis dem Werkstück zu und gibt den Ablageplatz vor.', 'Wir richten getrennte Ablagen für Gutteile und Teile zur Nachprüfung ein. So bleibt auch bei einem uneindeutigen Kamerabild klar, welches Werkstück noch geprüft werden muss.'] }
   ],
   en: [
-    { title: 'CNC loading from a buffer', paragraphs: ['A robot loads blanks from a magazine into a fixture and removes machined parts. Assess chip removal, fixture status, part exchange time and how many cycles the buffer supports per shift.'] },
-    { title: 'Workpiece transfer between stations', paragraphs: ['When moving parts from machining to inspection, each station needs the correct workpiece. Defined drop-off locations, identification and restart states help operators recover from interruptions.'] },
-    { title: 'Locate parts before picking', paragraphs: ['A camera reports position and orientation to the cell controller. Representative parts with oil films, reflections or variable positions show how consistently the system can measure in production.'] }
+    { title: 'Load a lathe from a magazine', paragraphs: ['A KUKA robot picks a blank from the magazine. With its free gripper it removes the finished part from the chuck and then inserts the blank. The next cycle can begin once the machine confirms clamping and the robot has cleared the work area.', 'We check that the dual gripper fits through the machine door and calculate how many blanks the magazine must hold for the desired run time.'] },
+    { title: 'Pick parts arriving at different angles', paragraphs: ['Housings arrive on a conveyor in different orientations. A KEYENCE camera locates each housing using its outline and a hole. The controller converts image coordinates into a pickup position for the robot.', 'We test how oil films and reflections affect detection on sample parts. If the position is uncertain, the robot skips the pick and the operator receives a message.'] },
+    { title: 'Catch missing holes before unloading', paragraphs: ['After milling, the robot places the housing in an inspection fixture. A KEYENCE camera checks the hole pattern for that variant. The PLC matches the result to the workpiece and tells the robot where to place it.', 'We set up separate locations for accepted parts and parts awaiting further inspection. Even if the camera result is inconclusive, operators can tell which parts still need a check.'] }
   ]
 };
 
@@ -64,7 +66,11 @@ function generic(ctx) {
   const { config, lang, page, entries, cards, label, route } = ctx;
   const data = page[lang];
   const german = lang === 'de';
-  const heading = `<header class="page-heading"><h1>${escape(data.title)}</h1>${page.group === 'legal' ? '' : `<p class="lead">${escape(data.lead)}</p>`}</header>`;
+  const image = { solutions: 'overview', 'robot-cells': 'overview', projects: 'overview', robotics: 'cell', integration: 'cell', cnc: 'tending', grippers: 'tending', vision: 'vision' }[page.id];
+  const intro = `<h1>${escape(data.title)}</h1>${page.group === 'legal' ? '' : `<p class="lead">${escape(data.lead)}</p>`}`;
+  const heading = image
+    ? `<header class="page-heading split-grid with-visual"><div>${intro}</div>${visual(image, lang)}</header>`
+    : `<header class="page-heading">${intro}</header>`;
   let content = sections(data.sections || []);
   if (page.id === 'projects') content += sections(examples[lang]);
   if (page.id === 'contact') {
