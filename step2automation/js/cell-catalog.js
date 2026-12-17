@@ -8,6 +8,20 @@
     industrial: {15: 0.73, 20: 0.82, 30: 0.93, 40: 1, 60: 1.12, 90: 1.23, 120: 1.33,
       150: 1.43, 210: 1.58, 300: 1.74, 400: 1.92, 500: 2.06}
   };
+  // Illustrative envelopes [X, Z, height] in the displayed pose, not reach
+  // or installation clearances. The camera sizes include the stand.
+  const models = {
+    kuka: {
+      agilus: { name: 'KR AGILUS', spec: ['KR 6 R900-2 · 6 kg'], size: [0.77, 0.306, 1] },
+      cybertech: { name: 'KR CYBERTECH', spec: ['KR 20 R1810-2 · 20 kg'], size: [1.57, 0.587, 1.8] },
+      quantec: { name: 'KR QUANTEC', spec: ['KR 210 R2700-2 · 210 kg'], size: [2.45, 0.965, 2.6] }
+    },
+    keyence: {
+      vision: { name: 'CV-X', spec: ['Prüfkamera mit Ringlicht', 'Inspection camera with ring light'], size: [0.56, 0.54, 1.52] },
+      sensor: { name: 'IV3', spec: ['Vision-Sensor', 'Vision sensor'], size: [0.56, 0.54, 1.35] },
+      reader: { name: 'SR-X', spec: ['1D/2D-Codeleser', '1D/2D code reader'], size: [0.56, 0.54, 1.35] }
+    }
+  };
   const machines = {
     mill: ['CNC-Fräszentrum', 'CNC machining centre', [2.4, 1.65, 2.19]],
     lathe: ['CNC-Drehmaschine', 'CNC lathe', [3.3, 1.7, 1.95]],
@@ -29,6 +43,7 @@
     escape: ['Zuhaltung mit Fluchtentriegelung', 'Guard locking with escape release']
   };
   const initial = {
+    kuka: {model: 'cybertech'}, keyence: {model: 'vision'},
     robot: {family: 'industrial', payload: 40}, machine: {model: 'mill'},
     fence: {width: 2, height: 1.8}, gate: {kind: 'hinged', width: 1, height: 1.8, lock: 'locking'},
     conveyor: {length: 2.25, width: 0.8}, safety: {device: 'beam'}, pallet: {}
@@ -50,6 +65,11 @@
     const width = text('Elementbreite', 'Panel width');
     const height = text('Elementhöhe', 'Panel height');
     switch (item.type) {
+      case 'kuka':
+      case 'keyence':
+        return [{ key: 'model', label: text('Modell', 'Model'), illustrated: true,
+          values: Object.entries(models[item.type]).map(([value, {name, spec}]) =>
+            ({ value, label: name, spec: spec[index] || spec[0] })) }];
       case 'robot':
         return [choice('family', text('Roboterart', 'Robot family'), families),
           sizes('payload', text('Traglast inkl. Greifer', 'Payload incl. gripper'), Object.keys(robots[options.family]).map(Number), 'kg')];
@@ -94,6 +114,8 @@
   function size(item) {
     const o = item.options || initial[item.type];
     switch (item.type) {
+      case 'kuka':
+      case 'keyence': return models[item.type][o.model].size;
       case 'robot': return [1.8, 1.3, 2.12].map(m => m * robots[o.family][o.payload]);
       case 'machine': return machines[o.model][2];
       case 'fence': return [o.width, 0.26, o.height];
@@ -109,6 +131,11 @@
     const i = lang === 'de' ? 0 : 1;
     const dimensions = (a, b) => [a,b].map(n => numberFormats[lang].format(n)).join(' × ') + ' m';
     switch (item.type) {
+      case 'kuka':
+      case 'keyence': {
+        const { name, spec } = models[item.type][o.model];
+        return name + ' · ' + (spec[i] || spec[0]);
+      }
       case 'robot': return families[o.family][i] + ' ' + o.payload + ' kg';
       case 'machine': return machines[o.model][i];
       case 'fence': return dimensions(o.width, o.height);
@@ -124,5 +151,6 @@
     return [item.type, ...Object.keys(initial[item.type]).map(field => options[field])].join('/');
   }
 
-  window.CellCatalog = {defaults, fields, change, describe, size, key};
+  const modelName = item => models[item.type][item.options.model].name;
+  window.CellCatalog = {defaults, fields, change, describe, size, key, modelName};
 })();

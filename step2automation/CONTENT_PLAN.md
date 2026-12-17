@@ -16,6 +16,13 @@ Stand: 6. Dezember 2026. Deutsch ist die Quellsprache, Englisch eine eigenständ
 
 Die Beschickung und Beladung werden auf der CNC-Automatisierungsseite behandelt. Die Bildverarbeitungsseite deckt industrielle Kamerasysteme ab. Die Seiten zu Retrofit und Maschinensicherheit erläutern Planungsfragen. Die Schaltschrankseite beschreibt Anforderungen an die Planung im Anlagenkontext. Die Ausführung eines separaten Leistungsangebots erfordert eine Bestätigung durch den Anbieter.
 
+## Modelle im 3D-Zellenplaner
+
+Im [Bauteilkatalog](js/cell-catalog.js) stehen drei KUKA-Roboter und drei beispielhafte KEYENCE-Stationen zur Wahl. Die Modelle wurden für die Darstellung im Browser konstruiert. Die Außenmaße beziehen sich auf die gezeigte Pose bzw. die gesamte Station. Kameraköpfe sind zur besseren Erkennbarkeit vergrößert. Die Planung ersetzt keine Prüfung von Reichweite, Traglast oder Kollisionen.
+
+- Die Roboterbezeichnungen und Nenntraglasten orientieren sich an [KR AGILUS](https://www.kuka.com/kr-agilus), [KR CYBERTECH](https://www.kuka.com/products/robotics-systems/industrial-robots/kr-cybertech/) und [KR QUANTEC](https://www.kuka.com/products/robotics-systems/industrial-robots/kr-quantec/).
+- Die Stationen zeigen eine Kamera mit Ringlicht für die [CV-X-Bildverarbeitungsplattform](https://www.keyence.de/products/vision/vision-sys/cv-x100/), einen [IV3-Vision-Sensor](https://www.keyence.de/products/sensor/vision-sensor/iv3/specs/) und einen [SR-X-Codeleser](https://www.keyence.de/products/barcode/barcode-readers/sr-x/).
+
 ## Technische Quellen und Verwendung
 
 - Kontext für die mechanische und logische Integration von CNC-Maschinen und Robotern. [KUKA Machine Tending](https://www.kuka.com/en-us/applications/handling-automation/machine-tending-automation)

@@ -1,9 +1,11 @@
 const copy = {
   de: {
     title: 'Automatisierungszelle in 3D planen',
-    intro: 'Ziehen Sie Bauteile in die Beispielzelle oder fügen Sie sie per Klick hinzu. Wählen Sie ein Bauteil in der Ansicht oder in der Liste, um seine Ausführung zu ändern.',
+    intro: 'Ziehen Sie Bauteile in die Zelle oder fügen Sie sie per Klick hinzu. Wählen Sie einen KUKA-Roboter oder eine KEYENCE-Kamera aus, um das Modell zu wechseln.',
     palette: 'Bauteile', add: 'hinzufügen', area: 'Fläche', view: 'Ansicht',
-    types: { robot: 'Roboter', machine: 'Maschine', fence: 'Schutzzaun', gate: 'Schutztür', conveyor: 'Förderband', pallet: 'Palettenstation', safety: 'Sicherheit' },
+    types: { kuka: 'KUKA-Roboter', keyence: 'KEYENCE-Kamera', robot: 'Roboter / Cobot', machine: 'Maschine', fence: 'Schutzzaun', gate: 'Schutztür', conveyor: 'Förderband', pallet: 'Palettenstation', safety: 'Sicherheit' },
+    inspect: '3D-Detail', close: 'Schließen', orbit: 'Zum Drehen das Modell ziehen oder die Pfeiltasten nutzen.',
+    modelHint: 'Vereinfachte Planungsmodelle mit vergrößerten Kameraköpfen. Maße und Arbeitsräume bitte anhand der Herstellerdaten prüfen.',
     width: 'Breite X (m)', depth: 'Tiefe Z (m)', resize: 'Fläche anpassen',
     limits: 'Je Achse sind 3 bis 40 m in Schritten von 0,25 m möglich.',
     orbitLeft: 'Ansicht nach links drehen', orbitRight: 'Ansicht nach rechts drehen', top: 'Draufsicht',
@@ -22,9 +24,11 @@ const copy = {
   },
   en: {
     title: 'Plan your automation cell in 3D',
-    intro: 'Drag components into the example cell or click to add them. Select a component in the view or the list to change its configuration.',
+    intro: 'Drag components into the cell or click to add them. Select a KUKA robot or KEYENCE camera to change its model.',
     palette: 'Components', add: 'Add', area: 'Floor', view: 'View',
-    types: { robot: 'Robot', machine: 'Machine', fence: 'Safety fence', gate: 'Guard door', conveyor: 'Conveyor', pallet: 'Pallet station', safety: 'Safety devices' },
+    types: { kuka: 'KUKA robot', keyence: 'KEYENCE camera', robot: 'Robot / cobot', machine: 'Machine', fence: 'Safety fence', gate: 'Guard door', conveyor: 'Conveyor', pallet: 'Pallet station', safety: 'Safety devices' },
+    inspect: '3D detail', close: 'Close', orbit: 'Drag the model or use the arrow keys to rotate it.',
+    modelHint: 'Simplified planning models with enlarged camera heads. Check dimensions and working envelopes against manufacturer data.',
     width: 'Width X (m)', depth: 'Depth Z (m)', resize: 'Resize floor',
     limits: 'Each side can measure 3 to 40 m in steps of 0.25 m.',
     orbitLeft: 'Turn view left', orbitRight: 'Turn view right', top: 'Top view',
@@ -44,6 +48,7 @@ const copy = {
 };
 
 const icons = {
+  inspect: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
   robot: '<path d="M3 21h13m-11 0v-3h9v3M7 17l-3-7 2-3 5 1 4-5 3 2-4 6-5 1 2 5"/><circle cx="7" cy="10" r="2"/><circle cx="16" cy="4.5" r="2"/><path d="m18 5 2 2 2-1m-2 1-1 3"/>',
   machine: '<path d="M2.5 5h19v14h-19zM3 16h18M4 20.5h15"/><path d="M5 7.5h9v6H5zM9.5 8v5M17 8h2m-2 3h2m-2 2.5h1"/>',
   fence: '<path d="M3 3v18m18-18v18M3 5h18M3 17h18M7 5v12m5-12v12m5-12v12M3 9h18M3 13h18"/>',
@@ -65,8 +70,10 @@ function cellPlanner(lang, canInquire = true) {
   const t = copy[lang];
   const palette = Object.entries(t.types).map(([type, label]) => {
     const addLabel = lang === 'de' ? `${label} ${t.add}` : `${t.add} ${label.toLowerCase()}`;
+    const branded = type === 'kuka' || type === 'keyence';
+    const [brand, part] = label.split(/[- ]/);
     return `<button class="cp-part" type="button" draggable="true" data-add="${type}" data-label="${label}" aria-label="${addLabel}">
-      ${icon(type)}<span>${label}</span><span class="cp-plus" aria-hidden="true">+</span>
+      ${branded ? `<canvas data-icon aria-hidden="true"></canvas><span><strong>${brand}</strong> ${part}</span>` : icon(type) + `<span>${label}</span>`}<span class="cp-plus" aria-hidden="true">+</span>
     </button>`;
   }).join('');
   const directions = ['x-', 'x+', 'z-', 'z+'].map(direction => {
@@ -105,8 +112,9 @@ function cellPlanner(lang, canInquire = true) {
             </div>
             <canvas tabindex="0" data-scene width="800" height="420" aria-label="${t.scene}" aria-describedby="cp-hint cp-keys"></canvas>
             <div class="cp-caption">
-              <span id="cp-hint">${t.sceneHint}</span>
-              <span class="cp-count">${t.placed} <b data-count>0</b></span>
+              <div><span class="cp-count">${t.placed} <b data-count>0</b></span>
+                <span id="cp-hint">${t.sceneHint}</span></div>
+              <button type="button" class="cp-inspect" data-inspect hidden>${icon('inspect')}<span data-model-name></span> · ${t.inspect}</button>
               <span class="cp-sr" id="cp-keys">${t.keyboard}</span>
             </div>
           </div>
@@ -121,8 +129,10 @@ function cellPlanner(lang, canInquire = true) {
           <span class="cp-position" data-position></span>
           <div class="cp-properties" role="group" aria-labelledby="cp-properties-title">
             <header><h3 id="cp-properties-title">${t.properties}</h3><span data-variant></span></header>
+            <div class="cp-models" data-models hidden></div>
             <div class="cp-properties-body" data-options></div>
             <p id="cp-payload-hint" data-payload-hint hidden>${t.payloadHint}</p>
+            <p data-model-hint hidden>${t.modelHint}</p>
           </div>
         </div>
         <details class="cp-costs">
@@ -140,6 +150,17 @@ function cellPlanner(lang, canInquire = true) {
       <p class="cp-planning-hint">${t.planningHint}</p>
       <label class="cp-include"${canInquire ? '' : ' hidden'}><input type="checkbox" data-include> <span>${t.include}</span></label>
       <p class="cp-feedback" role="status" data-status></p>
+      <dialog class="cp-detail" aria-labelledby="cp-detail-title">
+        <header><h3 id="cp-detail-title"></h3><button type="button" data-close>${t.close}</button></header>
+        <canvas tabindex="0" data-detail aria-labelledby="cp-detail-title" aria-describedby="cp-orbit"></canvas>
+        <div class="cp-views">
+          <button type="button" data-orbit="-30" aria-label="${t.orbitLeft}">${icon('turnLeft')}</button>
+          <span id="cp-orbit">${t.orbit}</span>
+          <button type="button" data-orbit="30" aria-label="${t.orbitRight}">${icon('turnRight')}</button>
+        </div>
+        <div data-detail-options></div>
+        <p>${t.modelHint}</p>
+      </dialog>
     </div>
   </section>`;
 }

@@ -34,7 +34,8 @@ function inspect() {
       const other = lang === 'de' ? 'en' : 'de';
       assert.ok(file.includes(`href="${routes[other].get(id)}" hreflang="${other}" lang="${other}"`), route);
       for (const [, target] of file.matchAll(/(?:href|src)="(\/[^"]+|#[^"]+)"/g)) {
-        const [local, fragment] = target.split('#');
+        const [resource, fragment] = target.split('#');
+        const [local] = resource.split('?');
         const targetPage = local ? files.get(filename(local)) : file;
         // The isolated release test checks the actual PDF files copied during packaging.
         assert.ok(targetPage || termsAssets.has(local) || (local && fs.existsSync(path.join(root, local))), `${route} → ${target}`);

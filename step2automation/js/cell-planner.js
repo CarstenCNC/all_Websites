@@ -7,6 +7,10 @@
   const canvas = find('[data-scene]');
   const selection = find('[data-selection]');
   const properties = find('[data-options]');
+  const models = find('[data-models]');
+  const inspect = find('[data-inspect]');
+  const detail = find('[data-detail]');
+  const dialog = find('.cp-detail');
   const widthInput = find('[data-area-x]');
   const depthInput = find('[data-area-z]');
   const cost = find('[data-cost]');
@@ -48,7 +52,7 @@
   let area = { width: 8, depth: 6 };
   let nextId = 1;
   let selectedId;
-  let yaw = 35;
+  let yaw = 26;
   let topView = false;
   let scene;
   let frame;
@@ -65,12 +69,15 @@
     return { id: nextId++, type, serial, x, z, rotation, options };
   }
   items.push(makeItem('machine', 1.5, -1.25));
-  items.push(makeItem('robot', -0.75, 0.5));
+  items.push(makeItem('kuka', -0.75, 0.5, 0, {model: 'quantec'}));
+  items.push(makeItem('keyence', 1.75, 1.75));
   items.push(makeItem('fence', -2.75, 0, 90));
   selectedId = items[1].id;
 
   const current = () => items.find(item => item.id === selectedId);
   const title = item => names[item.type] + ' ' + item.serial;
+  const pickerLabel = item => ['kuka','keyence'].includes(item.type)
+    ? title(item) + ' · ' + catalog.modelName(item) : title(item);
   const pose = item => 'X ' + number.format(item.x) + ' m · Z ' + number.format(item.z) + ' m · ' + item.rotation + '°';
   const areaSize = () => number.format(area.width) + ' × ' + number.format(area.depth) + ' m';
   function bounds(item) {
@@ -155,10 +162,59 @@
     find('[data-total]').textContent = (hasPrice ? euro.format(amount) : '—') + missing;
     transfer.disabled = !investment || !complete || amount < Number(investment.min) || amount > Number(investment.max);
   }
+  // The same native radio group works in the editor and in the larger 3D view.
+  const thumbnailObserver = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (!contentRect.width) continue;
+      const {type, model} = target.dataset;
+      window.CellScene.detail(target, {type, options:{model}});
+    }
+  });
+  for (const icon of planner.querySelectorAll('[data-icon]')) {
+    const type = icon.closest('[data-add]').dataset.add;
+    icon.dataset.type = type;
+    icon.dataset.model = catalog.defaults(type).model;
+    thumbnailObserver.observe(icon);
+  }
+  function modelChoices(item, field) {
+    models.hidden = inspect.hidden = find('[data-model-hint]').hidden = !field;
+    if (!field || models.dataset.type !== item.type) {
+      for (const icon of models.querySelectorAll('canvas')) thumbnailObserver.unobserve(icon);
+      models.replaceChildren();
+      delete models.dataset.type;
+      if (!field) return;
+      models.dataset.type = item.type;
+      for (const {value, label, spec} of field.values) {
+        const row = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'cp-model';
+        input.value = value;
+        input.dataset.option = field.key;
+        const icon = document.createElement('canvas');
+        icon.dataset.type = item.type;
+        icon.dataset.model = value;
+        icon.setAttribute('aria-hidden', 'true');
+        thumbnailObserver.observe(icon);
+        const text = document.createElement('span');
+        const name = document.createElement('strong');
+        name.textContent = label;
+        text.append(name, spec);
+        row.append(input, icon, text);
+        models.append(row);
+      }
+    }
+    for (const input of models.querySelectorAll('input')) input.checked = input.value === item.options.model;
+    find('[data-model-name]').textContent = item.type.toUpperCase() + ' ' + catalog.modelName(item);
+    find('#cp-detail-title').textContent = names[item.type] + ' · ' + catalog.describe(item,lang);
+    if (dialog.open) scheduleDetail();
+  }
   function updateProperties(item) {
-    const fields = item ? catalog.fields(item, lang) : [];
+    const options = item ? catalog.fields(item, lang) : [];
+    modelChoices(item, options.find(field => field.illustrated));
+    const fields = options.filter(field => !field.illustrated);
     const hint = find('[data-payload-hint]');
-    hint.hidden = item?.type !== 'robot';
+    hint.hidden = item?.type !== 'robot' && item?.type !== 'kuka';
     const retained = new Set();
     for (const [index, field] of fields.entries()) {
       let wrapper = Array.from(properties.children).find(label => label.dataset.field === field.key);
@@ -208,7 +264,7 @@
     scheduleDraw();
   }
   function updateItems() {
-    selection.replaceChildren(...items.map(item => new Option(title(item), String(item.id))));
+    selection.replaceChildren(...items.map(item => new Option(pickerLabel(item), String(item.id))));
     selection.disabled = items.length === 0;
     if (selection.disabled) selection.add(new Option(words.empty, ''));
     include.disabled = selection.disabled;
@@ -269,17 +325,19 @@
     selectedId = Number(selection.value);
     updateSelection();
   });
-  properties.addEventListener('change', ({ target }) => {
+  planner.addEventListener('change', ({ target }) => {
     const item = current();
     if (!item || !target.dataset.option) return;
     const key = target.dataset.option;
     const options = target.validity.valid && catalog.change(item, key, target.value);
     if (!options || !fits({ ...item, options })) {
       status.textContent = options ? title(item) + ' ' + words.noFit : words.invalid;
-      target.value = String(item.options[key]);
+      if (target.type === 'radio') modelChoices(item, catalog.fields(item,lang)[0]);
+      else target.value = String(item.options[key]);
       return;
     }
     item.options = options;
+    selection.selectedOptions[0].textContent = pickerLabel(item);
     place(item, item.x, item.z);
     updateSelection();
     updateEstimate();
@@ -336,6 +394,7 @@
     }
     if (button.dataset.add) return add(button.dataset.add);
     const action = button.dataset.action;
+    if (!action && !button.dataset.move) return;
     if (action === 'resize') return resize();
     if (button.dataset.move || action === 'remove' || action === 'rotate') return edit(button.dataset.move || action);
     if (action === 'transfer') {
@@ -493,6 +552,54 @@
     edit(action);
   });
 
+  // Orbiting the close-up never changes the position or rotation in the plan.
+  let azimuth, elevation, detailDrag, detailFrame;
+  function scheduleDetail() {
+    if (!dialog.open || detailFrame) return;
+    detailFrame = requestAnimationFrame(() => {
+      detailFrame = undefined;
+      if (dialog.open) window.CellScene.detail(detail, current(), azimuth, elevation);
+    });
+  }
+  function orbit(dx, dy) {
+    azimuth += dx;
+    elevation = Math.min(70, Math.max(-20, elevation + dy));
+    scheduleDetail();
+  }
+  inspect.addEventListener('click', () => {
+    azimuth = 24;
+    elevation = 16;
+    find('[data-detail-options]').append(models);
+    dialog.showModal();
+    detail.focus({preventScroll:true});
+    scheduleDetail();
+  });
+  find('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    properties.before(models);
+    detailDrag = undefined;
+  });
+  for (const button of dialog.querySelectorAll('[data-orbit]')) {
+    button.addEventListener('click', () => orbit(Number(button.dataset.orbit), 0));
+  }
+  detail.addEventListener('keydown', event => {
+    const delta = {ArrowLeft:[-15,0], ArrowRight:[15,0], ArrowUp:[0,10], ArrowDown:[0,-10]}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    orbit(...delta);
+  });
+  detail.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    detail.setPointerCapture(event.pointerId);
+    detailDrag = event;
+  });
+  detail.addEventListener('pointermove', event => {
+    if (event.pointerId !== detailDrag?.pointerId) return;
+    orbit((event.clientX - detailDrag.clientX) * .55, (event.clientY - detailDrag.clientY) * .35);
+    detailDrag = event;
+  });
+  detail.addEventListener('lostpointercapture', () => { detailDrag = undefined; });
+  new ResizeObserver(scheduleDetail).observe(detail);
   window.CellPlanner = { summary };
   find('.cp-workbench').hidden = false;
   updateItems();
