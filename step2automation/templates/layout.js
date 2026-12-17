@@ -114,10 +114,12 @@ function layout(ctx, body) {
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">${ld}</script>
-  ${page.id === 'inquiry' ? `<link rel="stylesheet" href="/css/cell-planner.css">
-  <script src="/js/cell-catalog.js" defer></script>
-  <script src="/js/cell-scene.js" defer></script>
-  <script src="/js/cell-planner.js" defer></script>
+  ${page.id === 'inquiry' ? `<link rel="stylesheet" href="/css/cell-planner.css?v=2">
+  <script src="/js/cell-catalog.js?v=2" defer></script>
+  <script src="/js/kuka-model.js" defer></script>
+  <script src="/js/keyence-model.js" defer></script>
+  <script src="/js/cell-scene.js?v=2" defer></script>
+  <script src="/js/cell-planner.js?v=2" defer></script>
   <script src="/js/inquiry.js" defer></script>` : ''}
 </head>
 <body>

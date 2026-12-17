@@ -46,7 +46,13 @@
         face([bottom[i],bottom[j],top[j],top[i]], colour, dir);
       });
     }
-    build(box, shaft);
+    // Keep the original label plane when the BSP splits it. Each visible
+    // fragment clips the same projected lettering, like a printed decal.
+    function badge(points, text, colour) {
+      const normal = unit(cross(minus(points[3], points[0]), minus(points[1], points[0])));
+      faces.push({points, normal, label: {points, text, colour}});
+    }
+    build(box, shaft, face, badge);
     const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
     for (const { points } of faces) for (const vertex of points) {
       vertex.forEach((v, i) => { min[i] = Math.min(min[i],v); max[i] = Math.max(max[i],v); });
@@ -348,6 +354,11 @@
     if (key === 'machine' && ['lathe','press','injection','inspection'].includes(options.model)) key = options.model;
     if (key === 'safety') key = options.device || 'beam';
     let build = builders[key];
+    if (key === 'kuka' || key === 'keyence') {
+      const builder = key === 'kuka' ? window.buildKuka : window.buildKeyence;
+      key = window.CellCatalog.key(item);
+      build = (box, shaft, face, badge) => builder(box, shaft, face, options.model, badge);
+    }
     if (key === 'gate') {
       const kind = options.kind === 'sliding' ? 'sliding' : 'hinged';
       const lock = ['escape','locking'].includes(options.lock) ? options.lock : 'switch';
@@ -481,8 +492,33 @@
       ctx.fillRect(x-2,y-2,4,4);
     }
   }
+  function printLabel(ctx, label, project) {
+    const [a,b,,d] = label.points.map(project);
+    if (Math.hypot(b[0]-a[0], b[1]-a[1]) < 8) return;
+    ctx.save();
+    ctx.clip();
+    ctx.font = '900 100px Arial, sans-serif';
+    const width = ctx.measureText(label.text).width;
+    ctx.transform((b[0]-a[0])/width, (b[1]-a[1])/width, (d[0]-a[0])/72, (d[1]-a[1])/72, ...a);
+    ctx.fillStyle = label.colour;
+    ctx.fillText(label.text, 0, 72);
+    ctx.restore();
+  }
   function paintModel(ctx, object, polygons) {
     const { localEye, light, project, mesh } = object;
+    const half = unit(unit(localEye).map((v,i) => v + light[i]));
+    const paints = new Map();
+    function material(face) {
+      if (paints.has(face.normal)) return paints.get(face.normal);
+      const diffuse = dot(face.normal,light);
+      const lightness = 0.69 + 0.32 * Math.max(0,diffuse) + 0.09 * face.normal[1];
+      const highlight = 56 * Math.max(0,dot(face.normal,half)) ** 16;
+      const colour = face.colour;
+      const shade = channel => Math.min(255, Math.round(channel * lightness + highlight));
+      const paint = 'rgb(' + [shade(colour >> 16),shade(colour >> 8 & 255),shade(colour & 255)].join(',') + ')';
+      paints.set(face.normal,paint);
+      return paint;
+    }
     function visit(node) {
       if (!node) return;
       const facing = dot(node.n,localEye) > 0;
@@ -490,20 +526,58 @@
       for (const face of node.flat) {
         if (dot(face.normal,localEye) < 0.0001) continue;
         const points = face.points.map(project);
-        const lightness = 0.81 + 0.22 * dot(face.normal,light);
-        const colour = face.colour;
-        const shade = channel => Math.min(255, Math.round(channel * lightness));
-        const paint = 'rgb(' + [shade(colour >> 16),shade(colour >> 8 & 255),shade(colour & 255)].join(',') + ')';
         path(ctx, points);
-        ctx.fillStyle = ctx.strokeStyle = paint;
+        if (face.label) {
+          printLabel(ctx, face.label, project);
+          continue;
+        }
+        ctx.fillStyle = ctx.strokeStyle = material(face);
         ctx.fill();
         ctx.lineWidth = 0.4;
         ctx.stroke();
-        polygons.push(points);
+        polygons?.push(points);
       }
       visit(facing ? node.front : node.back);
     }
     visit(mesh.tree);
+  }
+
+  // Orthographic projection makes identical models at the same rotation
+  // translations of one another. Keep one rendering per visible configuration
+  // and reuse its hit polygons when moving or adding copies.
+  let layers = new Map();
+  function drawObject(ctx, object, cam, nextLayers) {
+    const {item, size, projectMetres} = object;
+    const base = corners(...size).map(projectMetres);
+    if (item.type !== 'kuka' && item.type !== 'keyence') {
+      const polygons = [];
+      paintModel(ctx, object, polygons);
+      return {id:item.id, base, polygons, dx:0, dy:0};
+    }
+    const ratio = ctx.getTransform().a;
+    const key = [window.CellCatalog.key(item),item.rotation,cam.scale,...cam.eye,ratio].join('/');
+    let layer = nextLayers.get(key) || layers.get(key);
+    const [x,y] = base[0];
+    if (!layer) {
+      const bounds = base.concat(corners(...size).map(([a,,b]) => projectMetres([a,size[2],b])));
+      const xs = bounds.map(p => p[0]), ys = bounds.map(p => p[1]);
+      const left = Math.floor(Math.min(...xs))-2, top = Math.floor(Math.min(...ys))-2;
+      const bitmap = document.createElement('canvas');
+      bitmap.width = Math.ceil((Math.max(...xs)-left+2)*ratio);
+      bitmap.height = Math.ceil((Math.max(...ys)-top+2)*ratio);
+      const buffer = bitmap.getContext('2d');
+      buffer.scale(ratio,ratio);
+      buffer.translate(-left,-top);
+      buffer.lineJoin = 'round';
+      const polygons = [];
+      paintModel(buffer, object, polygons);
+      layer = {bitmap, polygons, left, top, x, y};
+    }
+    nextLayers.set(key, layer);
+    const dx = x-layer.x, dy = y-layer.y;
+    const {bitmap, polygons} = layer;
+    ctx.drawImage(bitmap, layer.left+dx, layer.top+dy, bitmap.width/ratio, bitmap.height/ratio);
+    return {id:item.id, base, polygons, dx, dy};
   }
 
   function contains(points, x, y) {
@@ -514,28 +588,63 @@
     }
     return inside;
   }
-  function draw(canvas, items, selectedId, yaw = 35, topView = false, area = { width: 8, depth: 6 }) {
+  function surface(canvas) {
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(1,rect.width), height = Math.max(1,rect.height);
-    const pixelRatio = Math.min(2,window.devicePixelRatio || 1);
+    const pixelRatio = canvas.hasAttribute('data-scene') ? Math.min(2,window.devicePixelRatio || 1) : 2;
     const backingWidth = Math.round(width * pixelRatio), backingHeight = Math.round(height * pixelRatio);
     if (canvas.width !== backingWidth) canvas.width = backingWidth;
     if (canvas.height !== backingHeight) canvas.height = backingHeight;
     const ctx = canvas.getContext('2d');
-    const sizes = items.map(item => window.CellCatalog.size(item));
-    const cam = camera(width,height,yaw,topView,area,Math.max(0,...sizes.map(size => size[2])));
     ctx.setTransform(backingWidth / width,0,0,backingHeight / height,0,0);
     ctx.lineJoin = 'round';
+    return {ctx, width, height};
+  }
+  // Isolated turntable, also used to render the model selectors. Camera
+  // assemblies focus on the optics and fixture above the stand.
+  function detail(canvas, item, yaw = 24, elevation = 16) {
+    const {ctx, width, height} = surface(canvas);
+    const size = window.CellCatalog.size(item);
+    const [w,d,h] = size;
+    const a = radians(yaw), b = radians(elevation);
+    const s = Math.sin(a), c = Math.cos(a), up = Math.sin(b), rise = Math.cos(b);
+    const cameraHead = item.type === 'keyence';
+    const base = cameraHead ? h * 0.49 : 0;
+    const extent = Math.hypot(w,d);
+    const scale = 0.91 * Math.min(width/extent, height/((h-base)*rise + extent*Math.abs(up)));
+    const view = {
+      eye: [s*rise, up, c*rise],
+      project([x,y,z]) {
+        return [width/2 + scale*(c*x-s*z), height/2 + scale*(up*(s*x+c*z) - rise*(y-(h+base)/2))];
+      }
+    };
+    ctx.clearRect(0,0,width,height);
+    if (!cameraHead) {
+      const [x,y] = view.project([-w*0.19,0,0]);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(scale*d*0.95, scale*d*(0.2 + Math.abs(up)*0.55));
+      const shade = ctx.createRadialGradient(0,0,0,0,0,1);
+      shade.addColorStop(0,'#1a263446');
+      shade.addColorStop(1,'#1a263400');
+      ctx.fillStyle = shade;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    paintModel(ctx, instance({...item, x:0, z:0, rotation:0}, view, size));
+  }
+  function draw(canvas, items, selectedId, yaw = 35, topView = false, area = { width: 8, depth: 6 }) {
+    const {ctx, width, height} = surface(canvas);
+    const sizes = items.map(item => window.CellCatalog.size(item));
+    const cam = camera(width,height,yaw,topView,area,Math.max(0,...sizes.map(size => size[2])));
     floor(ctx,cam,width,height,area);
     const objects = items.map((item,i) => instance(item, cam, sizes[i]));
     const depth = ({item}) => cam.s * item.x + cam.c * item.z;
     objects.sort((a,b) => depth(a) - depth(b));
     for (const object of objects) footprint(ctx, object, object.item.id === selectedId);
-    const surfaces = objects.map(object => {
-      const polygons = [];
-      paintModel(ctx, object, polygons);
-      return { id: object.item.id, polygons, base: corners(...object.size).map(object.projectMetres) };
-    }).reverse();
+    const nextLayers = new Map();
+    const surfaces = objects.map(object => drawObject(ctx, object, cam, nextLayers)).reverse();
+    layers = nextLayers;
     function local(clientX,clientY) {
       const current = canvas.getBoundingClientRect();
       return [(clientX - current.left) * width / current.width, (clientY - current.top) * height / current.height];
@@ -544,10 +653,10 @@
       ground(clientX,clientY) { return cam.ground(...local(clientX,clientY)); },
       pick(clientX,clientY) {
         const [x,y] = local(clientX,clientY);
-        const hit = surfaces.find(surface => surface.polygons.some(poly => contains(poly,x,y)));
+        const hit = surfaces.find(({polygons,dx,dy}) => polygons.some(poly => contains(poly,x-dx,y-dy)));
         return hit?.id ?? surfaces.find(surface => contains(surface.base,x,y))?.id ?? null;
       }
     };
   }
-  window.CellScene = { draw };
+  window.CellScene = { draw, detail };
 })();

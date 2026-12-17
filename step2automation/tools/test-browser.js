@@ -134,10 +134,57 @@ async function testPlannerVariants(page) {
   assert.equal(await page.$eval('[data-area-size]', el => el.textContent), '14 × 9 m', 'Long conveyor must still fit');
 }
 
+async function testBrandedModels(page) {
+  const choose = value => page.click(`[data-models] input[value="${value}"]`);
+  const cost = () => page.$eval('[data-cost]', el => el.value);
+  const rendered = () => page.$eval('[data-detail]', async canvas => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const data = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    let pixels = 0;
+    for (let i=3; i<data.length; i+=4) if (data[i]) pixels++;
+    return pixels;
+  });
+  await page.click('[data-add="kuka"]');
+  await page.click('.cp-costs summary');
+  await page.type('[data-cost]', '1234');
+  await page.click('.cp-costs summary');
+  for (const [type, variants] of [
+    ['kuka', [['agilus','KR AGILUS'], ['quantec','KR QUANTEC'], ['cybertech','KR CYBERTECH']]],
+    ['keyence', [['reader','SR-X'], ['sensor','IV3'], ['vision','CV-X']]]
+  ]) {
+    if (type === 'keyence') await page.click('[data-add="keyence"]');
+    const pose = await page.$eval('[data-position]', el => el.textContent);
+    await page.click('[data-inspect]');
+    await page.waitForSelector('dialog[open]');
+    const areas = new Set();
+    for (const [value,name] of variants) {
+      await choose(value);
+      const pixels = await rendered();
+      assert.ok(pixels > 1000, name + ' visible in 3D detail');
+      areas.add(pixels);
+      assert.ok(await page.$eval('#cp-detail-title', el => el.textContent).then(title => title.includes(name)));
+      assert.equal(await cost(), value === 'cybertech' ? '1234' : '');
+    }
+    assert.equal(areas.size, variants.length, 'Distinct models');
+    await page.focus('[data-detail]');
+    await page.keyboard.press('ArrowRight');
+    assert.ok(!areas.has(await rendered()), 'Detail view turns independently');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.cp-properties [data-models]');
+    assert.equal(await page.$eval('[data-position]', el => el.textContent), pose);
+  }
+  await page.click('[data-include]');
+  const summary = await page.evaluate(() => window.CellPlanner.summary());
+  assert.match(summary, /KUKA.*KR CYBERTECH.*KR 20 R1810-2/);
+  assert.match(summary, /KEYENCE.*CV-X/);
+  await page.click('[data-include]');
+}
+
 async function testPlanner(page) {
   const count = () => page.$eval('[data-count]', el => Number(el.textContent));
   assert.ok(await count() > 0, 'Example cell is visible on first visit');
   assert.equal(await page.evaluate(() => window.CellPlanner.summary()), '');
+  await testBrandedModels(page);
   for (let remaining = await count(); remaining > 0; remaining--) {
     await page.click('[data-action="remove"]');
   }
