@@ -1,0 +1,32 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "routes": 80,
+  "mobileRoutes": 80,
+  "redirects": 7,
+  "accessibility": [
+    "DE desktop home",
+    "DE desktop CNC",
+    "EN mobile home",
+    "de mobile inquiry",
+    "de mobile terms",
+    "en mobile inquiry",
+    "en mobile terms"
+  ],
+  "inquiries": [
+    [
+      "de",
+      "confirmed email link on contact and project pages",
+      "upload form and API disabled",
+      "positive and zero annual effect"
+    ],
+    [
+      "en",
+      "confirmed email link on contact and project pages",
+      "upload form and API disabled",
+      "positive and zero annual effect"
+    ]
+  ],
+  "issues": [],
+  "noScriptTerms": true,
+  "noScriptNavigation": true
+}

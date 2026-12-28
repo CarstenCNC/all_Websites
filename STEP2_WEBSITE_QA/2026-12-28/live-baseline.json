@@ -1,0 +1,5475 @@
+{
+  "checkedAt": "2026-12-28T20:15:16.719Z",
+  "sites": {
+    "step2industries": {
+      "host": "step2industries.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f22455de3ae9ebec3a4ac",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "step2industries.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.step2industries.de": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "step2industries.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2industrie.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        }
+      },
+      "requests": {
+        "http://step2industries.de/": [
+          {
+            "url": "http://step2industries.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.step2industries.de/": [
+          {
+            "url": "http://www.step2industries.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2industries.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2industries.de/": [
+          {
+            "url": "https://www.step2industries.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2industries.netlify.app/": [
+          {
+            "url": "http://step2industries.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.netlify.app/": [
+          {
+            "url": "https://step2industries.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2industrie.netlify.app/": [
+          {
+            "url": "http://step2industrie.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industrie.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://step2industrie.netlify.app/": [
+          {
+            "url": "https://step2industrie.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://step2industries.de/robots.txt": [
+          {
+            "url": "https://step2industries.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/sitemap.xml": [
+          {
+            "url": "https://step2industries.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/step2-qa-missing-404/": [
+          {
+            "url": "https://step2industries.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/": [
+          {
+            "url": "https://step2industries.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/": [
+          {
+            "url": "https://step2industries.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/agb/": [
+          {
+            "url": "https://step2industries.de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/automatisierung/": [
+          {
+            "url": "https://step2industries.de/automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/beteiligungen/": [
+          {
+            "url": "https://step2industries.de/beteiligungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/datenschutz/": [
+          {
+            "url": "https://step2industries.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/impressum/": [
+          {
+            "url": "https://step2industries.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/industrielle-digitalisierung/": [
+          {
+            "url": "https://step2industries.de/industrielle-digitalisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/industrielle-fertigung/": [
+          {
+            "url": "https://step2industries.de/industrielle-fertigung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/innovation/": [
+          {
+            "url": "https://step2industries.de/innovation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/karriere/": [
+          {
+            "url": "https://step2industries.de/karriere/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/kompetenzen/": [
+          {
+            "url": "https://step2industries.de/kompetenzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/kontakt/": [
+          {
+            "url": "https://step2industries.de/kontakt/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/kuenstliche-intelligenz/": [
+          {
+            "url": "https://step2industries.de/kuenstliche-intelligenz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/management/": [
+          {
+            "url": "https://step2industries.de/management/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/news/": [
+          {
+            "url": "https://step2industries.de/news/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/oberflaechenveredelung/": [
+          {
+            "url": "https://step2industries.de/oberflaechenveredelung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/partnerschaften/": [
+          {
+            "url": "https://step2industries.de/partnerschaften/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/softwareentwicklung/": [
+          {
+            "url": "https://step2industries.de/softwareentwicklung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/strategie/": [
+          {
+            "url": "https://step2industries.de/strategie/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/technologieentwicklung/": [
+          {
+            "url": "https://step2industries.de/technologieentwicklung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/": [
+          {
+            "url": "https://step2industries.de/unternehmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmensentwicklung/": [
+          {
+            "url": "https://step2industries.de/unternehmensentwicklung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmensgruppe/": [
+          {
+            "url": "https://step2industries.de/unternehmensgruppe/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/vision/": [
+          {
+            "url": "https://step2industries.de/vision/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/werte/": [
+          {
+            "url": "https://step2industries.de/werte/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/artificial-intelligence/": [
+          {
+            "url": "https://step2industries.de/en/artificial-intelligence/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/automation/": [
+          {
+            "url": "https://step2industries.de/en/automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/capabilities/": [
+          {
+            "url": "https://step2industries.de/en/capabilities/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/careers/": [
+          {
+            "url": "https://step2industries.de/en/careers/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/": [
+          {
+            "url": "https://step2industries.de/en/companies/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/contact/": [
+          {
+            "url": "https://step2industries.de/en/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/corporate-development/": [
+          {
+            "url": "https://step2industries.de/en/corporate-development/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/group/": [
+          {
+            "url": "https://step2industries.de/en/group/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/industrial-digitalisation/": [
+          {
+            "url": "https://step2industries.de/en/industrial-digitalisation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/industrial-manufacturing/": [
+          {
+            "url": "https://step2industries.de/en/industrial-manufacturing/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/innovation/": [
+          {
+            "url": "https://step2industries.de/en/innovation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/investments/": [
+          {
+            "url": "https://step2industries.de/en/investments/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/legal-notice/": [
+          {
+            "url": "https://step2industries.de/en/legal-notice/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/management/": [
+          {
+            "url": "https://step2industries.de/en/management/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/news/": [
+          {
+            "url": "https://step2industries.de/en/news/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/partnerships/": [
+          {
+            "url": "https://step2industries.de/en/partnerships/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/privacy/": [
+          {
+            "url": "https://step2industries.de/en/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/software-development/": [
+          {
+            "url": "https://step2industries.de/en/software-development/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/strategy/": [
+          {
+            "url": "https://step2industries.de/en/strategy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/surface-finishing/": [
+          {
+            "url": "https://step2industries.de/en/surface-finishing/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/technology-development/": [
+          {
+            "url": "https://step2industries.de/en/technology-development/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/terms-and-conditions/": [
+          {
+            "url": "https://step2industries.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/values/": [
+          {
+            "url": "https://step2industries.de/en/values/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/vision/": [
+          {
+            "url": "https://step2industries.de/en/vision/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/step2automation/": [
+          {
+            "url": "https://step2industries.de/unternehmen/step2automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/step2calc/": [
+          {
+            "url": "https://step2industries.de/unternehmen/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/step2elox/": [
+          {
+            "url": "https://step2industries.de/unternehmen/step2elox/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/step2part/": [
+          {
+            "url": "https://step2industries.de/unternehmen/step2part/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/werk-ai-player/": [
+          {
+            "url": "https://step2industries.de/unternehmen/werk-ai-player/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/werk-ai-studio/": [
+          {
+            "url": "https://step2industries.de/unternehmen/werk-ai-studio/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/unternehmen/werk-core/": [
+          {
+            "url": "https://step2industries.de/unternehmen/werk-core/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/step2automation/": [
+          {
+            "url": "https://step2industries.de/en/companies/step2automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/step2calc/": [
+          {
+            "url": "https://step2industries.de/en/companies/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/step2elox/": [
+          {
+            "url": "https://step2industries.de/en/companies/step2elox/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/step2part/": [
+          {
+            "url": "https://step2industries.de/en/companies/step2part/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/werk-ai-player/": [
+          {
+            "url": "https://step2industries.de/en/companies/werk-ai-player/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/werk-ai-studio/": [
+          {
+            "url": "https://step2industries.de/en/companies/werk-ai-studio/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/en/companies/werk-core/": [
+          {
+            "url": "https://step2industries.de/en/companies/werk-core/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/images/aluminium-study-small.webp": [
+          {
+            "url": "https://step2industries.de/assets/images/aluminium-study-small.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/images/aluminium-study.webp": [
+          {
+            "url": "https://step2industries.de/assets/images/aluminium-study.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/site.css": [
+          {
+            "url": "https://step2industries.de/assets/site.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/images/mill.webp": [
+          {
+            "url": "https://step2industries.de/assets/images/mill.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/images/feature-tree-light.png": [
+          {
+            "url": "https://step2industries.de/assets/images/feature-tree-light.png",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/assets/images/robot.webp": [
+          {
+            "url": "https://step2industries.de/assets/images/robot.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/impressum.html": [
+          {
+            "url": "https://step2industries.de/impressum.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2industries.de/datenschutz.html": [
+          {
+            "url": "https://step2industries.de/datenschutz.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2industries.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": true,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 62,
+      "actual": 62
+    },
+    "step2part": {
+      "host": "www.step2part.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f22457ce855fe70ae2164",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "step2part.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.step2part.de": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "step2part-web.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "step2part.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2part-vorschau.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        }
+      },
+      "requests": {
+        "http://step2part.de/": [
+          {
+            "url": "http://step2part.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2part.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2part.de/": [
+          {
+            "url": "https://step2part.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.step2part.de/": [
+          {
+            "url": "http://www.step2part.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2part-web.netlify.app/": [
+          {
+            "url": "http://step2part-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2part-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2part-web.netlify.app/": [
+          {
+            "url": "https://step2part-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2part.netlify.app/": [
+          {
+            "url": "http://step2part.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2part.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "https://step2part.de/",
+            "meta": "index,follow,max-image-preview:large"
+          }
+        ],
+        "https://step2part.netlify.app/": [
+          {
+            "url": "https://step2part.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "https://step2part.de/",
+            "meta": "index,follow,max-image-preview:large"
+          }
+        ],
+        "http://step2part-vorschau.netlify.app/": [
+          {
+            "url": "http://step2part-vorschau.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2part-vorschau.netlify.app/",
+            "status": 200,
+            "robots": "noindex, nofollow, noarchive",
+            "canonical": "https://step2part.de/",
+            "meta": "noindex, nofollow, noarchive"
+          }
+        ],
+        "https://step2part-vorschau.netlify.app/": [
+          {
+            "url": "https://step2part-vorschau.netlify.app/",
+            "status": 200,
+            "robots": "noindex, nofollow, noarchive",
+            "canonical": "https://step2part.de/",
+            "meta": "noindex, nofollow, noarchive"
+          }
+        ],
+        "https://www.step2part.de/robots.txt": [
+          {
+            "url": "https://www.step2part.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/sitemap.xml": [
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.step2part.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/": [
+          {
+            "url": "https://www.step2part.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/": [
+          {
+            "url": "https://www.step2part.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/agb.html": [
+          {
+            "url": "https://www.step2part.de/agb.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/automatisierung.html": [
+          {
+            "url": "https://www.step2part.de/automatisierung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/cnc-drehen.html": [
+          {
+            "url": "https://www.step2part.de/cnc-drehen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/cnc-fraesen.html": [
+          {
+            "url": "https://www.step2part.de/cnc-fraesen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/datenschutz.html": [
+          {
+            "url": "https://www.step2part.de/datenschutz.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/digitalisierung.html": [
+          {
+            "url": "https://www.step2part.de/digitalisierung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/impressum.html": [
+          {
+            "url": "https://www.step2part.de/impressum.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/kalkulation.html": [
+          {
+            "url": "https://www.step2part.de/kalkulation.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/karriere.html": [
+          {
+            "url": "https://www.step2part.de/karriere.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/ki-software.html": [
+          {
+            "url": "https://www.step2part.de/ki-software.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/kontakt.html": [
+          {
+            "url": "https://www.step2part.de/kontakt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/luftfahrt-inspektion.html": [
+          {
+            "url": "https://www.step2part.de/luftfahrt-inspektion.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/luftfahrt.html": [
+          {
+            "url": "https://www.step2part.de/luftfahrt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/materialien.html": [
+          {
+            "url": "https://www.step2part.de/materialien.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/projekte.html": [
+          {
+            "url": "https://www.step2part.de/projekte.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/prototypen-serie.html": [
+          {
+            "url": "https://www.step2part.de/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/prozess.html": [
+          {
+            "url": "https://www.step2part.de/prozess.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/qualitaet.html": [
+          {
+            "url": "https://www.step2part.de/qualitaet.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/roboterzellen.html": [
+          {
+            "url": "https://www.step2part.de/roboterzellen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/standort.html": [
+          {
+            "url": "https://www.step2part.de/standort.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/steuerungstechnik.html": [
+          {
+            "url": "https://www.step2part.de/steuerungstechnik.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/team.html": [
+          {
+            "url": "https://www.step2part.de/team.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/ueber-uns.html": [
+          {
+            "url": "https://www.step2part.de/ueber-uns.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/vision-sensorik.html": [
+          {
+            "url": "https://www.step2part.de/vision-sensorik.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/weitere-verfahren.html": [
+          {
+            "url": "https://www.step2part.de/weitere-verfahren.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/zerspanung.html": [
+          {
+            "url": "https://www.step2part.de/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/branchen/": [
+          {
+            "url": "https://www.step2part.de/branchen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/agb.html": [
+          {
+            "url": "https://www.step2part.de/en/agb.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/automatisierung.html": [
+          {
+            "url": "https://www.step2part.de/en/automatisierung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/cnc-drehen.html": [
+          {
+            "url": "https://www.step2part.de/en/cnc-drehen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/cnc-fraesen.html": [
+          {
+            "url": "https://www.step2part.de/en/cnc-fraesen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/datenschutz.html": [
+          {
+            "url": "https://www.step2part.de/en/datenschutz.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/digitalisierung.html": [
+          {
+            "url": "https://www.step2part.de/en/digitalisierung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/impressum.html": [
+          {
+            "url": "https://www.step2part.de/en/impressum.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/kalkulation.html": [
+          {
+            "url": "https://www.step2part.de/en/kalkulation.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/karriere.html": [
+          {
+            "url": "https://www.step2part.de/en/karriere.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/ki-software.html": [
+          {
+            "url": "https://www.step2part.de/en/ki-software.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/kontakt.html": [
+          {
+            "url": "https://www.step2part.de/en/kontakt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/luftfahrt-inspektion.html": [
+          {
+            "url": "https://www.step2part.de/en/luftfahrt-inspektion.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/luftfahrt.html": [
+          {
+            "url": "https://www.step2part.de/en/luftfahrt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/materialien.html": [
+          {
+            "url": "https://www.step2part.de/en/materialien.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/projekte.html": [
+          {
+            "url": "https://www.step2part.de/en/projekte.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/prototypen-serie.html": [
+          {
+            "url": "https://www.step2part.de/en/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/prozess.html": [
+          {
+            "url": "https://www.step2part.de/en/prozess.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/qualitaet.html": [
+          {
+            "url": "https://www.step2part.de/en/qualitaet.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/roboterzellen.html": [
+          {
+            "url": "https://www.step2part.de/en/roboterzellen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/standort.html": [
+          {
+            "url": "https://www.step2part.de/en/standort.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/steuerungstechnik.html": [
+          {
+            "url": "https://www.step2part.de/en/steuerungstechnik.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/team.html": [
+          {
+            "url": "https://www.step2part.de/en/team.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/ueber-uns.html": [
+          {
+            "url": "https://www.step2part.de/en/ueber-uns.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/vision-sensorik.html": [
+          {
+            "url": "https://www.step2part.de/en/vision-sensorik.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/weitere-verfahren.html": [
+          {
+            "url": "https://www.step2part.de/en/weitere-verfahren.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/zerspanung.html": [
+          {
+            "url": "https://www.step2part.de/en/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/leistungen/": [
+          {
+            "url": "https://www.step2part.de/leistungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/maschinenpark/": [
+          {
+            "url": "https://www.step2part.de/maschinenpark/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/step2calc/": [
+          {
+            "url": "https://www.step2part.de/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/technologien/": [
+          {
+            "url": "https://www.step2part.de/technologien/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/wissen/": [
+          {
+            "url": "https://www.step2part.de/wissen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/branchen/": [
+          {
+            "url": "https://www.step2part.de/en/branchen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/leistungen/": [
+          {
+            "url": "https://www.step2part.de/en/leistungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/maschinenpark/": [
+          {
+            "url": "https://www.step2part.de/en/maschinenpark/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/step2calc/": [
+          {
+            "url": "https://www.step2part.de/en/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/technologien/": [
+          {
+            "url": "https://www.step2part.de/en/technologien/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/wissen/": [
+          {
+            "url": "https://www.step2part.de/en/wissen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/cnc-milling-640.webp": [
+          {
+            "url": "https://www.step2part.de/assets/cnc-milling-640.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/cnc-milling-960.webp": [
+          {
+            "url": "https://www.step2part.de/assets/cnc-milling-960.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/cnc-milling-1600.webp": [
+          {
+            "url": "https://www.step2part.de/assets/cnc-milling-1600.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/fonts/inter-latin.woff2": [
+          {
+            "url": "https://www.step2part.de/assets/fonts/inter-latin.woff2",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/css/style.css": [
+          {
+            "url": "https://www.step2part.de/css/style.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/brand/step2part-logo.png": [
+          {
+            "url": "https://www.step2part.de/assets/brand/step2part-logo.png",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/css/group.css": [
+          {
+            "url": "https://www.step2part.de/css/group.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/machine-types/mill.webp": [
+          {
+            "url": "https://www.step2part.de/assets/machine-types/mill.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/machine-types/lathe.webp": [
+          {
+            "url": "https://www.step2part.de/assets/machine-types/lathe.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/assets/machine-types/robot.webp": [
+          {
+            "url": "https://www.step2part.de/assets/machine-types/robot.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/js/layout.js": [
+          {
+            "url": "https://www.step2part.de/js/layout.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/js/effects.js": [
+          {
+            "url": "https://www.step2part.de/js/effects.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/js/contact.js": [
+          {
+            "url": "https://www.step2part.de/js/contact.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/css/machine-park.css": [
+          {
+            "url": "https://www.step2part.de/css/machine-park.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/js/machine-park.js": [
+          {
+            "url": "https://www.step2part.de/js/machine-park.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/sitemap_index.xml": [
+          {
+            "url": "https://www.step2part.de/sitemap_index.xml",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/post-sitemap.xml": [
+          {
+            "url": "https://www.step2part.de/post-sitemap.xml",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/page-sitemap.xml": [
+          {
+            "url": "https://www.step2part.de/page-sitemap.xml",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/category-sitemap.xml": [
+          {
+            "url": "https://www.step2part.de/category-sitemap.xml",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/author-sitemap.xml": [
+          {
+            "url": "https://www.step2part.de/author-sitemap.xml",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/datenschutzerklaerung/": [
+          {
+            "url": "https://www.step2part.de/datenschutzerklaerung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/datenschutz.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/maschinenpark.html": [
+          {
+            "url": "https://www.step2part.de/maschinenpark.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/maschinenpark/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/cnc-zerspanung/": [
+          {
+            "url": "https://www.step2part.de/cnc-zerspanung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/cnc-lohnfertigung/": [
+          {
+            "url": "https://www.step2part.de/cnc-lohnfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/prototypenfertigung/": [
+          {
+            "url": "https://www.step2part.de/prototypenfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/einzelfertigung/": [
+          {
+            "url": "https://www.step2part.de/einzelfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/kleinserienfertigung/": [
+          {
+            "url": "https://www.step2part.de/kleinserienfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/oberflaechenveredelung/": [
+          {
+            "url": "https://www.step2part.de/oberflaechenveredelung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/weitere-verfahren.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/roboterautomatisierung/": [
+          {
+            "url": "https://www.step2part.de/roboterautomatisierung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/roboterzellen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/digitale-bauteilkalkulation/": [
+          {
+            "url": "https://www.step2part.de/digitale-bauteilkalkulation/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/online-kalkulation/": [
+          {
+            "url": "https://www.step2part.de/online-kalkulation/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/werkstoffe/": [
+          {
+            "url": "https://www.step2part.de/werkstoffe/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/materialien.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/luftfahrtindustrie/": [
+          {
+            "url": "https://www.step2part.de/luftfahrtindustrie/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/luftfahrt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/unternehmen/": [
+          {
+            "url": "https://www.step2part.de/unternehmen/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/ueber-uns.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/anfrage/": [
+          {
+            "url": "https://www.step2part.de/anfrage/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/kontakt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/maschinenpark.html": [
+          {
+            "url": "https://www.step2part.de/en/maschinenpark.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/maschinenpark/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/cnc-zerspanung/": [
+          {
+            "url": "https://www.step2part.de/en/cnc-zerspanung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/cnc-lohnfertigung/": [
+          {
+            "url": "https://www.step2part.de/en/cnc-lohnfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/zerspanung.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/prototypenfertigung/": [
+          {
+            "url": "https://www.step2part.de/en/prototypenfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/einzelfertigung/": [
+          {
+            "url": "https://www.step2part.de/en/einzelfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/kleinserienfertigung/": [
+          {
+            "url": "https://www.step2part.de/en/kleinserienfertigung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/prototypen-serie.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/oberflaechenveredelung/": [
+          {
+            "url": "https://www.step2part.de/en/oberflaechenveredelung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/weitere-verfahren.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/roboterautomatisierung/": [
+          {
+            "url": "https://www.step2part.de/en/roboterautomatisierung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/roboterzellen.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/digitale-bauteilkalkulation/": [
+          {
+            "url": "https://www.step2part.de/en/digitale-bauteilkalkulation/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/online-kalkulation/": [
+          {
+            "url": "https://www.step2part.de/en/online-kalkulation/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/step2calc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/werkstoffe/": [
+          {
+            "url": "https://www.step2part.de/en/werkstoffe/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/materialien.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/luftfahrtindustrie/": [
+          {
+            "url": "https://www.step2part.de/en/luftfahrtindustrie/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/luftfahrt.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/unternehmen/": [
+          {
+            "url": "https://www.step2part.de/en/unternehmen/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/ueber-uns.html",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2part.de/en/anfrage/": [
+          {
+            "url": "https://www.step2part.de/en/anfrage/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2part.de/en/kontakt.html",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": false,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 60,
+      "actual": 60
+    },
+    "step2calc": {
+      "host": "www.step2calc.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f2245d613dda283d8dc5f",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "step2calc.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.step2calc.de": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2calc-web.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "step2calc.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        }
+      },
+      "requests": {
+        "http://step2calc.de/": [
+          {
+            "url": "http://step2calc.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2calc.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2calc.de/": [
+          {
+            "url": "https://step2calc.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.step2calc.de/": [
+          {
+            "url": "http://www.step2calc.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2calc-web.netlify.app/": [
+          {
+            "url": "http://step2calc-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2calc-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2calc-web.netlify.app/": [
+          {
+            "url": "https://step2calc-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2calc.netlify.app/": [
+          {
+            "url": "http://step2calc.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2calc.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://step2calc.netlify.app/": [
+          {
+            "url": "https://step2calc.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2calc.de/robots.txt": [
+          {
+            "url": "https://www.step2calc.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/sitemap.xml": [
+          {
+            "url": "https://www.step2calc.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.step2calc.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/": [
+          {
+            "url": "https://www.step2calc.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/": [
+          {
+            "url": "https://www.step2calc.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/3d-modellanalyse/": [
+          {
+            "url": "https://www.step2calc.de/3d-modellanalyse/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/agb/": [
+          {
+            "url": "https://www.step2calc.de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/angebotskalkulation/": [
+          {
+            "url": "https://www.step2calc.de/angebotskalkulation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/arbeitsvorbereitung/": [
+          {
+            "url": "https://www.step2calc.de/arbeitsvorbereitung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/automatische-bauteilkalkulation/": [
+          {
+            "url": "https://www.step2calc.de/automatische-bauteilkalkulation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/cnc-zerspanungsbetriebe/": [
+          {
+            "url": "https://www.step2calc.de/cnc-zerspanungsbetriebe/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/datenschutz/": [
+          {
+            "url": "https://www.step2calc.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/datensicherheit/": [
+          {
+            "url": "https://www.step2calc.de/datensicherheit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/dokumentation/": [
+          {
+            "url": "https://www.step2calc.de/dokumentation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/faq/": [
+          {
+            "url": "https://www.step2calc.de/faq/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/feature-erkennung/": [
+          {
+            "url": "https://www.step2calc.de/feature-erkennung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/fertigungskosten/": [
+          {
+            "url": "https://www.step2calc.de/fertigungskosten/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/funktionen/": [
+          {
+            "url": "https://www.step2calc.de/funktionen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/hilfe/": [
+          {
+            "url": "https://www.step2calc.de/hilfe/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/impressum/": [
+          {
+            "url": "https://www.step2calc.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/kontakt/": [
+          {
+            "url": "https://www.step2calc.de/kontakt/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/loesungen/": [
+          {
+            "url": "https://www.step2calc.de/loesungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/maschinenbau/": [
+          {
+            "url": "https://www.step2calc.de/maschinenbau/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/schnittstellen/": [
+          {
+            "url": "https://www.step2calc.de/schnittstellen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/software/": [
+          {
+            "url": "https://www.step2calc.de/software/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/step-dateien/": [
+          {
+            "url": "https://www.step2calc.de/step-dateien/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/systemanforderungen/": [
+          {
+            "url": "https://www.step2calc.de/systemanforderungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/technologie/": [
+          {
+            "url": "https://www.step2calc.de/technologie/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/unternehmen/": [
+          {
+            "url": "https://www.step2calc.de/unternehmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/": [
+          {
+            "url": "https://www.step2calc.de/wissen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/3d-model-analysis/": [
+          {
+            "url": "https://www.step2calc.de/en/3d-model-analysis/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/automated-part-costing/": [
+          {
+            "url": "https://www.step2calc.de/en/automated-part-costing/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/cnc-job-shops/": [
+          {
+            "url": "https://www.step2calc.de/en/cnc-job-shops/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/cnc-quoting/": [
+          {
+            "url": "https://www.step2calc.de/en/cnc-quoting/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/company/": [
+          {
+            "url": "https://www.step2calc.de/en/company/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/contact/": [
+          {
+            "url": "https://www.step2calc.de/en/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/data-security/": [
+          {
+            "url": "https://www.step2calc.de/en/data-security/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/documentation/": [
+          {
+            "url": "https://www.step2calc.de/en/documentation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/faq/": [
+          {
+            "url": "https://www.step2calc.de/en/faq/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/feature-recognition/": [
+          {
+            "url": "https://www.step2calc.de/en/feature-recognition/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/features/": [
+          {
+            "url": "https://www.step2calc.de/en/features/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/integrations/": [
+          {
+            "url": "https://www.step2calc.de/en/integrations/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/legal-notice/": [
+          {
+            "url": "https://www.step2calc.de/en/legal-notice/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/machine-building/": [
+          {
+            "url": "https://www.step2calc.de/en/machine-building/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/manufacturing-costs/": [
+          {
+            "url": "https://www.step2calc.de/en/manufacturing-costs/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/privacy/": [
+          {
+            "url": "https://www.step2calc.de/en/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/production-planning/": [
+          {
+            "url": "https://www.step2calc.de/en/production-planning/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/software/": [
+          {
+            "url": "https://www.step2calc.de/en/software/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/solutions/": [
+          {
+            "url": "https://www.step2calc.de/en/solutions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/step-files/": [
+          {
+            "url": "https://www.step2calc.de/en/step-files/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/support/": [
+          {
+            "url": "https://www.step2calc.de/en/support/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/system-requirements/": [
+          {
+            "url": "https://www.step2calc.de/en/system-requirements/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/technology/": [
+          {
+            "url": "https://www.step2calc.de/en/technology/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.step2calc.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/arbeitsvorbereitung-digitalisieren/": [
+          {
+            "url": "https://www.step2calc.de/wissen/arbeitsvorbereitung-digitalisieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/bauteilgeometrie-und-fertigungspreis/": [
+          {
+            "url": "https://www.step2calc.de/wissen/bauteilgeometrie-und-fertigungspreis/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/cnc-angebote-standardisieren/": [
+          {
+            "url": "https://www.step2calc.de/wissen/cnc-angebote-standardisieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/cnc-bauteile-kalkulieren/": [
+          {
+            "url": "https://www.step2calc.de/wissen/cnc-bauteile-kalkulieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/fehler-bei-manueller-cnc-kalkulation/": [
+          {
+            "url": "https://www.step2calc.de/wissen/fehler-bei-manueller-cnc-kalkulation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/maschinenstundensatz-berechnen/": [
+          {
+            "url": "https://www.step2calc.de/wissen/maschinenstundensatz-berechnen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/ruestzeiten-kalkulieren/": [
+          {
+            "url": "https://www.step2calc.de/wissen/ruestzeiten-kalkulieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/vorteile-automatisierter-bauteilkalkulation/": [
+          {
+            "url": "https://www.step2calc.de/wissen/vorteile-automatisierter-bauteilkalkulation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/was-steht-in-einer-step-datei/": [
+          {
+            "url": "https://www.step2calc.de/wissen/was-steht-in-einer-step-datei/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/wissen/wie-feature-erkennung-funktioniert/": [
+          {
+            "url": "https://www.step2calc.de/wissen/wie-feature-erkennung-funktioniert/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/benefits-of-automated-part-estimation/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/benefits-of-automated-part-estimation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/calculate-machine-hour-rate/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/calculate-machine-hour-rate/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/cnc-cost-estimation/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/cnc-cost-estimation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/digitize-production-planning/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/digitize-production-planning/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/estimate-setup-time/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/estimate-setup-time/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/how-feature-recognition-works/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/how-feature-recognition-works/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/manual-cnc-estimating-errors/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/manual-cnc-estimating-errors/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/part-geometry-and-machining-cost/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/part-geometry-and-machining-cost/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/standardize-cnc-quotes/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/standardize-cnc-quotes/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/en/knowledge/what-is-in-a-step-file/": [
+          {
+            "url": "https://www.step2calc.de/en/knowledge/what-is-in-a-step-file/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/assets/fonts/inter-latin.woff2": [
+          {
+            "url": "https://www.step2calc.de/assets/fonts/inter-latin.woff2",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/css/style.css": [
+          {
+            "url": "https://www.step2calc.de/css/style.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/css/group.css": [
+          {
+            "url": "https://www.step2calc.de/css/group.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/js/main.js": [
+          {
+            "url": "https://www.step2calc.de/js/main.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/assets/visuals/feature-tree-light.png": [
+          {
+            "url": "https://www.step2calc.de/assets/visuals/feature-tree-light.png",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/js/machine-rate.js": [
+          {
+            "url": "https://www.step2calc.de/js/machine-rate.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/impressum.html": [
+          {
+            "url": "https://www.step2calc.de/impressum.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2calc.de/datenschutz.html": [
+          {
+            "url": "https://www.step2calc.de/datenschutz.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2calc.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": true,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 70,
+      "actual": 70
+    },
+    "step2elox": {
+      "host": "www.step2elox.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f224594d8613a774ec45e",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "step2elox.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.step2elox.de": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2elox-web.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        }
+      },
+      "requests": {
+        "http://step2elox.de/": [
+          {
+            "url": "http://step2elox.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2elox.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://step2elox.de/": [
+          {
+            "url": "https://step2elox.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "http://www.step2elox.de/": [
+          {
+            "url": "http://www.step2elox.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "http://step2elox-web.netlify.app/": [
+          {
+            "url": "http://step2elox-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2elox-web.netlify.app/",
+            "status": 301,
+            "robots": "noindex, nofollow"
+          },
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://step2elox-web.netlify.app/": [
+          {
+            "url": "https://step2elox-web.netlify.app/",
+            "status": 301,
+            "robots": "noindex, nofollow"
+          },
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/robots.txt": [
+          {
+            "url": "https://www.step2elox.de/robots.txt",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/sitemap.xml": [
+          {
+            "url": "https://www.step2elox.de/sitemap.xml",
+            "status": 404,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.step2elox.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/": [
+          {
+            "url": "https://www.step2elox.de/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/": [
+          {
+            "url": "https://www.step2elox.de/en/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/agb/": [
+          {
+            "url": "https://www.step2elox.de/agb/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/anfrage/": [
+          {
+            "url": "https://www.step2elox.de/anfrage/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/datenschutzerklaerung/": [
+          {
+            "url": "https://www.step2elox.de/datenschutzerklaerung/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/eloxieren/": [
+          {
+            "url": "https://www.step2elox.de/eloxieren/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/hartcoatieren/": [
+          {
+            "url": "https://www.step2elox.de/hartcoatieren/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/impressum/": [
+          {
+            "url": "https://www.step2elox.de/impressum/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/anodising/": [
+          {
+            "url": "https://www.step2elox.de/en/anodising/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/enquiry/": [
+          {
+            "url": "https://www.step2elox.de/en/enquiry/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/hard-anodising/": [
+          {
+            "url": "https://www.step2elox.de/en/hard-anodising/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/legal-notice/": [
+          {
+            "url": "https://www.step2elox.de/en/legal-notice/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/privacy/": [
+          {
+            "url": "https://www.step2elox.de/en/privacy/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.step2elox.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/assets/eloxal-muster-klein.webp": [
+          {
+            "url": "https://www.step2elox.de/assets/eloxal-muster-klein.webp",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/assets/eloxal-muster.webp": [
+          {
+            "url": "https://www.step2elox.de/assets/eloxal-muster.webp",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/assets/site.css": [
+          {
+            "url": "https://www.step2elox.de/assets/site.css",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/assets/step2elox-logo.png": [
+          {
+            "url": "https://www.step2elox.de/assets/step2elox-logo.png",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2elox.de/assets/eloxal-oberflaechen.jpg": [
+          {
+            "url": "https://www.step2elox.de/assets/eloxal-oberflaechen.jpg",
+            "status": 200,
+            "robots": "noindex, nofollow"
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": false,
+        "Googlebot": false,
+        "Bingbot": false,
+        "PerplexityBot": false,
+        "GPTBot": false,
+        "Google-Extended": false,
+        "ClaudeBot": false
+      },
+      "expected": 0,
+      "actual": 0
+    },
+    "step2automation": {
+      "host": "www.step2automation.de",
+      "sha": "675791d13ad82234363005253e73f005c6499cc7b34cf1f87e9c85e2427d262a",
+      "deploy": "6b23fcacf04b711de21e3f44",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "step2automation.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.step2automation.de": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2automation.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "step2robot.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        }
+      },
+      "requests": {
+        "http://step2automation.de/": [
+          {
+            "url": "http://step2automation.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2automation.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2automation.de/": [
+          {
+            "url": "https://step2automation.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.step2automation.de/": [
+          {
+            "url": "http://www.step2automation.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2automation.netlify.app/": [
+          {
+            "url": "http://step2automation.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2automation.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://step2automation.netlify.app/": [
+          {
+            "url": "https://step2automation.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://step2robot.netlify.app/": [
+          {
+            "url": "http://step2robot.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://step2robot.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://step2robot.netlify.app/": [
+          {
+            "url": "https://step2robot.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "",
+            "meta": "noindex, nofollow"
+          }
+        ],
+        "https://www.step2automation.de/robots.txt": [
+          {
+            "url": "https://www.step2automation.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/sitemap.xml": [
+          {
+            "url": "https://www.step2automation.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.step2automation.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/": [
+          {
+            "url": "https://www.step2automation.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/": [
+          {
+            "url": "https://www.step2automation.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/agb/": [
+          {
+            "url": "https://www.step2automation.de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/automatisierung/": [
+          {
+            "url": "https://www.step2automation.de/automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/bauteilhandling/": [
+          {
+            "url": "https://www.step2automation.de/bauteilhandling/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/bildverarbeitung/": [
+          {
+            "url": "https://www.step2automation.de/bildverarbeitung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/cnc-automatisierung/": [
+          {
+            "url": "https://www.step2automation.de/cnc-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/datenschutz/": [
+          {
+            "url": "https://www.step2automation.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/engineering/": [
+          {
+            "url": "https://www.step2automation.de/engineering/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/greifertechnik/": [
+          {
+            "url": "https://www.step2automation.de/greifertechnik/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/impressum/": [
+          {
+            "url": "https://www.step2automation.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/industrielle-kommunikation/": [
+          {
+            "url": "https://www.step2automation.de/industrielle-kommunikation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/karriere/": [
+          {
+            "url": "https://www.step2automation.de/karriere/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/kontakt/": [
+          {
+            "url": "https://www.step2automation.de/kontakt/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/loesungen/": [
+          {
+            "url": "https://www.step2automation.de/loesungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/maschinensicherheit/": [
+          {
+            "url": "https://www.step2automation.de/maschinensicherheit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/palettierung/": [
+          {
+            "url": "https://www.step2automation.de/palettierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/projektanfrage/": [
+          {
+            "url": "https://www.step2automation.de/projektanfrage/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/projekte/": [
+          {
+            "url": "https://www.step2automation.de/projekte/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/referenzen/": [
+          {
+            "url": "https://www.step2automation.de/referenzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/retrofit/": [
+          {
+            "url": "https://www.step2automation.de/retrofit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/roboterautomatisierung/": [
+          {
+            "url": "https://www.step2automation.de/roboterautomatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/roboterintegration/": [
+          {
+            "url": "https://www.step2automation.de/roboterintegration/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/roboterzellen/": [
+          {
+            "url": "https://www.step2automation.de/roboterzellen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/schaltschrankbau/": [
+          {
+            "url": "https://www.step2automation.de/schaltschrankbau/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/sondermaschinenbau/": [
+          {
+            "url": "https://www.step2automation.de/sondermaschinenbau/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/sps-programmierung/": [
+          {
+            "url": "https://www.step2automation.de/sps-programmierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/steuerungstechnik/": [
+          {
+            "url": "https://www.step2automation.de/steuerungstechnik/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/technologiepartner/": [
+          {
+            "url": "https://www.step2automation.de/technologiepartner/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/unternehmen/": [
+          {
+            "url": "https://www.step2automation.de/unternehmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/": [
+          {
+            "url": "https://www.step2automation.de/wissen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/automated-part-handling/": [
+          {
+            "url": "https://www.step2automation.de/en/automated-part-handling/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/automation/": [
+          {
+            "url": "https://www.step2automation.de/en/automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/careers/": [
+          {
+            "url": "https://www.step2automation.de/en/careers/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/case-studies/": [
+          {
+            "url": "https://www.step2automation.de/en/case-studies/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/cnc-machine-automation/": [
+          {
+            "url": "https://www.step2automation.de/en/cnc-machine-automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/company/": [
+          {
+            "url": "https://www.step2automation.de/en/company/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/contact/": [
+          {
+            "url": "https://www.step2automation.de/en/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/control-cabinet-planning/": [
+          {
+            "url": "https://www.step2automation.de/en/control-cabinet-planning/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/control-systems/": [
+          {
+            "url": "https://www.step2automation.de/en/control-systems/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/engineering/": [
+          {
+            "url": "https://www.step2automation.de/en/engineering/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/gripper-technology/": [
+          {
+            "url": "https://www.step2automation.de/en/gripper-technology/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/industrial-communications/": [
+          {
+            "url": "https://www.step2automation.de/en/industrial-communications/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/industrial-machine-vision/": [
+          {
+            "url": "https://www.step2automation.de/en/industrial-machine-vision/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/industrial-robot-integration/": [
+          {
+            "url": "https://www.step2automation.de/en/industrial-robot-integration/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/legal-notice/": [
+          {
+            "url": "https://www.step2automation.de/en/legal-notice/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/machine-retrofit/": [
+          {
+            "url": "https://www.step2automation.de/en/machine-retrofit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/machine-safety/": [
+          {
+            "url": "https://www.step2automation.de/en/machine-safety/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/palletizing/": [
+          {
+            "url": "https://www.step2automation.de/en/palletizing/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/plc-programming/": [
+          {
+            "url": "https://www.step2automation.de/en/plc-programming/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/privacy/": [
+          {
+            "url": "https://www.step2automation.de/en/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/project-inquiry/": [
+          {
+            "url": "https://www.step2automation.de/en/project-inquiry/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/projects/": [
+          {
+            "url": "https://www.step2automation.de/en/projects/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/robot-cells/": [
+          {
+            "url": "https://www.step2automation.de/en/robot-cells/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/robotic-automation/": [
+          {
+            "url": "https://www.step2automation.de/en/robotic-automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/solutions/": [
+          {
+            "url": "https://www.step2automation.de/en/solutions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/special-purpose-machinery/": [
+          {
+            "url": "https://www.step2automation.de/en/special-purpose-machinery/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/technology-partners/": [
+          {
+            "url": "https://www.step2automation.de/en/technology-partners/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.step2automation.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/bestehende-cnc-maschine-automatisieren/": [
+          {
+            "url": "https://www.step2automation.de/wissen/bestehende-cnc-maschine-automatisieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/doppelgreifer-cnc/": [
+          {
+            "url": "https://www.step2automation.de/wissen/doppelgreifer-cnc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/industrielle-bildverarbeitung-einsetzen/": [
+          {
+            "url": "https://www.step2automation.de/wissen/industrielle-bildverarbeitung-einsetzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/kommunikation-roboter-cnc/": [
+          {
+            "url": "https://www.step2automation.de/wissen/kommunikation-roboter-cnc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/kosten-cnc-automatisierung/": [
+          {
+            "url": "https://www.step2automation.de/wissen/kosten-cnc-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/robotertraglast-bestimmen/": [
+          {
+            "url": "https://www.step2automation.de/wissen/robotertraglast-bestimmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/roboterzelle-planen/": [
+          {
+            "url": "https://www.step2automation.de/wissen/roboterzelle-planen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/voraussetzungen-maschinen-retrofit/": [
+          {
+            "url": "https://www.step2automation.de/wissen/voraussetzungen-maschinen-retrofit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/wann-lohnt-sich-roboterautomatisierung/": [
+          {
+            "url": "https://www.step2automation.de/wissen/wann-lohnt-sich-roboterautomatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/wissen/wirtschaftlichkeit-automatisierung/": [
+          {
+            "url": "https://www.step2automation.de/wissen/wirtschaftlichkeit-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/automating-an-existing-cnc-machine/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/automating-an-existing-cnc-machine/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/cnc-automation-cost/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/cnc-automation-cost/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/dual-grippers-for-cnc/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/dual-grippers-for-cnc/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/evaluating-automation-return/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/evaluating-automation-return/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/industrial-machine-vision-applications/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/industrial-machine-vision-applications/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/machine-retrofit-prerequisites/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/machine-retrofit-prerequisites/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/planning-a-robot-cell/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/planning-a-robot-cell/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/robot-cnc-communication/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/robot-cnc-communication/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/robot-payload-selection/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/robot-payload-selection/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/insights/when-robotic-automation-pays/": [
+          {
+            "url": "https://www.step2automation.de/en/insights/when-robotic-automation-pays/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/kuka-keyence-720.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/kuka-keyence-720.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/kuka-keyence-1440.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/kuka-keyence-1440.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/kuka-cnc-660.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/kuka-cnc-660.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/kuka-cnc-1320.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/kuka-cnc-1320.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/keyence-vision-660.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/keyence-vision-660.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/keyence-vision-1320.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/keyence-vision-1320.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/robot-cell-660.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/robot-cell-660.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/visuals/robot-cell-1320.webp": [
+          {
+            "url": "https://www.step2automation.de/assets/visuals/robot-cell-1320.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/assets/fonts/inter-latin.woff2": [
+          {
+            "url": "https://www.step2automation.de/assets/fonts/inter-latin.woff2",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/css/style.css": [
+          {
+            "url": "https://www.step2automation.de/css/style.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/js/kuka-model.js": [
+          {
+            "url": "https://www.step2automation.de/js/kuka-model.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/js/keyence-model.js": [
+          {
+            "url": "https://www.step2automation.de/js/keyence-model.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/js/inquiry.js": [
+          {
+            "url": "https://www.step2automation.de/js/inquiry.js",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/impressum.html": [
+          {
+            "url": "https://www.step2automation.de/impressum.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/datenschutz.html": [
+          {
+            "url": "https://www.step2automation.de/datenschutz.html",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/maschinenbeschickung/": [
+          {
+            "url": "https://www.step2automation.de/maschinenbeschickung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/cnc-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/maschinenbeladung/": [
+          {
+            "url": "https://www.step2automation.de/maschinenbeladung/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/cnc-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/kamerasysteme/": [
+          {
+            "url": "https://www.step2automation.de/kamerasysteme/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/bildverarbeitung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/machine-loading/": [
+          {
+            "url": "https://www.step2automation.de/en/machine-loading/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/en/cnc-machine-automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.step2automation.de/en/camera-systems/": [
+          {
+            "url": "https://www.step2automation.de/en/camera-systems/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.step2automation.de/en/industrial-machine-vision/",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": false,
+        "Google-Extended": false,
+        "ClaudeBot": false
+      },
+      "expected": 68,
+      "actual": 68
+    },
+    "werk-core": {
+      "host": "www.werk-core.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f22455253632a357cd137",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "werk-core.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.werk-core.de": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "werk-core-web.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "werk-core-website.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        }
+      },
+      "requests": {
+        "http://werk-core.de/": [
+          {
+            "url": "http://werk-core.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-core.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-core.de/": [
+          {
+            "url": "https://werk-core.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.werk-core.de/": [
+          {
+            "url": "http://www.werk-core.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://werk-core-web.netlify.app/": [
+          {
+            "url": "http://werk-core-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-core-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-core-web.netlify.app/": [
+          {
+            "url": "https://werk-core-web.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://werk-core-website.netlify.app/": [
+          {
+            "url": "http://werk-core-website.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-core-website.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "https://www.werk-core.de",
+            "meta": ""
+          }
+        ],
+        "https://werk-core-website.netlify.app/": [
+          {
+            "url": "https://werk-core-website.netlify.app/",
+            "status": 200,
+            "robots": null,
+            "canonical": "https://www.werk-core.de",
+            "meta": ""
+          }
+        ],
+        "https://www.werk-core.de/robots.txt": [
+          {
+            "url": "https://www.werk-core.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/sitemap.xml": [
+          {
+            "url": "https://www.werk-core.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.werk-core.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/": [
+          {
+            "url": "https://www.werk-core.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/": [
+          {
+            "url": "https://www.werk-core.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/abteilungen/": [
+          {
+            "url": "https://www.werk-core.de/abteilungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/agb/": [
+          {
+            "url": "https://www.werk-core.de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/aufgabenmanagement/": [
+          {
+            "url": "https://www.werk-core.de/aufgabenmanagement/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/changelog/": [
+          {
+            "url": "https://www.werk-core.de/changelog/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/datenschutz/": [
+          {
+            "url": "https://www.werk-core.de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/datensicherheit/": [
+          {
+            "url": "https://www.werk-core.de/datensicherheit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/demo/": [
+          {
+            "url": "https://www.werk-core.de/demo/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/einkauf/": [
+          {
+            "url": "https://www.werk-core.de/einkauf/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/faq/": [
+          {
+            "url": "https://www.werk-core.de/faq/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/funktionen/": [
+          {
+            "url": "https://www.werk-core.de/funktionen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/impressum/": [
+          {
+            "url": "https://www.werk-core.de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/integrationen/": [
+          {
+            "url": "https://www.werk-core.de/integrationen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/ki-agenten/": [
+          {
+            "url": "https://www.werk-core.de/ki-agenten/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/ki-mitarbeiter/": [
+          {
+            "url": "https://www.werk-core.de/ki-mitarbeiter/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/kontakt/": [
+          {
+            "url": "https://www.werk-core.de/kontakt/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/loesungen/": [
+          {
+            "url": "https://www.werk-core.de/loesungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/login/": [
+          {
+            "url": "https://www.werk-core.de/login/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/multi-agenten-systeme/": [
+          {
+            "url": "https://www.werk-core.de/multi-agenten-systeme/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/plattform/": [
+          {
+            "url": "https://www.werk-core.de/plattform/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/roadmap/": [
+          {
+            "url": "https://www.werk-core.de/roadmap/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/sekretariat/": [
+          {
+            "url": "https://www.werk-core.de/sekretariat/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/technologie/": [
+          {
+            "url": "https://www.werk-core.de/technologie/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/unternehmen/": [
+          {
+            "url": "https://www.werk-core.de/unternehmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/unternehmenschat/": [
+          {
+            "url": "https://www.werk-core.de/unternehmenschat/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/vertrieb/": [
+          {
+            "url": "https://www.werk-core.de/vertrieb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/": [
+          {
+            "url": "https://www.werk-core.de/wissen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissensmanagement/": [
+          {
+            "url": "https://www.werk-core.de/wissensmanagement/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/workflow-automatisierung/": [
+          {
+            "url": "https://www.werk-core.de/workflow-automatisierung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/ai-agents/": [
+          {
+            "url": "https://www.werk-core.de/en/ai-agents/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/ai-employees/": [
+          {
+            "url": "https://www.werk-core.de/en/ai-employees/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/changelog/": [
+          {
+            "url": "https://www.werk-core.de/en/changelog/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/company/": [
+          {
+            "url": "https://www.werk-core.de/en/company/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/company-chat/": [
+          {
+            "url": "https://www.werk-core.de/en/company-chat/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/contact/": [
+          {
+            "url": "https://www.werk-core.de/en/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/data-security/": [
+          {
+            "url": "https://www.werk-core.de/en/data-security/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/demo/": [
+          {
+            "url": "https://www.werk-core.de/en/demo/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/departments/": [
+          {
+            "url": "https://www.werk-core.de/en/departments/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/faq/": [
+          {
+            "url": "https://www.werk-core.de/en/faq/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/features/": [
+          {
+            "url": "https://www.werk-core.de/en/features/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/integrations/": [
+          {
+            "url": "https://www.werk-core.de/en/integrations/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/knowledge-management/": [
+          {
+            "url": "https://www.werk-core.de/en/knowledge-management/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/legal-notice/": [
+          {
+            "url": "https://www.werk-core.de/en/legal-notice/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/login/": [
+          {
+            "url": "https://www.werk-core.de/en/login/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/multi-agent-systems/": [
+          {
+            "url": "https://www.werk-core.de/en/multi-agent-systems/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/platform/": [
+          {
+            "url": "https://www.werk-core.de/en/platform/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/privacy/": [
+          {
+            "url": "https://www.werk-core.de/en/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/procurement/": [
+          {
+            "url": "https://www.werk-core.de/en/procurement/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/roadmap/": [
+          {
+            "url": "https://www.werk-core.de/en/roadmap/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/sales/": [
+          {
+            "url": "https://www.werk-core.de/en/sales/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/secretariat/": [
+          {
+            "url": "https://www.werk-core.de/en/secretariat/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/solutions/": [
+          {
+            "url": "https://www.werk-core.de/en/solutions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/task-management/": [
+          {
+            "url": "https://www.werk-core.de/en/task-management/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/technology/": [
+          {
+            "url": "https://www.werk-core.de/en/technology/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.werk-core.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/workflow-automation/": [
+          {
+            "url": "https://www.werk-core.de/en/workflow-automation/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/aufgaben-fuer-ki-mitarbeiter/": [
+          {
+            "url": "https://www.werk-core.de/wissen/aufgaben-fuer-ki-mitarbeiter/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/freigabeworkflows/": [
+          {
+            "url": "https://www.werk-core.de/wissen/freigabeworkflows/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/geschaeftsprozesse-automatisieren/": [
+          {
+            "url": "https://www.werk-core.de/wissen/geschaeftsprozesse-automatisieren/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-agenten/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-agenten/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-agenten-sicher-einsetzen/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-agenten-sicher-einsetzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-einfuehrung-mittelstand/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-einfuehrung-mittelstand/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-im-industriellen-einkauf/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-im-industriellen-einkauf/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-in-der-arbeitsvorbereitung/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-in-der-arbeitsvorbereitung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/ki-mitarbeiter/": [
+          {
+            "url": "https://www.werk-core.de/wissen/ki-mitarbeiter/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/mensch-und-ki-zusammenarbeit/": [
+          {
+            "url": "https://www.werk-core.de/wissen/mensch-und-ki-zusammenarbeit/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/model-context-protocol/": [
+          {
+            "url": "https://www.werk-core.de/wissen/model-context-protocol/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/multi-agenten-systeme/": [
+          {
+            "url": "https://www.werk-core.de/wissen/multi-agenten-systeme/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/rag-im-unternehmen/": [
+          {
+            "url": "https://www.werk-core.de/wissen/rag-im-unternehmen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/wissen/unternehmensdaten-schuetzen/": [
+          {
+            "url": "https://www.werk-core.de/wissen/unternehmensdaten-schuetzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/ai-adoption-for-smes/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/ai-adoption-for-smes/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/ai-agents/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/ai-agents/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/ai-employees/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/ai-employees/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/ai-in-industrial-procurement/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/ai-in-industrial-procurement/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/ai-in-production-planning/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/ai-in-production-planning/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/approval-workflows/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/approval-workflows/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/automating-business-processes/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/automating-business-processes/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/human-ai-collaboration/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/human-ai-collaboration/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/model-context-protocol/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/model-context-protocol/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/multi-agent-systems/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/multi-agent-systems/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/protecting-business-data/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/protecting-business-data/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/rag-in-business/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/rag-in-business/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/safe-ai-agent-use/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/safe-ai-agent-use/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/en/insights/tasks-for-ai-employees/": [
+          {
+            "url": "https://www.werk-core.de/en/insights/tasks-for-ai-employees/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/assets/vernetzte-fabrik.webp": [
+          {
+            "url": "https://www.werk-core.de/assets/vernetzte-fabrik.webp",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/assets/site.css": [
+          {
+            "url": "https://www.werk-core.de/assets/site.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-core.de/assets/leitstand-cnc.webp": [
+          {
+            "url": "https://www.werk-core.de/assets/leitstand-cnc.webp",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": true,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 84,
+      "actual": 84
+    },
+    "werk-ai-player": {
+      "host": "www.werk-ai-player.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f2245635c1f1001830efe",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "werk-ai-player.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.werk-ai-player.de": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        },
+        "werk-ai-player.netlify.app": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ]
+        }
+      },
+      "requests": {
+        "http://werk-ai-player.de/": [
+          {
+            "url": "http://werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-ai-player.de/": [
+          {
+            "url": "https://werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.werk-ai-player.de/": [
+          {
+            "url": "http://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/": [
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://werk-ai-player.netlify.app/": [
+          {
+            "url": "http://werk-ai-player.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-ai-player.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-ai-player.netlify.app/": [
+          {
+            "url": "https://werk-ai-player.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/robots.txt": [
+          {
+            "url": "https://www.werk-ai-player.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/sitemap.xml": [
+          {
+            "url": "https://www.werk-ai-player.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.werk-ai-player.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/agb/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/anfrage/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/anfrage/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/anwendungsbereiche/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/anwendungsbereiche/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/datenschutz/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/datenschutz/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/datenschutzerklaerung/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/datenschutzerklaerung/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/download/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/download/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/erste-schritte/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/erste-schritte/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/funktionen/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/funktionen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/hilfe/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/hilfe/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/impressum/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/impressum/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/ki-modelle/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/ki-modelle/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/lizenzen/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/lizenzen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/modellpakete/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/modellpakete/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/de/nutzungsbedingungen/": [
+          {
+            "url": "https://www.werk-ai-player.de/de/nutzungsbedingungen/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/ai-models/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/ai-models/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/data-control/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/data-control/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/download/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/download/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/features/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/features/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/getting-started/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/getting-started/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/help/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/help/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/inquiry/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/inquiry/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/legal-notice/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/legal-notice/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/licensing/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/licensing/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/model-packages/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/model-packages/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/privacy-policy/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/privacy-policy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/terms/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/terms/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/en/use-cases/": [
+          {
+            "url": "https://www.werk-ai-player.de/en/use-cases/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/styles-INHKTSFW.css": [
+          {
+            "url": "https://www.werk-ai-player.de/styles-INHKTSFW.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/assets/social.png": [
+          {
+            "url": "https://www.werk-ai-player.de/assets/social.png",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/assets/brand.svg": [
+          {
+            "url": "https://www.werk-ai-player.de/assets/brand.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/assets/mark.svg": [
+          {
+            "url": "https://www.werk-ai-player.de/assets/mark.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/assets/brand-dark.svg": [
+          {
+            "url": "https://www.werk-ai-player.de/assets/brand-dark.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-player.de/main-3BLRN5P3.js": [
+          {
+            "url": "https://www.werk-ai-player.de/main-3BLRN5P3.js",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": true,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 28,
+      "actual": 28
+    },
+    "werk-ai-studio": {
+      "host": "www.werk-ai-studio.de",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "deploy": "6b1f2245fbfc8620d0929a22",
+      "deployCheckedAt": "2026-12-28T20:10:36.867Z",
+      "dns": {
+        "werk-ai-studio.de": {
+          "system": [
+            "75.2.60.5"
+          ],
+          "publicA": [
+            "75.2.60.5"
+          ]
+        },
+        "www.werk-ai-studio.de": {
+          "system": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        },
+        "werk-ai-studio.netlify.app": {
+          "system": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "publicA": [
+            "63.176.8.218",
+            "35.157.26.135"
+          ]
+        }
+      },
+      "requests": {
+        "http://werk-ai-studio.de/": [
+          {
+            "url": "http://werk-ai-studio.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-ai-studio.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-ai-studio.de/": [
+          {
+            "url": "https://werk-ai-studio.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://www.werk-ai-studio.de/": [
+          {
+            "url": "http://www.werk-ai-studio.de/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "http://werk-ai-studio.netlify.app/": [
+          {
+            "url": "http://werk-ai-studio.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://werk-ai-studio.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://werk-ai-studio.netlify.app/": [
+          {
+            "url": "https://werk-ai-studio.netlify.app/",
+            "status": 301,
+            "robots": null
+          },
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/robots.txt": [
+          {
+            "url": "https://www.werk-ai-studio.de/robots.txt",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/sitemap.xml": [
+          {
+            "url": "https://www.werk-ai-studio.de/sitemap.xml",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/step2-qa-missing-404/": [
+          {
+            "url": "https://www.werk-ai-studio.de/step2-qa-missing-404/",
+            "status": 404,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/": [
+          {
+            "url": "https://www.werk-ai-studio.de/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/agb/": [
+          {
+            "url": "https://www.werk-ai-studio.de/agb/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/contact/": [
+          {
+            "url": "https://www.werk-ai-studio.de/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/deployment/": [
+          {
+            "url": "https://www.werk-ai-studio.de/deployment/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/docs/": [
+          {
+            "url": "https://www.werk-ai-studio.de/docs/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/download/": [
+          {
+            "url": "https://www.werk-ai-studio.de/download/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/hardware/": [
+          {
+            "url": "https://www.werk-ai-studio.de/hardware/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/imprint/": [
+          {
+            "url": "https://www.werk-ai-studio.de/imprint/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/knowledge/": [
+          {
+            "url": "https://www.werk-ai-studio.de/knowledge/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/licenses/": [
+          {
+            "url": "https://www.werk-ai-studio.de/licenses/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/models/": [
+          {
+            "url": "https://www.werk-ai-studio.de/models/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/platform/": [
+          {
+            "url": "https://www.werk-ai-studio.de/platform/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/privacy/": [
+          {
+            "url": "https://www.werk-ai-studio.de/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/security/": [
+          {
+            "url": "https://www.werk-ai-studio.de/security/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/training/": [
+          {
+            "url": "https://www.werk-ai-studio.de/training/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/use-cases/": [
+          {
+            "url": "https://www.werk-ai-studio.de/use-cases/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/contact/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/contact/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/deployment/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/deployment/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/docs/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/docs/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/download/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/download/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/hardware/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/hardware/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/imprint/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/imprint/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/knowledge/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/knowledge/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/licenses/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/licenses/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/models/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/models/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/platform/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/platform/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/privacy/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/privacy/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/security/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/security/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/terms-and-conditions/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/terms-and-conditions/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/training/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/training/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/en/use-cases/": [
+          {
+            "url": "https://www.werk-ai-studio.de/en/use-cases/",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/social.png": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/social.png",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/site.css": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/site.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/brand.svg": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/brand.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/mark.svg": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/mark.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/brand-dark.svg": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/brand-dark.svg",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/widgets.css": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/widgets.css",
+            "status": 200,
+            "robots": null
+          }
+        ],
+        "https://www.werk-ai-studio.de/assets/interactions.js": [
+          {
+            "url": "https://www.werk-ai-studio.de/assets/interactions.js",
+            "status": 200,
+            "robots": null
+          }
+        ]
+      },
+      "crawlers": {
+        "OAI-SearchBot": true,
+        "Googlebot": true,
+        "Bingbot": true,
+        "PerplexityBot": true,
+        "GPTBot": true,
+        "Google-Extended": true,
+        "ClaudeBot": true
+      },
+      "expected": 30,
+      "actual": 30
+    }
+  },
+  "findings": {
+    "step2part legacy-indexable http://step2part.netlify.app/": 2,
+    "step2part legacy-target http://step2part.netlify.app/": 1,
+    "step2part legacy-indexable https://step2part.netlify.app/": 2,
+    "step2part legacy-target https://step2part.netlify.app/": 1,
+    "step2industries legacy-target http://step2industrie.netlify.app/": 1,
+    "step2industries legacy-target https://step2industrie.netlify.app/": 1,
+    "step2calc legacy-target http://step2calc.netlify.app/": 1,
+    "step2calc legacy-target https://step2calc.netlify.app/": 1,
+    "step2part legacy-target http://step2part-vorschau.netlify.app/": 1,
+    "step2part legacy-target https://step2part-vorschau.netlify.app/": 1,
+    "step2automation legacy-target http://step2robot.netlify.app/": 1,
+    "step2automation legacy-target https://step2robot.netlify.app/": 1,
+    "werk-core legacy-indexable http://werk-core-website.netlify.app/": 2,
+    "werk-core legacy-target http://werk-core-website.netlify.app/": 1,
+    "werk-core legacy-indexable https://werk-core-website.netlify.app/": 2,
+    "werk-core legacy-target https://werk-core-website.netlify.app/": 1,
+    "werk-ai-player long-chain http://werk-ai-player.de/": 3,
+    "werk-ai-player long-chain http://werk-ai-player.netlify.app/": 3
+  },
+  "alerts": [
+    "step2part legacy-indexable http://step2part.netlify.app/",
+    "step2part legacy-target http://step2part.netlify.app/",
+    "step2part legacy-indexable https://step2part.netlify.app/",
+    "step2part legacy-target https://step2part.netlify.app/",
+    "step2industries legacy-target http://step2industrie.netlify.app/",
+    "step2industries legacy-target https://step2industrie.netlify.app/",
+    "step2calc legacy-target http://step2calc.netlify.app/",
+    "step2calc legacy-target https://step2calc.netlify.app/",
+    "step2part legacy-target http://step2part-vorschau.netlify.app/",
+    "step2part legacy-target https://step2part-vorschau.netlify.app/",
+    "step2automation legacy-target http://step2robot.netlify.app/",
+    "step2automation legacy-target https://step2robot.netlify.app/",
+    "werk-core legacy-indexable http://werk-core-website.netlify.app/",
+    "werk-core legacy-target http://werk-core-website.netlify.app/",
+    "werk-core legacy-indexable https://werk-core-website.netlify.app/",
+    "werk-core legacy-target https://werk-core-website.netlify.app/",
+    "werk-ai-player long-chain http://werk-ai-player.de/",
+    "werk-ai-player long-chain http://werk-ai-player.netlify.app/"
+  ]
+}

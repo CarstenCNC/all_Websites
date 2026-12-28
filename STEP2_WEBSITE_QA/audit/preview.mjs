@@ -30,7 +30,7 @@ for (const { id, website, websiteEn } of registry.companies) {
     if (r.status !== expected) error(path + ' HTTP ' + r.status);
     const text = await r.text();
     if (routes.includes(path)) {
-      const $ = load(text);
+      const $ = load(text, { scriptingEnabled: false });
       row.meta = $('meta[name=robots]').attr('content');
       row.lang = $('html').attr('lang');
       if (!/noindex/i.test(robots + ' ' + row.meta)) error(path + ' indexable');

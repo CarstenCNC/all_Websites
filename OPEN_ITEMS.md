@@ -1,5 +1,11 @@
 # Offene Punkte für den Betrieb
 
+## Nachprüfung vom 28. Dezember 2026
+
+Der [Abnahmebericht](STEP2_WEBSITE_QA/2026-12-28/README.md) und die [Prüfliste mit Zuständigkeiten](STEP2_WEBSITE_QA/2026-12-28/backlog.md) ergänzen den bisherigen Stand. Produktionsschalter und externe Projekte bleiben unverändert. Die vier Bildfreigaben im Themenbranch gelten für step2part. Weitere [Aufnahmen und Produktfreigaben](STEP2_WEBSITE_QA/2026-12-28/medien.md), die Maschineninventur, die beiden Altprojekte ohne noindex und die Suchkonten bleiben offen. Elox erfordert einen eigenen Beschluss. Für WERK-AI Studio sind Download, Modellrechte, produktive Verfügbarkeit und veröffentlichbare Messwerte separat nachzuweisen.
+
+## Bisher dokumentierte Freigaben
+
 | Website | Ausstehende Freigaben bzw. Eingaben |
 | --- | --- |
 | step2part | Die Website ist unter [www.step2part.de](https://www.step2part.de/) veröffentlicht. Die technische Übernahme der bestehenden DNS-Zone aus dem alten KAS in den Zielvertrag ist separat offen. Betriebskontakt ist Carsten Glaesener. |

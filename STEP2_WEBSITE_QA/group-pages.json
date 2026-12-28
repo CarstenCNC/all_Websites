@@ -8,7 +8,7 @@
     "schema": 64,
     "navigation": 66,
     "termsLinks": 66,
-    "localReferences": 2416,
+    "localReferences": 2402,
     "networkReferences": 980,
     "external": [
       "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
@@ -25,8 +25,8 @@
     "schema": 66,
     "navigation": 68,
     "termsLinks": 68,
-    "localReferences": 2217,
-    "networkReferences": 968,
+    "localReferences": 2207,
+    "networkReferences": 970,
     "external": [
       "https://www.netlify.com/pdf/netlify-dpa.pdf",
       "https://www.netlify.com/trust-center/",
@@ -67,7 +67,7 @@
     "schema": 14,
     "navigation": 16,
     "termsLinks": 16,
-    "localReferences": 324,
+    "localReferences": 320,
     "networkReferences": 236,
     "external": [
       "https://www.netlify.com/pdf/netlify-dpa.pdf",
@@ -84,11 +84,9 @@
     "schema": 80,
     "navigation": 82,
     "termsLinks": 82,
-    "localReferences": 2890,
+    "localReferences": 2916,
     "networkReferences": 1160,
     "external": [
-      "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_mit_Roboterautomatisierung.jpg",
-      "https://creativecommons.org/licenses/by-sa/3.0/",
       "https://www.keyence.de/products/vision/vision-sys/",
       "https://www.kuka.com/en-us/applications/handling-automation/machine-tending-automation",
       "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
@@ -110,7 +108,7 @@
     "schema": 86,
     "navigation": 88,
     "termsLinks": 88,
-    "localReferences": 3824,
+    "localReferences": 3826,
     "networkReferences": 1332,
     "external": [
       "https://www.app.werk-core.de/",
@@ -130,7 +128,7 @@
     "schema": 30,
     "navigation": 34,
     "termsLinks": 34,
-    "localReferences": 1140,
+    "localReferences": 1142,
     "networkReferences": 556,
     "external": [
       "https://www.netlify.com/pdf/netlify-dpa.pdf#page=17",
@@ -147,7 +145,7 @@
     "schema": 32,
     "navigation": 34,
     "termsLinks": 34,
-    "localReferences": 2042,
+    "localReferences": 2050,
     "networkReferences": 522,
     "external": [
       "https://docs.ollama.com/import",

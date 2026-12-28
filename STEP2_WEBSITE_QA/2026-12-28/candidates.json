@@ -1,0 +1,74 @@
+[
+  {
+    "source": "step2part/assets/machines/dmu-70-v.webp",
+    "sha256": "a5cbc628eb311d9c6c4e1c5e54a7b27d0583d6725327fcb5807073d95dc38b91",
+    "url": "https://www.step2part.de/assets/machines/dmu-70-v.webp",
+    "decision": "step2part DE/EN"
+  },
+  {
+    "source": "step2part/assets/machines/dmu-75-monoblock.webp",
+    "sha256": "18e0d995a85a79b1a8c2d0b9badb93351e28963c1b5f994e1d59978857daa4d0",
+    "url": "https://www.step2part.de/assets/machines/dmu-75-monoblock.webp",
+    "decision": "step2part DE/EN"
+  },
+  {
+    "source": "step2part/assets/machines/fadal-vmc-15-xt.webp",
+    "sha256": "c151aeed5f71ca1636f73d71552c02096a60877e272259aadf82d6c53d7b2859",
+    "url": "https://www.step2part.de/assets/machines/fadal-vmc-15-xt.webp",
+    "decision": "step2part DE/EN"
+  },
+  {
+    "source": "step2part/assets/machines/hermle-c1200v.webp",
+    "sha256": "32d14d14cf8ac90221c9f3a68691c81952e03f5853e116c98595f34feb575834",
+    "url": null,
+    "decision": "Keine gesicherte Einzelansicht"
+  },
+  {
+    "source": "step2part/assets/machines/hermle-c800u.webp",
+    "sha256": "05422ba89f86351511e60891fd037157b63123b077219153e0469a6f8d74a29e",
+    "url": null,
+    "decision": "Keine gesicherte Einzelansicht"
+  },
+  {
+    "source": "step2part/assets/machines/hermle-c800v.jpg",
+    "sha256": "bacf63d4906705057beaf1aa2943a9e117bed06a67cf7a4c68358f11f0387e49",
+    "url": null,
+    "decision": "CC BY 3.0, extern"
+  },
+  {
+    "source": "step2part/assets/machines/kuka-kr210-ultra.webp",
+    "sha256": "f39e232b744778ce7614b88c447c5789f342cf09ef580e97bd01f8158e773179",
+    "url": "https://www.step2part.de/assets/machines/kuka-kr210-ultra.webp",
+    "decision": "step2part DE/EN"
+  },
+  {
+    "source": "step2part/assets/machines/sigma-zenit-6.webp",
+    "sha256": "e86a6b6aa96606cf5691a94e0e2c5e61b07fef94ae38060aef6ab6f2f34fd876",
+    "url": null,
+    "decision": "Sichtbare Beschriftung"
+  },
+  {
+    "source": "step2part/assets/5-axis-milling-480.webp",
+    "sha256": "a1187bf168df4df30b435d40fd63fa3926dd12c54bb08210616ca28824e1d330",
+    "url": null,
+    "decision": "HELLER CC BY-SA 3.0 DE, extern"
+  },
+  {
+    "source": "step2part/assets/5-axis-milling-800.webp",
+    "sha256": "8890fa5b36256183e8f734f34db1612d2f9eaac2fc553042ce7b66b4f64cc597",
+    "url": null,
+    "decision": "HELLER CC BY-SA 3.0 DE, extern"
+  },
+  {
+    "source": "step2industrie/public/assets/images/connected-factory.webp",
+    "sha256": "eeea22d2942a3ec8c95a2d7d17286ed1fed60fa45c1e5b16176e67d1d397b679",
+    "url": null,
+    "decision": "ImageGen"
+  },
+  {
+    "source": "step2industrie/public/assets/images/connected-factory-small.webp",
+    "sha256": "49fd444cc9832f84f4134e537bf0c1b2e3339014f61e537a84aec76051c1fe58",
+    "url": null,
+    "decision": "ImageGen"
+  }
+]

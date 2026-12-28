@@ -1,0 +1,115 @@
+{
+  "testedAt": "2026-12-28T20:15:58.239Z",
+  "routes": 60,
+  "headers": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Cache-Control": "no-cache"
+  },
+  "errors": [],
+  "failures": [],
+  "noScriptLinks": [
+    {
+      "route": "/maschinenpark/",
+      "links": [
+        {
+          "label": "Start",
+          "url": "http://127.0.0.1:58148/"
+        },
+        {
+          "label": "Leistungen",
+          "url": "http://127.0.0.1:58148/leistungen/"
+        },
+        {
+          "label": "Technologien",
+          "url": "http://127.0.0.1:58148/technologien/"
+        },
+        {
+          "label": "Branchen",
+          "url": "http://127.0.0.1:58148/branchen/"
+        },
+        {
+          "label": "Maschinenpark",
+          "url": "http://127.0.0.1:58148/maschinenpark/"
+        },
+        {
+          "label": "Wissen",
+          "url": "http://127.0.0.1:58148/wissen/"
+        },
+        {
+          "label": "Kontakt",
+          "url": "http://127.0.0.1:58148/kontakt.html"
+        },
+        {
+          "label": "Impressum",
+          "url": "http://127.0.0.1:58148/impressum.html"
+        },
+        {
+          "label": "Datenschutz",
+          "url": "http://127.0.0.1:58148/datenschutz.html"
+        },
+        {
+          "label": "AGB",
+          "url": "http://127.0.0.1:58148/agb.html"
+        },
+        {
+          "label": "English",
+          "url": "http://127.0.0.1:58148/en/maschinenpark/"
+        }
+      ]
+    },
+    {
+      "route": "/en/maschinenpark/",
+      "links": [
+        {
+          "label": "Home",
+          "url": "http://127.0.0.1:58148/en/"
+        },
+        {
+          "label": "Services",
+          "url": "http://127.0.0.1:58148/en/leistungen/"
+        },
+        {
+          "label": "Technologies",
+          "url": "http://127.0.0.1:58148/en/technologien/"
+        },
+        {
+          "label": "Industries",
+          "url": "http://127.0.0.1:58148/en/branchen/"
+        },
+        {
+          "label": "Machine park",
+          "url": "http://127.0.0.1:58148/en/maschinenpark/"
+        },
+        {
+          "label": "Guidance",
+          "url": "http://127.0.0.1:58148/en/wissen/"
+        },
+        {
+          "label": "Contact",
+          "url": "http://127.0.0.1:58148/en/kontakt.html"
+        },
+        {
+          "label": "Legal notice",
+          "url": "http://127.0.0.1:58148/en/impressum.html"
+        },
+        {
+          "label": "Privacy",
+          "url": "http://127.0.0.1:58148/en/datenschutz.html"
+        },
+        {
+          "label": "Terms and conditions",
+          "url": "http://127.0.0.1:58148/en/agb.html"
+        },
+        {
+          "label": "Deutsch",
+          "url": "http://127.0.0.1:58148/maschinenpark/"
+        }
+      ]
+    }
+  ],
+  "scope": "Local static package served with exact nginx include headers. Not nginx execution, HTTPS/HSTS enforcement or live hosting proof."
+}

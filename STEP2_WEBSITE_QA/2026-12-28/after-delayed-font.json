@@ -1,0 +1,114 @@
+[
+  {
+    "lang": "de",
+    "path": "",
+    "width": 375,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 390,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 412,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 1366,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "maschinenpark/",
+    "width": 390,
+    "shiftSum": 0.0006614215543701804,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "maschinenpark/",
+    "width": 1366,
+    "shiftSum": 0.0004145611123901399,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "kontakt.html",
+    "width": 390,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "kontakt.html",
+    "width": 1366,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 375,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 390,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 412,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 1366,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "maschinenpark/",
+    "width": 390,
+    "shiftSum": 0.0010252034092737797,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "maschinenpark/",
+    "width": 1366,
+    "shiftSum": 0.0004145611123901399,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "kontakt.html",
+    "width": 390,
+    "shiftSum": 0,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "kontakt.html",
+    "width": 1366,
+    "shiftSum": 0,
+    "overflow": 0
+  }
+]

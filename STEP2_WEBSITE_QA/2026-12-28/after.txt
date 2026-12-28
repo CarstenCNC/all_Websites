@@ -1,0 +1,8 @@
+0 npm run check
+0 npm run build
+0 npm --prefix step2industrie run package:netlify
+0 npm --prefix step2calc run package:netlify
+0 npm --prefix step2calc test
+0 npm --prefix "WERK-AI Player" test
+0 npm run check:network
+0 npm run check:terms

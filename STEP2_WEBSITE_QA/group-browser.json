@@ -1,5 +1,200 @@
 {
-  "browser": "159.0.8154.59",
+  "checkedAt": "2026-12-28T20:33:47.547Z",
+  "axe": [
+    {
+      "id": "step2industries",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2industries",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2industries",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2industries",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2part",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2part",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2part",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2part",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2calc",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2calc",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2calc",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2calc",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2elox",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2elox",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2elox",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2elox",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2automation",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2automation",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "step2automation",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "step2automation",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-core",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-core",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-core",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-core",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-player",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-player",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-player",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-player",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-studio",
+      "lang": "de",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-studio",
+      "lang": "de",
+      "width": 1366,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-studio",
+      "lang": "en",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "id": "werk-ai-studio",
+      "lang": "en",
+      "width": 1366,
+      "issues": []
+    }
+  ],
+  "browser": "159.0.8154.113",
   "widths": [
     320,
     375,
@@ -7,6 +202,7 @@
     430,
     768,
     1024,
+    1366,
     1440,
     1920
   ],
@@ -20,13 +216,13 @@
   ],
   "reducedMotion": true,
   "cases": {
-    "step2industries": 32,
-    "step2part": 32,
-    "step2calc": 32,
-    "step2elox": 32,
-    "step2automation": 32,
-    "werk-core": 32,
-    "werk-ai-player": 32,
-    "werk-ai-studio": 32
+    "step2industries": 36,
+    "step2part": 36,
+    "step2calc": 36,
+    "step2elox": 36,
+    "step2automation": 36,
+    "werk-core": 36,
+    "werk-ai-player": 36,
+    "werk-ai-studio": 36
   }
 }
