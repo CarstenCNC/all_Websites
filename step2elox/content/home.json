@@ -11,11 +11,6 @@
     "width": 1300,
     "height": 975
   },
-  "finishImage": {
-    "src": "/assets/eloxal-oberflaechen.jpg",
-    "width": 1920,
-    "height": 1088
-  },
   "contact": {
     "name": "step2elox · step2part GmbH",
     "street": "Gewerbestraße 9",
@@ -30,9 +25,9 @@
     "description": "Eloxal und Harteloxal in Natur oder Schwarz für Ihre Aluminiumbauteile. Verfahren vergleichen und mit Zeichnung oder Bauteildaten bei step2elox in Varel anfragen.",
     "tagline": "Oberflächentechnik in Varel",
     "headline": "Aluminium eloxieren.",
-    "intro": "Eine metallische Sichtfläche oder eine verschleißfeste Funktionsfläche? Wir stimmen das Eloxalverfahren auf Ihr Bauteil ab.",
-    "imageAlt": "Materialstudie mit naturfarbenem Aluminiumprofil, schwarz eloxierter Klemme und silberner Distanzbuchse.",
-    "imageCaption": "Materialstudie mit Aluminium in Natur und Schwarz",
+    "intro": "Eloxal für Sichtflächen oder Harteloxal für mechanisch beanspruchte Teile? Wir klären mit Ihnen, welche Ausführung in Natur oder Schwarz zu Ihrer Aluminiumlegierung passt.",
+    "imageAlt": "KI-Illustration eines naturfarbenen Aluminiumprofils, einer schwarzen Klemme und einer silbernen Distanzbuchse.",
+    "imageCaption": "KI-Illustration der Farbtöne Natur und Schwarz",
     "processHeading": "Die Oberfläche folgt dem Einsatz.",
     "processIntro": "Ob der Farbeindruck einer Blende oder der Verschleiß an einer Führung zählt, entscheidet über die Wahl des Verfahrens.",
     "services": [
@@ -51,7 +46,6 @@
     ],
     "materialHeading": "Was die Zeichnung verrät.",
     "materialText": "Markieren Sie Sichtflächen, Passungen und Gewinde. Mit der Legierung, der Stückzahl und einem Wunschtermin können wir die Ausführung mit Ihnen abstimmen.",
-    "materialAlt": "Detailansicht metallischer Zylinder mit unterschiedlichen Oberflächen.",
     "contactHeading": "Ihr Kontakt in Varel",
     "emailLabel": "E-Mail schreiben",
     "phoneLabel": "Anrufen"
@@ -61,9 +55,9 @@
     "description": "Natural and black anodising for aluminium parts. Compare finishes and enquire with step2elox in Varel using a drawing or part specifications.",
     "tagline": "Surface finishing in Varel",
     "headline": "Aluminium anodising.",
-    "intro": "A visible face with a metallic finish, or a working surface that resists wear? We help you choose an anodising process for your part.",
-    "imageAlt": "Material study featuring a natural aluminium angle, a black anodised clamp and a silver spacer.",
-    "imageCaption": "Material study with natural and black aluminium finishes",
+    "intro": "Anodising for visible faces or hard anodising for parts subject to wear? We help you choose a natural or black finish for your aluminium alloy.",
+    "imageAlt": "AI-generated illustration of a natural aluminium angle, a black clamp and a silver spacer.",
+    "imageCaption": "AI-generated illustration of natural and black finishes",
     "processHeading": "Choose a finish for the job.",
     "processIntro": "A front panel and a sliding guide have different requirements. Start with the surface that matters most to your part.",
     "services": [
@@ -82,7 +76,6 @@
     ],
     "materialHeading": "Start with your drawing.",
     "materialText": "Mark the visible faces, fits and threads. With the alloy, quantity and target date, we can discuss a suitable finish with you.",
-    "materialAlt": "Close-up of cylinders with different metallic finishes.",
     "contactHeading": "Contact us in Varel",
     "emailLabel": "Write an email",
     "phoneLabel": "Call us"

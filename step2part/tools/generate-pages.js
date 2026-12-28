@@ -95,8 +95,8 @@ const pages = [
     parent: parents.zerspanung,
     de: {
       eyebrow: "CNC-Zerspanung",
-      title: "Präzision, die man messen kann",
-      meta: "CNC-Zerspanung bei step2part: Fräsen, Drehen, Schleifen und Erodieren vom Prototyp bis zur Serie.",
+      title: "CNC-Lohnfertigung in Niedersachsen",
+      meta: "CNC-Zerspanung in Varel, Friesland. Fräs- und Drehteile in Einzelstücken und Kleinserien anfragen. Welche Angaben zu Werkstoff, Toleranzen und Termin helfen?",
       lead: "step2part fertigt CNC-Fräs- und Drehteile in Varel. Wir prüfen Geometrie, Werkstoff, Aufspannung und Toleranzen für Einzelteile und Kleinserien.",
       cards: [
         ["⚙", "Fräsen", "3- und 5-Achs-Fräsen nach technischer Prüfung komplexer Konturen, Freiformflächen und Passungen."],
@@ -121,8 +121,8 @@ const pages = [
     },
     en: {
       eyebrow: "CNC Machining",
-      title: "Precision you can measure",
-      meta: "CNC machining by step2part: milling, turning, grinding and EDM from prototype to series production.",
+      title: "Precision CNC machining in northern Germany",
+      meta: "Request one-off or small-batch CNC milled and turned parts from Varel, Germany. Prepare your material, tolerance and delivery requirements for a quote.",
       lead: "step2part manufactures CNC-milled and turned parts in Varel, Germany. We review geometry, material, workholding and tolerances for one-offs and low-volume batches.",
       cards: [
         ["⚙", "Milling", "3- and 5-axis milling, subject to technical review for complex contours, freeform surfaces and fits."],
@@ -141,7 +141,7 @@ const pages = [
       specs: [
         ["Milling", "usable machining envelope and workholding assessed per project"],
         ["Turning", "diameter and clamping length assessed per part"],
-        ["Axes", "3- und 5-Achs-Fräsen nach Bauteilgeometrieeous"],
+        ["Axes", "3-axis or 5-axis milling depending on geometry"],
         ["Tolerances", "to drawing and agreed inspection requirements"]
       ]
     }
@@ -151,9 +151,9 @@ const pages = [
     parent: parents.zerspanung,
     de: {
       eyebrow: "CNC-Fräsen",
-      title: "3- und 5-Achs-Fräsen",
-      meta: "CNC-Fräsen für komplexe Präzisionsteile, Freiformflächen, Passungen und Serienbauteile.",
-      lead: "Wir fertigen Frästeile mit stabilen CAM-Strategien, sauberen Spannkonzepten und geprüften Bearbeitungsschritten. Geeignet für Prototypen, Vorrichtungen, Gehäuse und wiederkehrende Serien.",
+      title: "3- und 5-Achs-Fräsen in Varel",
+      meta: "CNC-Fräsen in Varel für Prototypen und Kleinserien. Werkzeugzugang, Passungen und Eloxal am Beispiel eines Aluminiumhalters klären.",
+      lead: "Bei einem Gehäuse mit seitlichen Bohrungen prüfen wir, ob sich mehrere Seiten in einer Aufspannung bearbeiten lassen. Dafür brauchen wir die Lage der Bohrungen, die Bezugsflächen und die geforderten Toleranzen.",
       cards: [
         ["5", "5-Achs-Fräsen", "Komplexe Hinterschneidungen, Freiformflächen und Mehrseitenbearbeitung in wenigen Aufspannungen."],
         ["⌖", "Passungen & Konturen", "Bohrbilder, Taschen, Dichtflächen und Funktionskonturen mit enger Maßführung."],
@@ -177,9 +177,9 @@ const pages = [
     },
     en: {
       eyebrow: "CNC Milling",
-      title: "3- and 5-axis milling",
-      meta: "CNC milling for complex precision parts, freeform surfaces, fits and series components.",
-      lead: "We produce milled parts with robust CAM strategies, clean fixturing and verified machining steps. Suitable for prototypes, fixtures, housings and repeat series.",
+      title: "3-axis and 5-axis milling in Varel",
+      meta: "CNC milling in Varel, Germany, for prototypes and small batches. See how tool access, fits and anodising affect an aluminium bracket.",
+      lead: "For a housing with holes on several faces, we check whether we can machine them in one setup. To do so, we need the hole positions, datum surfaces and required tolerances.",
       cards: [
         ["5", "5-axis milling", "Complex undercuts, freeform surfaces and multi-side machining in fewer setups."],
         ["⌖", "Fits & contours", "Hole patterns, pockets, sealing faces and functional contours with tight dimensional control."],
@@ -933,7 +933,7 @@ const pages = [
     parent: parents.digitalisierung,
     de: {
       eyebrow: "Angebotsvorbereitung",
-      title: "Unterlagen für ein CNC-Angebot",
+      title: "CNC-Kalkulation mit STEP-Modell und Zeichnung",
       meta: "So bereiten Sie Zeichnung, STEP-Modell, Werkstoff und Mengen für ein CNC-Angebot von step2part vor.",
       lead: "Für Ihr Angebot prüfen wir Geometrie, Werkstoff, Stückzahl und Anforderungen an Toleranz, Oberfläche und Prüfung.",
       cardsTitle: "Was wir für die Kalkulation benötigen",
@@ -948,7 +948,7 @@ const pages = [
     },
     en: {
       eyebrow: "Quotation preparation",
-      title: "Documents for a CNC quotation",
+      title: "CNC costing from a STEP model and drawing",
       meta: "Prepare your drawing, STEP model, material specification and quantities for a CNC quotation from step2part.",
       lead: "We assess geometry, material, quantity, tolerances, finish and inspection requirements for each quote.",
       cardsTitle: "What we need to prepare a quote",
@@ -1702,7 +1702,12 @@ function renderServiceQuestions(file, lang) {
   const questions = serviceQuestions[file];
   if (!questions) return "";
   const en = lang === "en";
-  const surfaceUrl = file === "weitere-verfahren.html" && group.website("step2elox", lang);
+  const related = {
+    "kalkulation.html": [group.website("step2calc", lang), en ? "Explore the software under development at step2calc" : "Kalkulationssoftware in Entwicklung bei step2calc"],
+    "cnc-fraesen.html": ["weitere-verfahren.html#eloxieren", en ? "Anodising after milling" : "Eloxieren nach dem Fräsen"],
+    "zerspanung.html": ["kalkulation.html", en ? "Prepare your STEP model and drawing" : "STEP-Modell und Zeichnung vorbereiten"],
+    "weitere-verfahren.html": [group.website("step2elox", lang), en ? "Aluminium anodising at step2elox" : "Eloxieren von Aluminium bei step2elox"]
+  }[file];
   return `<section class="section" aria-labelledby="questions-heading">
     <div class="container">
       <h2 id="questions-heading">${en ? "Technical questions" : "Technische Fragen"}</h2>
@@ -1710,7 +1715,7 @@ function renderServiceQuestions(file, lang) {
         ${questions.map(([id, deQuestion, deAnswer, enQuestion, enAnswer]) => `<div id="${esc(id)}" class="card"><h3>${esc(en ? enQuestion : deQuestion)}</h3><p>${esc(en ? enAnswer : deAnswer)}</p></div>`).join("\n        ")}
       </div>
       <div class="actions">
-        ${surfaceUrl ? `<a class="text-link" href="${esc(surfaceUrl)}">${en ? "Aluminium anodising at step2elox" : "Eloxieren von Aluminium bei step2elox"}</a>` : ""}
+        ${related?.[0] ? `<a class="text-link" href="${esc(related[0])}">${esc(related[1])}</a>` : ""}
         <a class="btn btn-secondary" href="maschinenpark/">${en ? "See the machine park" : "Maschinenpark ansehen"}</a>
         <a class="text-link" href="leistungen/">${en ? "Related machining services" : "Verwandte Leistungen"}</a>
       </div>

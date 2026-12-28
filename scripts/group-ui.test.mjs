@@ -22,6 +22,10 @@ test('registry, published projects, build dependencies and publisher agree', () 
   assert.equal(umbrella.website, group.website);
   const operator = companies.find(c => c.id === group.websiteOperatorId);
   assert.equal(ui.publisher.name, operator.legalName);
+  assert.equal(ui.publisher.address, operator.operatorLocation);
+  assert.equal(ui.publisher.email, operator.contact.email);
+  assert.equal(ui.publisher.telephone, operator.contact.phone);
+  assert.ok(publicSites.every(c => c.operatorLocation === ui.publisher.address));
   assert.equal(ui.publisher['@id'], operator.website + '#organization');
   for (const c of publicSites) {
     assert.equal(c.operator, ui.publisher.name, c.id);

@@ -256,16 +256,33 @@ async function main() {
     const chrome = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" };
     browser = await chromium.launch(chrome);
     evidence.browser = browser.version();
-    for (const width of [320, 375, 390, 430, 768, 1024, 1200, 1440, 1920]) {
+    for (const width of [320, 375, 390, 430, 768, 1024, 1200, 1366, 1440, 1920]) {
       for (const prefix of ["/", "/en/"]) await checkNavigation(browser, prefix, width);
     }
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
     page.setDefaultTimeout(5000);
     watchPage(page);
     for (const prefix of ["/", "/en/"]) await checkFilters(page, prefix);
+    for (const width of [320, 375, 390, 768, 1024, 1366, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const prefix of ["/", "/en/"]) {
+        for (const path of ["maschinenpark/", "cnc-fraesen.html", "kalkulation.html", "zerspanung.html", "kontakt.html"]) {
+          await page.goto(base + prefix + path);
+          const stats = await page.evaluate(async () => {
+            await document.fonts.ready;
+            const photos = Array.from(document.querySelectorAll("main picture img"));
+            await Promise.all(photos.map(img => { img.loading = "eager"; return img.decode(); }));
+            return { width: document.documentElement.scrollWidth, photos: photos.length };
+          });
+          assert(stats.width <= width, `${prefix}${path} overflow at ${width}px`);
+          if (path === "maschinenpark/") assert(stats.photos > 0);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
     await checkTechnicalFilters(page);
     await checkNoJavaScript(browser);
-    await accessibility(page, ["/", "/en/", "/maschinenpark/", "/en/maschinenpark/", "/anfrage/", "/en/anfrage/", "/agb.html", "/en/agb.html"]);
+    await accessibility(page, ["/", "/en/", "/cnc-fraesen.html", "/en/cnc-fraesen.html", "/kalkulation.html", "/en/kalkulation.html", "/zerspanung.html", "/en/zerspanung.html", "/maschinenpark/", "/en/maschinenpark/", "/anfrage/", "/en/anfrage/", "/agb.html", "/en/agb.html"]);
     assert.deepEqual(evidence.errors, []);
     assert.deepEqual(evidence.accessibility.flatMap(result => result.violations), [], "axe-core reported accessibility violations");
   } finally {

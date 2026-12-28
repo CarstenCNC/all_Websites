@@ -9,7 +9,10 @@ const publisher = {
   '@type': 'Organization',
   '@id': operator.website + '#organization',
   name: operator.legalName,
-  url: operator.website
+  url: operator.website,
+  address: operator.operatorLocation,
+  email: operator.contact.email,
+  telephone: operator.contact.phone
 };
 const esc = value => String(value).replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);

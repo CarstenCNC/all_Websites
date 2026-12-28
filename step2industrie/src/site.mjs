@@ -12,9 +12,9 @@ const companyPages = Object.fromEntries(companies.map(company => [
   companyKey(company.id),
   Object.fromEntries(languages.map(lang => [lang, {
     slug: pages.unternehmen[lang].slug + '/' + company.id,
-    title: company.name,
+    title: company.name + ' – ' + company.status[lang],
     heading: company.name,
-    description: company.description[lang],
+    description: company.name + ' – ' + company.shortDescription[lang],
     intro: company.description[lang],
     company,
     sections: []

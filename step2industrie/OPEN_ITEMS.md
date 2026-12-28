@@ -6,7 +6,7 @@ Bestätigt sind die step2part GmbH als Betreiberin, der E-Mail-Projektkontakt, T
 | --- | --- | --- |
 | Gesellschaftsstruktur | Bei einer späteren Darstellung rechtlicher Beteiligungen die einzelnen Rechtsträger, Markeninhaberschaft und Beteiligungsverhältnisse bestätigen. | Erweiterung des strategischen Kompetenzmodells |
 | Portfolio | Weitere Domains, Kontaktstellen und Freigaben für Bildmarken bei Bedarf bestätigen. | Zusätzliche externe Ziele und Bildlogo-Fassung |
-| Medien | Rechte und Verwendung zusätzlicher Originalaufnahmen bestätigen. Die Herkunft je Medium dokumentieren. | Zusätzliche Bilder und Videos |
+| Medien | Prüfung im Branch am 28.12.2026. Vorhandene freigegebene step2calc-Ansicht als Einstieg und Linkvorschau. Für eigene Produktionsaufnahmen der Fachmarken vor Übernahme die Verwendung auf der Dachmarke gesondert bestätigen. [Bildnachweis](COMPANY_DATA.md) | Zusätzliche Bilder und Videos |
 | Kontakt | Ein optionaler E-Mail-Entwurf setzt eine gesonderte Prüfung des vorgesehenen Kontaktwegs und der Datenschutzhinweise voraus. | Optionale Formulare |
 | Redaktion | Bei neuen Managementangaben, Projekten, Meldungen, Stellen oder Beteiligungsangeboten beide Sprachfassungen prüfen und freigeben. | Erweiterungen des bestätigten Umfangs |
 | Hosting | Änderungen am Netlify-Hosting, an Kontaktwegen oder der Domain mit den Datenschutzhinweisen und SEO-Ausgaben abgleichen. | Änderungen der Hostkonfiguration |

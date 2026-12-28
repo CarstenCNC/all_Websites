@@ -62,7 +62,29 @@ assertLocalReferencesExist(en, "https://example.test/en/maschinenpark/", "Englis
 assertLocalReferencesExist(homeDe, "https://example.test/", "German homepage");
 assertLocalReferencesExist(homeEn, "https://example.test/en/", "English homepage");
 
-const artwork = { milling: "mill", turning: "lathe", "industrial-robotics": "robot" };
+const { files } = require("./machine-photos.js");
+const { isPublic } = require("./routes.js");
+assert.ok(!isPublic("assets/machines/not-cleared.webp"));
+for (const photo of [data.roboticsOverview, ...data.machines.map(machine => machine.image)]) {
+  if (photo.src) {
+    for (const text of [...Object.values(photo.caption), ...Object.values(photo.alt)]) {
+      assert.doesNotMatch(text, /\w\?\w| \? |\uFFFD/u, "Check UTF-8 in the photo record");
+    }
+  }
+  for (const file of files(photo)) assert.ok(isPublic(file), file);
+}
+for (const html of [de, en]) {
+  assert.strictEqual(occurrences(html, 'class="robotics-overview"'), 1);
+  assert.strictEqual(occurrences(html, 'class="machine-photo-pending"'), data.machines.filter(m => !m.image.src).length);
+  assert.ok(html.includes('image/avif') && html.includes('400w'));
+}
+for (const html of [homeDe, homeEn]) {
+  const hero = html.match(/<figure class="growth-hero__photo">[\s\S]*?<\/figure>/)[0];
+  assert.ok(hero.includes('fetchpriority="high"') && !hero.includes('loading="lazy"'));
+  assert.ok(hero.includes('fadal-vmc-15-xt.webp') && hero.includes('image/avif'));
+}
+
+assert.ok(!/machine-types\/|cnc-milling-\d+\.webp|Pexels/.test(de + en + homeDe + homeEn));
 for (const [html, lang] of [[de, "de"], [en, "en"], [homeDe, "de"], [homeEn, "en"]]) {
   const featuredProcesses = new Set();
   for (const match of html.matchAll(/<article class="machine-card[^"]*" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
@@ -70,9 +92,12 @@ for (const [html, lang] of [[de, "de"], [en, "en"], [homeDe, "de"], [homeEn, "en
     const machine = data.machines.find((item) => item.id === id);
     const process = machine.processes[0];
     featuredProcesses.add(process);
+    if (html === homeDe || html === homeEn) continue;
     if (!machine.image.src) {
-      assert.ok(card.includes(`machine-types/${artwork[process]}.webp"`), `Wrong machine type for ${id}`);
-      assert.ok(card.includes(`<figcaption>${lang === "de" ? "Bauartillustration" : "Machine type illustration"}</figcaption>`));
+      assert.ok(!card.includes("<img") && card.includes(lang === "de" ? "Originalfoto folgt" : "Original photo to follow"));
+    } else {
+      assert.ok(card.includes(machine.image.src) && card.includes(machine.image.alt[lang]));
+      assert.ok(card.includes(`width="${machine.image.width}" height="${machine.image.height}"`));
     }
   }
   assert.equal(featuredProcesses.size, 3, "Milling, turning and robotics must be represented");
@@ -119,9 +144,21 @@ assert.throws(() => validate(proposed), /requires a confirmed source/);
 fixture.configuration.source = "client-confirmation";
 validate(proposed);
 const sample = renderPage(proposed, "en");
-fixture.image = {
-  rightsStatus: "cleared", src: "/assets/approved.webp", alt: { de: "Fräszentrum im Werk", en: "Mill in the workshop" }, credit: "Factory photographer"
-};
+fixture.image.credit = "Factory photographer";
+for (const modify of [
+  image => { image.rightsStatus = "not-cleared"; },
+  image => { delete image.approval; },
+  image => { delete image.alt.en; },
+  image => { delete image.caption.de; },
+  image => { image.src = "assets/machines/../unknown.webp"; }
+]) {
+  const draft = structuredClone(proposed);
+  modify(draft.machines[0].image);
+  assert.throws(() => validate(draft), /photo approval/);
+}
+const duplicate = structuredClone(proposed);
+duplicate.machines[1].image = fixture.image;
+assert.throws(() => validate(duplicate), /Duplicate inventory photo/);
 for (const lang of ["de", "en"]) {
   const card = renderPage(proposed, lang).split(`id="${fixture.id}" data-machine-card`)[1].split("</article>")[0];
   assert.ok(card.includes('class="machine-photo"') && card.includes(`alt="${fixture.image.alt[lang]}"`));

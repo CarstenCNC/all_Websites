@@ -71,7 +71,7 @@ function prepare(source, target) {
   fs.writeFileSync(path.join(output, "_headers"), headers);
   fs.writeFileSync(path.join(output, "_redirects"), redirectRules());
   // Allow crawlers to request pages and see noindex. No sitemap is advertised.
-  fs.writeFileSync(path.join(output, "robots.txt"), "User-agent: *\nAllow: /\n");
+  fs.writeFileSync(path.join(output, "robots.txt"), "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n");
   console.log(`Netlify public-preview folder: ${output} (${pages} HTML files)`);
 }
 

@@ -75,8 +75,13 @@ function layout(ctx, body) {
       { '@type': 'Brand', ...brandRef, name: config.companyName,
         ...(config.logoUrl ? { logo: url(config.logoUrl) } : {}) },
       { ...company, legalName: config.legalEntity,
-        email: config.contactEmail, ...(config.contactPhone ? { telephone: config.contactPhone } : {}),
-        ...(config.legalApproved && config.address ? { address: config.address } : {}) },
+        ...(config.contactConfirmed && config.contactEmail ? {
+          contactPoint: {
+            '@type': 'ContactPoint', contactType: lang === 'de' ? 'Projektanfragen' : 'Project enquiries',
+            email: config.contactEmail, ...(config.contactPhone ? { telephone: config.contactPhone } : {})
+          }
+        } : {}),
+        ...(!company.address && config.legalApproved && config.address ? { address: config.address } : {}) },
       { '@type': 'WebSite', ...site, name: config.companyName, url: url('/'), publisher: operator,
         about: brandRef, inLanguage: ['de', 'en'] }
     );

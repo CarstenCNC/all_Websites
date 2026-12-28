@@ -12,7 +12,9 @@ const require = createRequire(new URL('../WERK-AI Player/package.json', import.m
 const { chromium } = require('playwright');
 const { companies } = require('../STEP2_GROUP_REGISTRY.json');
 const { sites } = require('../scripts/site-inputs.json');
-const widths = [320, 375, 390, 430, 768, 1024, 1440, 1920];
+const widths = [320, 375, 390, 430, 768, 1024, 1366, 1440, 1920];
+const captures = process.env.PAGE_SCREENSHOTS;
+const axe = process.env.AXE_PATH && readFileSync(process.env.AXE_PATH, 'utf8');
 const selected = process.argv.slice(2);
 const chrome = process.env.PLAYWRIGHT_CHANNEL ||
   (existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe') ? 'chrome' : undefined);
@@ -66,6 +68,22 @@ async function checkPage(page, company, lang, width, js) {
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('html').getAttribute('lang'), lang);
   assert.equal(await page.locator('h1').count(), 1);
+  if (js && [390, 1366].includes(width)) {
+    if (captures) await page.screenshot({
+      path: join(captures, `${company.id}-${lang}-${width}.jpg`),
+      quality: 87, fullPage: true, animations: 'disabled'
+    });
+    if (axe) {
+      await page.evaluate(axe);
+      const issues = await page.evaluate(async () => {
+        const { violations } = await window.axe.run({
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+        });
+        return violations.map(v => ({ rule: v.id, impact: v.impact, targets: v.nodes.map(n => n.target) }));
+      });
+      result.axe.push({ id: company.id, lang, width, issues });
+    }
+  }
   const summary = page.locator('header .s2g-switch summary');
   await summary.focus();
   await page.keyboard.press('Enter');
@@ -113,7 +131,7 @@ async function checkPage(page, company, lang, width, js) {
 }
 
 const browser = await chromium.launch({ channel: chrome });
-const result = { browser: browser.version(), widths, languages: ['de', 'en'], js: [true, false], reducedMotion: true, cases: {} };
+const result = { checkedAt: new Date().toISOString(), axe: [], browser: browser.version(), widths, languages: ['de', 'en'], js: [true, false], reducedMotion: true, cases: {} };
 try {
   for (const company of companies) {
     if (selected.length && !selected.includes(company.id)) continue;
@@ -139,7 +157,11 @@ try {
     }
     console.log(company.id, result.cases[company.id], 'PASS');
   }
-  if (!selected.length) await writeFile(new URL('group-browser.json', import.meta.url), JSON.stringify(result, null, 2) + '\n');
+  if (!selected.length) await writeFile(process.env.BROWSER_REPORT || new URL('group-browser.json', import.meta.url), JSON.stringify(result, null, 2) + '\n');
+  if (result.axe.some(row => row.issues.length)) {
+    console.error('WCAG violations', result.axe.filter(row => row.issues.length));
+    process.exitCode = 1;
+  }
 } finally {
   await browser.close();
 }

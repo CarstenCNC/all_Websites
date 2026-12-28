@@ -57,6 +57,18 @@ test('each route has matching localized content, SEO and one H1', async () => {
   }
 });
 
+test('home preview leads to a synthetic evaluation case in both languages', async () => {
+  for (const lang of ['de', 'en']) {
+    const home = await (await fetch(preview + href(lang, ''))).text();
+    const training = href(lang, 'training');
+    assert.ok(home.includes(`href="${training}#evaluation-example"`));
+    assert.match(home, lang === 'de' ? /sind simuliert/ : /are simulated/);
+    const example = await (await fetch(preview + training)).text();
+    assert.match(example, /id="evaluation-example"/);
+    assert.match(example, lang === 'de' ? /führt kein Modell aus/ : /does not run a model/);
+  }
+});
+
 test('internal links, anchors and assets resolve', async () => {
   const documents = new Map();
   const assets = new Set();

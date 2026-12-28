@@ -18,15 +18,15 @@
   <form method="dialog" class="inquiry-form" #form (submit)="prepare($event, form)" (input)="clearDraft()" aria-describedby="inquiry-note">
     <h2>{{ t('Anfrageentwurf', 'Inquiry draft') }}</h2>
     <div class="form-pair">
-      <label>{{ t('Dein Name', 'Your name') }}<input required name="name" data-testid="inquiry-name" autocomplete="name" maxlength="100"></label>
-      <label><span [werkText]="t('E-Mail-Adresse', 'Email address')"></span><input required name="email" data-testid="inquiry-email" autocomplete="email" type="email" maxlength="254"></label>
+      <label>{{ t('Dein Name', 'Your name') }}<input [disabled]="!ready()" required name="name" data-testid="inquiry-name" autocomplete="name" maxlength="100"></label>
+      <label><span [werkText]="t('E-Mail-Adresse', 'Email address')"></span><input [disabled]="!ready()" required name="email" data-testid="inquiry-email" autocomplete="email" type="email" maxlength="254"></label>
     </div>
     <label>{{ t('Dein Vorhaben', 'Your project') }}
-      <textarea required name="message" data-testid="inquiry-message" rows="6" maxlength="1200"></textarea>
+      <textarea [disabled]="!ready()" required name="message" data-testid="inquiry-message" rows="6" maxlength="1200"></textarea>
     </label>
     <p class="muted" id="inquiry-note">{{ t('Alle Felder sind Pflichtfelder. Beschreibe das Vorhaben ohne vertrauliche Informationen.',
       'All fields are required. Describe your project without including confidential information.') }}</p>
-    <button class="button primary" type="submit" data-testid="inquiry-submit">
+    <button [disabled]="!ready()" class="button primary" type="submit" data-testid="inquiry-submit">
       <werk-icon [name]="site.contactEmail ? 'external' : 'download'" />
       <span [werkText]="site.contactEmail ? t('E-Mail-Entwurf erstellen', 'Prepare email draft') : t('Entwurf herunterladen', 'Download draft')"></span>
     </button>

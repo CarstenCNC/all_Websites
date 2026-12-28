@@ -110,6 +110,10 @@ const previewPackage = path.join(fixture, "netlify-preview");
 assert(require("./prepare-all-inkl-preview").publicLayout(fs.readFileSync(path.join(input, "js/layout.js"), "utf8"))
   .includes('pageHref("agb.html")'));
 require("./prepare-netlify-preview").prepare(input, previewPackage);
+const previewRobots = fs.readFileSync(path.join(previewPackage, "robots.txt"), "utf8");
+assert(previewRobots.includes("User-agent: *\nAllow: /"));
+assert(previewRobots.includes("User-agent: GPTBot\nDisallow: /"));
+assert(!previewRobots.includes("Sitemap:"));
 const productionPackage = require("./prepare-netlify-release").prepare(input);
 const expectedHostRules = ["http", "https"].map(scheme =>
   `${scheme}://step2part-web.netlify.app/* https://www.step2part.de/:splat 301!`);

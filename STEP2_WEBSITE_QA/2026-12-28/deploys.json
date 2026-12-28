@@ -1,0 +1,103 @@
+{
+  "time": "2026-12-28T20:10:36.867Z",
+  "projects": {
+    "step2industries": {
+      "domain": "step2industries.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f22455de3ae9ebec3a4ac",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:56:17.257Z",
+      "url": "https://6b1f22455de3ae9ebec3a4ac--step2industries.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex"
+    },
+    "step2part-web": {
+      "domain": "www.step2part.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f22457ce855fe70ae2164",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:55:26.125Z",
+      "url": "https://6b1f22457ce855fe70ae2164--step2part-web.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex"
+    },
+    "step2calc-web": {
+      "domain": "www.step2calc.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f2245d613dda283d8dc5f",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:55:51.189Z",
+      "url": "https://6b1f2245d613dda283d8dc5f--step2calc-web.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex"
+    },
+    "step2elox-web": {
+      "domain": "www.step2elox.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f224594d8613a774ec45e",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:56:11.328Z",
+      "url": "https://6b1f224594d8613a774ec45e--step2elox-web.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex, nofollow, noindex",
+      "meta": "<meta name=\"robots\" content=\"noindex, nofollow\">"
+    },
+    "step2automation": {
+      "domain": "www.step2automation.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b23fcacf04b711de21e3f44",
+      "state": "ready",
+      "sha": "675791d13ad82234363005253e73f005c6499cc7b34cf1f87e9c85e2427d262a",
+      "published": "2026-12-17T15:17:17.598Z",
+      "url": "https://6b23fcacf04b711de21e3f44--step2automation.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex"
+    },
+    "werk-core-web": {
+      "domain": "www.werk-core.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f22455253632a357cd137",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:55:25.637Z",
+      "url": "https://6b1f22455253632a357cd137--werk-core-web.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex",
+      "meta": "<meta name=\"robots\" content=\"index, follow\">"
+    },
+    "werk-ai-player": {
+      "domain": "www.werk-ai-player.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f2245635c1f1001830efe",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:56:03.183Z",
+      "url": "https://6b1f2245635c1f1001830efe--werk-ai-player.netlify.app/de/",
+      "status": 200,
+      "xrobots": "noindex"
+    },
+    "werk-ai-studio": {
+      "domain": "www.werk-ai-studio.de",
+      "branch": "main",
+      "context": "production",
+      "id": "6b1f2245fbfc8620d0929a22",
+      "state": "ready",
+      "sha": "afd9b93042bda15bc82294e2027c601efccf629d7a815072479f2acf2694cbb3",
+      "published": "2026-12-13T22:55:47.174Z",
+      "url": "https://6b1f2245fbfc8620d0929a22--werk-ai-studio.netlify.app/",
+      "status": 200,
+      "xrobots": "noindex"
+    }
+  }
+}

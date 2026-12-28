@@ -146,34 +146,10 @@ figure { margin: 0; }
   letter-spacing: -.052em;
 }
 .hero .lead { max-width: 43ch; margin-top: 1.6rem; }
-.hero-media {
-  position: relative;
-  display: block;
-  min-height: 28rem;
-  margin-inline-end: calc(-1 * max(var(--gutter), (100vw - var(--measure)) / 2));
-  background: var(--brand-primary);
-}
-
-.hero-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% 52%;
-}
-
-.hero-media figcaption, .hero-caption {
-  position: absolute;
-  z-index: 1;
-  inset: auto .85rem .85rem auto;
-  padding: .25rem .55rem;
-  background: var(--brand-secondary);
-  color: #fff;
-  font-size: .75rem;
-}
-
-.hero-caption a, .hero-media figcaption a { color: inherit; }
+.hero-media { align-self: center; padding-block: 3rem; }
+.hero-media img { width: 100%; border-radius: .3rem; }
+.hero-media figcaption { margin-top: .75rem; color: #fff; font-size: .875rem; }
+.hero-media figcaption a { color: var(--brand-accent); }
 .hero-actions, .actions {
   display: flex;
   flex-wrap: wrap;
@@ -274,12 +250,6 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
 .brand-werk-core { --portfolio-accent: #0e7490; }
 .brand-werk-ai-player { --portfolio-accent: #1e50a2; }
 .brand-werk-ai-studio { --portfolio-accent: #d9f99f; }
-.brand-artwork {
-  width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  border-bottom: 3px solid var(--portfolio-accent);
-}
 .brand-media { display: flex; align-items: center; min-height: 2rem; }
 .brand-logo { width: 8rem; height: 2.7rem; object-fit: contain; }
 .brand-with-icon { display: flex; align-items: center; gap: .4rem; }
@@ -290,7 +260,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
 .brand-website:hover { color: #315e1c; text-decoration-thickness: .14em; }
 .brand-actions .brand-website::after { position: absolute; inset: 0; content: ""; }
 .brand-profile { position: relative; color: var(--text-secondary); }
-.product-portfolio .brand-card { border-top: 3px solid var(--portfolio-accent); }
+.brand-card { border-top: 3px solid var(--portfolio-accent); }
 .brand-card p { font-size: 1rem; line-height: 1.55; }
 .brand-status { color: var(--text-primary); font-weight: 650; }
 .value-chain {
@@ -448,8 +418,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
   .hero-copy { padding: clamp(2.6rem, 6vw, 4.3rem) 0; }
   .hero h1 { max-width: 12.5em; font-size: clamp(2.35rem, 6.4vw, 4rem); }
   .hero .lead { margin-block-start: 1.2rem; }
-  .hero-media { min-height: 0; aspect-ratio: 1.7; margin-inline: calc(-1 * var(--gutter)); }
-  .hero-media img { object-position: 62% 55%; }
+  .hero-media { padding-block-start: 0; }
   .content-grid { grid-template-columns: 1fr; gap: 1.65rem; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -468,7 +437,6 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: .22
   .header-actions .s2g-switch { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
 }
 @media (max-width: 31rem) {
-  .hero-media { aspect-ratio: 1.43; }
   .hero h1 { font-size: clamp(1.95rem, 8.6vw, 2.65rem); }
   .hero-actions, .actions { align-items: stretch; }
   .hero-actions .button { width: 100%; }

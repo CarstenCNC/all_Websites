@@ -1,0 +1,114 @@
+[
+  {
+    "lang": "de",
+    "path": "",
+    "width": 375,
+    "shiftSum": 0.06962424390510372,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 390,
+    "shiftSum": 0.038338098988822275,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 412,
+    "shiftSum": 0.0191024750275701,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "",
+    "width": 1366,
+    "shiftSum": 0.004718775868460959,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "maschinenpark/",
+    "width": 390,
+    "shiftSum": 0.0028072541045557117,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "maschinenpark/",
+    "width": 1366,
+    "shiftSum": 0.0029151113218627467,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "kontakt.html",
+    "width": 390,
+    "shiftSum": 0.22592317368323564,
+    "overflow": 0
+  },
+  {
+    "lang": "de",
+    "path": "kontakt.html",
+    "width": 1366,
+    "shiftSum": 0.004241764512841128,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 375,
+    "shiftSum": 0.037604968929427204,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 390,
+    "shiftSum": 0.037369318421214916,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 412,
+    "shiftSum": 0.09922240458513176,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 1366,
+    "shiftSum": 0.0321989388467386,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "maschinenpark/",
+    "width": 390,
+    "shiftSum": 0.016708506160567124,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "maschinenpark/",
+    "width": 1366,
+    "shiftSum": 0.0020904978358619736,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "kontakt.html",
+    "width": 390,
+    "shiftSum": 0.018837483287957132,
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "path": "kontakt.html",
+    "width": 1366,
+    "shiftSum": 0.0024094490191822675,
+    "overflow": 0
+  }
+]

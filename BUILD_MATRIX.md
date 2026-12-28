@@ -21,6 +21,10 @@ Der step2part-Generator aktualisiert eingecheckte HTML-Dateien, wenn sich seine 
 
 Die Projektbefehle in den Unterverzeichnissen bleiben gültig. Für eine einzelne Testsuite beispielsweise `npm --prefix step2calc test` verwenden. Bei step2automation zuerst die Vorschau bauen, deren Dateien die Suite prüft. Für Chromium auf einem frischen Rechner nach dem ersten Player-Build aus `WERK-AI Player` einmal `npx playwright install chromium` ausführen.
 
+## Zusätzliche Abnahme vom 28. Dezember 2026
+
+[Anleitung für Smoke-Test, Inventar, Bildschirmvergleich, axe und Lighthouse](STEP2_WEBSITE_QA/audit/README.md). Der Gruppenbrowser prüft zusätzlich 1366 px und verwendet optional AXE_PATH und PAGE_SCREENSHOTS. Die Zusatzpakete für die statische Auswertung bleiben im eigenen QA-Verzeichnis.
+
 ## Das Netzwerk vollständig prüfen
 
 Im separaten Git-Export die folgenden Aufrufe nacheinander ausführen. Die Sammelbefehle isolieren `SITE_URL` und `SITE_ORIGIN` je Projekt und gleichen die Produktionsadressen von Studio und Player mit ihrer Netlify-Konfiguration ab. Der einzelne Netlify-Build verwendet weiterhin die eigene Projektumgebung.

@@ -140,6 +140,16 @@ const training = page(
       flow: pair(['Basismodell', 'Trainingsdaten', 'Trainingskonfiguration', 'Training', 'Evaluation', 'Modellfreigabe', 'Export'], ['Base model', 'Training data', 'Training configuration', 'Training', 'Evaluation', 'Approval', 'Export']),
       body: pair('Halte pro Kandidat die exakte Basisrevision, den Datensatzstand, die Konfiguration und den Checkpoint fest. Vergleiche den Kandidaten mit dem Basismodell auf einer getrennten Testmenge. Prüfe Antwortformat, fachliche Korrektheit und Regressionen vor der Freigabe.', 'Record the exact base revision, dataset version, configuration, and checkpoint for each candidate. Compare it with the base model on a held-out test set. Check response format, domain accuracy, and regressions before approval.'),
     }),
+    section('evaluation-example', pair('Testfall für eine CNC-Anfrage', 'A test case for a CNC inquiry'), {
+      body: pair('Gib beiden Modellversionen dieselbe synthetische Anfrage. Halte den Testfall aus den Trainingsdaten heraus und bewerte die Antworten anhand derselben Kriterien.', 'Use the same synthetic inquiry for both model versions. Keep this case out of the training data and assess both answers against the same criteria.'),
+      items: [
+        item(pair('Anfrage', 'Inquiry'), pair('„Bitte bieten Sie das gefräste Aluminiumgehäuse nach Zeichnung B an. Wir benötigen die Teile in vier Wochen.“', '“Please quote for the milled aluminium housing to drawing B. We need the parts in four weeks.”')),
+        item(pair('Erwartete Rückfrage', 'Expected follow-up'), pair('„Wie viele Gehäuse benötigen Sie je Los?“ Die gewünschte Menge fehlt und beeinflusst den Rüstkostenanteil pro Stück.', '“How many housings do you need per batch?” The quantity is missing and affects the setup cost per part.')),
+        item(pair('Prüfkriterium', 'Acceptance criterion'), pair('Die Antwort fragt nach der Losgröße, behält den Zeichnungsstand bei und macht keine Preis- oder Terminzusage. Dokumentiere Abweichungen für jede Version getrennt.', 'The response asks for batch size, preserves the drawing revision and makes no price or delivery commitment. Record deviations separately for each version.')),
+      ],
+      note: pair('Der Testfall zeigt eine Prüfmethode. Die Website führt kein Modell aus.', 'This example illustrates an evaluation method. The website does not run a model.'),
+      links: [link(pair('Bereitstellung planen', 'Plan deployment'), '../deployment/')],
+    }),
     section('methods', pair('Welche Anpassung braucht deine Aufgabe?', 'What kind of adaptation does your task need?'), {
       items: [
         item(pair('Systemprompt-Konfiguration', 'System prompt configuration'), pair('Lege Rolle, Ausgabeformat und Regeln zur Laufzeit fest. Die zugrunde liegenden Gewichte bleiben erhalten.', 'Set the role, output format, and runtime rules. The underlying weights stay fixed.'), planned),

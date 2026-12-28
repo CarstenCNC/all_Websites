@@ -1,18 +1,18 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { figure } = require("./machine-photos");
+const inventory = require("../data/machines.json");
 const group = require("../../scripts/group-ui.cjs");
 
 const copy = {
   de: {
-    title: "CNC-Zerspanung &amp; Lohnfertigung Varel | step2part GmbH",
-    description: "step2part fertigt Präzisionsbauteile in Varel. Fragen Sie CNC-Fräs- und Drehteile nach Zeichnung an, vom Prototyp bis zur Kleinserie.",
-    heading: "CNC-Zerspanung und Präzisionsfertigung aus Niedersachsen",
-    slogan: "Präzision trifft Innovation.",
-    lead: "Die step2part GmbH ist Ihr Fertigungspartner in Varel für 3- und 5-Achs-Fräsen, CNC-Drehen, Präzisionsbauteile und industrielle Sonderteile. Wir verbinden CNC-Lohnfertigung mit CAD/CAM, Robotik und eigener Kalkulationssoftware.",
+    title: "CNC-Zerspanung in Varel | Lohnfertigung bei step2part",
+    description: "CNC-Lohnfertigung in Varel, Niedersachsen. Fräs- und Drehteile vom Prototyp bis zur Kleinserie anfragen, mit Zeichnung, STEP-Modell und gewünschtem Finish.",
+    heading: "CNC-Fräs- und Drehteile nach Zeichnung",
+    slogan: "CNC-Lohnfertigung · Varel in Friesland",
+    lead: "Die step2part GmbH fertigt Präzisionsbauteile für die Industrie in Norddeutschland. Vom Prototyp bis zur Kleinserie prüfen wir, wie sich Ihr Teil drehen oder auf drei oder fünf Achsen fräsen lässt.",
     ask: "Jetzt Bauteil anfragen",
     machines: "Maschinenpark entdecken",
-    photoAlt: "Ein rotierender Fräser trägt Metall von der Oberseite eines eingespannten Werkstücks ab. Neben dem Werkzeug fliegen Späne.",
-    photoCredit: "Symbolfoto",
     competence: "Fertigungskompetenzen",
     services: [
       ["cnc-fraesen.html", "CNC-Fräsen", "Für prismatische Bauteile, Taschen, Bohrungen und bearbeitete Funktionsflächen."],
@@ -23,7 +23,7 @@ const copy = {
       ["weitere-verfahren.html#eloxieren", "Eloxieren und Oberflächen", "Anforderungen an Passungen, Sichtflächen und Oberflächenbehandlung gemeinsam abstimmen."]
     ],
     technology: "Software und Robotik für die Fertigung",
-    technologyLead: "Wir nutzen CAD/CAM für die Fertigungsvorbereitung. step2calc unterstützt die Bauteilkalkulation auf Basis von STEP-Modellen. Roboter können wiederholbare Aufgaben wie die Maschinenbeschickung übernehmen, wenn sich das Projekt dafür eignet.",
+    technologyLead: "Beispiel Aluminiumhalter mit Passbohrung. Für die Kalkulation zählen neben dem STEP-Modell auch die Toleranz nach dem Eloxieren und die Losgröße. Bei wiederkehrenden Aufträgen prüfen wir zusätzlich, ob ein Roboter das Teil greifen und in die Maschine einlegen kann.",
     technologyLink: "Technologien entdecken",
     process: "Ablauf Ihrer Bauteilanfrage",
     steps: [
@@ -43,15 +43,13 @@ const copy = {
     ctaText: "Teilen Sie uns Geometrie, Werkstoff, Stückzahl und Wunschtermin mit. Wir klären die Fertigungsanforderungen und den Weg für Ihre technischen Unterlagen."
   },
   en: {
-    title: "CNC Contract Machining in Varel | step2part GmbH",
-    description: "step2part machines precision components in Varel, Germany. Request CNC milled and turned parts made to drawing, from prototypes to small batches.",
-    heading: "CNC machining and precision manufacturing in Lower Saxony",
-    slogan: "Precision meets innovation.",
-    lead: "step2part GmbH is a manufacturing partner in Varel, Germany, for 3- and 5-axis milling, CNC turning, precision components and custom industrial parts. We combine contract machining with CAD/CAM, robotics and in-house costing software.",
+    title: "Precision CNC machining in Varel, Germany | step2part",
+    description: "Request a quote for CNC milled and turned parts from Varel, Germany. Send your drawing or STEP model, quantity and finish for a prototype or small batch.",
+    heading: "CNC milled and turned parts made to drawing",
+    slogan: "Contract machining · Varel, Germany",
+    lead: "At step2part GmbH in Lower Saxony, we machine precision components for industry. From prototypes to small batches, we assess turning, 3-axis milling and 5-axis milling against your part geometry.",
     ask: "Request a quote",
     machines: "Explore the machine park",
-    photoAlt: "A rotating milling cutter removes metal from the top of a clamped workpiece, sending chips flying beside the tool.",
-    photoCredit: "Illustrative photograph",
     competence: "Machining capabilities",
     services: [
       ["cnc-fraesen.html", "CNC milling", "For prismatic components, pockets, bores and machined functional surfaces."],
@@ -62,7 +60,7 @@ const copy = {
       ["weitere-verfahren.html#eloxieren", "Anodising and surface finishing", "Agree on fits, cosmetic surfaces and finishing requirements early."]
     ],
     technology: "Software and robotics in manufacturing",
-    technologyLead: "We use CAD/CAM for process planning. step2calc supports part costing from STEP models. Robots can handle repeatable tasks such as machine tending where the project supports it.",
+    technologyLead: "Consider an aluminium bracket with a precision bore. To estimate its cost, we need the STEP model, the bore tolerance after anodising and the batch size. For repeat orders, we also check whether a robot could grip the part and load it into the machine.",
     technologyLink: "Explore the technologies",
     process: "How a part enquiry works",
     steps: [
@@ -90,6 +88,7 @@ function cards(items) {
 function render(lang) {
   const t = copy[lang];
   const assets = lang === "en" ? "../" : "";
+  const hero = inventory.machines.find(machine => machine.id === "cnc-fadal-vmc-15-xt-01" && machine.publicationApproved);
   const enquiry = "kontakt.html#anfrageformular";
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -116,13 +115,7 @@ function render(lang) {
           <a class="btn btn-secondary" href="maschinenpark/">${t.machines}</a>
         </div>
       </div>
-      <figure class="growth-hero__photo">
-        <img src="${assets}assets/cnc-milling-960.webp"
-          srcset="${assets}assets/cnc-milling-640.webp 640w, ${assets}assets/cnc-milling-960.webp 960w, ${assets}assets/cnc-milling-1600.webp 1600w"
-          sizes="(max-width: 767px) 92vw, (max-width: 1391px) 41vw, 560px"
-          width="1600" height="1472" fetchpriority="high" alt="${t.photoAlt}">
-        <figcaption>${t.photoCredit} · Daniel Smyth / Pexels</figcaption>
-      </figure>
+      ${figure(hero?.image, lang, "growth-hero__photo", "(max-width: 767px) 92vw, (max-width: 1391px) 41vw, 560px", true)}
     </div>
   </section>
   <section class="section" id="kompetenzen">
@@ -136,7 +129,15 @@ function render(lang) {
   <section class="section alt">
     <div class="container growth-aside">
       <h2>${t.technology}</h2>
-      <div><p class="lead">${t.technologyLead}</p><a class="text-link" href="technologien/">${t.technologyLink}</a></div>
+      <div>
+        <p class="lead">${t.technologyLead}</p>
+        <div class="actions">
+          <a class="text-link" href="weitere-verfahren.html#eloxieren">${lang === "en" ? "Specify the finish" : "Eloxal abstimmen"}</a>
+          <a class="text-link" href="kalkulation.html">${lang === "en" ? "STEP costing" : "STEP-Kalkulation"}</a>
+          <a class="text-link" href="roboterzellen.html">${lang === "en" ? "Machine tending" : "Maschinenbeschickung"}</a>
+        </div>
+        <a class="text-link" href="technologien/">${t.technologyLink}</a>
+      </div>
     </div>
   </section>
   <section class="section">

@@ -6,7 +6,12 @@ const words = {
     title: 'Automatisierungsprojekt anfragen',
     description: 'Erfassen Sie Maschine, Werkstücke, Ziel-Takt und Projektumfang für Ihre Automatisierungsanfrage.',
     intro: 'Beschreiben Sie Ihren Prozess in drei Abschnitten. Pflichtfelder sind mit * gekennzeichnet. Schätzwerte sind für den Einstieg hilfreich.',
-    emailIntro: 'Beschreiben Sie per E-Mail, welche Maschine und Werkstücke Sie automatisieren möchten und welches Ergebnis Sie anstreben. Maschinenmodell, Stückzahl und Ziel-Taktzeit helfen bei der ersten Einschätzung.',
+    emailIntro: 'Für die erste Einschätzung reichen Stichpunkte per E-Mail. Bitte stimmen Sie den Austausch vertraulicher Unterlagen vorab mit uns ab.',
+    emailChecklist: [
+      'Maschine und Steuerung – Modell, verfügbare Schnittstellen und Platz an der Maschine',
+      'Werkstück – Abmessungen, Gewicht, Greifflächen und Lage bei der Übergabe',
+      'Ablauf – Stückzahl pro Schicht, angestrebte Taktzeit und zu prüfende Merkmale'
+    ],
     preview: 'Lokale Testvorschau. Verwenden Sie ausschließlich erfundene Testdaten und Testdateien.',
     disabled: 'Die Online-Anfrage ist derzeit nicht freigeschaltet.',
     email: 'Automatisierungsprojekt per E-Mail anfragen',
@@ -45,7 +50,12 @@ const words = {
     title: 'Start an automation project inquiry',
     description: 'Record equipment, workpieces, target cycle time and scope for an industrial automation inquiry.',
     intro: 'Describe your process in three sections. Fields marked * are required. Estimates are helpful at this stage.',
-    emailIntro: 'Email us about the machine, workpieces and outcome you have in mind. The machine model, production volume and target cycle time help us assess the project.',
+    emailIntro: 'A short email is enough for an initial assessment. Please agree a transfer method with us before sharing confidential documents.',
+    emailChecklist: [
+      'Machine and controller – model, available interfaces and space around the machine',
+      'Workpiece – dimensions, weight, gripping surfaces and orientation at handover',
+      'Process – parts per shift, target cycle time and features to inspect'
+    ],
     preview: 'Local test preview. Use fictional contact information and test files only.',
     disabled: 'The online inquiry service is currently disabled.',
     email: 'Email us about your automation project',
@@ -116,7 +126,9 @@ function inquiry({ lang, route, config, production }) {
     <a class="text-link" href="#inquiry-contact">${lang === 'de' ? 'Direkt zur Anfrage' : 'Go to inquiry'}</a></header>
   ${cellPlanner(lang, Boolean(enabled || directContact))}
   <section id="inquiry-contact"><h2>${lang === 'de' ? 'Ihr Projekt anfragen' : 'Inquire about your project'}</h2>
-  <p>${enabled ? t.intro : t.emailIntro}</p><p>${t.offer}</p>
+  <p>${enabled ? t.intro : t.emailIntro}</p>
+  ${!enabled && directContact ? `<ul>${t.emailChecklist.map(item => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}
+  <p>${t.offer}</p>
   ${!production && enabled ? `<p class="notice">${t.preview}</p>` : ''}
   ${enabled ? `<form id="project-request" method="post" action="/api/project-request" enctype="multipart/form-data" autocomplete="off" ${statuses.map(key => `data-${key}="${escape(t[key])}"`).join(' ')}>
     <input type="hidden" name="language" value="${lang}">

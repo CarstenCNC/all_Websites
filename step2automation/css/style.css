@@ -82,7 +82,7 @@ button, input, select, textarea { font: inherit; }
 .hero :focus-visible, .section-dark :focus-visible { outline-color: var(--green); }
 .cell-visual { position: relative; }
 .cell-visual img { width: 100%; }
-.cell-visual figcaption { position: absolute; bottom: 0; right: 0; padding: .24rem .65rem; background: #101315dc; color: var(--white); font-size: .75rem; }
+.cell-visual figcaption { position: absolute; bottom: 0; right: 0; padding: .3rem .65rem; background: #101315e6; color: var(--white); font-size: .8125rem; }
 .hero .cell-visual img { height: 100%; object-fit: cover; object-position: 45% 40%; }
 .applications h2 { font-size: clamp(1.55rem, 2.45vw, 2.35rem); margin-top: 1.4rem; }
 .applications section { display: flex; flex-direction: column; }
@@ -184,7 +184,6 @@ legend { color: var(--ink); padding: 0 .3rem; font-weight: 720; font-size: 1.12r
   .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.4rem); }
   .hero .actions { gap: .75rem; }
   .hero .btn { padding-inline: .75rem; font-size: .92rem; }
-  .hero .cell-visual { grid-row: 1; }
 }
 @media (max-width: 520px) {
   .cards, .field-grid { grid-template-columns: minmax(0, 1fr); }

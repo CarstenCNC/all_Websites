@@ -26,8 +26,8 @@ Der eigene Rechtsbereich im Footer enthält auf Deutsch „AGB“ und auf Englis
 
 | Website | Gestaltung |
 | --- | --- |
-| step2industries | Geteilte Einstiegsfläche mit Aluminiumstudie, Inter, klare Hierarchie, vier bebilderte Kompetenzkarten und drei gesonderte Produktprofile. |
-| step2part | Technisch dunkle Flächen, Grün, bestehende CAD- und Spänedarstellung, Maschinenpark und Anfragestrecke. |
+| step2industries | Geteilte Einstiegsfläche mit freigegebener STEP-Testansicht, Inter, Fachkarten mit Wortmarken und drei gesonderte Produktprofile. |
+| step2part | Dunkle Flächen, Grün und Einblick in den Arbeitsraum der Fadal. Originalfotos nach ID, neutrale Hinweise bei fehlender Zuordnung. |
 | step2calc | Blaue Softwareakzente, helle Leseflächen, Merkmalsbaum aus der Bauteilanalyse. |
 | step2elox | Aluminium, warme Eloxaltöne und ruhiges, skriptfreies Layout. |
 | step2automation | Orange, bestehende Robotik- und Anwendungsdarstellung. |

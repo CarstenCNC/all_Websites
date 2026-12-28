@@ -6,6 +6,15 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 const { companies } = JSON.parse(readFileSync('STEP2_GROUP_REGISTRY.json','utf8'));
 const [cli, output = 'STEP2_WEBSITE_QA/group-lighthouse-live.json', ...options] = process.argv.slice(2);
+// Optional origin map for the local package runner. Only loopback URLs are valid.
+if (process.env.LH_LOCAL_ORIGINS) {
+  const origins = JSON.parse(process.env.LH_LOCAL_ORIGINS);
+  for (const site of companies) {
+    const origin = origins[site.id];
+    if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('Expected local QA server');
+    for (const key of ['website', 'websiteEn']) site[key] = origin + new URL(site[key]).pathname;
+  }
+}
 const selected = options.filter(option=>option!=='--terms');
 const terms = options.includes('--terms') ? JSON.parse(readFileSync('STEP2_WEBSITE_QA/terms-browser.json','utf8')).sites : null;
 const temp = mkdtempSync(join(tmpdir(), 's2-audits-'));

@@ -1,5 +1,7 @@
 # Offene Punkte
 
+**Nachprüfung am 28. Dezember 2026.** Der Eintrag „Marketingdomain und TLS“ unten beschreibt den früheren Übergang. HTTPS HEAD auf `https://step2calc.de/` ergab 301 zu `https://www.step2calc.de/`, dort 200. Das gilt für die öffentliche Website. Die Kundenfreigabe der Software bleibt offen. Der lokale Stand in `site.config.json` erlaubt mit `homeScreenshotApproved: true` die Startseitenansicht des Testteils. `showDevelopmentMedia: false` schließt weitere Entwicklungsbilder aus. Die Losgrößenrechnung ist eine Handrechnung mit Beispielwerten. [Produktnachweis](PRODUCT_CAPABILITIES.md)
+
 | Punkt | Benötigter Nachweis |
 | --- | --- |
 | Marketingdomain und TLS | Gewünschten HTTPS-Origin bestätigen. Zertifikatsprüfung für Apex und www wiederholen. Umleitung und Hostingzuständigkeit festlegen. |

@@ -11,8 +11,22 @@ const networkCalls = (page: Page) => {
 };
 
 for (const language of ['de', 'en'] as const) {
+  test(`prerendered controls wait for client handlers in ${language}`, async ({ page }) => {
+    await page.route('**/*.js', route => route.abort());
+    await page.goto(`/${language}/`);
+    await expect(page.getByTestId('demo-model')).toBeDisabled();
+    await expect(page.getByTestId('demo-question')).toBeDisabled();
+    await page.goto(language === 'de' ? '/de/anfrage/' : '/en/inquiry/');
+    await expect(page.getByTestId('inquiry-name')).toBeDisabled();
+    await expect(page.getByTestId('inquiry-submit')).toBeDisabled();
+    await expect(page.locator('main a[href^="mailto:"]').first()).toBeVisible();
+  });
+
   test(`product demonstration answers from examples in ${language}`, async ({ page }) => {
     await page.goto(`/${language}/`);
+    const status = page.locator('.hero-platform');
+    await expect(status).toHaveAttribute('href', `/${language}/download/`);
+    await expect(status).toContainText(language === 'de' ? 'Noch kein Windows-Download' : 'No Windows download yet');
     const howItWorks = page.getByRole('link', { name: /^(So funktioniert es|How it works)$/ });
     await howItWorks.click();
     await expect(page).toHaveURL(new RegExp(`/${language}/?#how$`));
@@ -21,6 +35,8 @@ for (const language of ['de', 'en'] as const) {
     const calls = networkCalls(page);
     const demo = page.locator('#demo');
     await expect(demo.getByText(/produktdemo|product demo|interaktive demo|interactive demo/i).first()).toBeVisible();
+    await expect(demo.getByRole('group', { name: /Vorschauansichten|Preview views/ })).toBeVisible();
+    await expect(demo.locator('.demo-note')).toContainText(language === 'de' ? 'kein KI-Modell' : 'does not run an AI model');
     const model = demo.getByTestId('demo-model');
     const send = demo.getByTestId('demo-question');
     const question = demo.locator('.user-bubble');
@@ -169,6 +185,13 @@ test.describe('without JavaScript', () => {
       await route.abort();
     });
 
+    // Even if controls are re-enabled locally, native submission must stay offline.
+    const form = page.locator('form.inquiry-form');
+    await expect(form).toHaveAttribute('method', 'dialog');
+    await expect(page.getByTestId('inquiry-submit')).toBeDisabled();
+    await form.evaluate(node => {
+      for (const control of node.querySelectorAll('[disabled]')) control.removeAttribute('disabled');
+    });
     await page.getByTestId('inquiry-name').fill('Mika Prüfer');
     await page.getByTestId('inquiry-email').fill('mika@example.com');
     await page.getByTestId('inquiry-message').fill('Pilotprojekt für Fertigungswissen.');

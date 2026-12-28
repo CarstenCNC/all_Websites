@@ -38,6 +38,9 @@ test('company cards offer direct localised websites and distinct holding profile
       const { '@graph': graph } = JSON.parse(data);
       const site = graph.find(node => node['@type'] === 'WebSite');
       assert.equal(site.publisher['@id'], 'https://www.step2part.de/#organization');
+      const publisher = graph.find(node => node['@id'] === site.publisher['@id']);
+      assert.equal(publisher.email, 'office@step2part.de');
+      assert.equal(publisher.contactPoint.email, config.contactEmail);
       assert.equal(site.about['@id'], config.siteUrl + '/#brand');
       const overview = graph.find(node => node.mainEntity?.['@type'] === 'ItemList');
       assert.equal(overview.mainEntity.itemListElement.length, companies.length);
@@ -52,12 +55,30 @@ test('company cards offer direct localised websites and distinct holding profile
         assert.equal((card.match(/<a /g) || []).length, 2);
         const detail = renderPage('unternehmen/' + company.id, lang, config, config.siteUrl);
         assert.ok(detail.html.includes(`class="button" href="${website}"`));
+        const title = company.name + ' – ' + company.status[lang];
+        assert.ok(detail.html.includes(`<title>${title} | ${config.companyName}</title>`));
+        assert.notEqual(company.status.de, company.status.en);
+        assert.ok(detail.html.includes(company.enquiry[lang]));
+        assert.ok(detail.html.includes(`href="mailto:${company.contact.email}"`));
         const profilePage = JSON.parse(detail.data)['@graph'].find(node => node['@type'] === 'WebPage');
+        assert.equal(profilePage.name, title);
         const fragment = { Brand: 'brand', SoftwareApplication: 'software', Organization: 'organization' }[company.entityType];
         assert.ok(fragment, company.id);
         assert.equal(profilePage.about['@id'], new URL(website).origin + '/#' + fragment);
       }
     }
+  }
+});
+
+test('hero and social previews identify the development view and synthetic test part', () => {
+  for (const lang of languages) {
+    const { html } = renderPage('', lang, config, config.siteUrl);
+    const img = html.match(/<figure class="hero-media">\s*(<img[^>]+>)/)[1];
+    assert.match(img, /feature-tree-light\.png" width="1440" height="1080" fetchpriority="high"/);
+    assert.doesNotMatch(img, /loading="lazy"/);
+    assert.match(img, lang === 'de' ? /synthetischen STEP-Testteil/ : /synthetic STEP test part/);
+    assert.match(html, /property="og:image" content="[^"]+feature-tree-light\.png"/);
+    assert.doesNotMatch(html, /aluminium-study|mill\.webp|robot\.webp/);
   }
 });
 

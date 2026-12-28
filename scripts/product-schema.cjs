@@ -21,6 +21,7 @@ function productSchema(id, lang, url, title) {
     },
     {
       '@type': 'SoftwareApplication', ...software, name: product.brand,
+      publisher: { '@id': publisher['@id'] },
       description: product.description[lang], url: homepage,
       applicationCategory: product.geo.applicationCategory,
       operatingSystem: product.geo.operatingSystem

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T23:12:08.504Z",
+  "checkedAt": "2026-12-28T20:35:21.151Z",
   "edition": "2026-12-13",
   "target": "local",
   "widths": [
@@ -104,6 +104,6 @@
   },
   "browser": {
     "engine": "chromium",
-    "version": "159.0.8154.59"
+    "version": "159.0.8154.113"
   }
 }

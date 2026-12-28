@@ -50,6 +50,10 @@ try {
           lang: doc.documentElement.lang.split('-')[0],
           base: get('base', 'href')[0], canon: get('link[rel=canonical]', 'href'),
           alt: get('link[rel=alternate][hreflang]', 'href'),
+          langs: get('link[rel=alternate][hreflang]', 'hreflang'),
+          stale: /Aeropark\s*1|MeCa[-\s]?Tec|918[\s.-]*45[\s.-]*200/i.test(html),
+          headings: doc.querySelectorAll('h1').length,
+          missingAlt: doc.querySelectorAll('img:not([alt])').length,
           noindex: get('meta[name=robots]', 'content').some(text => /noindex/i.test(text)),
           operator: JSON.stringify(schema).includes('https://www.step2part.de/#organization') ||
             get('[itemid]', 'itemid').includes('https://www.step2part.de/#organization'),
@@ -77,6 +81,12 @@ try {
         if (!info.noindex) problems.add(url + ' indexable error page');
       } else {
         result[info.lang]++;
+        if (info.stale || info.headings !== 1 || info.missingAlt) problems.add(url + ' identity, H1 or alt');
+        const byLanguage = lang => info.alt[info.langs.indexOf(lang)];
+        if (info.langs.length !== 3 || !byLanguage('de') || !byLanguage('en') ||
+            byLanguage(info.lang) !== url || byLanguage('x-default') !== byLanguage('de')) {
+          problems.add(url + ' language mapping');
+        }
         if (info.operator) result.schema++;
         else problems.add(url + ' operator');
         if (info.noindex) result.noindex++;

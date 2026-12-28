@@ -18,6 +18,6 @@ Operative Akzente erscheinen in den Karten der jeweiligen Marken. Verwende Statu
 
 ## Fotografie
 
-Der Einstieg zeigt eine als Materialstudie gekennzeichnete Illustration mit Aluminiumbauteilen. Die Karten verwenden zusätzlich Bauartillustrationen und die Ansicht eines synthetischen Testbauteils. [Bildquellen](COMPANY_DATA.md)
+Der Einstieg zeigt die freigegebene Entwicklungsansicht von step2calc mit einem synthetischen STEP-Testteil. Die Karten ordnen die Marken über ihr Fachgebiet und ihre Leistungen ein. [Bildquellen](COMPANY_DATA.md)
 
 Sobald intern freigegebene Fotografie verfügbar ist, soll sie den tatsächlichen Maschinenpark, Werkstücke und Produktionssituationen zeigen. Bei Motiven mit Kundenteilen oder Personen die Nutzung und den Bildkontext vor Übernahme bestätigen.

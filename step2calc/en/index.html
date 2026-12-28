@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CNC part costing from STEP models | STEP2 Calc</title>
-  <meta name="description" content="From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.">
+  <meta name="description" content="How does a STEP file inform a CNC part estimate? Review holes, setup costs and batch size in a worked example from the step2calc development process.">
   <meta name="theme-color" content="#f5f8f9">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="STEP2 Calc">
   <meta property="og:title" content="CNC part costing from STEP models | STEP2 Calc">
-  <meta property="og:description" content="From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.">
+  <meta property="og:description" content="How does a STEP file inform a CNC part estimate? Review holes, setup costs and batch size in a worked example from the step2calc development process.">
   <meta property="og:locale" content="en_GB">
   <link rel="canonical" href="https://www.step2calc.de/en/">
   <link rel="alternate" hreflang="de" href="https://www.step2calc.de/">
   <link rel="alternate" hreflang="en" href="https://www.step2calc.de/en/">
   <link rel="alternate" hreflang="x-default" href="https://www.step2calc.de/">
   <meta property="og:url" content="https://www.step2calc.de/en/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.step2part.de/#organization","name":"step2part GmbH","url":"https://www.step2part.de/","legalName":"step2part GmbH","address":"Gewerbestraße 9, 26316 Varel"},{"@type":"WebSite","@id":"https://www.step2calc.de/#website","name":"STEP2 Calc","url":"https://www.step2calc.de/","inLanguage":["de","en"],"publisher":{"@id":"https://www.step2part.de/#organization"}},{"@type":"WebPage","@id":"https://www.step2calc.de/en/#webpage","name":"Estimate CNC part costs from a 3D model","url":"https://www.step2calc.de/en/","inLanguage":"en","description":"From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.","isPartOf":{"@id":"https://www.step2calc.de/#website"},"mainEntity":{"@id":"https://www.step2calc.de/#software"}},{"@type":"SoftwareApplication","@id":"https://www.step2calc.de/#software","name":"step2calc","url":"https://www.step2calc.de/","description":"From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://www.step2part.de/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.step2part.de/#organization","name":"step2part GmbH","url":"https://www.step2part.de/","address":"Gewerbestraße 9, 26316 Varel","email":"office@step2part.de","telephone":"+49 4451 973 18 10","legalName":"step2part GmbH"},{"@type":"WebSite","@id":"https://www.step2calc.de/#website","name":"STEP2 Calc","url":"https://www.step2calc.de/","inLanguage":["de","en"],"publisher":{"@id":"https://www.step2part.de/#organization"}},{"@type":"WebPage","@id":"https://www.step2calc.de/en/#webpage","name":"Estimate CNC part costs from a 3D model","url":"https://www.step2calc.de/en/","inLanguage":"en","description":"How does a STEP file inform a CNC part estimate? Review holes, setup costs and batch size in a worked example from the step2calc development process.","isPartOf":{"@id":"https://www.step2calc.de/#website"},"mainEntity":{"@id":"https://www.step2calc.de/#software"}},{"@type":"SoftwareApplication","@id":"https://www.step2calc.de/#software","name":"step2calc","url":"https://www.step2calc.de/","description":"How does a STEP file inform a CNC part estimate? Review holes, setup costs and batch size in a worked example from the step2calc development process.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://www.step2part.de/#organization"}}]}</script>
   <link rel="icon" href="../assets/icons/step-model.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
@@ -39,10 +39,10 @@
       <div class="container hero-layout">
         <div class="hero-copy">
           <h1>Estimate CNC part costs from a 3D model</h1>
-          <p class="brand-line">From STEP model to digital part costing.</p>
-          <p class="lead">The reviewed step2calc release candidate connects 3D geometry, recognised machining features and <span class="keep-word">shop-specific</span> costing data. Estimators review the proposal before using it in a quote.</p>
+          <p class="brand-line">Locally tested release candidate</p>
+          <p class="lead">step2calc identifies holes in a STEP model and uses shop rates to suggest a cost. Estimators review the result before including it in a quote. Approval for production use by customers is pending.</p>
           <div class="actions">
-            <a class="btn" href="software/index.html">Explore step2calc</a>
+            <a class="btn" href="software/index.html">Check software status</a>
             <a class="text-action" href="#prozess">How CNC costing works <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -79,7 +79,7 @@
     <section class="section" id="features">
       <div class="container evidence-grid">
         <div>
-          <h2>Review recognised features on the part</h2><p>On the test part, holes can be matched with entries in the feature list and with the 3D model. In the reviewed development build, pockets, slots and steps are supported for selected geometries.</p>
+          <h2>Review recognised features on the part</h2><p>In the example, step2calc identifies two holes. Do their positions and depths match the drawing? Check threads, fits and tool access before estimating machining time. The development build also supports pockets, slots and steps for selected geometries.</p>
 
         </div>
         <div class="example">
@@ -89,6 +89,7 @@
             <tbody><tr><th scope="row">Material</th><td>€6.00</td></tr><tr><th scope="row">Machining · 12 min at €75/h</th><td>€15.00</td></tr><tr><th scope="row">Setup · 30 min at €75/h, spread across 10 parts</th><td>€3.75</td></tr></tbody>
             <tfoot><tr><th scope="row">Subtotal before <span class="keep-word">mark-ups</span></th><td>€24.75</td></tr></tfoot>
           </table>
+          <details class="batch-detail"><summary>How does batch size affect unit cost?</summary><p>For a batch of five, the same <span class="keep-word">one-off</span> setup cost of €37.50 adds €7.50 per part. With material and machining costs unchanged, the subtotal rises from €24.75 to €28.50 per part before <span class="keep-word">mark-ups</span>.</p></details>
         </div>
       </div>
     </section>

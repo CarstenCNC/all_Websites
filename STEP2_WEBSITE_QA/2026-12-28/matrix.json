@@ -1,0 +1,43 @@
+{
+  "source": "9f0a10d",
+  "playerTests": {
+    "preview": 18,
+    "production": 18
+  },
+  "runs": [
+    {
+      "stage": "fd59fee",
+      "commands": [
+        "1 npm run check",
+        "0 npm run build",
+        "0 npm --prefix step2industrie run package:netlify",
+        "0 npm --prefix step2calc run package:netlify",
+        "0 npm --prefix step2calc test",
+        "0 npm --prefix \"WERK-AI Player\" test",
+        "0 npm run check:network",
+        "0 npm run check:terms"
+      ],
+      "note": "3 early Player interactions failed before client initialization"
+    },
+    {
+      "stage": "Player guard, original no-script test",
+      "commands": [
+        "1 npm run check",
+        "0 npm run build",
+        "0 npm --prefix step2industrie run package:netlify",
+        "0 npm --prefix step2calc run package:netlify",
+        "0 npm --prefix step2calc test",
+        "0 npm --prefix \"WERK-AI Player\" test",
+        "0 npm run check:network",
+        "0 npm run check:terms"
+      ],
+      "note": "No-script test attempted to type into a disabled field. Later commands include updated test."
+    },
+    {
+      "stage": "9f0a10d separate fresh checkout",
+      "commands": [
+        "0 npm run check"
+      ]
+    }
+  ]
+}
