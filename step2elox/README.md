@@ -32,6 +32,14 @@ Die Indexierung wird separat freigegeben. Die Pakete liefern `noindex` als Heade
 
 Das [zentrale AGB-Modul](../scripts/terms.cjs) stellt beide Sprachfassungen und lokale PDF-Downloads unter `/legal/terms/` bereit. Die Indexierungssperre `noindex, nofollow` gilt weiterhin für das gesamte Elox-Paket.
 
+### Suchfreigabe und Medienprüfung vom 28.12.2026
+
+Die [Suchregel](scripts/search-policy.mjs) steht auf `searchApproved = false`. Eine Änderung erfordert eine ausdrückliche Freigabe und einen eigenen geprüften PR. Keine Umgebungsvariable aktiviert die Suche. `npm --prefix step2elox test` erzeugt ausschließlich in einer temporären Kopie einen möglichen Freigabestand. Danach prüft der Test die bytegleiche Rückkehr zum gesperrten Paket.
+
+Der Vorschlag beschränkt die Sitemap auf acht Seiten aus Start, beiden Verfahren und Anfrage in DE und EN. Googlebot, Bingbot und OAI-SearchBot könnten diese Seiten abrufen. Für andere Crawler einschließlich GPTBot bliebe die allgemeine Sperre bestehen. Die Vorschau bleibt vollständig gesperrt. Rechtstexte, Fehlerdokumente und AGB-PDFs behalten ihre Indexierungssperren. Nach Freigabe die gruppenweiten Sollwerte und Tests gesondert anpassen, in der Vorschau die Sperre und nach der autorisierten Veröffentlichung die tatsächlichen Header, Statuscodes, Sprachpaare und Sitemap prüfen. Webmaster-Einreichung separat freigeben.
+
+Der neue Website-Stand kennzeichnet die Materialstudie in Bildunterschrift, Alttext und Open Graph als KI-Illustration. Die bisherige JPG-Datei bleibt an der alten URL erreichbar, wird aber nicht mehr in den Verfahrenskarten verwendet. Herkunft und Rechte als eigene Aufnahme sind ungeklärt. Für Originalaufnahmen fehlen freigegebene Ansichten von Becken, Gestell und vergleichbaren Proben vor und nach der Beschichtung.
+
 Die Prüfung vom 13. Dezember 2026 umfasste beide Sprachfassungen, die Links in allen 16 Fußzeilen einschließlich der Fehlerseiten, die Druckansicht und die Tastaturbedienung ohne JavaScript in Chrome und WebKit bei acht Breiten von 320 bis 1920 Pixeln. Die lokal heruntergeladenen PDFs aus Vorschau und Produktionspaket entsprachen bei aktiviertem und deaktiviertem JavaScript bytegenau der Quelle. Bei einer beschädigten PDF im isolierten Test brach der Build ab und beide letzten Pakete blieben unverändert.
 
 ## Prüfung am 13. Dezember 2026 vor der AGB-Erweiterung

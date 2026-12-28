@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import group from '../../scripts/group-ui.cjs';
 import terms from '../../scripts/terms.cjs';
 import { keepWords } from '../../scripts/keep-words.cjs';
+import { searchPolicy } from './search-policy.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mode = process.argv[2];
@@ -30,6 +31,7 @@ const routePairs = {
 };
 const routes = Object.fromEntries(['de', 'en'].map((lang, i) =>
   [lang, Object.fromEntries(Object.entries(routePairs).map(([page, pair]) => [page, pair[i]]))]));
+const search = searchPolicy(mode, site, routePairs, readFileSync(path.join(root, 'src/_headers'), 'utf8'));
 const labels = {
   de: { skip: 'Zum Inhalt', home: 'Startseite', switch: 'English', imprint: 'Impressum', privacy: 'Datenschutzerklärung', error: 'Seite nicht gefunden', back: 'Zur Startseite', nav: 'Hauptnavigation', legal: 'Rechtliches', anodising: 'Eloxieren', hard: 'Hartcoatieren', inquiry: 'Bauteil anfragen', compare: 'Verfahren vergleichen', variants: 'Ausführungen', colour: ['Natur', 'Schwarz'], guide: 'Zur Anfrage-Checkliste', email: 'E-Mail mit Vorlage öffnen', finish: 'Verfahren', location: 'Varel, Niedersachsen', contact: 'Kontakt' },
   en: { skip: 'Skip to content', home: 'Home', switch: 'Deutsch', imprint: 'Legal notice', privacy: 'Privacy policy', error: 'Page not found', back: 'Back to the homepage', nav: 'Main navigation', legal: 'Legal information', anodising: 'Anodising', hard: 'Hard anodising', inquiry: 'Enquire about a part', compare: 'Compare processes', variants: 'Finishes', colour: ['Natural', 'Black'], guide: 'View enquiry checklist', email: 'Open email template', finish: 'Processes', location: 'Varel, Germany', contact: 'Contact' }
@@ -82,9 +84,6 @@ function renderHome(lang) {
     <section class="shell processes section" id="verfahren"><div class="section-intro">
     <h2>${escape(t.processHeading)}</h2><p>${escape(t.processIntro)}</p></div>
     <div class="process-grid">${t.services.map(s => `<a class="process-link" href="${links[s.page]}">
-      <div class="process-media">${s.page === 'anodising'
-        ? `<img src="${home.heroImage.small}" srcset="${home.heroImage.small} 650w, ${home.heroImage.src} 1300w" sizes="(max-width: 43rem) 90vw, 46vw" width="${home.heroImage.width}" height="${home.heroImage.height}" loading="lazy" decoding="async" alt="">`
-        : `<img src="${home.finishImage.src}" width="${home.finishImage.width}" height="${home.finishImage.height}" loading="lazy" decoding="async" alt="${escape(t.materialAlt)}">`}</div>
       <div class="process-details"><h3 id="process-${s.page}">${escape(s.name)}</h3><p>${escape(s.summary)}</p>
       <span class="read-link" id="link-${s.page}">${escape(s.link)}<span aria-hidden="true">→</span></span></div></a>`).join('')}</div></section>
     <section class="shell prepare"><div class="prepare-inner">
@@ -164,7 +163,7 @@ function render(lang, page) {
   return `<!doctype html>
 <html lang="${lang}" itemscope itemtype="https://schema.org/WebPage"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>${escape(title)}</title>
+${search.indexable(page) ? '' : '<meta name="robots" content="noindex, nofollow">'}<title>${escape(title)}</title>
 <meta itemprop="name" content="${escape(title)}">
 <meta itemprop="inLanguage" content="${lang}">
 ${text?.description ? '<meta name="description" content="' + escape(text.description) + '">' : ''}
@@ -202,7 +201,8 @@ const next = path.join(work, 'next');
 const previous = path.join(work, 'previous');
 try {
   mkdirSync(path.join(next, 'assets'), { recursive: true });
-  for (const asset of [home.logo.src, home.heroImage.src, home.heroImage.small, home.finishImage.src,
+  // Keep the historical URL, but do not use this unverified image on any page.
+  for (const asset of [home.logo.src, home.heroImage.src, home.heroImage.small, '/assets/eloxal-oberflaechen.jpg',
     '/assets/barlow-semi-condensed-600.woff2', '/assets/barlow-license.txt']) {
     if (!/^\/assets\/[\w-]+\.(?:png|jpg|webp|woff2|txt)$/.test(asset)) throw new Error('Expected local asset');
     copyFileSync(path.join(root, 'public', asset.slice(1)), path.join(next, asset.slice(1)));
@@ -210,8 +210,9 @@ try {
   const siteCss = readFileSync(path.join(root, 'src/styles.css'), 'utf8');
   writeFileSync(path.join(next, 'assets/site.css'), siteCss + '\n' + group.css);
   terms.writeAssets(next);
-  copyFileSync(path.join(root, 'src/_headers'), path.join(next, '_headers'));
-  writeFileSync(path.join(next, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  writeFileSync(path.join(next, '_headers'), search.headers);
+  writeFileSync(path.join(next, 'robots.txt'), search.robots);
+  if (search.sitemap) writeFileSync(path.join(next, 'sitemap.xml'), search.sitemap);
   for (const { file, html } of pages) {
     const target = path.join(next, file);
     mkdirSync(path.dirname(target), { recursive: true });

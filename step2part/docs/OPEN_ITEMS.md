@@ -1,6 +1,16 @@
 # Offene Punkte und Freigaben
 
-Stand 6. Dezember 2026. Der Auftraggeber hat **Gewerbestraße 9, 26316 Varel**, **04451 973 18 10** und den Staging-Host **staging.step2part.de** bestätigt. Die produktive WordPress-Website und externe Plattformen sind separat zu pflegen.
+## Nachprüfung vom 28. Dezember 2026
+
+Der bisherige WordPress- und Staging-Plan beschreibt einen älteren Stand. Für die Abnahme gelten die [Netlify-Veröffentlichungsschritte](../../STEP2_WEBSITE_RELEASE_GATES.md). DNS und alte Staging-Hosts bleiben separate Betriebsfragen.
+
+- Die Redaktion hat drei Einzelansichten und eine gemeinsame Robotikaufnahme aus der lokal dokumentierten Medienfreigabe übernommen. Zwölf Einzelpositionen, eine Hallenaufnahme und die Nutzung außerhalb von step2part benötigen eigene Belege. [Fotoliste](maschinenpark-foto-shotlist.md)
+- Die Fertigungsleitung muss den [Bestandsabgleich](MACHINE_DATA.md) über alle 19 IDs abschließen und technische Ist-Werte, darunter Werkstoffe und Verfahrwege, mit separater Webfreigabe belegen.
+- Produktzugang, Online-Dateiannahme, Suchkonten und Messdaten sind weiterhin separat zu behandeln.
+
+## Archiv vom 6. Dezember 2026
+
+Der Auftraggeber hat **Gewerbestraße 9, 26316 Varel**, **04451 973 18 10** und den Staging-Host **staging.step2part.de** bestätigt. Die produktive WordPress-Website und externe Plattformen sind separat zu pflegen.
 
 ## Für die Staging-Abnahme
 

@@ -4,7 +4,11 @@ import { companies } from './companies.mjs';
 import { companyKey, escape as e, languages, route, routes } from './site.mjs';
 
 const icon = '/assets/brand/step2industries-icon.svg';
-const heroImage = '/assets/images/aluminium-study.webp';
+const heroImage = '/assets/images/feature-tree-light.png';
+const heroAlt = {
+  de: 'Entwicklungsansicht von step2calc mit zwei markierten Durchgangsbohrungen im synthetischen STEP-Testteil',
+  en: 'Development view of step2calc highlighting two through holes in a synthetic STEP test part'
+};
 const brandId = 'step2industries';
 const groupRoutes = ['strategie', 'vision', 'werte', 'unternehmensentwicklung', 'management'];
 const capabilityRoutes = ['industrielle-fertigung', 'automatisierung', 'softwareentwicklung',
@@ -137,10 +141,7 @@ function companyLink(company, lang, className = 'brand-website') {
 
 function brandCard(company, lang, config) {
   const logo = company.logo && config.showBrandAssets === true;
-  const image = company.image;
-  const artwork = image ? `<img class="brand-artwork" src="/assets/images/${e(image.file)}" width="${image.width}" height="${image.height}" alt="" loading="lazy">` : '';
   return `<article class="brand-card brand-${company.id}">
-    ${artwork}
     <div class="brand-details">
       <h3 class="brand-media" id="brand-${company.id}">${logo
         ? company.logoIsIcon
@@ -177,20 +178,20 @@ function hero(lang, page) {
     <h1>${e(page.heading)}</h1>
     <p class="lead">${e(page.intro)}</p>
     <div class="hero-actions">
-      ${textLink('unternehmen', lang, translate(lang, 'Unternehmen entdecken', 'Explore the companies'), 'button button-primary')}
+      ${textLink('unternehmen', lang, translate(lang, 'Fachbereich finden', 'Find a specialist'), 'button button-primary')}
       ${textLink('kontakt', lang, translate(lang, 'Kontakt aufnehmen', 'Get in touch'), 'button button-secondary')}
     </div>
-  </div><figure class="hero-media"><picture>
-    <img src="${heroImage}" srcset="/assets/images/aluminium-study-small.webp 650w, ${heroImage} 1300w" sizes="(min-width: 897px) 48vw, 100vw"
-       width="1300" height="975" fetchpriority="high" alt="${translate(lang, 'Materialstudie mit gefrästem Winkel, gedrehter Buchse und schwarz eloxiertem Klemmblock', 'Material study with a milled bracket, a turned bushing and a black anodised clamp')}">
-  </picture><figcaption>${translate(lang, 'Materialstudie · Aluminium', 'Material study · Aluminium')}</figcaption></figure></div></section>`;
+  </div><figure class="hero-media">
+    <img src="${heroImage}" width="1440" height="1080" fetchpriority="high" alt="${e(heroAlt[lang])}">
+    <figcaption>${textLink('unternehmen/step2calc', lang, 'step2calc')} · ${translate(lang, 'Entwicklungsansicht mit synthetischem STEP-Testteil', 'Development view with a synthetic STEP test part')}</figcaption>
+  </figure></div></section>`;
 }
 
 function home(lang, page, config) {
   const t = (de, en) => translate(lang, de, en);
   return hero(lang, page) + portfolio(lang, config) +
     section(t('Vom Entwurf zum fertigen Bauteil', 'From design to finished part'),
-      `<p class="lead">${t('Schon bei der Konstruktion beeinflussen sich Werkstoff, Bearbeitung und Oberfläche. Welche Fachgebiete zusammenarbeiten, ergibt sich aus der Aufgabe.', 'Material, machining and finish influence one another from the design stage. The project determines which disciplines work together.')}</p>
+      `<p class="lead">${t('Ein Aluminiumteil hat zwei Bohrungen. Welche davon muss nach dem Eloxieren noch genau passen? Markieren Sie das Endmaß in der Zeichnung für step2part und klären Sie mit step2elox, welche Flächen blank bleiben sollen.', 'An aluminium part has two holes. Which one needs a precise fit after anodising? Mark the final dimension on the drawing for step2part and discuss with step2elox which surfaces should remain uncoated.')}</p>
       <ul class="value-chain" role="list">${valueChain.map(([de, en, descriptionDe, descriptionEn, key]) =>
         `<li><strong>${textLink(key, lang, t(de, en))}</strong><p>${t(descriptionDe, descriptionEn)}</p></li>`
       ).join('')}</ul>`, 'section-dark') +
@@ -233,11 +234,14 @@ function companyContent(lang, company) {
   const t = (de, en) => translate(lang, de, en);
   const address = company.operatorLocation;
   return `<section><h2>${t('Kompetenzprofil', 'Capability profile')}</h2><ul>${company.competencies[lang].map(item => `<li>${e(item)}</li>`).join('')}</ul></section>
+  <section><h2>${t('Ihre erste Anfrage', 'Your first enquiry')}</h2>
+    <p>${e(company.enquiry[lang])}</p>
+    ${company.contact?.email ? `<p><a href="mailto:${e(company.contact.email)}">${e(company.contact.email)}</a></p>` : ''}
+  </section>
   <section><h2>${t('Marke und Anbieter', 'Brand and provider')}</h2>
     ${company.legalName ? `<p><strong>${e(company.legalName)}</strong></p>` : ''}
     <p>${e(company.status[lang])}</p>
     ${company.operator && company.operator !== company.legalName ? `<p>${t('Website-Betreiber', 'Website operator')} <strong>${e(company.operator)}</strong></p>` : ''}
-    ${company.contact?.email ? `<p><a href="mailto:${e(company.contact.email)}">${e(company.contact.email)}</a></p>` : ''}
     ${address ? `<p>${t('Sitz der Betreiberin', 'Operator address')}<br>${e(address)}</p>` : ''}
   </section>`;
 }
@@ -322,7 +326,13 @@ function schema(key, lang, page, config, origin) {
   if (config.legalEntity && config.legalApproved === true && config.structureApproved === true) {
     const publisher = config.legalEntity === groupUi.publisher.name ? groupUi.publisher :
       { '@type': 'Organization', '@id': origin + '/#operator', name: config.legalEntity, url: origin + '/' };
-    graph.push({ ...publisher, ...(config.address ? { address: config.address } : {}) });
+    graph.push({ ...publisher, ...(!publisher.address && config.address ? { address: config.address } : {}),
+      ...(config.contactConfirmed && config.contactEmail ? {
+        contactPoint: {
+          '@type': 'ContactPoint', contactType: translate(lang, 'Projektanfragen', 'Project enquiries'),
+          email: config.contactEmail, ...(config.contactPhone ? { telephone: config.contactPhone } : {})
+        }
+      } : {}) });
     website.publisher = { '@id': publisher['@id'] };
   }
   if (page.company) {
@@ -360,7 +370,7 @@ ${languages.map(locale => `<link rel="alternate" hreflang="${locale}" href="${e(
 <link rel="alternate" hreflang="x-default" href="${e(origin + route(key, 'de'))}">
 <meta property="og:url" content="${e(url)}">
 <meta property="og:image" content="${e(origin + heroImage)}">
-<meta property="og:image:alt" content="${translate(lang, 'Materialstudie mit gedrehten und gefrästen Aluminiumteilen', 'Material study with turned and milled aluminium parts')}">
+<meta property="og:image:alt" content="${e(heroAlt[lang])}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${data}</script>` : '';
   return { data, html: `<!doctype html>

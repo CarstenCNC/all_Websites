@@ -1,6 +1,6 @@
 # Unternehmens-, Marken- und Mediendaten
 
-Stand 13. Dezember 2026. Die [Registry](../STEP2_GROUP_REGISTRY.json) liefert Namen, Kompetenzbereiche, Kurz- und Langtexte, Ziele, Kontakt und Status beider Sprachfassungen. [Die lokale Profilkonfiguration](src/companies.mjs) ergänzt die Kompetenzen und die in der Holding verwendeten Bilder. Der Build übernimmt nur öffentliche Linkziele. [Gruppenstruktur](GROUP_STRUCTURE.md)
+Medienprüfung 28. Dezember 2026, Datenbasis 13. Dezember 2026. Die [Registry](../STEP2_GROUP_REGISTRY.json) liefert Namen, Kompetenzbereiche, Kurz- und Langtexte, Ziele, Kontakt und Status beider Sprachfassungen. [Die lokale Profilkonfiguration](src/companies.mjs) ergänzt die Kompetenzen und die Fragen für die erste Kontaktaufnahme. Der Build übernimmt nur öffentliche Linkziele. [Gruppenstruktur](GROUP_STRUCTURE.md)
 
 ## Anbieterin und Kontakt
 
@@ -12,11 +12,11 @@ Die Hauptadresse der Dachmarke ist [step2industries.de](https://step2industries.
 
 ## Motive im aktuellen Webauftritt
 
-Die verwendeten Materialien liegen im [lokalen Bilderverzeichnis](public/assets/images/). Die zweisprachigen Seiten laden die Bilddateien vom eigenen Host.
+Die verwendeten Materialien liegen im [lokalen Bilderverzeichnis](public/assets/images/). Der neue Paketstand nutzt die freigegebene Entwicklungsansicht von step2calc für Einstieg und Linkvorschau. Die Karten verwenden Wortmarken und Fachbeschreibungen. Alte Bild-URLs bleiben erreichbar. Die folgende Übersicht dokumentiert auch die frühere Verwendung.
 
 | Datei | Herkunft und Einordnung |
 | --- | --- |
-| `aluminium-study.webp` und `aluminium-study-small.webp` | Bytegleiche Übernahmen aus `step2elox/public/assets/eloxal-muster.webp` und `eloxal-muster-klein.webp`. Die mit ImageGen erstellte Materialstudie in Natur und Schwarz dient als Hero und als Bild der Oberflächenkarte. Das kleine Tab-Symbol `material-icon.png` zeigt einen Ausschnitt. [Mediennachweis](../step2elox/README.md) |
+| `aluminium-study.webp` und `aluminium-study-small.webp` | Bytegleiche Übernahmen aus `step2elox/public/assets/eloxal-muster.webp` und `eloxal-muster-klein.webp`. Die mit ImageGen erstellte Materialstudie in Natur und Schwarz diente als Hero und als Bild der Oberflächenkarte. Das kleine Tab-Symbol `material-icon.png` zeigt einen Ausschnitt. [Mediennachweis](../step2elox/README.md) |
 | `mill.webp` und `robot.webp` | Bytegleich aus dem [Maschinentypen-Verzeichnis](../step2part/assets/machine-types/). Die Illustrationen zeigen Bauarten eines Fräszentrums und eines Gelenkarmroboters. Der Maschinenbestand ist separat bei step2part dokumentiert. [Bildnachweis](../step2part/docs/COMPANY_DATA.md) |
 | `feature-tree-light.png` | Bytegleich aus der öffentlich freigegebenen [Produktansicht von step2calc](../step2calc/assets/visuals/feature-tree-light.png). Das synthetische STEP-Testteil enthält zwei Bohrungen. [Medienfreigabe](../step2calc/OPEN_ITEMS.md) · [Build-Auswahl](../step2calc/tools/public-files.js) |
 

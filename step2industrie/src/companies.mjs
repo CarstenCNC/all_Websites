@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const registry = JSON.parse(readFileSync(new URL('../../STEP2_GROUP_REGISTRY.json', import.meta.url), 'utf8'));
 
-// The local file owns editorial detail and approved artwork for the holding profiles.
+// Each profile explains what to include in a first enquiry.
 const profiles = {
   step2part: {
     competencies: {
@@ -10,7 +10,10 @@ const profiles = {
       en: ['CNC milling and turning', 'Prototypes and special parts', 'Small batches and production runs']
     },
     logo: '/assets/brands/step2part-logo.png',
-    image: { file: 'mill.webp', width: 840, height: 560 }
+    enquiry: {
+      de: 'Geben Sie Werkstoff, Stückzahl und Termin an und markieren Sie die Passungen in der Zeichnung.',
+      en: 'Specify the material, quantity and target date and mark any critical fits on the drawing.'
+    }
   },
   step2calc: {
     competencies: {
@@ -19,7 +22,10 @@ const profiles = {
     },
     logo: '/assets/brands/step2calc-icon.svg',
     logoIsIcon: true,
-    image: { file: 'feature-tree-light.png', width: 1440, height: 1080 }
+    enquiry: {
+      de: 'Wo prüfen Sie heute die Bearbeitungsmerkmale eines STEP-Modells für Ihr Angebot?',
+      en: 'How do you currently check machining features in a STEP model when preparing a quote?'
+    }
   },
   step2elox: {
     competencies: {
@@ -27,28 +33,46 @@ const profiles = {
       en: ['Aluminium anodising', 'Technical surfaces']
     },
     logo: '/assets/brands/step2elox-logo.png',
-    image: { file: 'aluminium-study-small.webp', width: 650, height: 488 }
+    enquiry: {
+      de: 'Nennen Sie Legierung und Farbton. Welche Flächen müssen nach der Behandlung maßhaltig sein?',
+      en: 'Specify the alloy and colour. Which surfaces must meet a particular tolerance after finishing?'
+    }
   },
   step2automation: {
     competencies: {
       de: ['Industrierobotik', 'Sondermaschinenbau', 'Maschinenbeschickung'],
       en: ['Industrial robotics', 'Special-purpose machinery', 'Machine tending']
     },
-    image: { file: 'robot.webp', width: 840, height: 560 }
+    enquiry: {
+      de: 'Wie liegt das Rohteil bereit und wie soll der Roboter es in der Maschine positionieren?',
+      en: 'How is the blank presented and how should the robot position it in the machine?'
+    }
   },
   'werk-core': {
+    enquiry: {
+      de: 'Beschreiben Sie einen Ablauf. Wer prüft den Vorgang, wer gibt ihn frei und welche Unterlagen braucht das Team?',
+      en: 'Describe a workflow. Who reviews it, who approves it and which documents does the team need?'
+    },
     competencies: {
       de: ['Digitale Arbeitsabläufe', 'Aufgaben und Freigaben', 'Industrielle Prozessdaten'],
       en: ['Digital workflows', 'Tasks and approvals', 'Industrial process data']
     }
   },
   'werk-ai-studio': {
+    enquiry: {
+      de: 'Welche Aufgabe soll das Modell lösen und wie würden Sie die Qualität der Antworten prüfen?',
+      en: 'What task should the model perform and how would you assess the quality of its answers?'
+    },
     competencies: {
       de: ['Training von Sprachmodellen', 'Modellbewertung', 'Modellbereitstellung'],
       en: ['Language model training', 'Model evaluation', 'Model deployment']
     }
   },
   'werk-ai-player': {
+    enquiry: {
+      de: 'Welche Fragen soll Ihr Team am Windows-Arbeitsplatz mit einem Modellpaket klären?',
+      en: 'Which questions should a model package help your team answer on a Windows workstation?'
+    },
     competencies: {
       de: ['KI-Modelle am Arbeitsplatz', 'Modellpakete', 'Zugriff auf betriebliches Fachwissen'],
       en: ['AI models in the workplace', 'Model packages', 'Access to in-house expertise']

@@ -1,5 +1,9 @@
 # Offene Punkte
 
+## Nachprüfung am 28. Dezember 2026
+
+Die Hosting-Einträge unten beschreiben den früheren Planungsstand. Die Produktionskonfiguration in `content/legal.json` enthält `approved: true`, `domainReady: true` und `screenshotsApproved: false`. Die öffentliche Login-Seite [Anmeldung](https://www.werk-core.de/login/) und ihr verlinktes Ziel [Firmenzugang](https://www.app.werk-core.de/) antworteten jeweils auf HTTPS HEAD mit 200. Der Zielpfad aus dem HTML stimmt mit `defaultApp` in `scripts/build.mjs` überein. Kein Login oder Funktionstest der Anwendung. Die Originalansichten bleiben gesperrt. Die Startseite kennzeichnet das symbolische Fabrikmotiv und trennt das Einkaufsbeispiel von kaufmännischen Freigaben.
+
 ## Vor der ersten produktiven Veröffentlichung
 
 | Zuständigkeit | Entscheidung oder Nachweis |

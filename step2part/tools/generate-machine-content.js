@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { figure, validatePhotos } = require("./machine-photos");
 const site = require("../site.config.json");
 
 const root = path.resolve(__dirname, "..");
@@ -36,6 +37,7 @@ function validate(data) {
   if (data?.schemaVersion !== 2 || !Array.isArray(data.machines) || !Array.isArray(data.pendingMachines)) {
     throw new Error("machines.json: expected schema version 2, machines and pendingMachines");
   }
+  validatePhotos(data);
   const sources = [data.inventorySource, ...data.referenceSources];
   const sourceIds = new Set(sources.map((source) => source.id));
   if (sourceIds.size !== sources.length || sourceIds.has(undefined)) throw new Error("Machine evidence needs unique source IDs");
@@ -74,9 +76,6 @@ function validate(data) {
     machine.verifiedTechnicalData.forEach((fact) => {
       if (fact.status !== "confirmed" || !confirmedSources.has(fact.source)) throw new Error(`Unverified technical fact on ${machine.id}`);
     });
-    if (machine.image.src && (machine.image.rightsStatus !== "cleared" || !machine.image.alt?.de || !machine.image.alt?.en)) {
-      throw new Error(`Image clearance and bilingual alt text required for ${machine.id}`);
-    }
     const config = machine.configuration;
     if (config?.publicationApproved === true) {
       if (!confirmedSources.has(config.source) || !validDate(config.reviewedOn)) {
@@ -119,11 +118,11 @@ const copy = {
     meta: "Der Maschinenpark von step2part in Varel: CNC-Fräsmaschinen, Drehmaschine mit Beladeroboter und KUKA-Industrieroboter mit direktem Anfragebezug.",
     eyebrow: "Technische Ausstattung",
     h1: "Unser Maschinenpark",
-    lead: "CNC-Fertigung und Robotik: unsere technische Ausstattung im Überblick. Für Ihr Bauteil oder Ihr Automatisierungsprojekt prüfen wir, welche technische Umsetzung zu Ihren Anforderungen passt.",
+    lead: "Welche Maschine passt zu Ihrem Bauteil? Wählen Sie ein Verfahren oder eine Anlage aus und senden Sie uns Ihre Anforderungen. Wir prüfen Werkzeugzugang, Aufspannung und verfügbare Kapazität.",
     primaryCta: "Fertigung anfragen",
     secondaryCta: "Alle Maschinen entdecken",
     overview: "Bestandsübersicht",
-    overviewLead: "Die Übersicht zeigt bestätigte Maschinen und Roboter. Welche Anlage für Ihr Projekt eingesetzt werden kann, klären wir mit Ihrer Anfrage.",
+    overviewLead: "Verfahrwege allein sagen wenig über die mögliche Bauteilgröße aus. Wir berücksichtigen auch Spannmittel und Werkzeuglänge.",
     manufacturingCount: "Fertigungsmaschinen",
     robotCount: "Industrieroboter",
     totalCount: "Anlagen in der Übersicht",
@@ -144,7 +143,7 @@ const copy = {
     roboticsTitle: "Robotik",
     roboticsLead: "Für Automatisierungsaufgaben prüfen wir Reichweite, Bauteilgewicht, Greifer und Einbindung in den Prozess.",
     position: "Bestand",
-    graphicLabel: "Bauartillustration",
+    missingPhoto: "Originalfoto folgt",
     details: "Hinweise zum Einsatz",
     inquiryManufacturing: "Bauteil anfragen",
     inquiryAutomation: "Automatisierungsprojekt anfragen",
@@ -178,11 +177,11 @@ const copy = {
     meta: "Explore step2part's machine park in Varel, Germany, with CNC mills, a CNC lathe with robot loading and KUKA industrial robots.",
     eyebrow: "Technical equipment",
     h1: "Our machine park",
-    lead: "CNC production and robotics: an overview of our technical equipment. For your part or automation project, we assess which technical implementation matches your requirements.",
+    lead: "Which machine suits your part? Choose a process or a machine and tell us what you need. We will review tool access, workholding and available capacity.",
     primaryCta: "Request manufacturing",
     secondaryCta: "Discover all machines",
     overview: "Inventory overview",
-    overviewLead: "This overview lists confirmed machines and robots. We assess equipment availability when you send us your project requirements.",
+    overviewLead: "Axis travel alone does not determine the maximum part size. We also take workholding and tool length into account.",
     manufacturingCount: "production machines",
     robotCount: "industrial robots",
     totalCount: "equipment listings",
@@ -203,7 +202,7 @@ const copy = {
     roboticsTitle: "Robotics",
     roboticsLead: "For automation projects, we assess reach, part weight, grippers and integration into the production process.",
     position: "Inventory",
-    graphicLabel: "Machine type illustration",
+    missingPhoto: "Original photo to follow",
     details: "Application notes",
     inquiryManufacturing: "Enquire about a part",
     inquiryAutomation: "Request an automation project",
@@ -225,25 +224,10 @@ const copy = {
   }
 };
 
-const illustrations = {
-  milling: { file: "mill", de: "Bauart einer CNC-Fräsmaschine", en: "Typical CNC milling machine" },
-  turning: { file: "lathe", de: "Bauart einer CNC-Drehmaschine", en: "Typical CNC lathe" },
-  "industrial-robotics": { file: "robot", de: "Bauart eines Industrieroboters", en: "Typical industrial robot" }
-};
-
-function renderVisual(machine, t, compact) {
-  if (machine.image.src && machine.image.rightsStatus === "cleared") {
-    const alt = machine.image.alt?.[t.lang] || machine.publicName;
-    const srcset = machine.image.srcset ? ` srcset="${esc(machine.image.srcset)}"` : "";
-    return `<figure class="machine-photo${compact ? " machine-photo--compact" : ""}"><img src="${esc(machine.image.src)}"${srcset} sizes="${compact ? "(min-width: 680px) 33vw, 94vw" : "(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 94vw"}" loading="lazy" decoding="async" alt="${esc(alt)}"><figcaption>${esc(machine.image.credit || "step2part")}</figcaption></figure>`;
-  }
-  const illustration = illustrations[machine.processes[0]];
-  if (!illustration) return "";
-  const assetBase = t.lang === "en" ? "../assets/" : "assets/";
-  return `<figure class="machine-illustration">
-    <img src="${assetBase}machine-types/${illustration.file}.webp" width="840" height="560" loading="lazy" decoding="async" alt="${esc(illustration[t.lang])}">
-    <figcaption>${esc(t.graphicLabel)}</figcaption>
-  </figure>`;
+function renderVisual(machine, t) {
+  const sizes = "(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 94vw";
+  return figure(machine.image, t.lang, "machine-photo", sizes)
+    || `<p class="machine-photo-pending">${esc(t.missingPhoto)}</p>`;
 }
 
 function renderVerified(machine, t, compact) {
@@ -284,7 +268,7 @@ function renderMachine(machine, t, compact = false) {
   const name = esc(displayName(machine, t.lang));
   const detailUrl = `maschinenpark/#${esc(machine.id)}`;
   return `<article class="machine-card${compact ? " machine-card--compact" : ""}" id="${esc(machine.id)}" data-machine-card data-category="${esc(machine.category)}"${constraints}>
-    ${renderVisual(machine, t, compact)}
+    ${compact ? "" : renderVisual(machine, t)}
     <div class="machine-card__body">
       <div class="machine-card__meta">${esc(t.position)} ${String(machine.position).padStart(2, "0")}</div>
       <h3>${compact ? name : `<a href="${detailUrl}" aria-label="${esc(t.permalink)} · ${name}">${name}</a>`}</h3>
@@ -327,7 +311,8 @@ function renderSchema(machines, t) {
       "@type": "Thing",
       "@id": `${site.siteUrl}${t.canonical}#${machine.id}`,
       name: displayName(machine, t.lang),
-      url: `${site.siteUrl}${t.canonical}#${machine.id}`
+      url: `${site.siteUrl}${t.canonical}#${machine.id}`,
+      ...(machine.image.src && machine.image.rightsStatus === "cleared" ? { image: `${site.siteUrl}/${machine.image.src}` } : {})
     }
   }));
   return JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: t.h1, numberOfItems: machines.length, itemListElement }, null, 2).replace(/</g, "\\u003c");
@@ -335,6 +320,8 @@ function renderSchema(machines, t) {
 
 function renderPage(data, lang) {
   const t = copy[lang];
+  const inventoryDate = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { dateStyle: "long", timeZone: "UTC" })
+    .format(new Date(data.inventoryAsOf));
   const manufacturing = data.machines.filter((machine) => machine.category === "manufacturing");
   const robotics = data.machines.filter((machine) => machine.category === "robotics");
   const total = data.machines.length;
@@ -386,7 +373,7 @@ ${renderSchema([...manufacturing, ...robotics], t)}
   <section class="section-sm alt" id="bestand">
     <div class="container">
       <div class="inventory-summary reveal">
-        <div><span class="eyebrow">${esc(t.overview)}</span><p>${esc(t.overviewLead)}</p></div>
+        <div><span class="eyebrow">${esc(t.overview)}</span><p>${esc(t.overviewLead)}</p><p><strong>${lang === "de" ? "Bestandsbestätigung vom" : "Inventory confirmed on"} ${inventoryDate}</strong></p></div>
         <dl><div><dt>${manufacturing.length}</dt><dd>${esc(t.manufacturingCount)}</dd></div><div><dt>${robotics.length}</dt><dd>${esc(t.robotCount)}</dd></div><div><dt>${total}</dt><dd>${esc(t.totalCount)}</dd></div></dl>
       </div>
     </div>
@@ -414,7 +401,10 @@ ${renderSchema([...manufacturing, ...robotics], t)}
       </section>
 
       <section class="machine-group" data-machine-group="robotics" aria-labelledby="robotik-heading"${robotics.length ? "" : " hidden"}>
-        <div class="section-head reveal"><h2 id="robotik-heading">${esc(t.roboticsTitle)}</h2><p class="lead">${esc(t.roboticsLead)}</p></div>
+        <div class="robotics-intro">
+          <div class="section-head reveal"><h2 id="robotik-heading">${esc(t.roboticsTitle)}</h2><p class="lead">${esc(t.roboticsLead)}</p></div>
+          ${figure(data.roboticsOverview, t.lang, "robotics-overview", "(min-width: 760px) 215px, 40vw")}
+        </div>
         <div class="machine-grid">${robotics.map((machine) => renderMachine(machine, t)).join("\n")}</div>
       </section>
     </div>

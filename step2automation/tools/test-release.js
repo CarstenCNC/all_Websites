@@ -48,6 +48,13 @@ const wordmarkRelease = { ...released, brandMode: 'wordmark', logoUrl: '', proje
 assert.throws(() => render({ ...wordmarkRelease, brandApproved: false }, true), /Approval missing: brandApproved/);
 
 const { byId, routes } = createRoutes();
+const production = render(config, true);
+for (const file of ['index.html', 'en/index.html']) {
+  const graph = JSON.parse(production.get(file).match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const company = graph.find(node => node['@id'] === 'https://www.step2part.de/#organization');
+  assert.equal(company.email, 'office@step2part.de');
+  assert.equal(company.contactPoint.email, config.contactEmail);
+}
 const origin = released.siteUrl;
 const files = render(released, true);
 const sitemap = files.get('sitemap.xml');
@@ -60,6 +67,16 @@ for (const [lang, links] of Object.entries(routes)) {
   for (const [id, route] of links) {
     const page = files.get(route.slice(1) + 'index.html');
     assert.ok(page.split('<footer')[1].includes(`href="${termsPath}"`), route);
+    for (const [figure] of page.matchAll(/<figure class="cell-visual">[\s\S]*?<\/figure>/g)) {
+      const caption = figure.match(/<figcaption>(.*?)<\/figcaption>/)[1].replace(/<[^>]+>/g, '');
+      assert.match(caption, lang === 'de' ? /KI-Visualisierung/ : /AI-generated illustration/);
+      assert.match(figure, /srcset="[^"]+"[\s\S]*width="\d+" height="\d+" alt="[^"]+"/);
+    }
+    if (id === 'home') {
+      assert.match(page, /kuka-keyence-1440\.webp[^>]+fetchpriority="high"/);
+      assert.ok(page.includes(`href="${links.get('inquiry')}#inquiry-contact"`));
+    }
+    if (id === 'projects') assert.match(page, lang === 'de' ? /Planungsbeispiele/ : /planning examples/);
     if (id === 'terms') {
       assert.match(page, /<meta name="robots" content="noindex, follow">/);
       assert.ok(page.includes(`<h1>${terms.title(lang)}</h1>`));
@@ -95,6 +112,8 @@ assert.match(files.get('en/privacy/index.html'), /<p class="legal-text">English 
 assert.match(files.get('kontakt/index.html'), /mailto:fixture@step2part.de/);
 assert.match(files.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
 const emailRelease = render({ ...released, projectIntake: false, intakeApproved: false }, true);
+assert.match(emailRelease.get('projektanfrage/index.html'), /Greifflächen/);
+assert.match(emailRelease.get('en/project-inquiry/index.html'), /gripping surfaces/);
 assert.doesNotMatch(emailRelease.get('projektanfrage/index.html'), /action="\/api\/project-request"/);
 assert.match(emailRelease.get('projektanfrage/index.html'), /mailto:fixture@step2part.de/);
 assert.match(emailRelease.get('projektanfrage/index.html'), /individuelles Angebot.*keinen Auftrag/);

@@ -90,9 +90,9 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .84rem; }
 .step-copy h3 [aria-hidden] { position: absolute; inset: 0 0 auto auto; color: var(--accent); }
 .step-card:is(:hover, :focus-visible) { color: var(--text); border-color: var(--accent); box-shadow: 0 3px 12px #163b3710; }
 .step-card:is(:hover, :focus-visible) h3 { color: var(--accent-hover); }
-.feature-detail { margin-top: 1.25rem; border-block: 1px solid var(--line); }
-.feature-detail summary { padding: .85rem .25rem; color: var(--accent); font-weight: 660; }
-.feature-detail figure { padding-bottom: .85rem; }
+.feature-detail, .batch-detail { margin-top: 1.25rem; border-block: 1px solid var(--line); }
+.feature-detail summary, .batch-detail summary { cursor: pointer; padding: .85rem .25rem; color: var(--accent); font-weight: 660; }
+.feature-detail figure, .batch-detail p { padding-bottom: .85rem; }
 .feature-detail img { border: 1px solid var(--rule); }
 .example { align-self: start; padding: clamp(1rem, 3vw, 1.75rem); background: var(--surface); border-top: 3px solid var(--accent); }
 .example p { color: var(--muted); }

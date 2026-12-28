@@ -4,7 +4,7 @@ const { visual } = require('./visuals');
 const copy = {
   de: {
     title: 'Roboterzellen für Ihre Fertigung',
-    seoTitle: 'Industrielle Automatisierung und Robotik',
+    seoTitle: 'Robotik für CNC-Beschickung und Kameraprüfung',
     description: 'step2automation integriert KUKA-Roboter, KEYENCE-Kameras und Steuerungstechnik für CNC-Beladung, Bauteilhandling und Qualitätsprüfung.',
     brand: 'Wir verbinden KUKA-Roboter und KEYENCE-Kameras mit Ihren Maschinen. So kann eine Zelle Rohteile greifen, die CNC-Maschine beladen und fertige Werkstücke prüfen.',
     primary: 'Projekt anfragen',
@@ -41,7 +41,7 @@ const copy = {
     cellLink: 'Roboterzellen', bufferLink: 'Paletten und Teilepuffer',
     project: 'Projekte und Referenzen',
     projectPublished: 'Anwendungsbeispiele',
-    projectIntro: 'Wie greift ein Roboter verdrehte Gehäuse vom Förderband? Was passiert, wenn eine Bohrung fehlt? Drei Beispiele zeigen das Zusammenspiel von Roboter, Kamera und Steuerung.',
+    projectIntro: 'Wie greift ein Roboter verdrehte Gehäuse vom Förderband? Was passiert, wenn eine Bohrung fehlt? Drei Planungsbeispiele zeigen das Zusammenspiel von Roboter, Kamera und Steuerung.',
     projectLink: 'Anwendungsbeispiele ansehen',
     reference: 'Referenzübersicht ansehen',
     economy: 'Wirtschaftlichkeit am Prozess bewerten',
@@ -49,11 +49,11 @@ const copy = {
     knowledge: 'Fachwissen für die Projektplanung',
     knowledgeLink: 'Alle Fachbeiträge',
     contact: 'Welchen Prozess möchten Sie automatisieren?',
-    contactIntro: 'Beschreiben Sie das Werkstück, die Maschine und das gewünschte Ergebnis. Diese Angaben helfen bei der ersten technischen Einordnung.'
+    contactIntro: 'Für eine CNC-Beschickung nennen Sie uns bitte Maschinentyp und Steuerung. Wie schwer ist der Rohling, wie liegt er bereit und wie viel Zeit bleibt für den Teilewechsel?'
   },
   en: {
     title: 'Robot cells for your production line',
-    seoTitle: 'Industrial automation and robotics',
+    seoTitle: 'Robotic CNC machine tending and visual inspection',
     description: 'step2automation integrates KUKA robots, KEYENCE cameras and control systems for CNC machine tending, part handling and quality inspection.',
     brand: 'We connect KUKA robots and KEYENCE cameras to your machines. A single cell can pick blanks, load the CNC machine and inspect finished parts.',
     primary: 'Discuss a project',
@@ -89,8 +89,8 @@ const copy = {
     ],
     cellLink: 'Robot cells', bufferLink: 'Pallets and buffers',
     project: 'Projects and case studies',
-    projectPublished: 'Automation in practice',
-    projectIntro: 'How does a robot pick housings that arrive at different angles? What happens when a hole is missing? Three examples show how the robot, camera and controller work together.',
+    projectPublished: 'Application examples',
+    projectIntro: 'How does a robot pick housings that arrive at different angles? What happens when a hole is missing? Three planning examples show how the robot, camera and controller work together.',
     projectLink: 'Explore application examples',
     reference: 'View case studies',
     economy: 'Evaluate the economics of your process',
@@ -98,7 +98,7 @@ const copy = {
     knowledge: 'Technical guides for project planning',
     knowledgeLink: 'All technical guides',
     contact: 'Which process would you like to automate?',
-    contactIntro: 'Describe the workpiece, machine and intended outcome. These details help establish the engineering scope.'
+    contactIntro: 'For CNC machine tending, tell us the machine model and controller. How much does the blank weigh, how is it presented and how much time is available to exchange parts?'
   }
 };
 

@@ -85,6 +85,10 @@
       "faqHeading": "Fragen vor dem Versand",
       "faq": [
         {
+          "title": "Welche Maße zählen bei einer Passbohrung?",
+          "text": "Geben Sie das geforderte Endmaß mit Toleranz an. Markieren Sie im Schnitt, ob die Bohrung beschichtet werden soll oder blank bleiben muss. Wenn auch die CNC-Bearbeitung noch aussteht, stimmen Sie das Maß vor dem Eloxieren mit der Fertigung ab."
+        },
+        {
           "title": "Kann ich anfragen, wenn die Oberfläche noch offen ist?",
           "text": "Ja. Beschreiben Sie, was am Bauteil wichtig ist, zum Beispiel ein einheitlicher Farbton neben einer Blende oder eine verschleißbeanspruchte Führung. Das gibt uns einen Ausgangspunkt für die Abstimmung."
         },
@@ -186,6 +190,10 @@
       ],
       "faqHeading": "Before you send your enquiry",
       "faq": [
+        {
+          "title": "Which dimensions matter for a precision bore?",
+          "text": "Specify the final diameter and tolerance. Mark a section view to show whether the bore should be coated or left bare. If the part still needs CNC machining, agree the pre-anodising dimension with the machining team."
+        },
         {
           "title": "Can I enquire before choosing a finish?",
           "text": "Yes. Describe what matters in the assembly, such as a colour match alongside a front panel or wear on a sliding guide. This gives us a basis for discussing the finish with you."

@@ -38,6 +38,23 @@
       "status": "unverified"
     }
   ],
+  "roboticsOverview": {
+    "src": "assets/machines/kuka-kr210-ultra.webp",
+    "width": 665,
+    "height": 1182,
+    "source": "https://cdn.techpilot.com/public/139628/machines/caf7b2a8-4090-4422-81c3-973f7dcbe438/1920x1920/roboter_1.webp",
+    "rightsStatus": "cleared",
+    "approval": "step2part, Website DE/EN, 2026-12-13",
+    "credit": "step2part",
+    "alt": {
+      "de": "Orangefarbener KUKA KR210 Ultra von step2part mit Frässpindel am Roboterarm",
+      "en": "Orange step2part KUKA KR210 Ultra with a milling spindle on the robot arm"
+    },
+    "caption": {
+      "de": "KUKA KR210 Ultra mit Frässpindel · Beispiel aus dem Bestand ohne Zuordnung zu einer bestimmten Nummer",
+      "en": "KUKA KR210 Ultra with milling spindle · One of our robots, shown without an individual unit number"
+    }
+  },
   "machines": [
     {
       "id": "cnc-dmu-75-monoblock-01",
@@ -50,7 +67,23 @@
         "de": "Diese DMU 75 MonoBlock ist als eigene Fertigungsmaschine in unserem Bestand erfasst. Ob sie zu Ihrem Bauteil passt, prüfen wir anhand von Geometrie, Werkstoff, Stückzahl und Qualitätsanforderungen.",
         "en": "This DMU 75 MonoBlock is recorded as an individual production machine in our inventory. We assess its suitability from the part geometry, material, quantity and quality requirements."
       },
-      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "image": {
+        "src": "assets/machines/dmu-75-monoblock.webp",
+        "width": 768,
+        "height": 1024,
+        "source": "https://cdn.techpilot.com/public/139628/machines/70a037e2-a0fd-4065-a394-6b13486b4f5c/1920x1920/mono%20modellbau.webp",
+        "rightsStatus": "cleared",
+        "approval": "step2part, Website DE/EN, 2026-12-13",
+        "credit": "step2part",
+        "alt": {
+          "de": "DMU 75 monoBLOCK mit offener Tür und seitlichem Bedienpult",
+          "en": "DMU 75 monoBLOCK with the door open and control panel on the right"
+        },
+        "caption": {
+          "de": "DMU 75 monoBLOCK",
+          "en": "DMU 75 monoBLOCK"
+        }
+      },
       "verifiedTechnicalData": [],
       "services": ["cnc-fraesen", "lohnfertigung"],
       "inquiryType": "manufacturing",
@@ -73,7 +106,23 @@
         "de": "Die DMU 70 V wird als eigenständiger Bestandteil unserer CNC-Fertigung geführt. Die konkrete Bearbeitungsstrategie und Eignung stimmen wir immer auf die Anfrage und die tatsächliche Maschinenausstattung ab.",
         "en": "The DMU 70 V is listed as a separate part of our CNC production inventory. The machining strategy and suitability are always matched to the request and the machine's actual configuration."
       },
-      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "image": {
+        "src": "assets/machines/dmu-70-v.webp",
+        "width": 800,
+        "height": 571,
+        "source": "https://cdn.techpilot.com/public/139628/machines/27e98ec2-e14c-46cb-83a1-4b7a59aa7124/1920x1920/dmu_70_v.webp",
+        "rightsStatus": "cleared",
+        "approval": "step2part, Website DE/EN, 2026-12-13",
+        "credit": "step2part",
+        "alt": {
+          "de": "DMU 70 V mit geöffneten grünen Schiebetüren und Blick auf den Maschinentisch",
+          "en": "DMU 70 V with the green sliding doors open and machine table visible"
+        },
+        "caption": {
+          "de": "DMU 70 V",
+          "en": "DMU 70 V"
+        }
+      },
       "verifiedTechnicalData": [],
       "services": ["cnc-fraesen", "lohnfertigung"],
       "inquiryType": "manufacturing",
@@ -234,7 +283,23 @@
         "de": "Die Fadal VMC 15 XT gehört als eigener Eintrag zu unserer CNC-Fertigung. Bauteilabmessungen, Bearbeitung und Qualitätsmerkmale werden vor einer Zusage technisch abgeglichen.",
         "en": "The Fadal VMC 15 XT forms a separate entry in our CNC production inventory. Part dimensions, machining and quality characteristics are checked technically before confirmation."
       },
-      "image": { "src": null, "evidenceStatus": "required", "rightsStatus": "not-cleared" },
+      "image": {
+        "src": "assets/machines/fadal-vmc-15-xt.webp",
+        "width": 1024,
+        "height": 576,
+        "source": "https://cdn.techpilot.com/public/139628/machines/622e4141-4ed9-4d7c-ade8-4ab42a70d36f/1920x1920/fadal%20(2).webp",
+        "rightsStatus": "cleared",
+        "approval": "step2part, Website DE/EN, 2026-12-13",
+        "credit": "step2part",
+        "alt": {
+          "de": "Zwei Schraubstöcke mit eingespannten Metallblöcken in der Fadal VMC 15 XT",
+          "en": "Two vises holding metal blocks inside the Fadal VMC 15 XT"
+        },
+        "caption": {
+          "de": "Fadal VMC 15 XT · Arbeitsraum",
+          "en": "Fadal VMC 15 XT · Work area"
+        }
+      },
       "verifiedTechnicalData": [],
       "services": ["cnc-fraesen", "lohnfertigung"],
       "inquiryType": "manufacturing",

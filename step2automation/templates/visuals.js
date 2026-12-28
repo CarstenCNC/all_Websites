@@ -28,7 +28,7 @@ function visual(id, lang, hero = false) {
   return `<figure class="cell-visual">
     <img src="${path}-${width}.webp" srcset="${path}-${width / 2}.webp ${width / 2}w, ${path}-${width}.webp ${width}w"
       sizes="${sizes}" width="${width}" height="${height}" alt="${alt}" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
-    <figcaption>${lang === 'de' ? 'KI-Visualisierung' : 'AI-generated illustration'}</figcaption>
+    <figcaption>${lang === 'de' ? 'KI-Visualisierung eines Anlagenkonzepts' : 'AI-generated illustration of a cell concept'}</figcaption>
   </figure>`;
 }
 

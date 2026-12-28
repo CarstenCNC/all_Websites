@@ -77,7 +77,6 @@ main .s2t a.s2t-download:hover { background: var(--navy); }
   .hero-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(2rem, 4.5vw, 5rem); padding-block: clamp(3.2rem, 7vw, 7.3rem) clamp(2.7rem, 5vw, 5.6rem); }
   .hero-copy { position: relative; }
   .hero h1 { margin-block: .7rem 1.25rem; text-wrap: initial; }
-  .keep-together { white-space: nowrap; }
   .product-status { display: inline-flex; align-items: center; gap: .48rem; padding: .25rem .63rem; background: #eaf3e3; border: 1px solid #d5e6ca; color: #345b2d; border-radius: 4px; font-size: .75rem; font-weight: 680; }
   .product-status i, .run-state i, .worker i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #538b43; }
   .product-line { margin-top: 1.12rem; color: #415a76; font-size: clamp(.75rem, 1vw, .93rem); font-weight: 680; }
@@ -136,7 +135,7 @@ main .s2t a.s2t-download:hover { background: var(--navy); }
   .ticks { display: flex; justify-content: space-between; color: #aebdd0; font: .55rem var(--mono); }
   .mock-footer { display: flex; justify-content: space-between; gap: .25rem; margin-top: .74rem; color: #b6c6d8; font-size: clamp(.5rem, .69vw, .66rem); }
   .mock-footer span { display: flex; align-items: center; gap: .24rem; }
-  .preview figcaption { display: flex; gap: .65rem; align-items: center; justify-content: flex-end; color: #485e75; font-size: .7rem; margin-top: .78rem; }
+  .preview figcaption { display: flex; gap: .65rem; align-items: center; justify-content: flex-end; color: #485e75; font-size: .825rem; margin-top: .78rem; }
   .caption-line { width: 24px; height: 1px; background: #8ca2b7; }
 
   .deployment-band { background: #eaf0f5; border-block: 1px solid #d8e3eb; }
@@ -290,7 +289,6 @@ main .s2t a.s2t-download:hover { background: var(--navy); }
   }
   @media (max-width: 400px) {
     .article-items { grid-template-columns: 1fr; }
-    .preview figcaption { font-size: .61rem; }
     .topology-leaves li { padding-inline: .25rem; }
   }
 }

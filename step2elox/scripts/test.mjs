@@ -85,6 +85,13 @@ function checkOutput(files, production) {
     const file = files.get(fileFor(route));
     assert.ok(file, 'Missing route: ' + route);
     const html = file.toString('utf8');
+    assert.doesNotMatch(html, /eloxal-oberflaechen\.jpg/);
+    if (route === '/' || route === '/en/') {
+      const label = lang === 'de' ? /KI-Illustration/ : /AI-generated illustration/;
+      assert.match(text(html.match(/<figcaption>(.*?)<\/figcaption>/)[1]), label);
+      assert.match(html.match(/<img src="\/assets\/eloxal-muster.webp"[^>]+>/)[0], /fetchpriority="high"/);
+      if (production) assert.match(html.match(/property="og:image:alt" content="([^"]+)"/)[1], label);
+    }
     assert.match(html, new RegExp(`<html[^>]+lang=["']${lang}["']`, 'i'));
     const termsRoute = lang === 'de' ? '/agb/' : '/en/terms-and-conditions/';
     const isTerms = route === termsRoute;
@@ -226,6 +233,38 @@ test('step2elox publishes isolated webroots and preserves them on build failure'
   assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
   const release = fingerprints(await fileTree(join(fixture, published)));
   const publishedEntries = (await readdir(fixture)).sort();
+
+  // Rehearse a separate approval only inside this disposable project copy.
+  const searchFile = join(fixture, 'scripts/search-policy.mjs');
+  const locked = await readFile(searchFile, 'utf8');
+  assert.ok(locked.includes('export const searchApproved = false;'));
+  await writeFile(searchFile, locked.replace('searchApproved = false', 'searchApproved = true'));
+  const rehearsal = run('production');
+  assert.equal(rehearsal.status, 0, rehearsal.stderr);
+  const candidate = await fileTree(join(fixture, published));
+  const headers = candidate.get('_headers').toString('utf8').replaceAll('\r\n', '\n');
+  const robots = candidate.get('robots.txt').toString('utf8');
+  const sitemap = candidate.get('sitemap.xml').toString('utf8');
+  assert.match(robots, /^User-agent: Googlebot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nAllow: \/\n\nUser-agent: \*\nDisallow: \/\n\nSitemap: https:\/\/www\.step2elox\.de\/sitemap\.xml\n$/);
+  assert.doesNotMatch(headers, /^\/\*\n  X-Robots-Tag:/m);
+  assert.ok(headers.includes('/legal/terms/*\n  X-Robots-Tag: noindex, nofollow'));
+  assert.match(headers, /Content-Security-Policy:[^\r\n]*frame-ancestors 'none'/);
+  const permitted = ['/', '/en/', '/eloxieren/', '/en/anodising/', '/hartcoatieren/', '/en/hard-anodising/', '/anfrage/', '/en/enquiry/'];
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),
+    permitted.map(path => 'https://www.step2elox.de' + path));
+  for (const [route] of pages) {
+    const restricted = !permitted.includes(route);
+    const html = candidate.get(fileFor(route)).toString('utf8');
+    assert.equal(html.includes('<meta name="robots" content="noindex, nofollow">'), restricted, route);
+    assert.equal(headers.split('\n').includes(route), restricted, route);
+    if (restricted) assert.ok(headers.includes(route + '\n  X-Robots-Tag: noindex, nofollow'));
+    if (!restricted) assert.ok(html.includes('rel="canonical" href="https://www.step2elox.de' + route + '"'));
+  }
+  assert.equal(run('preview').status, 0);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, preview))), fingerprints(previewFiles));
+  await writeFile(searchFile, locked);
+  assert.equal(run('production').status, 0);
+  assert.deepEqual(fingerprints(await fileTree(join(fixture, published))), release);
 
   await writeFile(legalPath, JSON.stringify(invalid));
   for (const mode of ['production', 'preview']) {

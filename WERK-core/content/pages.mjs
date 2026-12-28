@@ -8,8 +8,8 @@ const page = (id, parent, de, en, related = []) => ({ id, parent, de: locale(de)
 
 export const pages = [
   page('home', null,
-    ['', 'WERK-CORE – Die digitale Zukunftsfabrik für Ihr Unternehmen', 'Vernetzen Sie Menschen, KI-Mitarbeiter und Unternehmensprozesse auf einer intelligenten Plattform.'],
-    ['', 'WERK-CORE – The digital future factory for your business', 'Connect people, AI employees and business processes on one intelligent platform.']),
+    ['', 'WERK-CORE – Digitale Abläufe und Freigaben mit KI', 'In WERK-CORE ordnen Teams Anfragen, Dokumente und Aufgaben einem Vorgang zu. KI-Fachagenten bereiten Vorschläge vor. Ihr Team prüft und entscheidet.'],
+    ['', 'WERK-CORE – Digital workflows and approvals with AI', 'In WERK-CORE, teams organise requests, documents and tasks by case. Specialist AI agents prepare suggestions. Your team reviews them and decides how to proceed.']),
 
   page('platform', 'home',
     ['plattform', 'Eine Plattform für die operative Zusammenarbeit', 'WERK-CORE bündelt Aufgaben, Unternehmenschat und Abteilungsarbeit in einem digitalen Arbeitsplatz für mittelständische Unternehmen.', [

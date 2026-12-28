@@ -5,21 +5,21 @@ const homeContent = {
     slug: '',
     title: 'CNC-Bauteile aus dem 3D-Modell kalkulieren',
     metaTitle: 'CNC-Bauteile aus dem STEP-Modell kalkulieren',
-    description: 'Vom STEP-Modell zur digitalen Bauteilkalkulation. Erfahren Sie, wie step2calc Geometrieanalyse und CNC-Kalkulation im Entwicklungsstand verbindet.'
+    description: 'Wie wird aus einer STEP-Datei ein Kostenvorschlag für CNC-Teile? Prüfen Sie Bohrungen, Rüstkosten und Losgröße am Beispiel aus der Entwicklung.'
   },
   en: {
     slug: '',
     title: 'Estimate CNC part costs from a 3D model',
     metaTitle: 'CNC part costing from STEP models',
-    description: 'From STEP model to digital part costing. See how the step2calc development build connects geometry analysis and CNC cost estimation.'
+    description: 'How does a STEP file inform a CNC part estimate? Review holes, setup costs and batch size in a worked example from the step2calc development process.'
   }
 };
 
 const copy = {
   de: {
-    promise: 'Vom STEP-Modell zur digitalen Bauteilkalkulation.',
-    intro: 'Der geprüfte Release Candidate von step2calc verbindet 3D-Geometrie, erkannte Fertigungsmerkmale und betriebliche Kalkulationsdaten. Kalkulatoren prüfen den Vorschlag, bevor sie ihn für ein Angebot verwenden.',
-    discover: 'step2calc entdecken', workflow: 'So funktioniert die Kalkulation',
+    promise: 'Lokal geprüfter Release Candidate',
+    intro: 'step2calc erkennt Bohrungen im STEP-Modell und nutzt betriebliche Kostensätze für einen Vorschlag. Kalkulatoren prüfen ihn vor der Übernahme ins Angebot. Die Freigabe für den Produktiveinsatz bei Kunden steht aus.',
+    discover: 'Softwarestand ansehen', workflow: 'So funktioniert die Kalkulation',
     caption: 'Originalansicht aus der Entwicklung · synthetisches STEP-Testbauteil',
     heroAlt: 'step2calc mit einem STEP-Modell und zwei orange hervorgehobenen Bohrungen in der 3D-Ansicht.',
     problem: 'Eine Anfrage. Viele Einzelentscheidungen.',
@@ -34,12 +34,14 @@ const copy = {
       ['Vorschlag bewerten', 'Kostenpositionen mit Zeichnung, Bearbeitungsplanung und betrieblichen Vorgaben abgleichen.']
     ],
     analysis: 'Erkannte Merkmale am Bauteil prüfen',
-    analysisText: 'Im Testbauteil lassen sich Bohrungen in der Merkmalsliste und im 3D-Modell abgleichen. Taschen, Nuten und Stufen kommen im geprüften Entwicklungsstand für ausgewählte Geometrien infrage.',
+    analysisText: 'Im Beispiel erkennt step2calc zwei Bohrungen. Stimmen Lage und Tiefe mit der Zeichnung überein? Prüfen Sie auch Gewinde, Passungen und Werkzeugzugang, bevor Sie die Bearbeitungszeit ansetzen. Taschen, Nuten und Stufen unterstützt der Entwicklungsstand für ausgewählte Geometrien.',
     testPhoto: 'Originalaufnahme des synthetischen Testbauteils öffnen',
     viewerAlt: 'Originalansicht mit einer Liste erkannter Bohrungen neben dem 3D-Modell.',
     costs: 'Beispiel für einen Kostenaufbau',
     costNote: 'Unverbindliche Handrechnung für ein fiktives Los mit zehn Teilen. Die Werte sind frei gewählte Annahmen.',
     costUnit: 'Ansatz je Stück',
+    batch: 'Wie wirkt sich die Losgröße aus?',
+    batchText: 'Bei einmalig 37,50 € Rüstkosten entfallen auf fünf Teile je 7,50 €. Bei unveränderten Material- und Bearbeitungskosten steigt die Summe pro Stück damit von 24,75 € auf 28,50 € vor Zuschlägen.',
     costsRows: [['Material', '6,00 €'], ['Bearbeitung · 12 min bei 75 €/h', '15,00 €'], ['Rüsten · 30 min bei 75 €/h, auf 10 Stück verteilt', '3,75 €']],
     total: 'Summe vor Zuschlägen', totalValue: '24,75 €',
     benefits: 'Wofür Fertigungsbetriebe den Ablauf nutzen können',
@@ -51,9 +53,9 @@ const copy = {
     docsLink: 'Zur Dokumentation', contact: 'Fragen zu step2calc?', contactLink: 'Kontakt aufnehmen'
   },
   en: {
-    promise: 'From STEP model to digital part costing.',
-    intro: 'The reviewed step2calc release candidate connects 3D geometry, recognised machining features and shop-specific costing data. Estimators review the proposal before using it in a quote.',
-    discover: 'Explore step2calc', workflow: 'How CNC costing works',
+    promise: 'Locally tested release candidate',
+    intro: 'step2calc identifies holes in a STEP model and uses shop rates to suggest a cost. Estimators review the result before including it in a quote. Approval for production use by customers is pending.',
+    discover: 'Check software status', workflow: 'How CNC costing works',
     caption: 'Original development interface · synthetic STEP test part',
     heroAlt: 'step2calc showing a STEP model with two holes highlighted in orange in the 3D view.',
     problem: 'One enquiry. Many estimating decisions.',
@@ -68,12 +70,14 @@ const copy = {
       ['Evaluate the proposal', 'Check cost items against drawings, process planning and shop practices.']
     ],
     analysis: 'Review recognised features on the part',
-    analysisText: 'On the test part, holes can be matched with entries in the feature list and with the 3D model. In the reviewed development build, pockets, slots and steps are supported for selected geometries.',
+    analysisText: 'In the example, step2calc identifies two holes. Do their positions and depths match the drawing? Check threads, fits and tool access before estimating machining time. The development build also supports pockets, slots and steps for selected geometries.',
     testPhoto: 'Open the original screenshot of the synthetic test part',
     viewerAlt: 'Original development interface with a list of recognised holes beside the 3D model.',
     costs: 'Worked cost breakdown',
     costNote: 'Illustrative hand calculation for a hypothetical batch of ten. All values are assumptions.',
     costUnit: 'Cost per part',
+    batch: 'How does batch size affect unit cost?',
+    batchText: 'For a batch of five, the same one-off setup cost of €37.50 adds €7.50 per part. With material and machining costs unchanged, the subtotal rises from €24.75 to €28.50 per part before mark-ups.',
     costsRows: [['Material', '€6.00'], ['Machining · 12 min at €75/h', '€15.00'], ['Setup · 30 min at €75/h, spread across 10 parts', '€3.75']],
     total: 'Subtotal before mark-ups', totalValue: '€24.75',
     benefits: 'How machining businesses can use the workflow',
@@ -150,6 +154,7 @@ function homeBody(lang, url, escape, config) {
             <tbody>${c.costsRows.map(([name, value]) => `<tr><th scope="row">${e(name)}</th><td>${e(value)}</td></tr>`).join('')}</tbody>
             <tfoot><tr><th scope="row">${e(c.total)}</th><td>${e(c.totalValue)}</td></tr></tfoot>
           </table>
+          <details class="batch-detail"><summary>${e(c.batch)}</summary><p>${e(c.batchText)}</p></details>
         </div>
       </div>
     </section>

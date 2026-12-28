@@ -12,7 +12,7 @@ Für den Erststart sind die **step2part GmbH** als Betreiberin, `www.step2automa
 
 ## Für spätere Ergänzungen
 
-- Eigene Hero-Fotos oder Videos mit bestätigten Veröffentlichungsrechten. Aktuell zeigen gekennzeichnete KI-Visualisierungen die Anwendungsbeispiele.
+- Medienprüfung im Branch am 28.12.2026. Eigene Hero-Fotos oder Videos mit bestätigten Veröffentlichungsrechten fehlen weiterhin. Die gekennzeichneten KI-Visualisierungen stellen Anlagenkonzepte dar. Für konkrete Referenzen Gesamtansicht, Werkstückübergabe und Kameraprüfung mit neutralem Musterteil sowie dokumentierter Projekt- und Bildfreigabe vorlegen.
 - RoboMan-Fallstudie mit freigegebenem Text, Beleg für den Stand je Funktion und geklärten Medienrechten. Technologiepartnerschaften und Zertifikate nur mit veröffentlichbarem Nachweis.
 - Bei einem Domainwechsel die bestätigten öffentlichen Adressen und die Verfügbarkeit fremdsprachiger Zielseiten in der [Gruppenregistrierung](../STEP2_GROUP_REGISTRY.json) aktualisieren.
 - Optionaler Analytics-Betrieb nach Festlegung von Messzweck, tatsächlicher Verarbeitung und Freigabe.

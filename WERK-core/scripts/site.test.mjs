@@ -117,6 +117,12 @@ test('Preview isolation, approved release and every published language route', a
     assert.match(html, /property="og:image:alt"/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     assert.ok(schema['@graph'].some((item) => item['@type'] === 'WebPage' && item.inLanguage === language));
+    const app = schema['@graph'].find((item) => item['@type'] === 'SoftwareApplication');
+    if (app) {
+      const webPage = schema['@graph'].find((item) => item['@type'] === 'WebPage');
+      assert.equal(webPage.mainEntity['@id'], app['@id']);
+      assert.equal(app.publisher['@id'], 'https://www.step2part.de/#organization');
+    }
     assert.ok(!entries.has(canonical) && !titles.has(title) && !descriptions.has(description), file);
     titles.add(title);
     descriptions.add(description);
@@ -167,7 +173,11 @@ test('Preview isolation, approved release and every published language route', a
   assert.match(await read('demo/index.html'), /mailto:carsten@step2part\.de/);
   assert.match(await read('login/index.html'), /href="https:\/\/www\.app\.werk-core\.de\/"/);
   for (const homepage of ['index.html', 'en/index.html']) {
-    assert.match(await read(homepage), /<img src="\/assets\/vernetzte-fabrik\.webp" width="1280" height="960"/);
+    const hero = await read(homepage);
+    assert.match(hero, /<figcaption>(?:Symbolbild zur vernetzten Fertigung|Illustration of connected manufacturing)<\/figcaption>/);
+    assert.match(hero, /200 (?:Rohlinge|blanks)/);
+    assert.match(hero, /<img [^>]+fetchpriority="high"/);
+    assert.match(hero, /<img src="\/assets\/vernetzte-fabrik\.webp" width="1280" height="960"/);
   }
   for (const file of await htmlFiles(dist)) {
     const html = await readFile(file, 'utf8');

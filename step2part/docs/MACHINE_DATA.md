@@ -1,6 +1,26 @@
 # Maschinenbestand, Filter und Freigabe
 
-Stand 6. Dezember 2026. Der veröffentlichbare Bestand beruht auf der im Repository dokumentierten Auftraggeberbestätigung vom 9. September 2026. Für die Staging-Vorbereitung wurden außerdem die angrenzenden RoboMan-Projektunterlagen und Website-Assets auf Bestandsnachweise und veröffentlichbare Aufnahmen geprüft.
+## Quellenabgleich am 28. Dezember 2026
+
+**Die letzte belegte Bestandsbestätigung stammt vom 9. September 2026.** Für eine aktuelle Inventur fehlen der Abgleich vor Ort und die Freigabe der Fertigungsleitung. Die Website nennt das Bestätigungsdatum. Kein Wert aus einem Branchenverzeichnis oder Herstellerprospekt wurde zu einer Maschinenkonfiguration erklärt.
+
+Das [öffentliche Techpilot-Profil](https://www.techpilot.com/en/profiles/step2part-gmbh) nennt beim Abruf 17 Einträge. Die Positionen der dortigen Bilderfolge ergeben folgenden Vergleich mit den 15 Website-IDs.
+
+| Position im Profil | Anzahl | Interner Abgleich |
+| --- | ---: | --- |
+| 3–8, 14, 15 | 8 | Fünf Hermle-Einträge, DMU 70 V, Sigma und Fadal passen namentlich zu acht Fräspositionen. Eine gemeinsame Modellbezeichnung allein identifiziert keine Einzelmaschine. |
+| 2, 10 | 2 | Zwei DMU 75 mit unterschiedlichen Jahresangaben. Intern ist nur eine Position freigegeben. Die bestehende lokale Fotozuordnung für `cnc-dmu-75-monoblock-01` belegt kein Baujahr. Zweite Maschine und Zuordnung vor Ort prüfen. |
+| 9, 12, 16 | 3 | CMX 1100 V, DMF 220 linear und CTX 450 haben nur vorläufige interne Datensätze. |
+| 13 | 1 | KRC 220 im Profil. Die [lokale Bildfreigabe](maschinenpark-foto-shotlist.md) bezieht sich auf ein Foto eines KR210 Ultra aus dem Bestand. Im Profil fehlen die fünf separaten Roboterpositionen der Website. |
+| 1, 11, 17 | 3 | DMU 95, TC 2.6 K und ein unspezifischer Monoblock. Ohne eindeutige Entsprechung. Weitere Einheit, frühere Anlage, Projektgerät oder Doppelung intern klären. |
+
+Umgekehrt fehlt im Profil die Spinner PD-400 mit Beladeroboter. Die 15 internen Positionen umfassen neun Fräsmaschinen, diese eine Drehmaschine und fünf Roboter. Die Differenz von zwei Einträgen ist damit kein Beleg für zwei Neuzugänge.
+
+Die [Erfassungsvorlage](maschinenpark-nachweise.csv) trennt Bestandsstatus und Fotoerlaubnis. Für jede der 19 IDs Standort, Eigenbestand, Projektabgang, konkrete Ausführung, Achsen, Verfahrwege, nutzbare Maße, Werkstoffe, Ausrüstung und Quellenreferenz von der Fertigungsleitung bestätigen lassen. Die drei weiteren Profilhinweise getrennt zuordnen. Erst nach fachlicher Freigabe und Freigabe zur Veröffentlichung den jeweiligen Datensatz ändern. Es gibt weiterhin keine veröffentlichungsfähige vollständige Maschinenkonfiguration.
+
+## Historische Prüfung vom 6. Dezember 2026
+
+Der veröffentlichbare Bestand beruht auf der im Repository dokumentierten Auftraggeberbestätigung vom 9. September 2026. Für die Staging-Vorbereitung wurden außerdem die angrenzenden RoboMan-Projektunterlagen und Website-Assets auf Bestandsnachweise und veröffentlichbare Aufnahmen geprüft.
 
 ## Bestätigter Bestand
 
@@ -49,7 +69,7 @@ Für einen ersten Ausbau genügt ein bestätigter Datensatz pro relevanter Masch
 | `inventoryStatus`, `publicationApproved` | `existing`, `commissioning` oder `planned` für belegte öffentliche Einträge. `unverified` bleibt ein interner Status. |
 | `sourceRefs`, `reviewedOn` | Referenz zur Datenquelle und letztes Prüfdatum. |
 | `processes`, `services` | Öffentliche Verfahrensgruppe für den Filter und vorhandene Leistungszuordnungen. |
-| `image`, `description` | Mediennachweis und Rechte, zweisprachiger Alternativtext sowie DE/EN-Beschreibungen. |
+| `image`, `description` | Mediennachweis und Rechte, zweisprachiger Alternativtext, Bildunterschrift, Abmessungen sowie DE/EN-Beschreibungen. Die gemeinsame Robotikaufnahme steht separat unter `roboticsOverview`. |
 | `configuration.source`, `configuration.reviewedOn`, `configuration.publicationApproved` | Bestätigter Nachweis zur Anlage, Prüfdatum und eigene Freigabe für konkrete technische Werte. `configuration: null` kennzeichnet intern offene Spezifikationen. |
 | `configuration.axes`, `configuration.control` | Achsanzahl und zweisprachige Steuerungsangabe. |
 | `configuration.travelMm`, `configuration.tableMm`, `configuration.workingEnvelopeMm` | Verfahrwege X/Y/Z, Maschinenbett X/Y und tatsächlich nutzbarer rechteckiger X/Y/Z-Bearbeitungsraum. Werte in mm. |

@@ -1,5 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const photos = require("./machine-photos");
+const inventory = require("../data/machines.json");
+const photoFiles = new Set([
+  ...photos.files(inventory.roboticsOverview),
+  ...inventory.machines.filter(machine => machine.publicationApproved).flatMap(machine => photos.files(machine.image))
+]);
 const redirects = require("../data/redirects.json");
 const { platformPages } = require("./generate-platform");
 const legacyPages = require("../data/legacy-pages.json");
@@ -34,6 +40,8 @@ for (const file of publicFiles) {
 }
 
 function isPublic(relative) {
+  if (relative === "assets/machines") return true;
+  if (relative.startsWith("assets/machines/")) return photoFiles.has(relative);
   return publicFiles.has(relative) || publicDirectories.has(relative) ||
     /^(?:assets|css|js)\/(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|avif|jpeg|jpg|svg|ico|woff2|txt|css|js)$/.test(relative) ||
     relative === "assets/brand" || relative === "assets/fonts" || relative === "assets/machine-types";

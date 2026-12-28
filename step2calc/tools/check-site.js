@@ -57,6 +57,13 @@ for (const page of pages) {
       assert.equal(/class="container hero-layout"/.test(html), showsHomeScreenshot(config), route);
       assert.equal(html.includes('assets/visuals/mixed-holes.png'), config.showDevelopmentMedia === true, route);
       assert.equal(html.includes('class="feature-detail"'), config.showDevelopmentMedia === true, route);
+      assert.match(html, lang === 'de' ? /Lokal geprüfter Release Candidate/ : /Locally tested release candidate/);
+      assert.match(html, lang === 'de' ? /28,50/ : /28\.50/);
+      if (showsHomeScreenshot(config)) {
+        const image = html.match(/<img [^>]+feature-tree-light\.png[^>]*>/)?.[0] ?? '';
+        assert.match(image, /fetchpriority="high"/, route);
+        assert.doesNotMatch(image, /loading="lazy"/, route);
+      }
     }
   }
 }

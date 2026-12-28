@@ -1,8 +1,8 @@
 import { escapeHtml as e, href, icon, productLine, t } from './util.mjs';
 
 export const homeMeta = {
-  de: { title: 'Entwickle deine eigene KI. Behalte die Kontrolle.', lead: 'WERK-AI Studio vereint Modelltraining, Fachwissensmanagement und KI-Bereitstellung in einer zentralen industriellen Entwicklungsplattform.' },
-  en: { title: 'Build your own AI. Stay in control.', lead: 'WERK-AI Studio brings model training, knowledge management and AI deployment together in one industrial development platform.' },
+  de: { title: 'Sprachmodelle trainieren und prüfen', lead: 'Mit WERK-AI Studio sollen Entwicklungsteams Sprachmodelle an ihre Fachaufgaben anpassen, mit Testfällen prüfen und für den Einsatz vorbereiten.' },
+  en: { title: 'Train and evaluate language models', lead: 'WERK-AI Studio is designed for teams adapting language models to specialist tasks, comparing test cases and preparing models for deployment.' },
 };
 
 export function baseDiagram(lang) {
@@ -56,7 +56,7 @@ function productPreview(lang) {
         </div>
       </div>
     </div>
-    <figcaption><span class="caption-line"></span>${d('Illustrative Produktvorschau mit Beispieldaten', 'Illustrative product preview with sample data')}</figcaption>
+    <figcaption><span class="caption-line"></span>${d('Vorschau mit Beispieldaten. Die Kurve und die GPU-Werte sind simuliert.', 'Preview with sample data. The training curve and GPU metrics are simulated.')}</figcaption>
   </figure>`;
 }
 
@@ -72,13 +72,13 @@ export function home(lang) {
   return `<section class="hero">
     <div class="frame hero-layout">
       <div class="hero-copy">
-        <div class="product-status"><i></i>${d('Produkt in Entwicklung', 'Product in development')}</div>
+        <a class="product-status" href="${href(lang, 'download')}"><i></i>${d('Produkt in Entwicklung · Versionsstand', 'Product in development · Release status')}</a>
         <p class="product-line">${e(productLine)}</p>
-        <h1>${d('Entwickle deine <span class="keep-together">eigene KI.</span><br>Behalte die Kontrolle.', 'Build your own AI.<br>Stay in control.')}</h1>
+        <h1>${e(homeMeta[lang].title)}</h1>
         <p class="hero-lead">${e(homeMeta[lang].lead)}</p>
-        <p class="hero-extra">${d('Von einem gemeinsamen Basismodell bis zum individuell trainierten Kundenmodell – lokal, auf eigenen Servern oder in einer kontrollierten Cloud-Infrastruktur.', 'From a shared base model to a trained customer model, on a local machine, on your own servers or in controlled cloud infrastructure.')}</p>
+        <p class="hero-extra">${d('Erkennt ein Modell, dass in einer CNC-Anfrage die Losgröße fehlt? Sieh dir an, wie du das Basismodell und eine angepasste Version vergleichst.', 'Can a model spot a missing batch size in a CNC inquiry? See how to compare a base model and an adapted version on the same task.')}</p>
         <div class="actions">
-          <a class="button button-primary" href="${href(lang, 'platform')}">${d('Plattform entdecken', 'Explore the platform')} ${icon('arrow', 17)}</a>
+          <a class="button button-primary" href="${href(lang, 'training')}#evaluation-example">${d('Testfall ansehen', 'View the test case')} ${icon('arrow', 17)}</a>
           <a class="button button-secondary" href="${href(lang, 'docs')}">${d('Technische Dokumentation', 'Technical documentation')}</a>
         </div>
       </div>
@@ -92,7 +92,7 @@ export function home(lang) {
     <div>${icon('code', 19)} ${d('Server- und API-Architektur', 'Server and API architecture')}</div>
   </div></div>
   <section class="frame overview section-block" aria-labelledby="overview-heading">
-    <div class="overview-heading"><h2 id="overview-heading">${d('Der Modelllebenszyklus<br>in einem Studio.', 'The model lifecycle<br>in one studio.')}</h2><p>${d('WERK-AI Studio ist als Arbeitsumgebung für Entwicklungsteams konzipiert, die Sprachmodelle auf ihr Fachgebiet und ihre Infrastruktur abstimmen.', 'WERK-AI Studio is designed for development teams that want to adapt language models to their domain and infrastructure.')}</p></div>
+    <div class="overview-heading"><h2 id="overview-heading">${d('Vom Basismodell<br>zum Einsatz.', 'From base model<br>to deployment.')}</h2><p>${d('Welche Daten stehen zur Verfügung? Wo soll das Modell laufen? Diese Fragen bestimmen die Wahl von Modell, Training und Bereitstellung.', 'What data is available? Where will the model run? These decisions guide model selection, training and deployment.')} <a class="text-link" href="${href(lang, 'platform')}">${d('Plattform entdecken', 'Explore the platform')} ${icon('arrow', 17)}</a></p></div>
     <div class="capabilities">${capabilities.map(([slug, symbol, title, copy]) => `<a href="${href(lang, slug)}" class="capability">
       <div class="capability-visual">${icon(symbol, 38)}</div>
       <div class="capability-copy"><h3 id="capability-${slug}">${e(title)} ${icon('arrow', 19)}</h3><p>${e(copy)}</p></div>
@@ -107,5 +107,5 @@ export function home(lang) {
   </section>
   <section class="frame section-block paths" aria-labelledby="industry-heading"><div class="overview-heading"><h2 id="industry-heading">${d('Für technische Teams und Industrieunternehmen.', 'For engineering teams and industrial companies.')}</h2><p>${d('Von der CNC-Fertigung über Robotik bis zur API-Integration: Beispiele zeigen, wie sich Fachwissen und Modelle für konkrete Aufgaben kombinieren lassen.', 'From CNC manufacturing and robotics to API integration, see examples of how knowledge and models can work together on specific tasks.')}</p></div>
   <div class="path-links"><a href="${href(lang, 'use-cases')}">${icon('grid')} ${d('Anwendungsbereiche', 'Use cases')} ${icon('diagonal', 17)}</a><a href="${href(lang, 'security')}">${icon('shield')} ${d('Datenschutz und Datenkontrolle', 'Privacy and data control')} ${icon('diagonal', 17)}</a><a href="${href(lang, 'hardware')}">${icon('chip')} ${d('Hardware-Orientierung', 'Hardware sizing')} ${icon('diagonal', 17)}</a></div></section>
-  <section class="frame closing"><div><h2>${d('Deine Daten. Dein Wissen. Deine KI.', 'Your Data. Your Knowledge. Your Intelligence.')}</h2><p>${d('Erfahre, wie WERK-AI Studio für deinen Anwendungsfall vorgesehen ist.', 'Explore how WERK-AI Studio could fit your use case.')}</p></div><a class="button button-primary" href="${href(lang, 'contact')}">${d('Produktanfrage', 'Product inquiry')} ${icon('arrow', 17)}</a></section>`;
+  <section class="frame closing"><div><h2>${d('Welche Aufgabe soll dein Modell lösen?', 'What task should your model handle?')}</h2><p>${d('Beschreibe kurz den Anwendungsfall, die erwartete Antwort und die geplante Hardware. Lass vertrauliche Daten weg.', 'Briefly describe your use case, the response you expect and your target hardware. Leave out confidential data.')}</p></div><a class="button button-primary" href="${href(lang, 'contact')}">${d('Produktanfrage', 'Product inquiry')} ${icon('arrow', 17)}</a></section>`;
 }

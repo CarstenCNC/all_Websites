@@ -13,6 +13,9 @@ const networkCalls = (page: Page) => {
 for (const language of ['de', 'en'] as const) {
   test(`product demonstration answers from examples in ${language}`, async ({ page }) => {
     await page.goto(`/${language}/`);
+    const status = page.locator('.hero-platform');
+    await expect(status).toHaveAttribute('href', `/${language}/download/`);
+    await expect(status).toContainText(language === 'de' ? 'Noch kein Windows-Download' : 'No Windows download yet');
     const howItWorks = page.getByRole('link', { name: /^(So funktioniert es|How it works)$/ });
     await howItWorks.click();
     await expect(page).toHaveURL(new RegExp(`/${language}/?#how$`));
@@ -21,6 +24,8 @@ for (const language of ['de', 'en'] as const) {
     const calls = networkCalls(page);
     const demo = page.locator('#demo');
     await expect(demo.getByText(/produktdemo|product demo|interaktive demo|interactive demo/i).first()).toBeVisible();
+    await expect(demo.getByRole('group', { name: /Vorschauansichten|Preview views/ })).toBeVisible();
+    await expect(demo.locator('.demo-note')).toContainText(language === 'de' ? 'kein KI-Modell' : 'does not run an AI model');
     const model = demo.getByTestId('demo-model');
     const send = demo.getByTestId('demo-question');
     const question = demo.locator('.user-bubble');

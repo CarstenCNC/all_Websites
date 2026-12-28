@@ -2,18 +2,18 @@ export const pages = {
   '': {
     de: {
       slug: '',
-      title: 'Dachmarke für industrielle Technologie',
+      title: 'CNC-Fertigung, Eloxal, Robotik und Software',
       description: 'step2industries ist die Dachmarke des STEP2-Industrienetzwerks. Finden Sie die passende Marke für Fertigung, Oberflächentechnik, Software und Robotik.',
       heading: 'Technologien für die vernetzte Fertigung',
-      intro: 'step2industries verbindet die Marken für Präzisionsfertigung, Oberflächentechnik, Software und Robotik in einem industriellen Netzwerk.',
+      intro: 'Sie brauchen ein Frästeil mit definierter Oberfläche oder wollen die CNC-Beladung automatisieren? Hier finden Sie die passenden Fachleute für Fertigung, Eloxal, Robotik und Software.',
       sections: [],
     },
     en: {
       slug: '',
-      title: 'Industrial technology network',
+      title: 'CNC machining, anodising, robotics and software',
       description: 'step2industries is the umbrella brand for the STEP2 industrial network. Find the specialist for manufacturing, surface technology, software and robotics.',
       heading: 'Technology for connected manufacturing',
-      intro: 'step2industries brings precision manufacturing, surface technology, software and robotics brands together in one industrial network.',
+      intro: 'Do you need a milled part with a specific finish or want to automate CNC machine loading? Find the right team for machining, anodising, robotics or software.',
       sections: [],
     },
   },

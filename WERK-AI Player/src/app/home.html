@@ -2,9 +2,9 @@
   <div class="shell hero-layout">
     <div class="hero-copy">
       <p class="product-line">Your AI. Your Workplace.</p>
-      <h1>{{ t('Deine eigene KI. Einfach starten.', 'Your AI. Ready to work.') }}</h1>
-      <p class="hero-intro" [werkText]="t('Nutze individuell entwickelte und spezialisierte KI-Modelle direkt auf deinem PC, auf deinem Unternehmensserver oder über eine freigegebene Cloud-Infrastruktur.',
-        'Use custom and specialized AI models directly on your PC, on your company server, or through approved cloud infrastructure.')"></p>
+      <h1 [werkText]="heading"></h1>
+      <p class="hero-intro" [werkText]="t('Was gehört in eine Schichtübergabe? Wähle in der Demo das Profil CNC Expert, öffne die vorbereitete Antwort und prüfe den zugehörigen Leitfaden.',
+        'What should a shift handover include? Choose CNC Expert in the demo, open the prepared answer and check the sample guide it cites.')"></p>
       <div class="actions">
         <a class="button primary" [href]="site.release ? url('download') : url() + '#demo'">
           <span [werkText]="site.release ? t('WERK-AI Player herunterladen', 'Download WERK-AI Player') : t('WERK-AI Player entdecken', 'Explore WERK-AI Player')"></span>
@@ -12,7 +12,14 @@
         </a>
         <a class="button quiet" [href]="url() + '#how'">{{ t('So funktioniert es', 'How it works') }}<werk-icon name="chevron" /></a>
       </div>
-      <p class="hero-platform"><werk-icon name="monitor" />{{ t('Konzipiert für Windows', 'Designed for Windows') }}</p>
+      <a class="hero-platform" [href]="url('download')">
+        <werk-icon name="monitor" />
+        @if (site.release; as release) {
+          {{ t('Version und Systemanforderungen', 'Version and system requirements') }} · {{ release.version }}
+        } @else {
+          {{ t('Produktvorschau · Noch kein Windows-Download', 'Product preview · No Windows download yet') }}
+        }
+      </a>
     </div>
 
     <figure class="demo-frame" id="demo">
@@ -33,7 +40,7 @@
                 <option [value]="index" [selected]="index === selected()">{{ model.name }}</option>
               }
             </select>
-            <div class="workspace-tabs" [attr.aria-label]="t('Vorschauansichten', 'Preview views')">
+            <div class="workspace-tabs" role="group" [attr.aria-label]="t('Vorschauansichten', 'Preview views')">
               <button type="button" [attr.aria-pressed]="panel() === 'chat'" (click)="panel.set('chat')"><werk-icon name="chat" />{{ t('Chat', 'Chat') }}</button>
               <button type="button" [attr.aria-pressed]="panel() === 'docs'" (click)="panel.set('docs')"><werk-icon name="file" />{{ t('Dokumente', 'Documents') }}</button>
               <button type="button" [attr.aria-pressed]="panel() === 'settings'" (click)="panel.set('settings')"><werk-icon name="settings" />{{ t('Einstellungen', 'Settings') }}</button>
@@ -100,7 +107,7 @@
 <section class="section steps-section" id="how">
   <div class="shell">
     <div class="section-heading split-heading">
-      <h2>{{ t('Installieren. Modell importieren. Loslegen.', 'Install. Import a model. Get to work.') }}</h2>
+      <h2>{{ t('So ist der Einstieg geplant', 'How setup is designed to work') }}</h2>
       <a class="text-link" [href]="url('gettingStarted')">{{ t('Zur Anleitung', 'View the guide') }}<werk-icon name="arrow" /></a>
     </div>
     <ol class="steps-grid">
@@ -109,8 +116,8 @@
           <h3 [werkText]="copy(step.title)"></h3><p [werkText]="copy(step.text)"></p></li>
       }
     </ol>
-    <p class="muted note">{{ t('Je nach Modell sind passende Hardware, eine kompatible Modelllaufzeit oder ein verfügbarer Modellserver erforderlich.',
-      'Depending on the model, you may need compatible hardware, a supported model runtime, or a reachable model server.') }}</p>
+    <p class="muted note">{{ t('Für den lokalen Betrieb müssen Modell, Laufzeit und verfügbarer Speicher zusammenpassen. Für den Serverbetrieb brauchst du Zugang zum freigegebenen Modellserver.',
+      'For local use, check that the runtime supports your model and that you have enough memory. For server use, you need access to an approved model server.') }}</p>
   </div>
 </section>
 
@@ -136,9 +143,9 @@
 <section class="section company-section">
   <div class="shell company-layout">
     <div>
-      <h2>{{ t('Eine KI, die zu deinem Unternehmen passt.', 'AI that fits your company.') }}</h2>
-      <p [werkText]="t('Für den eigenen Maschinenpark, technische Handbücher oder Engineering-Prozesse: Mit Studio können Fachmodelle entwickelt und geprüft werden. Player ist für die Bereitstellung im Arbeitsalltag vorgesehen.',
-        'For your machinery, technical manuals or engineering processes: Studio can be used to develop and evaluate specialized models. Player is designed to make them accessible in daily work.')"></p>
+      <h2>{{ t('Welches Fachwissen braucht dein Team?', 'What expertise does your team need?') }}</h2>
+      <p [werkText]="t('Beschreibe für deine Anfrage eine typische Frage, die passende Quelle und den geplanten Einsatzort des Modells. Ein anonymes Beispiel genügt.',
+        'For your inquiry, describe a typical question, the relevant source and where you intend to run the model. An anonymized example is enough.')"></p>
       <a class="button primary" [href]="url('inquiry')"><span [werkText]="t('Individuelle KI-Lösung anfragen', 'Request a custom AI solution')"></span><werk-icon name="arrow" /></a>
     </div>
     <ul class="company-topics">
