@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { Icon } from './icon';
 import { Words } from './words';
 import { site } from './navigation';
-import { PageBase } from './page-base';
+import { interactionReady, PageBase } from './page-base';
 
 @Component({
   selector: 'werk-inquiry',
@@ -10,6 +10,7 @@ import { PageBase } from './page-base';
   templateUrl: './inquiry.html'
 })
 export class Inquiry extends PageBase {
+  readonly ready = interactionReady();
   readonly status = signal('');
   readonly emailDraft = signal('');
   readonly site = site;

@@ -35,21 +35,21 @@
         <div class="workspace">
           <div class="workspace-sidebar">
             <label for="profile">{{ t('Fachprofil', 'AI profile') }}</label>
-            <select id="profile" data-testid="demo-model" [value]="selected()" (change)="selectModel($event)">
+            <select [disabled]="!ready()" id="profile" data-testid="demo-model" [value]="selected()" (change)="selectModel($event)">
               @for (model of profiles; track model.name; let index = $index) {
                 <option [value]="index" [selected]="index === selected()">{{ model.name }}</option>
               }
             </select>
             <div class="workspace-tabs" role="group" [attr.aria-label]="t('Vorschauansichten', 'Preview views')">
-              <button type="button" [attr.aria-pressed]="panel() === 'chat'" (click)="panel.set('chat')"><werk-icon name="chat" />{{ t('Chat', 'Chat') }}</button>
-              <button type="button" [attr.aria-pressed]="panel() === 'docs'" (click)="panel.set('docs')"><werk-icon name="file" />{{ t('Dokumente', 'Documents') }}</button>
-              <button type="button" [attr.aria-pressed]="panel() === 'settings'" (click)="panel.set('settings')"><werk-icon name="settings" />{{ t('Einstellungen', 'Settings') }}</button>
+              <button [disabled]="!ready()" type="button" [attr.aria-pressed]="panel() === 'chat'" (click)="panel.set('chat')"><werk-icon name="chat" />{{ t('Chat', 'Chat') }}</button>
+              <button [disabled]="!ready()" type="button" [attr.aria-pressed]="panel() === 'docs'" (click)="panel.set('docs')"><werk-icon name="file" />{{ t('Dokumente', 'Documents') }}</button>
+              <button [disabled]="!ready()" type="button" [attr.aria-pressed]="panel() === 'settings'" (click)="panel.set('settings')"><werk-icon name="settings" />{{ t('Einstellungen', 'Settings') }}</button>
             </div>
             <div class="workspace-mode">
               <span>{{ t('Betriebsmodus', 'Deployment mode') }}</span>
               <div class="switch" role="group" [attr.aria-label]="t('Betriebsmodus', 'Deployment mode')">
-                <button type="button" data-testid="demo-mode-local" [attr.aria-pressed]="mode() === 'local'" (click)="mode.set('local')">{{ t('Lokal', 'Local') }}</button>
-                <button type="button" data-testid="demo-mode-cloud" [attr.aria-pressed]="mode() === 'cloud'" (click)="mode.set('cloud')">Cloud</button>
+                <button [disabled]="!ready()" type="button" data-testid="demo-mode-local" [attr.aria-pressed]="mode() === 'local'" (click)="mode.set('local')">{{ t('Lokal', 'Local') }}</button>
+                <button [disabled]="!ready()" type="button" data-testid="demo-mode-cloud" [attr.aria-pressed]="mode() === 'cloud'" (click)="mode.set('cloud')">Cloud</button>
               </div>
             </div>
           </div>
@@ -78,7 +78,7 @@
                   </div>
                 </div>
               </div>
-              <button type="button" class="demo-question" data-testid="demo-question" [attr.aria-label]="t('Beispielfrage stellen', 'Ask sample question') + ': ' + copy(profile().question)" (click)="answered.set(true)">
+              <button [disabled]="!ready()" type="button" class="demo-question" data-testid="demo-question" [attr.aria-label]="t('Beispielfrage stellen', 'Ask sample question') + ': ' + copy(profile().question)" (click)="answered.set(true)">
                 <span>{{ t('Beispielfrage stellen', 'Ask sample question') }}</span><werk-icon name="arrow" />
               </button>
             } @else if (panel() === 'docs') {

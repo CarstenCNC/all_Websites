@@ -1,8 +1,15 @@
-import { inject } from '@angular/core';
+import { afterNextRender, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import type { Language } from './content';
 import { label, path, RouteKey, translate } from './navigation';
+
+// Prerendered controls must wait for Angular to attach the client listeners.
+export function interactionReady() {
+  const ready = signal(false);
+  afterNextRender(() => ready.set(true));
+  return ready.asReadonly();
+}
 
 export class PageBase {
   private readonly route = inject(ActivatedRoute);
